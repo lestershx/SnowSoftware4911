@@ -35,13 +35,13 @@ $ cd your-project
 $ npm install  # or any other dependency installation command
 ```
 ## Docker Instructions
-If you are prompt to login to Docker Hub, go to https://hub.docker.com and create an account.
+If you are prompted to log in to Docker Hub, go to https://hub.docker.com and create an account.
 Then run the following command and enter in your credentials.
 ```
 docker login
 ```
 
-To pull the latest version of the web application image in your local development environment, run the command:
+To pull the latest version of the web application image to your local development environment, run the command:
 ```
 docker pull btynn/snowsoftware:latest
 ```
@@ -52,7 +52,7 @@ docker run -p 8080:8080 --name=4911-container btyyn/snowsoftware:latest
 ```
 Note: the name of the container is 4911-container, but you can name it as anything. This will run on the port specified
 which is port 8080. You can also change the port for example 8000:8080.
-If you already have a container you can just run it without the named part. Alternatively press the play button on
+If you already have a container, you can just run it without the named part. Alternatively, press the play button on
 the Docker GUI.
 
 To push an image to the registry:
@@ -61,4 +61,33 @@ docker push btynn/snowsoftware:latest
 ```
 The registry is named btynn, the image is named snowsoftware, and the tag is latest.
 
-When the image is running, navigate to localhost:8080/4911snowsoftware to see the web application.
+When the image is running, navigate to http://localhost:8080/4911snowsoftware to see the deployed web application.
+
+## MySQL with Docker
+
+Pull the MySQL image from the registry:
+```
+docker pull btynn/snowsoftware:db
+```
+
+To run the MySQL image:
+```
+docker run -p 3306:3306 --name=snowsoftware-db -e MYSQL_ROOT_PASSWORD=root -d btynn/snowsoftware:db
+```
+It will return you an id that looks something like this:
+```
+3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a
+```
+Now run the following command but with the id replaced:
+```
+docker exec -it 3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a mysql -p
+```
+This will allow you to log in to the database.
+
+Credentials:
+MYSQL ROOT PASSWORD: root
+USER: time
+PASSWORD: sheet
+DATABASE NAME: snowsoftware_db
+
+I've already included the credentials in the init.sql so you do not have to log in.
