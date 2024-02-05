@@ -50,9 +50,9 @@ If you have not created a container, you can use the following command to create
 ```
 docker run -p 8080:8080 --name=4911-container btyyn/snowsoftware:latest
 ```
-Note: the name of the container is 4911-container but you can name as it anything. This will run on the port specified
+Note: the name of the container is 4911-container, but you can name it as anything. This will run on the port specified
 which is port 8080. You can also change the port for example 8000:8080.
-If you already have a container you cacn just run it with out the named part. Alternatively press the play button on
+If you already have a container you can just run it without the named part. Alternatively press the play button on
 the Docker GUI.
 
 To push an image to the registry:
