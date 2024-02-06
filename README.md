@@ -94,8 +94,7 @@ docker push btynn/snowsoftware:latest
 ```
 The registry is named btynn, the image is named snowsoftware, and the tag is latest.
 
-Note: Due to the type of account I have (free tier), you might not be able to push. I will try to push 
-new changes often.
+Note: to be able to push please provide me with your username. I will need to add you as a collaborator.
 
 To run the MySQL image:
 ```
@@ -110,11 +109,3 @@ Now run the following command but with the id replaced:
 docker exec -it 3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a mysql -p
 ```
 This will allow you to log in to the database.
-
-Credentials:
-MYSQL ROOT PASSWORD: root
-USER: time
-PASSWORD: sheet
-DATABASE NAME: snowsoftware_db
-
-I've already included the credentials in the init.sql as well as the Dockerfile.
