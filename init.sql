@@ -231,3 +231,33 @@ INSERT INTO LabourGradeRate VALUES (80, 97, 115, 147, 179, 266, 266);
 
 ---- Populating ProjectEmployee data
 --TBD (waiting for the project table)
+
+---- Populating Project data
+INSERT INTO Project VALUES(1, '2021-01-01', '2021-01-01', 'Jimmy', 'Jimmy', 'Project 1', 'This is database requirement', 'open', 'Jimmy', 1, 1);
+INSERT INTO Project VALUES(2, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 'Project 2', 'React requirement', 'open', 'Jake', 2, 2);
+INSERT INTO Project VALUES(3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'Project 3', 'JSF requirement', 'open', 'Zackery', 3, 3);
+
+---- Populating ProjectBudget data
+INSERT INTO ProjectBudget VALUES(1, '10000000');
+INSERT INTO ProjectBudget VALUES(2, '35000000');
+INSERT INTO ProjectBudget VALUES(3, '26000000');
+
+---- Populating Budget data
+INSERT INTO Budget VALUES('10000000', '2021-01-01', '2021-01-01', 'Jimmy', 'Jimmy', 100, 100, 100, 100, 100, 100, 100, 100);
+INSERT INTO Budget VALUES('35000000', '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100);
+INSERT INTO Budget VALUES('26000000', '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100);
+
+---- Populating WorkPackageEstimate data
+INSERT INTO WorkPackageEstimate VALUES(1, '10000000');
+INSERT INTO WorkPackageEstimate VALUES(2, '35000000');
+INSERT INTO WorkPackageEstimate VALUES(3, '26000000');
+
+---- Populating WorkPackage data
+INSERT INTO WorkPackage VALUES(1, '2021-01-01', '2021-01-01', 'Jimmy', 'Jimmy', 5, 1, 1, 1, 1);
+INSERT INTO WorkPackage VALUES(2, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 6, 2, 2, 2, 2);
+INSERT INTO WorkPackage VALUES(3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 7, 3, 3, 3, 3);
+
+---- Populating WorkPackageBudget data
+INSERT INTO WorkPackageBudget VALUES(1, 1);
+INSERT INTO WorkPackageBudget VALUES(2, 2);
+
