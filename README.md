@@ -48,12 +48,12 @@ docker pull btynn/snowsoftware:latest
 
 If you have not created a container, you can use the following command to create one and run the web application:
 ```
-docker run -p 8080:8080 --name=4911-container btyyn/snowsoftware:latest
+docker run -p 8080:8080 --name=4911-container btynn/snowsoftware:latest
 ```
 Note: the name of the container is 4911-container, but you can name it as anything. This will run on the port specified
 which is port 8080. You can also change the port for example 8000:8080.
-If you already have a container, you can just run it without the named part. Alternatively, press the play button on
-the Docker GUI.
+If you already have a container, you can just run it without the named part and the port. Alternatively, 
+press the play button on the Docker GUI.
 
 To push an image to the registry:
 ```
@@ -67,7 +67,7 @@ When the image is running, navigate to http://localhost:8080/4911snowsoftware to
 
 Pull the MySQL image from the registry:
 ```
-docker pull btynn/snowsoftware:db
+docker pull btynn/snowsoftware:mysql
 ```
 
 To run the MySQL image:
@@ -90,4 +90,12 @@ USER: time
 PASSWORD: sheet
 DATABASE NAME: snowsoftware_db
 
-I've already included the credentials in the init.sql so you do not have to log in.
+I've already included the credentials in the init.sql as well as the Dockerfile.
+
+To run multiple containers, we need to use docker compose:
+```
+docker-compose up -d
+```
+
+Copy the id tag of the MySQL image and run docker exec with it to access the database
+and go to localhost to see the latest image of the web application.

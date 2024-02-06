@@ -1,4 +1,23 @@
-ARG runtime_image=quay.io/wildfly/wildfly-runtime-jdk17:latest
-FROM ${runtime_image}
+# Use the official MySQL image as the base
+FROM mysql:latest AS builder
+
+# Add custom configurations for MySQL
+COPY ./my-custom-config.cnf /etc/mysql/conf.d/
+
+# Add sql script to create and populate the database
+COPY ./init.sql /docker-entrypoint-initdb.d/
+
+# Use official wildfly image
+FROM quay.io/wildfly/wildfly-runtime-jdk17:latest
+
+# Copy application files to JBoss home directory with specified ownership
 COPY --chown=jboss:root target/server $JBOSS_HOME
+
+# Set environment variables for MySQL
+ENV MYSQL_ROOT_PASSWORD=root
+ENV MYSQL_DATABASE=snowsoftware_db
+ENV MYSQL_USER=time
+ENV MYSQL_PASSWORD=sheet
+
+# Set permissions
 RUN chmod -R ug+rwX $JBOSS_HOME
