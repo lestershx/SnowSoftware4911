@@ -83,6 +83,90 @@ CREATE TABLE ProjectEmployee
     PRIMARY KEY (projectId, employeeId)
 );
 
+-- CREATE TABLE PROJECT
+DROP TABLE IF EXISTS Project;
+CREATE TABLE Project
+(
+    projectId INT NOT NULL UNIQUE,
+    projectName VARCHAR(50) NOT NULL,
+    projectManagerId INT NOT NULL,
+    PRIMARY KEY(projectId),
+    createdDate DATE NOT NULL,
+    modifiedDate DATE,
+    createdBy VARCHAR(50) NOT NULL,
+    modifiedBy VARCHAR(50),
+    projectDescription VARCHAR(100) NOT NULL,
+    projectStatus ENUM('open', 'closed') NOT NULL,
+    projectManager VARCHAR(50) NOT NULL,
+    FOREIGN KEY (budgetId) REFERENCES ProkectBudget(projectId) ON UPDATE CASCADE,
+    FOREIGN KEY (projectEmployeeId) REFERENCES ProjectEmployee(employeeId) ON UPDATE CASCADE,
+    PRIMARY KEY(projectId)
+);
+-- CREATE TABLE PROJECTBUDGET
+DROP TABLE IF EXISTS ProjectBudget;
+CREATE TABLE ProjectBudget
+(
+    projectId INT NOT NULL UNIQUE,
+    FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+    PRIMARY KEY(budgetId)
+);
+
+-- CREATE TABLE BUDGET
+DROP TABLE IF EXISTS Budget;
+CREATE TABLE Budget
+(
+    budgetId VARCHAR(50) NOT NULL UNIQUE,
+    createdDate DATE NOT NULL,
+    modifiedDate DATE,
+    createdBy VARCHAR(50) NOT NULL,
+    modifiedBy VARCHAR(50),
+    JSPersonDays FLOAT NOT NULL,
+    DSPersonDays FLOAT NOT NULL,
+    P1PersonDays FLOAT NOT NULL,
+    P2PersonDays FLOAT NOT NULL,
+    P3PersonDays FLOAT NOT NULL,
+    P4PersonDays FLOAT NOT NULL,
+    P5PersonDays FLOAT NOT NULL,
+    P6PersonDays FLOAT NOT NULL,
+    PRIMARY KEY(budgetId)
+);
+
+-- CREATE TABLE WORKPACKAGEESTIMATE
+DROP TABLE IF EXISTS WorkPackageEstimate;
+CREATE TABLE WorkPackageEstimate
+(
+    workPackageId INT NOT NULL UNIQUE,
+    FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE WORKPACKAGE
+DROP TABLE IF EXISTS WorkPackage;
+CREATE TABLE WorkPackage
+(
+    workPackageId INT NOT NULL UNIQUE,
+    createdDate DATE NOT NULL,
+    modifiedDate DATE,
+    createdBy VARCHAR(50) NOT NULL,
+    modifiedBy VARCHAR(50),
+    responsibleEngineerId INT NOT NULL,
+    FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE,
+    FOREIGN KEY (parentWorkPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE,
+    FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+    FOREIGN KEY (estimateBudgetId) REFERENCES WorkPackageEstimate(workPackageId) ON UPDATE CASCADE,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE WORKPACKAGEBUDGET
+DROP TABLE IF EXISTS WorkPackageBudget;
+CREATE TABLE WorkPackageBudget
+(
+    workPackageId INT NOT NULL UNIQUE,
+    FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+    PRIMARY KEY(workPackageId)
+);
+
+
 -- Adding foreign keys
 ALTER TABLE Employee
     ADD CONSTRAINT fk_employee_labourGradeRate
@@ -110,3 +194,4 @@ ALTER TABLE ProjectEmployee
 
 
 INSERT INTO Employee VALUES(1, 'Betty', 'Nguyen', 'uwu', 'password', 'JS');
+
