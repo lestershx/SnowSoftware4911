@@ -25,7 +25,7 @@ CREATE TABLE Employee
 DROP TABLE IF EXISTS Timesheet;
 CREATE TABLE Timesheet
 (
-    timesheetId INT NOT NULL UNIQUE,
+    timesheetId INT NOT NULL UNIQUE AUTO_INCREMENT,
     employeeId INT NOT NULL,
     createdDate DATE NOT NULL,
     modifiedDate DATE,
@@ -88,17 +88,17 @@ DROP TABLE IF EXISTS Project;
 CREATE TABLE Project
 (
     projectId INT NOT NULL UNIQUE,
-    projectName VARCHAR(50) NOT NULL,
-    projectManagerId INT NOT NULL,
-    PRIMARY KEY(projectId),
-    createdDate DATE NOT NULL,
+    createdDate DATE,
     modifiedDate DATE,
-    createdBy VARCHAR(50) NOT NULL,
+    createdBy VARCHAR(50),
     modifiedBy VARCHAR(50),
-    projectDescription VARCHAR(100) NOT NULL,
-    projectStatus ENUM('open', 'closed') NOT NULL,
-    projectManager VARCHAR(50) NOT NULL,
-    FOREIGN KEY (budgetId) REFERENCES ProkectBudget(projectId) ON UPDATE CASCADE,
+    projectName VARCHAR(50),
+    projectDescription VARCHAR(100),
+    projectStatus ENUM('open', 'closed'),
+    projectManager VARCHAR(50),
+    budgetId INT NOT NULL,
+    projectEmployeeId INT NOT NULL,
+    FOREIGN KEY (budgetId) REFERENCES ProjectBudget(budgetId) ON UPDATE CASCADE,
     FOREIGN KEY (projectEmployeeId) REFERENCES ProjectEmployee(employeeId) ON UPDATE CASCADE,
     PRIMARY KEY(projectId)
 );
@@ -107,27 +107,28 @@ DROP TABLE IF EXISTS ProjectBudget;
 CREATE TABLE ProjectBudget
 (
     projectId INT NOT NULL UNIQUE,
-    FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
-    PRIMARY KEY(budgetId)
+    budgetId VARCHAR(30) NOT NULL,
+    FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE,
+    PRIMARY KEY(projectId)
 );
 
 -- CREATE TABLE BUDGET
 DROP TABLE IF EXISTS Budget;
 CREATE TABLE Budget
 (
-    budgetId VARCHAR(50) NOT NULL UNIQUE,
-    createdDate DATE NOT NULL,
+    budgetId VARCHAR(30) NOT NULL UNIQUE,
+    createdDate DATE,
     modifiedDate DATE,
-    createdBy VARCHAR(50) NOT NULL,
+    createdBy VARCHAR(50),
     modifiedBy VARCHAR(50),
-    JSPersonDays FLOAT NOT NULL,
-    DSPersonDays FLOAT NOT NULL,
-    P1PersonDays FLOAT NOT NULL,
-    P2PersonDays FLOAT NOT NULL,
-    P3PersonDays FLOAT NOT NULL,
-    P4PersonDays FLOAT NOT NULL,
-    P5PersonDays FLOAT NOT NULL,
-    P6PersonDays FLOAT NOT NULL,
+    JSPersonDays FLOAT,
+    DSPersonDays FLOAT,
+    P1PersonDays FLOAT,
+    P2PersonDays FLOAT,
+    P3PersonDays FLOAT,
+    P4PersonDays FLOAT,
+    P5PersonDays FLOAT,
+    P6PersonDays FLOAT,
     PRIMARY KEY(budgetId)
 );
 
@@ -136,6 +137,7 @@ DROP TABLE IF EXISTS WorkPackageEstimate;
 CREATE TABLE WorkPackageEstimate
 (
     workPackageId INT NOT NULL UNIQUE,
+    budgetId VARCHAR(50) NOT NULL,
     FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
     PRIMARY KEY(workPackageId)
 );
@@ -145,11 +147,15 @@ DROP TABLE IF EXISTS WorkPackage;
 CREATE TABLE WorkPackage
 (
     workPackageId INT NOT NULL UNIQUE,
-    createdDate DATE NOT NULL,
+    createdDate DATE,
     modifiedDate DATE,
-    createdBy VARCHAR(50) NOT NULL,
+    createdBy VARCHAR(50),
     modifiedBy VARCHAR(50),
-    responsibleEngineerId INT NOT NULL,
+    responsibleEngineerId INT,
+    projectId INT,
+    parentWorkPackageId INT,
+    budgetId INT,
+    estimateBudgetId INT ,
     FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE,
     FOREIGN KEY (parentWorkPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE,
     FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
@@ -162,6 +168,7 @@ DROP TABLE IF EXISTS WorkPackageBudget;
 CREATE TABLE WorkPackageBudget
 (
     workPackageId INT NOT NULL UNIQUE,
+    budgetId INT NOT NULL,
     FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
     PRIMARY KEY(workPackageId)
 );
@@ -192,6 +199,35 @@ ALTER TABLE ProjectEmployee
     ADD CONSTRAINT fk_projectEmployee_project
         FOREIGN KEY (projectId) REFERENCES Project(projectId);
 
-
+-- Populating employee data
 INSERT INTO Employee VALUES(1, 'Betty', 'Nguyen', 'uwu', 'password', 'JS');
+INSERT INTO Employee VALUES(2, 'Jake', 'Walker', 'jake', 'password', 'DS');
+INSERT INTO Employee VALUES(3, 'Zackery', 'Aneurin', 'zackery', 'password', 'P1');
+INSERT INTO Employee VALUES(4, 'Cara', 'Walls', 'cara', 'password', 'P2');
+INSERT INTO Employee VALUES(5, 'Ayla', 'Moyer', 'ayla', 'password', 'P3');
+INSERT INTO Employee VALUES(6, 'Owen', 'Thomas', 'owen', 'password', 'P4');
+INSERT INTO Employee VALUES(7, 'Lillian', 'Ray', 'lillian', 'password', 'P5');
+INSERT INTO Employee VALUES(8, 'Richie', 'Houston', 'richie', 'password', 'P6');
+INSERT INTO Employee VALUES(9, 'test', 'test', 'test', 'password', 'P6');
 
+---- Populating Timesheet data
+-- waiting for project table
+--INSERT INTO Timesheet VALUES();
+
+
+---- Populating TimesheetRow data
+-- waiting for project table
+--INSERT INTO TimesheetRow VALUES();
+
+---- Populating Role data
+INSERT INTO Role VALUES(5, 'Human_Resource');
+INSERT INTO Role VALUES(6, 'Responsible_Engineer');
+INSERT INTO Role VALUES(7, 'System_Admin');
+INSERT INTO Role VALUES(8, 'Project_Manager');
+INSERT INTO Role VALUES(9, 'Employee_Manager');
+
+---- Populating labourGradeRate data
+INSERT INTO LabourGradeRate VALUES (80, 97, 115, 147, 179, 266, 266);
+
+---- Populating ProjectEmployee data
+--TBD (waiting for the project table)
