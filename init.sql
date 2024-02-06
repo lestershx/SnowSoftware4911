@@ -67,7 +67,7 @@ CREATE TABLE Role
 
 -- CREATE TABLE LABOURGRADERATE
 DROP TABLE IF EXISTS LabourGradeRate;
-CREATE TABLE LabourGrade
+CREATE TABLE LabourGradeRate
 (
     labourGrade ENUM('JS', 'DS', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6') NOT NULL,
     rate INT NOT NULL,
