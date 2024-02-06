@@ -25,7 +25,7 @@ CREATE TABLE Employee
 DROP TABLE IF EXISTS Timesheet;
 CREATE TABLE Timesheet
 (
-    timesheetId INT NOT NULL UNIQUE,
+    timesheetId INT NOT NULL UNIQUE AUTO_INCREMENT,
     employeeId INT NOT NULL,
     createdDate DATE NOT NULL,
     modifiedDate DATE,
@@ -108,5 +108,35 @@ ALTER TABLE ProjectEmployee
     ADD CONSTRAINT fk_projectEmployee_project
         FOREIGN KEY (projectId) REFERENCES Project(projectId);
 
-
+-- Populating employee data
 INSERT INTO Employee VALUES(1, 'Betty', 'Nguyen', 'uwu', 'password', 'JS');
+INSERT INTO Employee VALUES(2, 'Jake', 'Walker', 'jake', 'password', 'DS');
+INSERT INTO Employee VALUES(3, 'Zackery', 'Aneurin', 'zackery', 'password', 'P1');
+INSERT INTO Employee VALUES(4, 'Cara', 'Walls', 'cara', 'password', 'P2');
+INSERT INTO Employee VALUES(5, 'Ayla', 'Moyer', 'ayla', 'password', 'P3');
+INSERT INTO Employee VALUES(6, 'Owen', 'Thomas', 'owen', 'password', 'P4');
+INSERT INTO Employee VALUES(7, 'Lillian', 'Ray', 'lillian', 'password', 'P5');
+INSERT INTO Employee VALUES(8, 'Richie', 'Houston', 'richie', 'password', 'P6');
+INSERT INTO Employee VALUES(9, 'test', 'test', 'test', 'password', 'P6');
+
+---- Populating Timesheet data
+-- waiting for project table
+--INSERT INTO Timesheet VALUES();
+
+
+---- Populating TimesheetRow data
+-- waiting for project table
+--INSERT INTO TimesheetRow VALUES();
+
+---- Populating Role data
+INSERT INTO Role VALUES(5, 'Human_Resource');
+INSERT INTO Role VALUES(6, 'Responsible_Engineer');
+INSERT INTO Role VALUES(7, 'System_Admin');
+INSERT INTO Role VALUES(8, 'Project_Manager');
+INSERT INTO Role VALUES(9, 'Employee_Manager');
+
+---- Populating labourGradeRate data
+INSERT INTO LabourGradeRate VALUES (80, 97, 115, 147, 179, 266, 266);
+
+---- Populating ProjectEmployee data
+--TBD (waiting for the project table)
