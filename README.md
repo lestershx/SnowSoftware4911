@@ -34,17 +34,50 @@ $ git clone https://github.com/your-username/your-project.git
 $ cd your-project
 $ npm install  # or any other dependency installation command
 ```
-## Docker Instructions
+## Docker Compose Instructions
 If you are prompted to log in to Docker Hub, go to https://hub.docker.com and create an account.
 Then run the following command and enter in your credentials.
 ```
 docker login
 ```
 
-To pull the latest version of the web application image to your local development environment, run the command:
+Pull the latest version of the web application image to your local development environment, run the command:
 ```
 docker pull btynn/snowsoftware:latest
 ```
+
+Pull the MySQL image from the registry:
+```
+docker pull btynn/snowsoftware:mysql
+```
+
+To run multiple containers, we need to use docker compose:
+```
+docker-compose up -d
+```
+
+Copy the id tag of the MySQL image and run docker exec with it to access the database. You can copy the id
+from the clipboard in the Docker GUI.
+
+Now run the following command but with the id replaced:
+```
+docker exec -it 3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a mysql -p
+```
+
+This will start MySQL. Check to see if the database was populated if not source the init.sql file using
+```
+source docker-entrypoint-initdb.d/init.sql
+```
+
+To see the web application deployed go to https://localhost:8080/4911snowsoftware/
+
+You may also need to change the path in the docker-compose.yml file depending on where the init.sql file
+is located on your local machine. Refer to this line:
+```
+- ~/4911snowsoftware/init.sql:/docker-entrypoint-initdb.d/init.sql
+```
+So for windows it should be C:\path\to\init.sql
+## Other Docker Instructions (For Single Containers)
 
 If you have not created a container, you can use the following command to create one and run the web application:
 ```
@@ -61,18 +94,12 @@ docker push btynn/snowsoftware:latest
 ```
 The registry is named btynn, the image is named snowsoftware, and the tag is latest.
 
-When the image is running, navigate to http://localhost:8080/4911snowsoftware to see the deployed web application.
-
-## MySQL with Docker
-
-Pull the MySQL image from the registry:
-```
-docker pull btynn/snowsoftware:mysql
-```
+Note: Due to the type of account I have (free tier), you might not be able to push. I will try to push 
+new changes often.
 
 To run the MySQL image:
 ```
-docker run -p 3306:3306 --name=snowsoftware-db -e MYSQL_ROOT_PASSWORD=root -d btynn/snowsoftware:db
+docker run -p 3306:3306 --name=snowsoftware-db -e MYSQL_ROOT_PASSWORD=root -d btynn/snowsoftware:mysql
 ```
 It will return you an id that looks something like this:
 ```
@@ -91,11 +118,3 @@ PASSWORD: sheet
 DATABASE NAME: snowsoftware_db
 
 I've already included the credentials in the init.sql as well as the Dockerfile.
-
-To run multiple containers, we need to use docker compose:
-```
-docker-compose up -d
-```
-
-Copy the id tag of the MySQL image and run docker exec with it to access the database
-and go to localhost to see the latest image of the web application.
