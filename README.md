@@ -46,11 +46,6 @@ Pull the latest version of the web application image to your local development e
 docker pull btynn/snowsoftware:latest
 ```
 
-Pull the MySQL image from the registry:
-```
-docker pull btynn/snowsoftware:mysql
-```
-
 To run multiple containers, we need to use docker compose:
 ```
 docker-compose up -d
