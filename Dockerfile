@@ -19,5 +19,7 @@ ENV MYSQL_DATABASE=snowsoftware_db
 ENV MYSQL_USER=time
 ENV MYSQL_PASSWORD=sheet
 
+EXPOSE 3306 8080 9990
+
 # Set permissions
 RUN chmod -R ug+rwX $JBOSS_HOME
