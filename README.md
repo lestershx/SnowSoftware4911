@@ -61,23 +61,6 @@ source docker-entrypoint-initdb.d/init.sql
 
 To see the web application deployed go to https://localhost:8080/4911snowsoftware/
 
-You may also need to change the path in the docker-compose.yml file depending on where the init.sql file
-is located on your local machine. Refer to this line:
-```
-- ~/4911snowsoftware/init.sql:/docker-entrypoint-initdb.d/init.sql
-```
-So for windows it should be C:\path\to\init.sql
-## Other Docker Instructions (For Single Containers)
-
-If you have not created a container, you can use the following command to create one and run the web application:
-```
-docker run -p 8080:8080 --name=4911-container btynn/snowsoftware:latest
-```
-Note: the name of the container is 4911-container, but you can name it as anything. This will run on the port specified
-which is port 8080. You can also change the port for example 8000:8080.
-If you already have a container, you can just run it without the named part and the port. Alternatively, 
-press the play button on the Docker GUI.
-
 To push an image to the registry:
 ```
 docker push btynn/snowsoftware:latest
@@ -85,17 +68,3 @@ docker push btynn/snowsoftware:latest
 The registry is named btynn, the image is named snowsoftware, and the tag is latest.
 
 Note: to be able to push please provide me with your username. I will need to add you as a collaborator.
-
-To run the MySQL image:
-```
-docker run -p 3306:3306 --name=snowsoftware-db -e MYSQL_ROOT_PASSWORD=root -d btynn/snowsoftware:mysql
-```
-It will return you an id that looks something like this:
-```
-3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a
-```
-Now run the following command but with the id replaced:
-```
-docker exec -it 3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a mysql -p
-```
-This will allow you to log in to the database.

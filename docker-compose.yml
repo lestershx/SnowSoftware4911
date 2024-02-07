@@ -9,7 +9,7 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ~/4911snowsoftware/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   wildfly:
     image: btynn/snowsoftware:latest
@@ -19,7 +19,7 @@ services:
       - "8080:8080"
       - "9990:9990"
     volumes:
-      - ~4911snowsoftware/target/server:/path/to/server
+      - ./target/server:/path/to/server
     environment:
       MYSQL_HOST: mysql
       MYSQL_PORT: 3306
