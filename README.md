@@ -41,11 +41,6 @@ Then run the following command and enter in your credentials.
 docker login
 ```
 
-Pull the latest version of the web application image to your local development environment, run the command:
-```
-docker pull btynn/snowsoftware:latest
-```
-
 To run multiple containers, we need to use docker compose:
 ```
 docker-compose up -d
