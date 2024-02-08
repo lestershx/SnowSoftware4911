@@ -5,11 +5,16 @@ import ca.bcit.infosys.employee.Employee;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.Dependent;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -111,11 +116,68 @@ public class Timesheet implements Serializable {
     }
 
     /**
-     * Zero argument constructor for a Timesheet.
+     * Number of timesheet rows to initialize a sheet with.
      */
-    public Timesheet(){}
+    private static final int INITIAL_ROWS = 5;
 
-    // TODO: parameterized constructors
+    /**
+     * Constructor for Timesheet.
+     * Initialize a Timesheet with 5 rows, no employee and
+     * to the current date.
+     */
+    public Timesheet(){
+        timesheetRows = new ArrayList<TimesheetRow>();
+        endDate = LocalDate.now().
+                with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+
+
+
+        for (int i = 0; i < INITIAL_ROWS; i++) {
+            addRow();
+        }
+    }
+
+    /**
+     * Creates new timesheet initialized with 5 rows.  Date is adjusted to Friday.
+     * @param employee owner of timesheet
+     * @param endDate date in timesheet week
+     */
+    public Timesheet(Employee employee, LocalDate endDate) {
+        timesheetRows = new ArrayList<TimesheetRow>();
+        this.employee = employee;
+        this.endDate = endDate.
+                with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+
+
+        for (int i = 0; i < INITIAL_ROWS; i++) {
+            addRow();
+        }
+    }
+
+
+    /**
+     * Creates a Timesheet object with all fields set.
+     * Date is adjusted to Friday.
+     *
+     * @param user The owner of the timesheet
+     * @param endDate The date of the end of the week for this
+     *                 timesheet (Friday)
+     * @param details The TimesheetRows associated with this Timesheet.
+     */
+    public Timesheet(final Employee user, final LocalDate endDate,
+                     final List<TimesheetRow> details) {
+        employee = user;
+        this.endDate = endDate.
+                with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+        this.timesheetRows = details;
+
+
+        for (int i = 0; i < INITIAL_ROWS; i++) {
+            addRow();
+        }
+
+
+    }
 
     /**
      * The default approvalStatus for a newly created Timesheet is TENTATIVE.
@@ -219,5 +281,35 @@ public class Timesheet implements Serializable {
 
     public void setModifiedDate(LocalDate modifiedDate) {
         this.modifiedDate = modifiedDate;
+    }
+
+    /**
+     * Deletes the specified row from the timesheet.
+     *
+     * @param rowToRemove
+     *            the row to remove from the timesheet.
+     */
+    public void deleteRow(final TimesheetRow rowToRemove) {
+
+        if (timesheetRows.size() > 1) {
+            timesheetRows.remove(rowToRemove);
+        } else {
+            FacesContext context = FacesContext.getCurrentInstance();
+            context.addMessage(null, new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Timesheet must have at least one row", null
+            ));
+        }
+
+    }
+
+    /**
+     * Add an empty row to the end of the Timesheet..
+     */
+    public void addRow() {
+        TimesheetRow row = new TimesheetRow(this);
+
+        timesheetRows.add(row);
+
     }
 }
