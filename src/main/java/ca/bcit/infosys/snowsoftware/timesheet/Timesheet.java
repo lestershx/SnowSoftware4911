@@ -1,6 +1,8 @@
 package ca.bcit.infosys.snowsoftware.timesheet;
 
 import ca.bcit.infosys.timesheet.TimesheetRow;
+import ca.bcit.infosys.employee.Employee;
+
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.*;
@@ -8,6 +10,7 @@ import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
 /**
  * This class represents a Timesheet in the Snow Software Solutions
