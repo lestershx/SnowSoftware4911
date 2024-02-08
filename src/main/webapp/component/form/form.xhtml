@@ -1,13 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
 <h:head>
-  <title>IGNORED</title>
-  <h:outputStylesheet library="css" name="styles.css"/>
+  <title>#{msgs.welcomeTitle}</title>
 </h:head>
 <h:body>
+  <h3>#{msgs.loginTitle}</h3>
+  <ui:composition template="/template/masterTemplate.xhtml">
+    <ui:define name="windowTitle">
+      #{msgs.timesheetTitle}
+    </ui:define>
+    <ui:define name="navigation">
+      <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
+    </ui:define>
+    <ui:define name="content">
+          <p:messages id="msgs" showDetail="true" autoUpdate="true" closable="true"/>
+          <c:forEach items="#{loginBean.inputFields}" var="inputField">
+          <span class="ui-float-label">
+              <c:choose>
+                  <c:when test="#{inputField.type}">
+                      <p:password id="#{inputField.id}"
+                                  value="#{inputField.value}"
+                                  required="#{inputField.required}"
+                                  toggleMask="true"
+                                  redisplay="true"/>
+                  </c:when>
+                  <c:otherwise>
+                      <p:inputText id="#{inputField.id}"
+                                   value="#{inputField.value}"
+                                   required="#{inputField.required}"/>
+                  </c:otherwise>
+              </c:choose>
+              <p:outputLabel for="@previous" value="#{inputField.label}"/>
+          </span>
+          </c:forEach>
+    </ui:define>
+    <ui:define name="footer">
+      <ui:include src="/component/footer/footer.xhtml"/>
+    </ui:define>
+  </ui:composition>
 </h:body>
 </html>
