@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:composite="http://xmlns.jcp.org/jsf/composite"
+      xmlns:p="http://primefaces.org/ui">
+
+<composite:interface>
+    <composite:attribute name="icon" required="true" />
+    <composite:attribute name="actionMethod"
+                         method-signature="java.lang.String action()" />
+</composite:interface>
+
+<composite:implementation>
+    <h:form>
+        <p:commandLink action="#{cc.attrs.actionMethod}">
+            <p:spacer width="1" height="1" />
+            <p:graphicImage
+                    styleClass="pi pi-#{cc.attrs.icon}"
+                    style="font-size: 25px; color: black"
+            />
+        </p:commandLink>
+    </h:form>
+</composite:implementation>
+
+</html>
+
+<!--
+    To use icons:
+    1. import this file into the html page you want to use the icons is
+        xmlns:util="jakarta.faces.composite/util"
+    2. use this tag and put the name of the icon you want
+        <util:primeFacesIcon icon="<name of icon here>"/>
+
+    The icons we are using mainly for this project is:
+    clock
+    list
+    chart-line or chart-bar
+    user
+    power-off
+    file
+    trash
+    arrow-left
+    pencil
+    save
+    times
+
+    but we can use any icons in the prime faces icons list
+-->
