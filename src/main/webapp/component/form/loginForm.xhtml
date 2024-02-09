@@ -5,10 +5,9 @@
       xmlns:p="http://primefaces.org/ui"
       xmlns:ui="jakarta.faces.facelets">
 <h:head>
-  <title>#{msgs.loginPageTitle}</title>
+  <title>IGNORED</title>
 </h:head>
 <h:body>
-  <h3>#{msgs.loginHeaderText}</h3>
   <ui:composition>
     <!--login form-->
     <p:card class="w-4">
@@ -16,8 +15,9 @@
         <!--username input field-->
         <div class="field w-full p-2">
             <span class="ui-float-label">
-              <p:inputText id="usernameLoginInputField" class="w-full h-3rem" value="#{login.username}" required="true"/>
-              <p:outputLabel for="@previous" value="Username"/>
+              <p:inputText id="usernameLoginInputField" class="w-full h-3rem" value="#{login.username}"
+                           required="true"/>
+              <p:outputLabel for="@previous" value="#{msgs.usernameText}"/>
             </span>
         </div>
         <!--password input field-->
@@ -25,12 +25,12 @@
             <span class="ui-float-label">
               <p:password id="passwordLoginInputField" class="h-3rem"
                           value="#{login.password}" required="true" toggleMask="true" redisplay="true"/>
-              <p:outputLabel for="@previous" value="Password"/>
+              <p:outputLabel for="@previous" value="#{msgs.passwordText}"/>
             </span>
         </div>
         <!--login button-->
         <div class="flex justify-content-end">
-          <p:commandButton value="Login" action="#{login.login}"/>
+          <p:commandButton value="#{msgs.loginText}" action="#{login.login}"/>
         </div>
       </h:form>
     </p:card>

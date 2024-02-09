@@ -2,13 +2,9 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Handles the login process and authenticates the user.
@@ -68,10 +64,10 @@ public class LoginBean implements Serializable {
 
     /**
      * Handles the login form and authenticates the user.
-     *
      * @return page redirection if successful login, else renders error messages
      */
     public String login() {
+        // delete console log after
         System.out.println("Username: " + getUsername() + "\nPassword: "  + getPassword());
         // TODO: need to add login authentication logic
         // TODO: add page redirection
