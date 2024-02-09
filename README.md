@@ -71,4 +71,7 @@ docker push btynn/snowsoftware:mysql
 ```
 The registry is named btynn, the image is named snowsoftware, and the tag is latest.
 
-Note: to be able to push please provide me with your username. I will need to add you as a collaborator.
+Note: 
+- To be able to push please provide me with your username. I will need to add you as a collaborator.
+- If you run into any issues with running the image, make sure that you have cleaned your docker by deleting images and volumes
+- You can use the command: ```docker volume prune``` to do so
