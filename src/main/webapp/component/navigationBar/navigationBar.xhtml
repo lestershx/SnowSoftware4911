@@ -7,7 +7,67 @@
 <h:head>
   <title>IGNORED</title>
   <h:outputStylesheet library="css" name="styles.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css" />
+  <style>
+    div.ui-tabs-panels {
+      height: 100%;
+      border-radius: 0;
+      border-left: 1px solid var(--primary-color) !important;
+    }
+  </style>
 </h:head>
-<h:body>
+<h:body styleClass="">
+  <div class="h-screen w-17rem">
+    <p:tabView orientation="left" styleClass="h-full bg-primary-reverse">
+      <p:tab title="Tab 1" styleClass="w-17rem border-0">
+        <f:facet name="title" styleClass="p-0">
+          <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+            <i class="pi pi-clock mx-auto"/>
+          </div>
+        </f:facet>
+        <h:outputText value="Timesheets"/>
+        <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
+            <p:menuitem value="17/11/2023" url="#"/>
+            <p:menuitem value="01/12/2023" url="#"/>
+            <p:menuitem value="15/12/2023" url="#"/>
+            <p:menuitem value="12/01/2023" url="#"/>
+        </p:menu>
+      </p:tab>
+      <p:tab title="Reports">
+        <f:facet name="title" styleClass="">
+          <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+            <i class="pi pi-calendar my-0 mx-auto"/>
+          </div>
+        </f:facet>
+          <h:outputText value="Lists"/>
+        <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
+          <p:menuitem value="Employees" url="#"/>
+          <p:menuitem value="Projects" url="#"/>
+          <p:menuitem value="Work Packages" url="#"/>
+        </p:menu>
+      </p:tab>
+      <p:tab title="Tab 3" titleStyleClass="">
+        <f:facet name="title" styleClass="">
+          <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+            <i class="pi pi-calendar my-0 mx-auto"/>
+          </div>
+        </f:facet>
+        <h:outputText value="Reports"/>
+        <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
+          <p:menuitem value="Weekly Reports" url="#"/>
+          <p:menuitem value="Monthly Reports" url="#"/>
+          <p:menuitem value="WP Status Reports" url="#"/>
+          <p:menuitem value="PM Reports" url="#"/>
+        </p:menu>
+      </p:tab>
+    </p:tabView>
+    <div class="bottomContainer flex-column w-4rem">
+      <div class="absolute bottom-0">
+      <p:linkButton icon="pi pi-user" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary"/>
+      <p:linkButton icon="pi pi-power-off" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary">
+      </p:linkButton>
+      </div>
+    </div>
+  </div>
 </h:body>
 </html>
