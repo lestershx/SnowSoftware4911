@@ -11,8 +11,8 @@
 <h:body>
   <p:card>
     <h:form id="loginForm">
-      <ui:include src="/component/form/form.xhtml"/>
-      <p:commandButton value="Login" action="#{loginBean.login}" update="msgs"/>
+      <ui:include src="/component/form/loginForm.xhtml"/>
+      <p:commandButton value="Login" action="#{login.login}" update="msgs"/>
     </h:form>
   </p:card>
 </h:body>
