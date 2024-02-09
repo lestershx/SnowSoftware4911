@@ -3,38 +3,37 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets"
-      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+      xmlns:ui="jakarta.faces.facelets">
 <h:head>
-  <title>#{msgs.welcomeTitle}</title>
+  <title>#{msgs.loginPageTitle}</title>
 </h:head>
 <h:body>
-  <h3>#{msgs.loginTitle}</h3>
-  <ui:composition template="/template/masterTemplate.xhtml">
-    <ui:define name="windowTitle">
-      #{msgs.timesheetTitle}
-    </ui:define>
-    <ui:define name="navigation">
-      <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
-    </ui:define>
-    <ui:define name="content">
-      <p:messages id="msgs" showDetail="true" autoUpdate="true" closable="true"/>
-      <span class="ui-float-label">
-        <p:inputText id="usernameLoginInputField" value="#{login.username}" required="true"/>
-        <p:outputLabel for="@previous" value="Username"/>
-      </span>
-      <span class="ui-float-label">
-        <p:password id="passwordLoginInputField"
-                    value="#{login.password}"
-                    required="true"
-                    toggleMask="true"
-                    redisplay="true"/>
-        <p:outputLabel for="@previous" value="Password"/>
-      </span>
-    </ui:define>
-    <ui:define name="footer">
-      <ui:include src="/component/footer/footer.xhtml"/>
-    </ui:define>
+  <h3>#{msgs.loginHeaderText}</h3>
+  <ui:composition>
+    <!--login form-->
+    <p:card class="w-4">
+      <h:form id="loginForm" class="w-full p-5">
+        <!--username input field-->
+        <div class="field w-full p-2">
+            <span class="ui-float-label">
+              <p:inputText id="usernameLoginInputField" class="w-full h-3rem" value="#{login.username}" required="true"/>
+              <p:outputLabel for="@previous" value="Username"/>
+            </span>
+        </div>
+        <!--password input field-->
+        <div class="field w-full p-2">
+            <span class="ui-float-label">
+              <p:password id="passwordLoginInputField" class="h-3rem"
+                          value="#{login.password}" required="true" toggleMask="true" redisplay="true"/>
+              <p:outputLabel for="@previous" value="Password"/>
+            </span>
+        </div>
+        <!--login button-->
+        <div class="flex justify-content-end">
+          <p:commandButton value="Login" action="#{login.login}"/>
+        </div>
+      </h:form>
+    </p:card>
   </ui:composition>
 </h:body>
 </html>
