@@ -62,8 +62,12 @@ source docker-entrypoint-initdb.d/init.sql
 To see the web application deployed go to https://localhost:8080/4911snowsoftware/
 
 To push an image to the registry:
+First build the image and then push it.
 ```
+docker build -t btynn/snowsoftware:latest .
+docker build -t btynn/snowsoftware:mysql .
 docker push btynn/snowsoftware:latest
+docker push btynn/snowsoftware:mysql
 ```
 The registry is named btynn, the image is named snowsoftware, and the tag is latest.
 
