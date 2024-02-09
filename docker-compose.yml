@@ -20,7 +20,7 @@ services:
       - "8080:8080"
       - "9990:9990"
     volumes:
-      - ./target/server:/path/to/server
+      - ./target:/path/to/server
     environment:
       MYSQL_HOST: mysql
       MYSQL_PORT: 3306
