@@ -3,7 +3,7 @@ version: "3.8"
 services:
   mysql:
     image: mysql:latest
-    restart: always
+#    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: snowsoftware_db
@@ -14,7 +14,7 @@ services:
 
   wildfly:
     image: btynn/snowsoftware:latest
-    restart: always
+#    restart: always
     depends_on:
       - mysql
     ports:
