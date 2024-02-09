@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
-import ca.bcit.infosys.snowsoftware.component.InputField;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
@@ -17,43 +16,54 @@ import java.util.Map;
  * @author Betty Nguyen
  * @version 1.0
  */
-@Named
+@Named("login")
 @SessionScoped
 public class LoginBean implements Serializable {
 
     /**
-     * List of input fields for the form.
+     * The username input.
      */
-    private List<InputField> inputFields;
+    private String username;
 
     /**
-     * Instantiates the required input fields for the login form.
+     * The password input.
      */
+    private String password;
+
     @PostConstruct
     public void init() {
-        inputFields = new ArrayList<>();
-        inputFields.add(new InputField("usernameLoginInputField", "Username", "",
-            true, "text"));
-        inputFields.add(new InputField("passwordLoginInputField", "Password", "",
-            true, "password"));
     }
 
     /**
-     * Gets the input fields for the form.
-     *
-     * @return the list of input fields required for the form
+     * Gets the username.
+     * @return the username from the input
      */
-    public List<InputField> getInputFields() {
-        return inputFields;
+    public String getUsername() {
+        return username;
     }
 
     /**
-     * Sets the input fields for the form.
-     *
-     * @param inputFields the list of input fields
+     * Sets the username.
+     * @param username the username value to be set
      */
-    public void setInputFields(List<InputField> inputFields) {
-        this.inputFields = inputFields;
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    /**
+     * Gets the password.
+     * @return the password from the input
+     */
+    public String getPassword() {
+        return password;
+    }
+
+    /**
+     * Sets the password.
+     * @param password the password value to be set
+     */
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     /**
@@ -62,24 +72,8 @@ public class LoginBean implements Serializable {
      * @return page redirection if successful login, else renders error messages
      */
     public String login() {
-        FacesContext context = FacesContext.getCurrentInstance();
-        // retrieves request parameters from the external context and stores as key value pairs
-        Map<String, String> params = context.getExternalContext().getRequestParameterMap();
-
-        /* iterates through all the input fields and for each, retrieves the input values
-         * entered by the user in the login form. The input field is identified by the id
-         * of the form and the id of the input field. The input field value is updated with
-         * the value taken from input value in the login form.
-         */
-        for (InputField inputField : inputFields) {
-            String clientId = "loginForm:" + inputField.getId();
-            String value = params.get(clientId);
-            inputField.setValue(value);
-            // this print method can be removed after
-            System.out.println(inputField.getLabel() + ": " + inputField.getValue());
-        }
-
-        // TODO: need to add login authentication logic?
+        System.out.println("Username: " + getUsername() + "\nPassword: "  + getPassword());
+        // TODO: need to add login authentication logic
         // TODO: add page redirection
         return null;
     }
