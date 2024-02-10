@@ -7,6 +7,11 @@
 	<jta-data-source>java:jboss/datasources/snowsoftware_db</jta-data-source>
 	<class>ca.bcit.infosys.snowsoftware.timesheet.Timesheet</class>
 	<class>ca.bcit.infosys.snowsoftware.employee.Employee</class>
+	<class>ca.bcit.infosys.snowsoftware.employee.EmployeeManager</class>
+	<class>ca.bcit.infosys.snowsoftware.employee.HumanResource</class>
+	<class>ca.bcit.infosys.snowsoftware.employee.ProjectManager</class>
+	<class>ca.bcit.infosys.snowsoftware.employee.ResponsibleEngineer</class>
+	<class>ca.bcit.infosys.snowsoftware.employee.SystemAdmin</class>
 	<properties>
 		<property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
 		<property name="hibernate.hbm2ddl.auto" value="validate"/>
