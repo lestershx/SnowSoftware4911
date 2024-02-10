@@ -2,7 +2,7 @@ package ca.bcit.infosys.snowsoftware.facade;
 
 import ca.bcit.infosys.snowsoftware.employee.EmployeeData;
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.SessionScoped;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
@@ -14,7 +14,7 @@ import java.io.Serializable;
  * @version 1.0
  */
 @Named
-@SessionScoped
+@RequestScoped
 public class ApplicationState implements Serializable {
 
     /**
