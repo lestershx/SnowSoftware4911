@@ -7,8 +7,21 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.Dependent;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
-import jakarta.persistence.*;
-
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.DayOfWeek;
@@ -30,18 +43,25 @@ import java.util.List;
 @Table(name = "Timesheet")
 public class Timesheet implements Serializable {
 
+    /**
+     * Number of timesheet rows to initialize a sheet with.
+     */
+    private static final int INITIAL_ROWS = 5;
 
     @Serial
     private static final long serialVersionUID = 1L;
 
     /**
-     * The id of the timesheet.
+     * The id of the Timesheet.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "timesheetId")
     private int timesheetId;
 
+    /**
+     * The version of the Timesheet.
+     */
     @Column(name = "versionId")
     private int versionId;
 
@@ -110,27 +130,34 @@ public class Timesheet implements Serializable {
      * Enumerated type for a Timesheet's ApprovalStatus.
      */
     public enum ApprovalStatus {
+
+        /**
+         * Default status prior to review.
+         */
         TENTATIVE,
+
+        /**
+         * Status if approved by Timesheet reviewer.
+         */
         APPROVED,
+
+        /**
+         * Status if denied by Timesheet reviewer.
+         */
         DENIED
     }
 
-    /**
-     * Number of timesheet rows to initialize a sheet with.
-     */
-    private static final int INITIAL_ROWS = 5;
+
 
     /**
      * Constructor for Timesheet.
      * Initialize a Timesheet with 5 rows, no employee and
      * to the current date.
      */
-    public Timesheet(){
+    public Timesheet() {
         timesheetRows = new ArrayList<TimesheetRow>();
         endDate = LocalDate.now().
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
-
-
 
         for (int i = 0; i < INITIAL_ROWS; i++) {
             addRow();
@@ -138,7 +165,8 @@ public class Timesheet implements Serializable {
     }
 
     /**
-     * Creates new timesheet initialized with 5 rows.  Date is adjusted to Friday.
+     * Creates new timesheet initialized with 5 rows.  Date is adjusted
+     * to Friday.
      * @param employee owner of timesheet
      * @param endDate date in timesheet week
      */
@@ -187,98 +215,194 @@ public class Timesheet implements Serializable {
         approvalStatus = ApprovalStatus.TENTATIVE;
     }
 
+    /**
+     * Getter for the timesheetId.
+     * @return timesheetId
+     */
     public int getTimesheetId() {
         return timesheetId;
     }
 
+    /**
+     * Setter for the timesheetId.
+     * @param timesheetId to set
+     */
     public void setTimesheetId(int timesheetId) {
         this.timesheetId = timesheetId;
     }
 
+    /**
+     * Getter for the versionId.
+     * @return versionId
+     */
     public int getVersionId() {
         return versionId;
     }
 
+    /**
+     * Setter for the versionId.
+     * @param versionId to set
+     */
     public void setVersionId(int versionId) {
         this.versionId = versionId;
     }
 
+    /**
+     * Getter for the Timesheet employeeId.
+     * @return employeeId
+     */
     public int getEmployeeId() {
         return employeeId;
     }
 
+    /**
+     * Setter for the Timesheet employeeId.
+     * @param employeeId to set
+     */
     public void setEmployeeId(int employeeId) {
         this.employeeId = employeeId;
     }
 
+    /**
+     * Getter for the Timesheet employee.
+     * @return employee
+     */
     public Employee getEmployee() {
         return employee;
     }
 
+    /**
+     * Setter for the Timesheet employee.
+     * @param employee to set
+     */
     public void setEmployee(Employee employee) {
         this.employee = employee;
     }
 
+    /**
+     * Getter for the endDate.
+     * @return endDate
+     */
     public LocalDate getEndDate() {
         return endDate;
     }
 
+    /**
+     * Setter for the endDate.
+     * @param endDate to set
+     */
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
     }
 
+    /**
+     * Getter for the approvalStatus.
+     * @return approvalStatus
+     */
     public ApprovalStatus getApprovalStatus() {
         return approvalStatus;
     }
 
+    /**
+     * Setter for the approvalStatus.
+     * @param approvalStatus to set
+     */
     public void setApprovalStatus(ApprovalStatus approvalStatus) {
         this.approvalStatus = approvalStatus;
     }
 
+    /**
+     * Getter for overtime.
+     * @return overtime
+     */
     public float getOvertime() {
         return overtime;
     }
 
+    /**
+     * Setter for overtime.
+     * @param overtime to set in hours
+     */
     public void setOvertime(float overtime) {
         this.overtime = overtime;
     }
 
+    /**
+     * Getter for flextime.
+     * @return flextime in hours
+     */
     public float getFlextime() {
         return flextime;
     }
 
+    /**
+     * Setter for flextime.
+     * @param flextime in hours
+     */
     public void setFlextime(float flextime) {
         this.flextime = flextime;
     }
 
+    /**
+     * Getter for totalHours.
+     * @return totalHours
+     */
     public float getTotalHours() {
         return totalHours;
     }
 
+    /**
+     * Setter for totalHours.
+     * @param totalHours to set
+     */
     public void setTotalHours(float totalHours) {
         this.totalHours = totalHours;
     }
 
+    /**
+     * Getter for timesheetRows.
+     * @return timesheetRows
+     */
     public List<TimesheetRow> getTimesheetRows() {
         return timesheetRows;
     }
 
+    /**
+     * Setter for timesheetRows.
+     * @param timesheetRows to set
+     */
     public void setTimesheetRows(List<TimesheetRow> timesheetRows) {
         this.timesheetRows = timesheetRows;
     }
 
+    /**
+     * Getter for createdDate.
+     * @return createdDate
+     */
     public LocalDate getCreatedDate() {
         return createdDate;
     }
 
+    /**
+     * Setter for createdDate.
+     * @param createdDate to set
+     */
     public void setCreatedDate(LocalDate createdDate) {
         this.createdDate = createdDate;
     }
 
+    /**
+     * Getter for modifiedDate.
+     * @return modifiedDate
+     */
     public LocalDate getModifiedDate() {
         return modifiedDate;
     }
 
+    /**
+     * Setter for modifiedDate.
+     * @param modifiedDate to set
+     */
     public void setModifiedDate(LocalDate modifiedDate) {
         this.modifiedDate = modifiedDate;
     }

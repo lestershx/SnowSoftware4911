@@ -28,7 +28,8 @@ public class TimesheetEntityManager implements Serializable {
     /**
      * Represents an instance of the EntityManager to use JPA methods.
      */
-    @PersistenceContext(unitName = "snow-software-solutions") private EntityManager entityManager;
+    @PersistenceContext(unitName = "snow-software-solutions")
+    private EntityManager entityManager;
 
     /**
      * Find a Timesheet from the database.
