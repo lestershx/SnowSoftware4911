@@ -2,21 +2,15 @@ package ca.bcit.infosys.snowsoftware.timesheetrow;
 
 import ca.bcit.infosys.snowsoftware.timesheet.Timesheet;
 
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.Dependent;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 
@@ -39,13 +33,68 @@ public class TimesheetRow implements Serializable {
      */
     @MapsId("timesheetId")
     @ManyToOne
-    @JoinColumn(name = "timesheetID", updatable = false, insertable = false)
+    @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
     private Timesheet timesheet;
 
+    /**
+     * The Id of the TimesheetRow.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "timesheetRowId")
     private int timesheetRowId;
 
+    /** The projectId. */
+    @Column(name = "projectId")
+    private int projectId;
 
+    /** The WorkPackageId. Must be a unique for a given projectId. */
+    @Column(name = "workPackageId")
+    private String workPackageId;
+
+    /**
+     * Hours worked on Monday.
+     */
+    @Column(name = "monHours")
+    private float monHours;
+
+    /**
+     * Hours worked on Tuesday.
+     */
+    @Column(name = "tueHours")
+    private float tueHours;
+
+    /**
+     * Hours worked on Wednesday.
+     */
+    @Column(name = "wedHours")
+    private float wedHours;
+
+    /**
+     * Hours worked on Thursday.
+     */
+    @Column(name = "thuHours")
+    private float thuHours;
+
+    /**
+     * Hours worked on Friday.
+     */
+    @Column(name = "friHours")
+    private float friHours;
+
+    /**
+     * Hours worked on Saturday.
+     */
+    @Column(name = "satHours")
+    private float satHours;
+
+    /**
+     * Hours worked on Sunday.
+     */
+    @Column(name = "sunHours")
+    private float sunHours;
+
+    /** Any notes added to the TimesheetRow. */
+    @Column(name = "notes")
+    private String notes;
 }
