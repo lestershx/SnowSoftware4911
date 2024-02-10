@@ -1,6 +1,6 @@
 package ca.bcit.infosys.snowsoftware.timesheet;
 
-import ca.bcit.infosys.snowsoftware.timesheet.Timesheet;
+
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
@@ -34,8 +34,8 @@ public class TimesheetEntityManager implements Serializable {
      * @param id primary key of the Timesheet record.
      * @return the Timesheet with key = id, null if not found.
      */
-    public ca.bcit.infosys.snowsoftware.timesheet.Timesheet find(int id) {
-        return entityManager.find(ca.bcit.infosys.snowsoftware.timesheet.Timesheet.class, id);
+    public Timesheet find(int id) {
+        return entityManager.find(Timesheet.class, id);
     }
 
 
@@ -43,7 +43,7 @@ public class TimesheetEntityManager implements Serializable {
      * Persist Timesheet record into the database. Timesheet ID must be unique.
      * @param timesheet the record to be persisted.
      */
-    public void persist(ca.bcit.infosys.snowsoftware.timesheet.Timesheet timesheet) {
+    public void persist(Timesheet timesheet) {
         entityManager.persist(timesheet);
         entityManager.flush();
     }
@@ -52,7 +52,7 @@ public class TimesheetEntityManager implements Serializable {
      * Merge Timesheet record fields into existing database record.
      * @param timesheet the record to be merged.
      */
-    public void merge(ca.bcit.infosys.snowsoftware.timesheet.Timesheet timesheet) {
+    public void merge(Timesheet timesheet) {
         entityManager.merge(timesheet);
     }
 
@@ -60,7 +60,7 @@ public class TimesheetEntityManager implements Serializable {
      * Remove Timesheet record from the database.
      * @param timesheet the record to be removed.
      */
-    public void remove(ca.bcit.infosys.snowsoftware.timesheet.Timesheet timesheet) {
+    public void remove(Timesheet timesheet) {
 
         entityManager.remove(timesheet);
     }
@@ -70,14 +70,14 @@ public class TimesheetEntityManager implements Serializable {
      * @param id of the employee
      * @return Timesheet[] of all records in belonging to an Employee.
      */
-    public ca.bcit.infosys.snowsoftware.timesheet.Timesheet[] getAll(int id) {
-        TypedQuery<ca.bcit.infosys.snowsoftware.timesheet.Timesheet> query =
+    public Timesheet[] getAll(int id) {
+        TypedQuery<Timesheet> query =
                 entityManager.createQuery("select t from Timesheet t WHERE"
                                 + " t.employeeId = :eid",
-                        ca.bcit.infosys.snowsoftware.timesheet.Timesheet.class);
+                        Timesheet.class);
         query.setParameter("eid", id);
-        java.util.List<ca.bcit.infosys.snowsoftware.timesheet.Timesheet> timesheets = query.getResultList();
-        ca.bcit.infosys.snowsoftware.timesheet.Timesheet[] timesheetArray = new Timesheet[timesheets.size()];
+        Timesheet> timesheets = query.getResultList();
+        Timesheet[] timesheetArray = new Timesheet[timesheets.size()];
         for (int i = 0; i < timesheetArray.length; i++) {
             timesheetArray[i] = timesheets.get(i);
         }
