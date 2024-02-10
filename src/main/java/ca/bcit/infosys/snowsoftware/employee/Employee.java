@@ -1,14 +1,7 @@
 package ca.bcit.infosys.snowsoftware.employee;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -16,6 +9,7 @@ import java.io.Serializable;
 /**
  * This class represents an Employee in the Snow Software Solutions
  * enterprise system.
+ * It has children classes EmployeeManager to indicate a role hierarchy.
  *
  * @author Brandon Chan
  * @version 1.0
@@ -23,6 +17,9 @@ import java.io.Serializable;
 @Dependent
 @Entity
 @Table(name = "Employee")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "Role" , discriminatorType = DiscriminatorType.STRING)
+@DiscriminatorValue("Employee")
 public class Employee implements Serializable {
 
     @Serial
