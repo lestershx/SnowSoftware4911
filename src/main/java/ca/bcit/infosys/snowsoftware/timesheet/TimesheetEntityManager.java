@@ -8,6 +8,7 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * Handles CRUD operations for the Timesheet class.
@@ -76,7 +77,7 @@ public class TimesheetEntityManager implements Serializable {
                                 + " t.employeeId = :eid",
                         Timesheet.class);
         query.setParameter("eid", id);
-        Timesheet> timesheets = query.getResultList();
+        List<Timesheet> timesheets = query.getResultList();
         Timesheet[] timesheetArray = new Timesheet[timesheets.size()];
         for (int i = 0; i < timesheetArray.length; i++) {
             timesheetArray[i] = timesheets.get(i);
