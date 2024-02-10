@@ -304,7 +304,7 @@ public class Timesheet implements Serializable {
     }
 
     /**
-     * Add an empty row to the end of the Timesheet..
+     * Add an empty row to the end of the Timesheet.
      */
     public void addRow() {
         TimesheetRow row = new TimesheetRow(this);
