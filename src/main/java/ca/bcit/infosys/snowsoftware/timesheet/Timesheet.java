@@ -1,7 +1,7 @@
 package ca.bcit.infosys.snowsoftware.timesheet;
 
-import ca.bcit.infosys.timesheet.TimesheetRow;
-import ca.bcit.infosys.employee.Employee;
+//import ca.bcit.infosys.snowsoftware.timesheet.TimesheetRow;
+import ca.bcit.infosys.snowsoftware.employee.Employee;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.Dependent;
