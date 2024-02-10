@@ -1,5 +1,6 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.facade;
 
+import ca.bcit.infosys.snowsoftware.employee.EmployeeData;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
@@ -7,14 +8,14 @@ import jakarta.inject.Named;
 import java.io.Serializable;
 
 /**
- * Handles the login process and authenticates the user.
+ * Facade for the Data classes to interact with each other.
  *
  * @author Betty Nguyen
  * @version 1.0
  */
-@Named("login")
+@Named
 @SessionScoped
-public class LoginBean implements Serializable {
+public class ApplicationState implements Serializable {
 
     /**
      * The username input.
@@ -25,6 +26,21 @@ public class LoginBean implements Serializable {
      * The password input.
      */
     private String password;
+
+    /**
+     * The password input used to confirm the new password.
+     */
+    private String confirmPassword;
+
+    /**
+     * Holds employee data.
+     */
+    private EmployeeData employeeData;
+
+    /**
+     * Provides login functionality.
+     */
+    private Login login;
 
     @PostConstruct
     public void init() {
@@ -62,15 +78,27 @@ public class LoginBean implements Serializable {
         this.password = password;
     }
 
-    /**
-     * Handles the login form and authenticates the user.
-     * @return page redirection if successful login, else renders error messages
-     */
-    public String login() {
-        // delete console log after
-        System.out.println("Username: " + getUsername() + "\nPassword: "  + getPassword());
-        // TODO: need to add login authentication logic
-        // TODO: add page redirection
-        return null;
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+
+    public EmployeeData getEmployeeData() {
+        return employeeData;
+    }
+
+    public void setEmployeeData(EmployeeData employeeData) {
+        this.employeeData = employeeData;
+    }
+
+    public Login getLogin() {
+        return login;
+    }
+
+    public void setLogin(Login login) {
+        this.login = login;
     }
 }
