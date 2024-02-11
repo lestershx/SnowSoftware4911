@@ -11,7 +11,7 @@
 	<class>ca.bcit.infosys.snowsoftware.model.employee.HumanResource</class>
 	<class>ca.bcit.infosys.snowsoftware.model.employee.ProjectManager</class>
 	<class>ca.bcit.infosys.snowsoftware.model.employee.ResponsibleEngineer</class>
-	<class>ca.bcit.infosys.snowsoftware.model.employee.SystemAdmin</class>
+	<class>ca.bcit.infosys.snowsoftware.model.employee.SystemAdministrator</class>
 	<properties>
 		<property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
 		<property name="hibernate.hbm2ddl.auto" value="validate"/>
