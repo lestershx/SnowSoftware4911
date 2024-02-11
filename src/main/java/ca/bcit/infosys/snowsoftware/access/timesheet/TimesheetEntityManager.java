@@ -1,6 +1,7 @@
-package ca.bcit.infosys.snowsoftware.timesheet;
+package ca.bcit.infosys.snowsoftware.access.timesheet;
 
 
+import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
