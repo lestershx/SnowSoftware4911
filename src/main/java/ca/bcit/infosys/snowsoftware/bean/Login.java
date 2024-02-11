@@ -118,6 +118,9 @@ public class Login implements Serializable {
     public String logout() {
 //        employeeData.setCurrentEmployee(null);
         loggedIn = false;
+        //TODO: possibly destroy session bean instance here
         return "success";
     }
+
+    //TODO: add methods to check Employee roles to view certain frontend pages.
 }
