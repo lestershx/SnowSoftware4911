@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+    <!--  <h:outputStylesheet library="css" name="/css/styles.css"/>-->
+</h:head>
+<h:body>
+    <ui:composition template="/template/masterTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="form">
+                <p:growl id="msgs" showDetail="true"/>
+                <p:dataTable id="timesheet" widgetVar="products1" var="product" value="#{dtAddRowView.timesheet}"
+                             editable="true" styleClass="table-bordered" showGridlines="true">
+                    <f:facet name="header">TIMESHEET</f:facet>
+                    <p:ajax event="rowEdit" listener="#{dtAddRowView.onRowEdit}" update=":form:msgs"/>
+                    <p:ajax event="rowEditCancel" listener="#{dtAddRowView.onRowCancel}" update=":form:msgs"/>
+                    <!-- Project -->
+                    <p:column headerText="Project" styleClass="column-bordered"  width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="010" style="text-align: center;"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText id="modelInput" value="010" style="width:100%"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- WorkPackages -->
+                    <p:column headerText="WP" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="SICK" />
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="SICK" style="width:100%" label="WP"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Total -->
+                    <p:column headerText="Total" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Total"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Saturday -->
+                    <p:column headerText="Sat" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Sat"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                    <!-- Sunday -->
+                    <p:column headerText="Sun" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Sun"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Monday -->
+                    <p:column headerText="Mon" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Mon"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Tuesday -->
+                    <p:column headerText="Tues" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Tues"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                    <!-- Wednesday -->
+                    <p:column headerText="Wed" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Wed"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Thursday -->
+                    <p:column headerText="Thur" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Thur"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Friday -->
+                    <p:column headerText="Fri" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Fri"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Notes -->
+                    <p:column headerText="Notes" styleClass="column-bordered" width="300">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:1rem" label="Notes"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Edit -->
+                    <p:column style="width:6rem">
+                        <p:rowEditor/>
+                    </p:column>
+                </p:dataTable>
+
+              <!-- Last row: Total column -->
+                <div style="margin-bottom: 50px; padding-bottom: 15px; ">
+                    <div class="sheetCol"><p:outputLabel value="Total"/></div>
+                    <div class="sheetCol"></div>
+                    <div class="sheetCol"><p:outputLabel id="total" value="#{totalHours}"/></div>
+                    <div class="sheetCol"><p:outputLabel id="totalSun" value="#{dailyHours[0]}"/></div>
+                    <div class="sheetCol"><p:outputLabel id="totalMon" value="#{dailyHours[2]}"/></div>
+                    <div class="sheetCol"><p:outputLabel id="totalTue" value="#{dailyHours[3]}"/></div>
+                    <div class="sheetCol"><p:outputLabel id="totalWen" value="#{dailyHours[4]}"/></div>
+                    <div class="sheetCol"><p:outputLabel id="totalThu" value="#{dailyHours[5]}"/></div>
+                    <div class="sheetCol"><p:outputLabel id="totalFri" value="#{dailyHours[6]}"/></div>
+                    <div class="sheetCol"><p:outputLabel id="totalSat" value="#{dailyHours[1]}"/></div>
+                </div>
+                <div class="grid mt-3">
+                    <div class="col-12">
+                        <p:commandButton value="Add new row" process="@this" update=":form:msgs"
+                                         action="#{dtAddRowView.onAddNew()}" oncomplete="PF('products1').addRow();"/>
+                    </div>
+                </div>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</h:body>
+</html>

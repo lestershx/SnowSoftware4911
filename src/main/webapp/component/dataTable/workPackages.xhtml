@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+    <!--  <h:outputStylesheet library="css" name="/css/styles.css"/>-->
+</h:head>
+<h:body>
+    <ui:composition template="/template/masterTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="form">
+                <p:growl id="msgs" showDetail="true"/>
+                <p:dataTable id="workPackages" widgetVar="workPackages" var="wp" value="#{dtAddRowView.workPackages}"
+                             editable="true" showGridlines="true">
+                    <f:facet name="header">PROJECT</f:facet>
+                    <p:ajax event="rowEdit" listener="#{dtAddRowView.onRowEdit}" update=":form:msgs"/>
+                    <p:ajax event="rowEditCancel" listener="#{dtAddRowView.onRowCancel}" update=":form:msgs"/>
+                    <!-- ID of work Packages -->
+                    <p:column headerText="ID" styleClass="column-bordered"  width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="010" style="text-align: center;"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText id="modelInput" value="010" style="width:100%"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Project ID -->
+                    <p:column headerText="Project ID" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="" />
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="" style="width:100%" label="Project ID"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Estimated Budget ID -->
+                    <p:column headerText="Estimated Budget ID" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Estimated Budget ID"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Date Created -->
+                    <p:column headerText="Date Created" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:inputText value="4.0" style="width:100%" label="Date Created"/>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+
+                  <!-- Engineer -->
+                    <p:column headerText="Engineer" styleClass="column-bordered" width="100">
+                        <p:cellEditor>
+                            <f:facet name="output">
+                                <h:outputText value="4.0"/>
+                            </f:facet>
+                            <f:facet name="input">
+                                <p:selectOneMenu value="#{wp.employee}" style="width:100%">
+                                    <f:selectItem itemLabel="Select Engineer" itemValue="" />
+                                    <f:selectItem itemLabel="Engineer 1" itemValue="Engineer 1" />
+                                    <f:selectItem itemLabel="Engineer 2" itemValue="Engineer 2" />
+                                </p:selectOneMenu>
+                            </f:facet>
+                        </p:cellEditor>
+                    </p:column>
+                  <!-- Edit -->
+                    <p:column style="width:6rem">
+                        <p:rowEditor/>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</h:body>
+</html>

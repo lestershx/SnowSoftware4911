@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+      <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body>
+    <ui:composition template="/template/masterTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="form">
+                <p:growl id="msgs" showDetail="true"/>
+                <div class="tables-container">
+                    <div class="table-container">
+                        <p:dataTable id="monthlyReport" widgetVar="monthlyReport" var="re" value="#{dtAddRowView.monthlyReport}"
+                                     editable="true" styleClass="table-bordered" showGridlines="true">
+                            <!-- Work Packages ID -->
+                            <p:column headerText="Work Packages ID" styleClass="column-bordered" width="100">
+                                <f:facet name="output">
+                                    <h:outputText value="010" style="text-align: center;"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Budget -->
+                            <p:column headerText="Budget (PD)" styleClass="column-bordered" width="100">
+                                <f:facet name="output">
+                                    <h:outputText value="SICK"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Budget ($) -->
+                            <p:column headerText="Budget ($)" styleClass="column-bordered" width="100">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Actual Effort (PD) -->
+                            <p:column headerText="Actual Effort (PD)" styleClass="column-bordered" width="100">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Actual Effort (PD) -->
+                            <p:column headerText="Actual Effort ($)" styleClass="column-bordered" width="100">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Effort to Complete (PD) -->
+                            <p:column headerText="Effort to Complete (PD)" styleClass="column-bordered" width="100">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Effort to Complete ($) -->
+                            <p:column headerText="Effort to Complete ($)" styleClass="column-bordered" width="100">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+
+                    <div class="table-container">
+                        <p:dataTable id="monthlyReport2" widgetVar="monthlyReport2" var="re"
+                                     value="#{dtAddRowView.monthlyReport2}"
+                                     editable="true" styleClass="table-bordered" showGridlines="true">
+
+                            <!-- Labour Grade -->
+                            <p:column headerText="Labour Grade" styleClass="column-bordered" width="40">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Labour Rate -->
+                            <p:column headerText="Labour Rate ($/day)" styleClass="column-bordered" width="60">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Person-Days Budgeted -->
+                            <p:column headerText="Person-Days Budgeted" styleClass="column-bordered" width="60">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+
+                            <!-- Cost Budgeted ($) -->
+                            <p:column headerText="Cost Budgeted ($)" styleClass="column-bordered" width="60">
+                                <f:facet name="output">
+                                    <h:outputText value="4.0"/>
+                                </f:facet>
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </div>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</h:body>
+</html>

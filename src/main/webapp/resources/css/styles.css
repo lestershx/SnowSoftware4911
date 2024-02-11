@@ -14,3 +14,18 @@ html {
   color: darkslategray;
   font-size: 14px;
 }
+
+.tables-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.table-container:first-child {
+    width: 60%;margin-right: 2%;
+
+}
+
+.table-container:last-child {
+    width: 40%;
+}
+
