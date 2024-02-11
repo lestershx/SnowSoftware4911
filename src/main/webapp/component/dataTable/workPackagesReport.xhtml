@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+    <!--  <h:outputStylesheet library="css" name="/css/styles.css"/>-->
+</h:head>
+<h:body>
+    <ui:composition template="/template/masterTemplate.xhtml">
+        <ui:define name="content">
+            <h:form id="form">
+                <p:growl id="msgs" showDetail="true"/>
+                <p:dataTable id="workPackagesReport" widgetVar="workPackagesReport" var="wp" value="#{dtAddRowView.workPackages}" styleClass="column-bordered" showGridlines="true" border="1">
+                    <!-- Labour Grade -->
+                    <p:column headerText="Labour Grade" style="text-align: center;">
+                        <f:facet name="output">
+                            <h:outputText value="010" />
+                        </f:facet>
+                    </p:column>
+
+                  <!-- Labour Rate ($/day) -->
+                    <p:column headerText="Labour Rate ($/day)" style="text-align: center;" >
+                        <f:facet name="output">
+                            <h:outputText value="010"/>
+                        </f:facet>
+                    </p:column>
+
+                  <!-- Person-Days Budgeted -->
+                    <p:column headerText="Person-Days Budgeted"  style="text-align: center;">
+                        <f:facet name="output">
+                            <h:outputText value="010"/>
+                        </f:facet>
+                    </p:column>
+                    <!-- Cost Budgeted -->
+                    <p:column headerText="Cost Budgeted" style="text-align: center;">
+                        <f:facet name="output">
+                            <h:outputText value="010"/>
+                        </f:facet>
+                    </p:column>
+                    <!-- Total of each column -->
+                    <p:columnGroup type="footer">
+                        <p:row>
+                            <p:column footerText="Total"  style="text-align: center;"/>
+                            <p:column>
+                                <h:outputText value="#{dtAddRowView.calculateTotal('labourRate')}" style="text-align: center;"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{dtAddRowView.calculateTotal('personDays')}" style="text-align: center;"/>
+                            </p:column>
+                            <p:column>
+                                <h:outputText value="#{dtAddRowView.calculateTotal('costBudgeted')}" style="text-align: center;"/>
+                            </p:column>
+                        </p:row>
+                    </p:columnGroup>
+                </p:dataTable>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</h:body>
+</html>
