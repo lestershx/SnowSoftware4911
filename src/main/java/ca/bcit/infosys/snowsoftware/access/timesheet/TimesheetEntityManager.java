@@ -1,11 +1,12 @@
-package ca.bcit.infosys.snowsoftware.timesheet;
+package ca.bcit.infosys.snowsoftware.access.timesheet;
 
-
+import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
@@ -15,9 +16,7 @@ import java.util.List;
  *
  * @author Stanley Chow
  * @version 1.0
- *
  */
-
 @Dependent
 @Stateless
 public class TimesheetEntityManager implements Serializable {
@@ -33,6 +32,7 @@ public class TimesheetEntityManager implements Serializable {
 
     /**
      * Find a Timesheet from the database.
+     *
      * @param id primary key of the Timesheet record.
      * @return the Timesheet with key = id, null if not found.
      */
@@ -40,9 +40,9 @@ public class TimesheetEntityManager implements Serializable {
         return entityManager.find(Timesheet.class, id);
     }
 
-
     /**
      * Persist Timesheet record into the database. Timesheet ID must be unique.
+     *
      * @param timesheet the record to be persisted.
      */
     public void persist(Timesheet timesheet) {
@@ -52,6 +52,7 @@ public class TimesheetEntityManager implements Serializable {
 
     /**
      * Merge Timesheet record fields into existing database record.
+     *
      * @param timesheet the record to be merged.
      */
     public void merge(Timesheet timesheet) {
@@ -60,15 +61,16 @@ public class TimesheetEntityManager implements Serializable {
 
     /**
      * Remove Timesheet record from the database.
+     *
      * @param timesheet the record to be removed.
      */
     public void remove(Timesheet timesheet) {
-
         entityManager.remove(timesheet);
     }
 
     /**
      * Return all Timesheet instances corresponding to a Employee.
+     *
      * @param id of the employee
      * @return Timesheet[] of all records in belonging to an Employee.
      */
@@ -85,7 +87,4 @@ public class TimesheetEntityManager implements Serializable {
         }
         return timesheetArray;
     }
-
-
-
 }
