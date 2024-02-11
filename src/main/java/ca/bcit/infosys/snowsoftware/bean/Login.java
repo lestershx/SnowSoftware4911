@@ -5,6 +5,7 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
+import java.io.Console;
 import java.io.Serial;
 import java.io.Serializable;
 
@@ -70,6 +71,7 @@ public class Login implements Serializable {
     }
 
     public String login() {
+        System.out.println("Username: " + getUsername() + "\nPassword: " + getPassword());
         Employee temp = employeeEntityManager.findByUsername(this.username);
         if (temp.getPassword().equals(this.password)) {
             loggedIn = true;

@@ -10,6 +10,13 @@ import jakarta.persistence.Id;
 public class TimesheetRow {
     private Long id;
 
+    public TimesheetRow(Timesheet timesheet) {
+    }
+
+    public TimesheetRow() {
+
+    }
+
     public void setId(Long id) {
         this.id = id;
     }

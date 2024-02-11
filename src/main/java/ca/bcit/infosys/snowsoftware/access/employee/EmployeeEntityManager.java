@@ -68,6 +68,6 @@ public class EmployeeEntityManager implements Serializable {
 
     public Employee findByUsername(String username) {
         // SELECT * FROM EMPLOYEE WHERE EMPLOYEE.USERNAME == username
-        return Employeee
+        return null;
     }
 }
