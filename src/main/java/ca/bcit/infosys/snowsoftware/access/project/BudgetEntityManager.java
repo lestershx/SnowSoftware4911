@@ -1,4 +1,6 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
-public class BudgetEntityManager {
+import java.io.Serializable;
+
+public class BudgetEntityManager implements Serializable {
 }
