@@ -15,7 +15,7 @@
         <!--username input field-->
         <div class="field w-full p-2">
             <span class="ui-float-label">
-              <p:inputText id="usernameLoginInputField" class="w-full h-3rem" value="#{applicationState.username}"
+              <p:inputText id="usernameLoginInputField" class="w-full h-3rem" value="#{login.username}"
                            required="true"/>
               <p:outputLabel for="@previous" value="#{msgs.usernameText}"/>
             </span>
@@ -24,13 +24,13 @@
         <div class="field w-full p-2">
             <span class="ui-float-label">
               <p:password id="passwordLoginInputField" class="h-3rem"
-                          value="#{applicationState.password}" required="true" toggleMask="true" redisplay="true"/>
+                          value="#{login.password}" required="true" toggleMask="true" redisplay="true"/>
               <p:outputLabel for="@previous" value="#{msgs.passwordText}"/>
             </span>
         </div>
         <!--login button-->
         <div class="flex justify-content-end">
-          <p:commandButton value="#{msgs.loginText}" action="#{applicationState.login.login()}"/>
+          <p:commandButton value="#{msgs.loginText}" action="#{login.login()}"/>
         </div>
       </h:form>
     </p:card>
