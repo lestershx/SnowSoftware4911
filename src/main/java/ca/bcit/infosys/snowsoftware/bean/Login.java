@@ -6,7 +6,6 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
-import java.io.Console;
 import java.io.Serial;
 import java.io.Serializable;
 
@@ -23,6 +22,9 @@ public class Login implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /**
+     * An injected instance of the EmployeeEntityManager to query the databae.
+     */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
 
@@ -39,6 +41,9 @@ public class Login implements Serializable {
 //    @Inject
 //    private EmployeeData employeeData;
 
+    /**
+     * Represents status of the user, logged in or not.
+     */
     private boolean loggedIn;
 
     /**
@@ -74,12 +79,13 @@ public class Login implements Serializable {
     }
 
     /**
-     * Login function.
-     * @return Index
+     * Takes username and password entered in frontend, and verifies with
+     * records in the database.
+     * @return String for navigation in the frontend
      */
     public String login() {
         System.out.println("Username: " + getUsername() + "\nPassword: " + getPassword());
-        if (this.username == null || this.username.isEmpty()) {
+        if (this.username.isBlank()) {
             return "failure";
         }
 
@@ -94,6 +100,10 @@ public class Login implements Serializable {
         }
     }
 
+    /**
+     * Checks is a user is logged in for access to restricted pages.
+     * @return String for navigation in the frontend
+     */
     public String loginCheck() {
         if (loggedIn) {
             return "login";
@@ -102,6 +112,10 @@ public class Login implements Serializable {
         }
     }
 
+    /**
+     * Logs out the user.
+     * @return String for navigation in the frontend
+     */
     public String logout() {
 //        employeeData.setCurrentEmployee(null);
         loggedIn = false;

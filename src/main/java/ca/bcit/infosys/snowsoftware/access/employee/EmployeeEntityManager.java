@@ -5,6 +5,7 @@ import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -66,8 +67,16 @@ public class EmployeeEntityManager implements Serializable {
         entityManager.remove(employee);
     }
 
+    /**
+     * Retrieve a single Employee record based on their username.
+     * @param username the Employee's username
+     * @return Employee
+     */
     public Employee findByUsername(String username) {
-        // SELECT * FROM EMPLOYEE WHERE EMPLOYEE.USERNAME == username
-        return null;
+        TypedQuery<Employee> query = entityManager.createQuery(
+                "SELECT e from Employee e WHERE e.username LIKE :username "
+                        + "ESCAPE '!'", Employee.class);
+        query.setParameter("username", "%" + username + "%");
+        return query.getSingleResult();
     }
 }
