@@ -84,7 +84,6 @@ public class Login implements Serializable {
      * @return String for navigation in the frontend
      */
     public String login() {
-        System.out.println("Username: " + getUsername() + "\nPassword: " + getPassword());
         if (this.username.isBlank()) {
             return "failure";
         }
