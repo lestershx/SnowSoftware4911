@@ -61,41 +61,82 @@ source docker-entrypoint-initdb.d/init.sql
 
 To see the web application deployed go to https://localhost:8080/4911snowsoftware/
 
-You may also need to change the path in the docker-compose.yml file depending on where the init.sql file
-is located on your local machine. Refer to this line:
-```
-- ~/4911snowsoftware/init.sql:/docker-entrypoint-initdb.d/init.sql
-```
-So for windows it should be C:\path\to\init.sql
-## Other Docker Instructions (For Single Containers)
-
-If you have not created a container, you can use the following command to create one and run the web application:
-```
-docker run -p 8080:8080 --name=4911-container btynn/snowsoftware:latest
-```
-Note: the name of the container is 4911-container, but you can name it as anything. This will run on the port specified
-which is port 8080. You can also change the port for example 8000:8080.
-If you already have a container, you can just run it without the named part and the port. Alternatively, 
-press the play button on the Docker GUI.
-
 To push an image to the registry:
+First build the image and then push it.
 ```
+docker build -t btynn/snowsoftware:latest .
+docker build -t btynn/snowsoftware:mysql .
 docker push btynn/snowsoftware:latest
+docker push btynn/snowsoftware:mysql
 ```
 The registry is named btynn, the image is named snowsoftware, and the tag is latest.
 
-Note: to be able to push please provide me with your username. I will need to add you as a collaborator.
+Note: 
+- To be able to push please provide me with your username. I will need to add you as a collaborator.
+- If you run into any issues with running the image, make sure that you have cleaned your docker by deleting images and volumes
+- You can use the command: ```docker volume prune``` to do so
 
-To run the MySQL image:
-```
-docker run -p 3306:3306 --name=snowsoftware-db -e MYSQL_ROOT_PASSWORD=root -d btynn/snowsoftware:mysql
-```
-It will return you an id that looks something like this:
-```
-3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a
-```
-Now run the following command but with the id replaced:
-```
-docker exec -it 3a260a9104d64f18581b95d19f5b480650ffae9b8a9b97b6ddd6888ff8173c4a mysql -p
-```
-This will allow you to log in to the database.
+
+
+Steps for setting up and running the Docker containers (MySQL server and WildFly server):
+--------------------------------------------------------------------------
+
+1. If necessary, delete all existing containers associated with the Snow Software project and run the command:
+
+```docker volume prune```
+
+2. Change directory to the root of the 4911snowsoftware GitLab project. You need to be in this directory so that Docker commands can read the Dockerfile and docker-compose.yml.
+
+3. Build the WildFly Docker image:
+
+The Dockerfile will build an image of the Wildfly application. The image needs to be built before running services with Docker Compose. Make sure you are in the root of project directory where the Dockerfile is located and run the following command:
+
+```docker build -t btynn/snowsoftware:latest .```
+
+4. Use Docker Compose to start the MySQL and WildFly services. You need to make sure that the docker-compose.yml file is in the same directory where you run the following command (the docker-compose.yml file is in the root of the project folder):
+
+```docker-compose up -d```
+
+5. The services should now be running. You can check that the services are running using the following command:
+
+```docker ps```
+
+6. Ensure you can access the running Wildfly application in a browser. Go to http://localhost:8080/4911snowsoftware. You should see a webpage that says "Hello World".
+
+
+Logging into the container running MySql
+----------------------------------------
+
+1. First make sure that the MySQL container is running and find the ID of the MySQL container. Run the command:
+
+```docker ps```
+
+The docker ps command will list your running containers. Copy the ID associated with the MySQL container.
+
+2. To login to the MySQL container, use the following command (make sure to replace <MYSQL CONTAINER ID> with the container ID you copied from step 1):
+
+```docker exec -it <MYSQL CONTAINER ID> mysql -p```
+
+Enter the password. The password is "root" (without the quotes).
+
+3. If you are logged in successfully, you should see your prompt change to:
+
+```mysql>```
+
+4. Run the command:
+
+```show databases;```
+
+You should see a database called snowsoftware_db
+
+5. Check if the database is populated by using these commands:
+
+```use snowsoftware_db;```
+
+```show tables;```
+
+(You should see a list of tables, for example, Employee, LabourGradeRate, ProjectEmployee, Role, Timesheet, TimesheetRow, etc.)
+
+*The database should be populated automatically, but if it was not, or if there are changes to the database and you want to update them with the init.sql file, run the following command while logged into the MySQL container:
+
+```source docker-entrypoint-initdb.d/init.sql```

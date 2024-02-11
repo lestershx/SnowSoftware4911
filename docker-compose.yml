@@ -1,28 +1,33 @@
-version: "3.7"
+version: "3.8"
 
 services:
   mysql:
     image: mysql:latest
+#    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: snowsoftware_db
     ports:
       - "3306:3306"
     volumes:
-      - ~/4911snowsoftware/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   wildfly:
     image: btynn/snowsoftware:latest
+#    restart: always
     depends_on:
       - mysql
     ports:
       - "8080:8080"
       - "9990:9990"
     volumes:
-      - ~4911snowsoftware/target/server:/path/to/server
+      - ./target:/path/to/server
     environment:
       MYSQL_HOST: mysql
       MYSQL_PORT: 3306
       MYSQL_DATABASE: snowsoftware_db
       MYSQL_USER: time
       MYSQL_PASSWORD: sheet
+volumes:
+  mysql:
+  wildfly:
