@@ -1,4 +1,126 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
-public class Login {
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
+import java.io.Serial;
+import java.io.Serializable;
+
+/**
+ * The Login class represents a login session for the user.
+ *
+ * @author Brandon Chan
+ * @version 1.0
+ */
+@Named
+@SessionScoped
+public class Login implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * An injected instance of the EmployeeEntityManager to query the databae.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
+
+    /**
+     * Represents the username inputted in the login page from the frontend.
+     */
+    private String username;
+
+    /**
+     * Represents the password inputted in the login page from the frontend.
+     */
+    private String password;
+
+//    @Inject
+//    private EmployeeData employeeData;
+
+    /**
+     * Represents status of the user, logged in or not.
+     */
+    private boolean loggedIn;
+
+    /**
+     * Getter for the username.
+     * @return username
+     */
+    public String getUsername() {
+        return username;
+    }
+
+    /**
+     * Setter for the username.
+     * @param username to be set
+     */
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    /**
+     * Getter for the password.
+     * @return password
+     */
+    public String getPassword() {
+        return password;
+    }
+
+    /**
+     * Setter for the password.
+     * @param password to be set
+     */
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    /**
+     * Takes username and password entered in frontend, and verifies with
+     * records in the database.
+     * @return String for navigation in the frontend
+     */
+    public String login() {
+        if (this.username.isBlank()) {
+            return "failure";
+        }
+
+        Employee employee = employeeEntityManager.findByUsername(this.username);
+        if (employee != null && employee.getPassword().equals(this.password)) {
+            loggedIn = true;
+//            employeeData.setCurrentEmployee(temp);
+            return "success";
+        } else {
+            System.out.println("failure");
+            return "failure";
+        }
+    }
+
+    /**
+     * Checks is a user is logged in for access to restricted pages.
+     * @return String for navigation in the frontend
+     */
+    public String loginCheck() {
+        if (loggedIn) {
+            return "login";
+        } else {
+            return "failure";
+        }
+    }
+
+    /**
+     * Logs out the user.
+     * @return String for navigation in the frontend
+     */
+    public String logout() {
+//        employeeData.setCurrentEmployee(null);
+        loggedIn = false;
+        //TODO: possibly destroy session bean instance here
+        return "success";
+    }
+
+    //TODO: add methods to check Employee roles to view certain frontend pages.
 }
