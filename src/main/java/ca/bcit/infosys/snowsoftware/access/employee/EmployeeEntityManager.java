@@ -65,4 +65,9 @@ public class EmployeeEntityManager implements Serializable {
     public void remove(Employee employee) {
         entityManager.remove(employee);
     }
+
+    public Employee findByUsername(String username) {
+        // SELECT * FROM EMPLOYEE WHERE EMPLOYEE.USERNAME == username
+        return Employeee
+    }
 }
