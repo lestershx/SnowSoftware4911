@@ -204,7 +204,7 @@ ALTER TABLE WorkPackageBudget
         FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE;
 
 
----- Populating labourGradeRate data
+-- Populating labourGradeRate data
 INSERT INTO LabourGradeRate (labourGradeId, labourGrade, rate)
 VALUES
     (1, 'JS', 80),
@@ -229,14 +229,14 @@ VALUES
     (8, 'Richie', 'Houston', 'richie', 'password', 'Employee_Manager', 8),
     (9, 'test', 'test', 'test', 'password','Project_Manager', 8);
 
---Populating supervisor data
+-- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
     (1, 9),(1, 8),(1, 7),(1, 6),(1, 5),(1, 4), (1, 3),
     (2, 9),(2, 8),(2, 7),(2, 6),(2, 5),(2, 4),
     (3, 9),(3, 8),(3, 7),(3, 6),(3, 5),
     (4, 9),(4, 8),(4, 7),(4, 6);
 
----- Populating Timesheet data
+-- Populating Timesheet data
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
@@ -246,7 +246,7 @@ VALUES
    (4, 4, '2024-02-01', NULL, '2024-02-07', 'pending', 1, 4, 55, 1),
    (5, 5, '2024-02-01', NULL, '2024-02-07', 'pending', 2, 6, 65, 1);
 
----- Populating TimesheetRow data
+-- Populating TimesheetRow data
 INSERT INTO TimesheetRow (timesheetRowId, timesheetId, projectId, workPackageId, monHours,
                           tueHours, wedHours, thuHours, friHours, satHours, sunHours, notes)
 VALUES
@@ -268,7 +268,7 @@ VALUES
     -- Timesheet for employee 5 (pending)
     (8, 5, 8, 8, 8, 8, 8, 8, 8, 0, 0, 'Regular working hours');
 
----- Populating Project data
+-- Populating Project data
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
                      projectName, projectDescription, projectStatus, budget, projectEmployeeId)
 VALUES
@@ -277,7 +277,7 @@ VALUES
     (3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'Project 3', 'JSF requirement', 'closed', 3000000, 3),
     (4, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'Project 4', 'JSF requirement', 'closed', 300000000, 3);
 
----- Populating ProjectEmployee data
+-- Populating ProjectEmployee data
 INSERT INTO ProjectEmployee (projectId, employeeId)
 VALUES
     (1, 1), -- Employee 1 assigned to Project 1
@@ -289,7 +289,7 @@ VALUES
     (4, 7), -- Employee 7 assigned to Project 4
     (4, 8); -- Employee 8 assigned to Project 4
 
----- Populating Budget data
+-- Populating Budget data
 INSERT INTO Budget (budgetId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
                     P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
 VALUES
@@ -297,14 +297,14 @@ VALUES
     (2, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
     (3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100);
 
----- Populating WorkPackageEstimate data
+-- Populating WorkPackageEstimate data
 INSERT INTO WorkPackageEstimate (workPackageId, budgetId)
 VALUES
     (1, 1),
     (2, 2),
     (3, 3);
 
----- Populating WorkPackage data
+-- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
                          responsibleEngineerId, projectId, parentWorkPackageId,
                          budgetId, estimateBudgetId)
@@ -319,7 +319,7 @@ VALUES
     (8, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 7, 3, 7, 3, 3),
     (9, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 7, 3, 8, 3, 3);
 
----- Populating WorkPackageBudget data
+-- Populating WorkPackageBudget data
 INSERT INTO WorkPackageBudget (workPackageId, budgetId)
 VALUES
     (1, 1),
