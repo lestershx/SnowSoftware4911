@@ -16,10 +16,10 @@ public class EditableTimesheetRow {
 
     /**
      * Constructor for EditableTimesheetRow.
-     * @param row to edit
+     * @param timesheetRow to edit
      */
-    public EditableTimesheetRow(TimesheetRow row) {
-        timesheetRow = row;
+    public EditableTimesheetRow(TimesheetRow timesheetRow) {
+        this.timesheetRow = timesheetRow;
     }
 
     /**
@@ -32,9 +32,9 @@ public class EditableTimesheetRow {
 
     /**
      * Setter for timesheetRow.
-     * @param row to be set
+     * @param timesheetRow to be set
      */
-    public void setTimesheetRow(TimesheetRow row) {
-        this.timesheetRow = row;
+    public void setTimesheetRow(TimesheetRow timesheetRow) {
+        this.timesheetRow = timesheetRow;
     }
 }

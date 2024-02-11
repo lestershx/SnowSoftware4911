@@ -10,10 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
-
-
 import java.io.Serializable;
 
 /**
@@ -31,10 +28,10 @@ public class TimesheetRow implements Serializable {
     /**
      * Timesheet that the row belongs to.
      */
-    @MapsId("timesheetId")
     @ManyToOne
     @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
     private Timesheet timesheet;
+
 
     /**
      * The Id of the TimesheetRow.
