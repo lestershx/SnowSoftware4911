@@ -1,4 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
-public class Login {
+import java.io.Serializable;
+
+public class Login implements Serializable {
 }
