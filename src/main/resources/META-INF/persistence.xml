@@ -5,7 +5,7 @@
              version="3.0">
   <persistence-unit name="snow-software-solutions">
 	<jta-data-source>java:jboss/datasources/snowsoftware_db</jta-data-source>
-	<class>ca.bcit.infosys.snowsoftware.timesheet.Timesheet</class>
+	<class>ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet</class>
 	<properties>
 		<property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
 		<property name="hibernate.hbm2ddl.auto" value="validate"/>
