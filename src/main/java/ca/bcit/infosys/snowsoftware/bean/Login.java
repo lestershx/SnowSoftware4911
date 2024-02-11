@@ -3,6 +3,7 @@ package ca.bcit.infosys.snowsoftware.bean;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Console;
@@ -22,6 +23,7 @@ public class Login implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    @Inject
     private EmployeeEntityManager employeeEntityManager;
 
     /**
@@ -34,7 +36,8 @@ public class Login implements Serializable {
      */
     private String password;
 
-    private EmployeeData employeeData;
+//    @Inject
+//    private EmployeeData employeeData;
 
     private boolean loggedIn;
 
@@ -70,14 +73,23 @@ public class Login implements Serializable {
         this.password = password;
     }
 
+    /**
+     * Login function.
+     * @return Index
+     */
     public String login() {
         System.out.println("Username: " + getUsername() + "\nPassword: " + getPassword());
-        Employee temp = employeeEntityManager.findByUsername(this.username);
-        if (temp.getPassword().equals(this.password)) {
+        if (this.username == null || this.username.isEmpty()) {
+            return "failure";
+        }
+
+        Employee employee = employeeEntityManager.findByUsername(this.username);
+        if (employee != null && employee.getPassword().equals(this.password)) {
             loggedIn = true;
 //            employeeData.setCurrentEmployee(temp);
             return "success";
         } else {
+            System.out.println("failure");
             return "failure";
         }
     }
@@ -91,6 +103,8 @@ public class Login implements Serializable {
     }
 
     public String logout() {
+//        employeeData.setCurrentEmployee(null);
+        loggedIn = false;
         return "success";
     }
 }

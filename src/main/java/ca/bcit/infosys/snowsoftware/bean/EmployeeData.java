@@ -1,4 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
-public class EmployeeData {
+import java.io.Serializable;
+
+public class EmployeeData implements Serializable {
 }
