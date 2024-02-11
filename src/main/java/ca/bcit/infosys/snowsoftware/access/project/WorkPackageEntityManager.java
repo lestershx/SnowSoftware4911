@@ -1,4 +1,6 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
-public class WorkPackageEntityManager {
+import java.io.Serializable;
+
+public class WorkPackageEntityManager implements Serializable {
 }

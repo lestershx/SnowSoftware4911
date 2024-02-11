@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.state;
+package ca.bcit.infosys.snowsoftware.bean;
 
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
