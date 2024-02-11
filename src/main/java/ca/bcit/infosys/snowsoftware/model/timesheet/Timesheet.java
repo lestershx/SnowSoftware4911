@@ -20,6 +20,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.DayOfWeek;
@@ -35,7 +36,6 @@ import java.util.List;
  * @author Stanley Chow
  * @version 1.0
  */
-
 @Dependent
 @Entity
 @Table(name = "Timesheet")
@@ -63,7 +63,9 @@ public class Timesheet implements Serializable {
     @Column(name = "versionId")
     private int versionId;
 
-    /** The employeeId of the associated employee. */
+    /**
+     * The employeeId of the associated employee.
+     */
     @Column(name = "employeeId", insertable = false, updatable = false)
     private int employeeId;
 
@@ -74,7 +76,9 @@ public class Timesheet implements Serializable {
     @JoinColumn(name = "employeeId")
     private Employee employee;
 
-    /** The date of Friday for the week of the timesheet. */
+    /**
+     * The date of Friday for the week of the timesheet.
+     */
     @Column(name = "endDate", unique = true)
     @Temporal(TemporalType.DATE)
     private LocalDate endDate;
@@ -104,8 +108,12 @@ public class Timesheet implements Serializable {
     @Column(name = "totalHours")
     private float totalHours;
 
-    /** The List of all details (i.e. rows) that the form contains. */
-    @OneToMany(cascade = CascadeType.MERGE, mappedBy = "timesheet",
+    /**
+     * The List of all details (i.e. rows) that the form contains.
+     */
+    @OneToMany(
+            cascade = CascadeType.MERGE,
+            mappedBy = "timesheet",
             fetch = FetchType.EAGER)
     private List<TimesheetRow> timesheetRows;
 
@@ -122,7 +130,6 @@ public class Timesheet implements Serializable {
     @Column(name = "modifiedDate")
     @Temporal(TemporalType.DATE)
     private LocalDate modifiedDate;
-
 
     /**
      * Enumerated type for a Timesheet's ApprovalStatus.
@@ -145,8 +152,6 @@ public class Timesheet implements Serializable {
         DENIED
     }
 
-
-
     /**
      * Constructor for Timesheet.
      * Initialize a Timesheet with 5 rows, no employee and
@@ -165,8 +170,9 @@ public class Timesheet implements Serializable {
     /**
      * Creates new timesheet initialized with 5 rows.  Date is adjusted
      * to Friday.
+     *
      * @param employee owner of timesheet
-     * @param endDate date in timesheet week
+     * @param endDate  date in timesheet week
      */
     public Timesheet(Employee employee, LocalDate endDate) {
         timesheetRows = new ArrayList<TimesheetRow>();
@@ -174,35 +180,32 @@ public class Timesheet implements Serializable {
         this.endDate = endDate.
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
 
-
         for (int i = 0; i < INITIAL_ROWS; i++) {
             addRow();
         }
     }
 
-
     /**
      * Creates a Timesheet object with all fields set.
      * Date is adjusted to Friday.
      *
-     * @param user The owner of the timesheet
+     * @param user    The owner of the timesheet
      * @param endDate The date of the end of the week for this
-     *                 timesheet (Friday)
+     *                timesheet (Friday)
      * @param details The TimesheetRows associated with this Timesheet.
      */
-    public Timesheet(final Employee user, final LocalDate endDate,
-                     final List<TimesheetRow> details) {
+    public Timesheet(
+            final Employee user,
+            final LocalDate endDate,
+            final List<TimesheetRow> details) {
         employee = user;
         this.endDate = endDate.
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
         this.timesheetRows = details;
 
-
         for (int i = 0; i < INITIAL_ROWS; i++) {
             addRow();
         }
-
-
     }
 
     /**
@@ -215,6 +218,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for the timesheetId.
+     *
      * @return timesheetId
      */
     public int getTimesheetId() {
@@ -223,6 +227,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for the timesheetId.
+     *
      * @param timesheetId to set
      */
     public void setTimesheetId(int timesheetId) {
@@ -231,6 +236,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for the versionId.
+     *
      * @return versionId
      */
     public int getVersionId() {
@@ -239,6 +245,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for the versionId.
+     *
      * @param versionId to set
      */
     public void setVersionId(int versionId) {
@@ -247,6 +254,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for the Timesheet employeeId.
+     *
      * @return employeeId
      */
     public int getEmployeeId() {
@@ -255,6 +263,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for the Timesheet employeeId.
+     *
      * @param employeeId to set
      */
     public void setEmployeeId(int employeeId) {
@@ -263,6 +272,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for the Timesheet employee.
+     *
      * @return employee
      */
     public Employee getEmployee() {
@@ -271,6 +281,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for the Timesheet employee.
+     *
      * @param employee to set
      */
     public void setEmployee(Employee employee) {
@@ -279,6 +290,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for the endDate.
+     *
      * @return endDate
      */
     public LocalDate getEndDate() {
@@ -287,6 +299,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for the endDate.
+     *
      * @param endDate to set
      */
     public void setEndDate(LocalDate endDate) {
@@ -295,6 +308,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for the approvalStatus.
+     *
      * @return approvalStatus
      */
     public ApprovalStatus getApprovalStatus() {
@@ -303,6 +317,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for the approvalStatus.
+     *
      * @param approvalStatus to set
      */
     public void setApprovalStatus(ApprovalStatus approvalStatus) {
@@ -311,6 +326,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for overtime.
+     *
      * @return overtime
      */
     public float getOvertime() {
@@ -319,6 +335,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for overtime.
+     *
      * @param overtime to set in hours
      */
     public void setOvertime(float overtime) {
@@ -327,6 +344,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for flextime.
+     *
      * @return flextime in hours
      */
     public float getFlextime() {
@@ -335,6 +353,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for flextime.
+     *
      * @param flextime in hours
      */
     public void setFlextime(float flextime) {
@@ -343,6 +362,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for totalHours.
+     *
      * @return totalHours
      */
     public float getTotalHours() {
@@ -351,6 +371,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for totalHours.
+     *
      * @param totalHours to set
      */
     public void setTotalHours(float totalHours) {
@@ -359,6 +380,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for timesheetRows.
+     *
      * @return timesheetRows
      */
     public List<TimesheetRow> getTimesheetRows() {
@@ -367,6 +389,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for timesheetRows.
+     *
      * @param timesheetRows to set
      */
     public void setTimesheetRows(List<TimesheetRow> timesheetRows) {
@@ -375,6 +398,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for createdDate.
+     *
      * @return createdDate
      */
     public LocalDate getCreatedDate() {
@@ -383,6 +407,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for createdDate.
+     *
      * @param createdDate to set
      */
     public void setCreatedDate(LocalDate createdDate) {
@@ -391,6 +416,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Getter for modifiedDate.
+     *
      * @return modifiedDate
      */
     public LocalDate getModifiedDate() {
@@ -399,6 +425,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Setter for modifiedDate.
+     *
      * @param modifiedDate to set
      */
     public void setModifiedDate(LocalDate modifiedDate) {
@@ -408,8 +435,7 @@ public class Timesheet implements Serializable {
     /**
      * Deletes the specified row from the timesheet.
      *
-     * @param rowToRemove
-     *            the row to remove from the timesheet.
+     * @param rowToRemove the row to remove from the timesheet.
      */
     public void deleteRow(final TimesheetRow rowToRemove) {
 
@@ -419,10 +445,11 @@ public class Timesheet implements Serializable {
             FacesContext context = FacesContext.getCurrentInstance();
             context.addMessage(null, new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
-                    "Timesheet must have at least one row", null
-            ));
+                    "Timesheet must have at least one row",
+                    null
+                    )
+            );
         }
-
     }
 
     /**
@@ -432,6 +459,5 @@ public class Timesheet implements Serializable {
         TimesheetRow row = new TimesheetRow(this);
 
         timesheetRows.add(row);
-
     }
 }

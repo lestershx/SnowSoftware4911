@@ -9,8 +9,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
 import java.io.Serial;
 import java.io.Serializable;
+
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.DiscriminatorType;
@@ -56,7 +58,7 @@ public class Employee implements Serializable {
     /**
      * The last name of the Employee.
      */
-    @Column(name  = "lastName")
+    @Column(name = "lastName")
     private String lastName;
 
     /**
@@ -75,7 +77,6 @@ public class Employee implements Serializable {
      * labourGrade represents an Employee's labour grade.
      * NOTE: the names of the grades are temporary.
      * Should be reviewed and changed later.
-     *
      */
     public enum LABOURGRADE {
         /**
@@ -149,10 +150,12 @@ public class Employee implements Serializable {
      * The no argument constructor for an Employee.
      * Used to create new employees from within the application.
      */
-    public Employee() { }
+    public Employee() {
+    }
 
     /**
      * Getter for the employeeId.
+     *
      * @return employeeId.
      */
     public int getEmployeeId() {
@@ -161,6 +164,7 @@ public class Employee implements Serializable {
 
     /**
      * Setter for the employeeId.
+     *
      * @param employeeId to set
      */
     public void setEmployeeId(int employeeId) {
@@ -169,6 +173,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for the firstName.
+     *
      * @return firstName
      */
     public String getFirstName() {
@@ -177,6 +182,7 @@ public class Employee implements Serializable {
 
     /**
      * Setter for the firstName.
+     *
      * @param firstName to set
      */
     public void setFirstName(String firstName) {
@@ -185,6 +191,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for the lastName.
+     *
      * @return lastName
      */
     public String getLastName() {
@@ -193,6 +200,7 @@ public class Employee implements Serializable {
 
     /**
      * Setter for the lastName.
+     *
      * @param lastName to set
      */
     public void setLastName(String lastName) {
@@ -201,6 +209,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for the username.
+     *
      * @return username
      */
     public String getUsername() {
@@ -209,6 +218,7 @@ public class Employee implements Serializable {
 
     /**
      * Setter for the username.
+     *
      * @param username to set
      */
     public void setUsername(String username) {
@@ -217,6 +227,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for the password.
+     *
      * @return password
      */
     public String getPassword() {
@@ -225,6 +236,7 @@ public class Employee implements Serializable {
 
     /**
      * Setter for the password.
+     *
      * @param password to set
      */
     public void setPassword(String password) {
@@ -233,6 +245,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for the labour grade.
+     *
      * @return labourGrade
      */
     public LABOURGRADE getLabourGrade() {
@@ -240,7 +253,8 @@ public class Employee implements Serializable {
     }
 
     /**
-     *  Setter for the labour grade.
+     * Setter for the labour grade.
+     *
      * @param labourGrade to set
      */
     public void setLabourGrade(LABOURGRADE labourGrade) {
@@ -249,6 +263,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for the sickDaysTaken.
+     *
      * @return sickDaysTaken
      */
     public int getSickDaysTaken() {
@@ -264,6 +279,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for flexDays.
+     *
      * @return flexDays
      */
     public float getFlexDays() {
@@ -272,6 +288,7 @@ public class Employee implements Serializable {
 
     /**
      * Setter for flexDays.
+     *
      * @param flexDays to set
      */
     public void setFlexDays(float flexDays) {
@@ -280,6 +297,7 @@ public class Employee implements Serializable {
 
     /**
      * Getter for vacationDays.
+     *
      * @return vacationDays
      */
     public float getVacationDays() {
@@ -288,10 +306,10 @@ public class Employee implements Serializable {
 
     /**
      * Setter for vacationDays.
+     *
      * @param vacationDays to set
      */
     public void setVacationDays(float vacationDays) {
         this.vacationDays = vacationDays;
     }
 }
-
