@@ -1,0 +1,463 @@
+package ca.bcit.infosys.snowsoftware.model.timesheet;
+
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.Dependent;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * This class represents a Timesheet in the Snow Software Solutions
+ * enterprise system.
+ *
+ * @author Stanley Chow
+ * @version 1.0
+ */
+@Dependent
+@Entity
+@Table(name = "Timesheet")
+public class Timesheet implements Serializable {
+
+    /**
+     * Number of timesheet rows to initialize a sheet with.
+     */
+    private static final int INITIAL_ROWS = 5;
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * The id of the Timesheet.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "timesheetId")
+    private int timesheetId;
+
+    /**
+     * The version of the Timesheet.
+     */
+    @Column(name = "versionId")
+    private int versionId;
+
+    /**
+     * The employeeId of the associated employee.
+     */
+    @Column(name = "employeeId", insertable = false, updatable = false)
+    private int employeeId;
+
+    /**
+     * The employee that owns the timesheet.
+     */
+    @ManyToOne
+    @JoinColumn(name = "employeeId")
+    private Employee employee;
+
+    /**
+     * The date of Friday for the week of the timesheet.
+     */
+    @Column(name = "endDate", unique = true)
+    @Temporal(TemporalType.DATE)
+    private LocalDate endDate;
+
+    /**
+     * The approvalStatus for a Timesheet.
+     */
+    @Column(name = "approvalStatus")
+    @Enumerated(EnumType.STRING)
+    private ApprovalStatus approvalStatus;
+
+    /**
+     * Overtime hours logged in a Timesheet.
+     */
+    @Column(name = "overtime")
+    private float overtime;
+
+    /**
+     * Flextime hours logged in a Timesheet.
+     */
+    @Column(name = "flextime")
+    private float flextime;
+
+    /**
+     * Total hours logged in a Timesheet.
+     */
+    @Column(name = "totalHours")
+    private float totalHours;
+
+    /**
+     * The List of all details (i.e. rows) that the form contains.
+     */
+    @OneToMany(
+            cascade = CascadeType.MERGE,
+            mappedBy = "timesheet",
+            fetch = FetchType.EAGER)
+    private List<TimesheetRow> timesheetRows;
+
+    /**
+     * The date that the Timesheet was created.
+     */
+    @Column(name = "createdDate")
+    @Temporal(TemporalType.DATE)
+    private LocalDate createdDate;
+
+    /**
+     * The date that the Timesheet was last modified.
+     */
+    @Column(name = "modifiedDate")
+    @Temporal(TemporalType.DATE)
+    private LocalDate modifiedDate;
+
+    /**
+     * Enumerated type for a Timesheet's ApprovalStatus.
+     */
+    public enum ApprovalStatus {
+
+        /**
+         * Default status prior to review.
+         */
+        TENTATIVE,
+
+        /**
+         * Status if approved by Timesheet reviewer.
+         */
+        APPROVED,
+
+        /**
+         * Status if denied by Timesheet reviewer.
+         */
+        DENIED
+    }
+
+    /**
+     * Constructor for Timesheet.
+     * Initialize a Timesheet with 5 rows, no employee and
+     * to the current date.
+     */
+    public Timesheet() {
+        timesheetRows = new ArrayList<TimesheetRow>();
+        endDate = LocalDate.now().
+                with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+
+        for (int i = 0; i < INITIAL_ROWS; i++) {
+            addRow();
+        }
+    }
+
+    /**
+     * Creates new timesheet initialized with 5 rows.  Date is adjusted
+     * to Friday.
+     *
+     * @param employee owner of timesheet
+     * @param endDate  date in timesheet week
+     */
+    public Timesheet(Employee employee, LocalDate endDate) {
+        timesheetRows = new ArrayList<TimesheetRow>();
+        this.employee = employee;
+        this.endDate = endDate.
+                with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+
+        for (int i = 0; i < INITIAL_ROWS; i++) {
+            addRow();
+        }
+    }
+
+    /**
+     * Creates a Timesheet object with all fields set.
+     * Date is adjusted to Friday.
+     *
+     * @param user    The owner of the timesheet
+     * @param endDate The date of the end of the week for this
+     *                timesheet (Friday)
+     * @param details The TimesheetRows associated with this Timesheet.
+     */
+    public Timesheet(
+            final Employee user,
+            final LocalDate endDate,
+            final List<TimesheetRow> details) {
+        employee = user;
+        this.endDate = endDate.
+                with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+        this.timesheetRows = details;
+
+        for (int i = 0; i < INITIAL_ROWS; i++) {
+            addRow();
+        }
+    }
+
+    /**
+     * The default approvalStatus for a newly created Timesheet is TENTATIVE.
+     */
+    @PostConstruct
+    public void init() {
+        approvalStatus = ApprovalStatus.TENTATIVE;
+    }
+
+    /**
+     * Getter for the timesheetId.
+     *
+     * @return timesheetId
+     */
+    public int getTimesheetId() {
+        return timesheetId;
+    }
+
+    /**
+     * Setter for the timesheetId.
+     *
+     * @param timesheetId to set
+     */
+    public void setTimesheetId(int timesheetId) {
+        this.timesheetId = timesheetId;
+    }
+
+    /**
+     * Getter for the versionId.
+     *
+     * @return versionId
+     */
+    public int getVersionId() {
+        return versionId;
+    }
+
+    /**
+     * Setter for the versionId.
+     *
+     * @param versionId to set
+     */
+    public void setVersionId(int versionId) {
+        this.versionId = versionId;
+    }
+
+    /**
+     * Getter for the Timesheet employeeId.
+     *
+     * @return employeeId
+     */
+    public int getEmployeeId() {
+        return employeeId;
+    }
+
+    /**
+     * Setter for the Timesheet employeeId.
+     *
+     * @param employeeId to set
+     */
+    public void setEmployeeId(int employeeId) {
+        this.employeeId = employeeId;
+    }
+
+    /**
+     * Getter for the Timesheet employee.
+     *
+     * @return employee
+     */
+    public Employee getEmployee() {
+        return employee;
+    }
+
+    /**
+     * Setter for the Timesheet employee.
+     *
+     * @param employee to set
+     */
+    public void setEmployee(Employee employee) {
+        this.employee = employee;
+    }
+
+    /**
+     * Getter for the endDate.
+     *
+     * @return endDate
+     */
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    /**
+     * Setter for the endDate.
+     *
+     * @param endDate to set
+     */
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+
+    /**
+     * Getter for the approvalStatus.
+     *
+     * @return approvalStatus
+     */
+    public ApprovalStatus getApprovalStatus() {
+        return approvalStatus;
+    }
+
+    /**
+     * Setter for the approvalStatus.
+     *
+     * @param approvalStatus to set
+     */
+    public void setApprovalStatus(ApprovalStatus approvalStatus) {
+        this.approvalStatus = approvalStatus;
+    }
+
+    /**
+     * Getter for overtime.
+     *
+     * @return overtime
+     */
+    public float getOvertime() {
+        return overtime;
+    }
+
+    /**
+     * Setter for overtime.
+     *
+     * @param overtime to set in hours
+     */
+    public void setOvertime(float overtime) {
+        this.overtime = overtime;
+    }
+
+    /**
+     * Getter for flextime.
+     *
+     * @return flextime in hours
+     */
+    public float getFlextime() {
+        return flextime;
+    }
+
+    /**
+     * Setter for flextime.
+     *
+     * @param flextime in hours
+     */
+    public void setFlextime(float flextime) {
+        this.flextime = flextime;
+    }
+
+    /**
+     * Getter for totalHours.
+     *
+     * @return totalHours
+     */
+    public float getTotalHours() {
+        return totalHours;
+    }
+
+    /**
+     * Setter for totalHours.
+     *
+     * @param totalHours to set
+     */
+    public void setTotalHours(float totalHours) {
+        this.totalHours = totalHours;
+    }
+
+    /**
+     * Getter for timesheetRows.
+     *
+     * @return timesheetRows
+     */
+    public List<TimesheetRow> getTimesheetRows() {
+        return timesheetRows;
+    }
+
+    /**
+     * Setter for timesheetRows.
+     *
+     * @param timesheetRows to set
+     */
+    public void setTimesheetRows(List<TimesheetRow> timesheetRows) {
+        this.timesheetRows = timesheetRows;
+    }
+
+    /**
+     * Getter for createdDate.
+     *
+     * @return createdDate
+     */
+    public LocalDate getCreatedDate() {
+        return createdDate;
+    }
+
+    /**
+     * Setter for createdDate.
+     *
+     * @param createdDate to set
+     */
+    public void setCreatedDate(LocalDate createdDate) {
+        this.createdDate = createdDate;
+    }
+
+    /**
+     * Getter for modifiedDate.
+     *
+     * @return modifiedDate
+     */
+    public LocalDate getModifiedDate() {
+        return modifiedDate;
+    }
+
+    /**
+     * Setter for modifiedDate.
+     *
+     * @param modifiedDate to set
+     */
+    public void setModifiedDate(LocalDate modifiedDate) {
+        this.modifiedDate = modifiedDate;
+    }
+
+    /**
+     * Deletes the specified row from the timesheet.
+     *
+     * @param rowToRemove the row to remove from the timesheet.
+     */
+    public void deleteRow(final TimesheetRow rowToRemove) {
+
+        if (timesheetRows.size() > 1) {
+            timesheetRows.remove(rowToRemove);
+        } else {
+            FacesContext context = FacesContext.getCurrentInstance();
+            context.addMessage(null, new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Timesheet must have at least one row",
+                    null
+                    )
+            );
+        }
+    }
+
+    /**
+     * Add an empty row to the end of the Timesheet.
+     */
+    public void addRow() {
+        TimesheetRow row = new TimesheetRow(this);
+
+        timesheetRows.add(row);
+    }
+}
