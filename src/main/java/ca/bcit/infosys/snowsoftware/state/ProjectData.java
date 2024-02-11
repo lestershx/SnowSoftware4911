@@ -4,35 +4,89 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
+import java.io.Serializable;
+
+/**
+ * The ProjectData class represents the data related to projects.
+ * It provides methods to manage project data, such as adding, editing, and deleting projects.
+ *
+ * @author Amedeo Romano
+ * @version 1.0
+ */
 @Named("ProjectData")
 @SessionScoped
-public class ProjectData {
-   @Inject
-   private ProjectEntityManager projectEntityManager;
+public class ProjectData implements Serializable {
 
-   private Project currentProject;
+    /**
+     * The projectEntityManager variable is an instance of the ProjectEntityManager class.
+     * It is used to manage project entities, such as adding, editing, and deleting projects.
+     */
+    @Inject
+    private ProjectEntityManager projectEntityManager;
 
-   private List<Project> projectList;
+    /**
+     * The currentProject variable represents the currently active project.
+     * It holds an instance of the Project class.
+     */
+    private Project currentProject;
 
-   private Project newProject;
+    /**
+     * The projectList variable represents a list of projects.
+     */
+    private List<Project> projectList;
 
-   public String addProject(Project project) {
+    /**
+     * The newProject variable represents a new project to be added to the system.
+     */
+    private Project newProject;
 
-   }
 
-   public String editProject(Project project) {
+    /**
+     * Adds a project to the system.
+     *
+     * @param project The project object representing the project to be added.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String addProject(Project project) {
 
-   }
+    }
 
-   public String deleteProject(int projectId) {
+    /**
+     * Edits a project in the system.
+     *
+     * @param project The project object representing the project to be edited.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String editProject(Project project) {
 
-   }
+    }
 
-   public String save() {
+    /**
+     * Deletes a project from the system.
+     *
+     * @param projectId The ID of the project to be deleted.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String deleteProject(int projectId) {
 
-   }
+    }
 
-   public String editBudget(Budget budget) {
+    /**
+     * Saves the changes made to the current project.
+     *
+     * @return A string indicating the success or failure of the save operation.
+     */
+    public String save() {
 
-   }
+    }
+
+    /**
+     * Edits the budget of a project.
+     *
+     * @param budget The budget object representing the new budget to be assigned to the project.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String editBudget(Budget budget) {
+
+    }
 }
