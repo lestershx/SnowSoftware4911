@@ -1,28 +1,305 @@
 package ca.bcit.infosys.snowsoftware.model.timesheet;
 
+
+//import ca.bcit.infosys.snowsoftware.timesheet.Timesheet;
+
+import jakarta.enterprise.context.Dependent;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.io.Serializable;
 
 /**
- * THIS IS A STUB TEMPLATE.
+ * A class representing a single row of a Timesheet.
+ *
+ * @author Stanley Chow
+ * @version 1.0
+ *
  */
+@Dependent
 @Entity
-public class TimesheetRow {
-    private Long id;
+@Table(name = "TimesheetRow")
+public class TimesheetRow implements Serializable {
 
-    public TimesheetRow(Timesheet timesheet) {
-    }
+    /**
+     * Timesheet that the row belongs to.
+     */
+    @ManyToOne
+    @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
+    private Timesheet timesheet;
 
+
+    /**
+     * The Id of the TimesheetRow.
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "timesheetRowId")
+    private int timesheetRowId;
+
+    /** The projectId. */
+    @Column(name = "projectId")
+    private int projectId;
+
+    /** The WorkPackageId. Must be a unique for a given projectId. */
+    @Column(name = "workPackageId")
+    private String workPackageId;
+
+    /**
+     * Hours worked on Monday.
+     */
+    @Column(name = "monHours")
+    private float monHours;
+
+    /**
+     * Hours worked on Tuesday.
+     */
+    @Column(name = "tueHours")
+    private float tueHours;
+
+    /**
+     * Hours worked on Wednesday.
+     */
+    @Column(name = "wedHours")
+    private float wedHours;
+
+    /**
+     * Hours worked on Thursday.
+     */
+    @Column(name = "thuHours")
+    private float thuHours;
+
+    /**
+     * Hours worked on Friday.
+     */
+    @Column(name = "friHours")
+    private float friHours;
+
+    /**
+     * Hours worked on Saturday.
+     */
+    @Column(name = "satHours")
+    private float satHours;
+
+    /**
+     * Hours worked on Sunday.
+     */
+    @Column(name = "sunHours")
+    private float sunHours;
+
+    /** Any notes added to the TimesheetRow. */
+    @Column(name = "notes")
+    private String notes;
+
+    /**
+     * No argument constructor for TimesheetRow.
+     */
     public TimesheetRow() {
 
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    /**
+     * Constructor for a TimesheetRow.
+     * @param timesheet that this belongs to
+     */
+    public TimesheetRow(Timesheet timesheet) {
+        this.timesheet = timesheet;
     }
 
-    @Id
-    public Long getId() {
-        return id;
+    /**
+     * Getter for the Timesheet that this row belongs to.
+     * @return timesheet
+     */
+    public Timesheet getTimesheet() {
+        return timesheet;
+    }
+
+    /**
+     * Setter for the Timesheet that this row belongs to.
+     * @param timesheet to set
+     */
+    public void setTimesheet(Timesheet timesheet) {
+        this.timesheet = timesheet;
+    }
+
+    /**
+     * Getter for timesheetRowId.
+     * @return timesheetRowId
+     */
+    public int getTimesheetRowId() {
+        return timesheetRowId;
+    }
+
+    /**
+     * Setter for timesheetRowId.
+     * @param timesheetRowId to set
+     */
+    public void setTimesheetRowId(int timesheetRowId) {
+        this.timesheetRowId = timesheetRowId;
+    }
+
+    /**
+     * Getter for projectId.
+     * @return projectId
+     */
+    public int getProjectId() {
+        return projectId;
+    }
+
+    /**
+     * Setter for projectId.
+     * @param projectId to set
+     */
+    public void setProjectId(int projectId) {
+        this.projectId = projectId;
+    }
+
+    /**
+     * Getter for workPackageId.
+     * @return workPackageId
+     */
+    public String getWorkPackageId() {
+        return workPackageId;
+    }
+
+    /**
+     * Setter for workPackageId.
+     * @param workPackageId to set
+     */
+    public void setWorkPackageId(String workPackageId) {
+        this.workPackageId = workPackageId;
+    }
+
+    /**
+     * Getter for monHours.
+     * @return monHours
+     */
+    public float getMonHours() {
+        return monHours;
+    }
+
+    /**
+     * Setter for monHours.
+     * @param monHours to set
+     */
+    public void setMonHours(float monHours) {
+        this.monHours = monHours;
+    }
+
+    /**
+     * Getter for tueHours.
+     * @return tueHours
+     */
+    public float getTueHours() {
+        return tueHours;
+    }
+
+    /**
+     * Setter for tueHours.
+     * @param tueHours to set
+     */
+    public void setTueHours(float tueHours) {
+        this.tueHours = tueHours;
+    }
+
+    /**
+     * Getter for wedHours.
+     * @return wedHours
+     */
+    public float getWedHours() {
+        return wedHours;
+    }
+
+    /**
+     * Setter for wedHours.
+     * @param wedHours to set
+     */
+    public void setWedHours(float wedHours) {
+        this.wedHours = wedHours;
+    }
+
+    /**
+     * Getter for thuHours.
+     * @return thuHours
+     */
+    public float getThuHours() {
+        return thuHours;
+    }
+
+    /**
+     * Setter for thuHours.
+     * @param thuHours to set
+     */
+    public void setThuHours(float thuHours) {
+        this.thuHours = thuHours;
+    }
+
+    /**
+     * Getter for friHours.
+     * @return friHours
+     */
+    public float getFriHours() {
+        return friHours;
+    }
+
+    /**
+     * Setter for friHours.
+     * @param friHours to set
+     */
+    public void setFriHours(float friHours) {
+        this.friHours = friHours;
+    }
+
+    /**
+     * Getter for satHours.
+     * @return satHours
+     */
+    public float getSatHours() {
+        return satHours;
+    }
+
+    /**
+     * Setter for satHours.
+     * @param satHours to set
+     */
+    public void setSatHours(float satHours) {
+        this.satHours = satHours;
+    }
+
+    /**
+     * Getter for sunHours.
+     * @return to set
+     */
+    public float getSunHours() {
+        return sunHours;
+    }
+
+    /**
+     * Setter for sunHours.
+     * @param sunHours to set
+     */
+    public void setSunHours(float sunHours) {
+        this.sunHours = sunHours;
+    }
+
+    /**
+     * Getter for notes.
+     * @return notes
+     */
+    public String getNotes() {
+        return notes;
+    }
+
+    /**
+     * Setter for notes.
+     * @param notes to set
+     */
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }
