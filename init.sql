@@ -18,8 +18,11 @@ CREATE TABLE Employee
     lastName VARCHAR(30) NOT NULL,
     username VARCHAR(30) NOT NULL UNIQUE,
     password VARCHAR(30) NOT NULL,
-    role ENUM('Employee_Manager', 'Project_Manager', 'System_Admin', 'Human_Resource', 'Responsible_Engineer'),
-    labourGradeId INT NOT NULL,
+    role ENUM('EMPLOYEE_MANAGER', 'PROJECT_MANAGER', 'SYSTEM_ADMIN', 'HUMAN_RESOURCE', 'RESPONSIBLE_ENGINEER'),
+    labourGrade ENUM('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'JS', 'DS') NOT NULL,
+    sickDays INT,
+    flexDays FLOAT,
+    vacationDays FLOAT,
     PRIMARY KEY(employeeId)
 );
 
@@ -56,7 +59,7 @@ CREATE TABLE TimesheetRow
     timesheetRowId INT NOT NULL UNIQUE AUTO_INCREMENT,
     timesheetId INT NOT NULL,
     projectId INT NOT NULL,
-    workPackageId INT NOT NULL,
+    workPackageId int NOT NULL,
     monHours FLOAT,
     tueHours FLOAT,
     wedHours FLOAT,
@@ -217,17 +220,18 @@ VALUES
     (8, 'P6', 266);
 
 -- Populating employee data
-INSERT INTO Employee (employeeId, firstName, lastName, username, password, role, labourGradeId)
+INSERT INTO Employee (employeeId, firstName, lastName, username, password, role,
+                      labourGrade, sickDays, flexDays, vacationDays)
 VALUES
-    (1, 'Betty', 'Nguyen', 'uwu', 'password', null, 1),
-    (2, 'Jake', 'Walker', 'jake', 'password', null, 2),
-    (3, 'Zackery', 'Aneurin', 'zackery', 'password', null, 3),
-    (4, 'Cara', 'Walls', 'cara', 'password', null, 4),
-    (5, 'Ayla', 'Moyer', 'ayla', 'password', 'Human_Resource', 5),
-    (6, 'Owen', 'Thomas', 'owen', 'password', 'Responsible_Engineer', 6),
-    (7, 'Lillian', 'Ray', 'lillian', 'password', 'System_Admin', 7),
-    (8, 'Richie', 'Houston', 'richie', 'password', 'Employee_Manager', 8),
-    (9, 'test', 'test', 'test', 'password','Project_Manager', 8);
+    (1, 'Betty', 'Nguyen', 'uwu', 'password', null, 'DS', 1, 3.0, 14.3),
+    (2, 'Jake', 'Walker', 'jake', 'password', null, 'P1', 2, 3.0, 11.0),
+    (3, 'Zackery', 'Aneurin', 'zackery', 'password', null, 'P2', 3, 2.0, 12.3),
+    (4, 'Cara', 'Walls', 'cara', 'password', null, 'P3', 4, 3.6, 13.3),
+    (5, 'Ayla', 'Moyer', 'ayla', 'password', 'HUMAN_RESOURCE', 'P4', 2, 3.5, 12.9),
+    (6, 'Owen', 'Thomas', 'owen', 'password', 'RESPONSIBLE_ENGINEER', 'P5', 3, 3.3, 13.4),
+    (7, 'Lillian', 'Ray', 'lillian', 'password', 'SYSTEM_ADMIN', 'P6', 5, 2.3, 13.2),
+    (8, 'Richie', 'Houston', 'richie', 'password', 'EMPLOYEE_MANAGER', 'JS', 2, 4.9, 10.2),
+    (9, 'test', 'test', 'test', 'password','PROJECT_MANAGER', 'P1', 1, 5.3, 11.1);
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
