@@ -45,9 +45,6 @@ public class ProjectData implements Serializable {
      */
     private Project newProject;
 
-    @PostConstruct
-    public void init() {}
-
     /**
      * Adds a project to the system.
      *

@@ -38,9 +38,6 @@ public class TimesheetData implements Serializable {
      */
     private Timesheet currentTimesheet;
 
-    @PostConstruct
-    public void init() {}
-
     /**
      * Adds a timesheet to the timesheet data.
      *

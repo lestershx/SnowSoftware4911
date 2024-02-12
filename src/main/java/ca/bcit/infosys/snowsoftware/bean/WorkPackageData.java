@@ -60,9 +60,6 @@ public class WorkPackageData implements Serializable {
      */
     private WorkPackage newWorkPackage;
 
-    @PostConstruct
-    public void init() {}
-
     /**
      * The addWorkPackage method is used to add a new work package to the list of work packages.
      *

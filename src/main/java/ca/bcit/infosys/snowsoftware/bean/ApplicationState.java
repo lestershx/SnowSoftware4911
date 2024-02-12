@@ -51,7 +51,4 @@ public class ApplicationState implements Serializable {
      */
     @Inject
     private Login login;
-
-    @PostConstruct
-    public void init() {}
 }
