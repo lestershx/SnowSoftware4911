@@ -59,7 +59,7 @@ CREATE TABLE TimesheetRow
     timesheetRowId INT NOT NULL UNIQUE AUTO_INCREMENT,
     timesheetId INT NOT NULL,
     projectId INT NOT NULL,
-    workPackageId int NOT NULL,
+    workPackageId INT NOT NULL,
     monHours FLOAT,
     tueHours FLOAT,
     wedHours FLOAT,

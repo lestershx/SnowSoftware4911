@@ -14,7 +14,7 @@ services:
 
   wildfly:
     image: btynn/snowsoftware:latest
-#    restart: always
+    restart: always
     depends_on:
       - mysql
     ports:
