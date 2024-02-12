@@ -7,31 +7,19 @@
 <h:head>
   <title>IGNORED</title>
   <h:outputStylesheet library="css" name="styles.css"/>
+  <h:outputStylesheet library="css" name="navigationBar.css"/>
   <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css" />
-<!--  <style>-->
-<!--    div.ui-tabs-panels {-->
-<!--      height: 100%;-->
-<!--      border-radius: 0;-->
-<!--      border-left: 1px solid var(&#45;&#45;primary-color) !important;-->
-<!--    }-->
-<!--  </style>-->
 </h:head>
-<h:body styleClass="">
-  <div class="h-screen w-17rem">
-    <p:tabView orientation="left" styleClass="h-full bg-primary-reverse">
-      <p:tab title="Tab 1" styleClass="w-17rem border-0">
+<h:body>
+  <ui:composition>
+  <div class="h-screen max-w-min">
+    <p:tabView orientation="left" styleClass="h-full bg-primary-reverse" widgetVar="tabViewWidget">
+      <p:tab id="timesheetTab" title="Tab 1" styleClass="border-0" onTabShow="">
         <f:facet name="title" styleClass="p-0">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
             <i class="pi pi-clock mx-auto"/>
           </div>
         </f:facet>
-        <h:outputText value="Timesheets"/>
-        <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
-            <p:menuitem value="17/11/2023" url="#"/>
-            <p:menuitem value="01/12/2023" url="#"/>
-            <p:menuitem value="15/12/2023" url="#"/>
-            <p:menuitem value="12/01/2023" url="#"/>
-        </p:menu>
       </p:tab>
       <p:tab title="Reports">
         <f:facet name="title" styleClass="">
@@ -44,6 +32,7 @@
           <p:menuitem value="Employees" url="#"/>
           <p:menuitem value="Projects" url="#"/>
           <p:menuitem value="Work Packages" url="#"/>
+          <p:menuitem value="Approve Timesheets" url="#"/>
         </p:menu>
       </p:tab>
       <p:tab title="Tab 3" titleStyleClass="">
@@ -56,8 +45,7 @@
         <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
           <p:menuitem value="Weekly Reports" url="#"/>
           <p:menuitem value="Monthly Reports" url="#"/>
-          <p:menuitem value="WP Status Reports" url="#"/>
-          <p:menuitem value="PM Reports" url="#"/>
+          <p:menuitem value="WP Status Reports" />
         </p:menu>
       </p:tab>
     </p:tabView>
@@ -69,5 +57,25 @@
       </div>
     </div>
   </div>
+    <script>
+      // function handleTabShow(index) {
+      //   // Get the widgetVar of the tabView
+      //   var tabViewWidgetVar = PF('tabViewWidget');
+      //
+      //   // Get the panel associated with the active tab
+      //   var activePanel = tabViewWidgetVar.jq.children('.ui-tabs-panels').children('.ui-tabs-panel').eq(index);
+      //
+      //   // Add or remove the 'hiddenTabContent' class based on the active tab
+      //   if (index === 0) {
+      //     activePanel.removeClass('hiddenTabContent');
+      //     tabViewWidgetVar.jq.children('.ui-tabs-nav').css('width', '100%');
+      //   } else {
+      //     activePanel.addClass('hiddenTabContent');
+      //     tabViewWidgetVar.jq.children('.ui-tabs-nav').css('width', '');
+      //     alert('Tab 2');
+      //   }
+      // }
+    </script>
+    </ui:composition>
 </h:body>
 </html>
