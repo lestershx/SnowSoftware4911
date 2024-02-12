@@ -2,6 +2,7 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -36,6 +37,9 @@ public class TimesheetData implements Serializable {
      * The currentTimesheet variable represents the currently selected timesheet.
      */
     private Timesheet currentTimesheet;
+
+    @PostConstruct
+    public void init() {}
 
     /**
      * Adds a timesheet to the timesheet data.

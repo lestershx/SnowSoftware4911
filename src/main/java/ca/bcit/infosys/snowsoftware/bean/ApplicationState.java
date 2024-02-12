@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -50,4 +51,7 @@ public class ApplicationState implements Serializable {
      */
     @Inject
     private Login login;
+
+    @PostConstruct
+    public void init() {}
 }

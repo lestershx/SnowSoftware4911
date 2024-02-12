@@ -4,6 +4,7 @@ import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.project.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -58,6 +59,9 @@ public class WorkPackageData implements Serializable {
      * This variable is used within the WorkPackageData class to hold the new work package before it is added or saved.
      */
     private WorkPackage newWorkPackage;
+
+    @PostConstruct
+    public void init() {}
 
     /**
      * The addWorkPackage method is used to add a new work package to the list of work packages.
