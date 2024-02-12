@@ -18,7 +18,7 @@ CREATE TABLE Employee
     lastName VARCHAR(30) NOT NULL,
     username VARCHAR(30) NOT NULL UNIQUE,
     password VARCHAR(30) NOT NULL,
-    role ENUM('Employee_Manager', 'Project_Manager', 'System_Admin', 'Human_Resource', 'Responsible_Engineer'),
+    role ENUM('EMPLOYEE_MANAGER', 'PROJECT_MANAGER', 'SYSTEM_ADMIN', 'HUMAN_RESOURCE', 'RESPONSIBLE_ENGINEER'),
     labourGradeId INT NOT NULL,
     PRIMARY KEY(employeeId)
 );
@@ -56,7 +56,7 @@ CREATE TABLE TimesheetRow
     timesheetRowId INT NOT NULL UNIQUE AUTO_INCREMENT,
     timesheetId INT NOT NULL,
     projectId INT NOT NULL,
-    workPackageId INT NOT NULL,
+    workPackageId VARCHAR(50) NOT NULL,
     monHours FLOAT,
     tueHours FLOAT,
     wedHours FLOAT,
@@ -223,11 +223,11 @@ VALUES
     (2, 'Jake', 'Walker', 'jake', 'password', null, 2),
     (3, 'Zackery', 'Aneurin', 'zackery', 'password', null, 3),
     (4, 'Cara', 'Walls', 'cara', 'password', null, 4),
-    (5, 'Ayla', 'Moyer', 'ayla', 'password', 'Human_Resource', 5),
-    (6, 'Owen', 'Thomas', 'owen', 'password', 'Responsible_Engineer', 6),
-    (7, 'Lillian', 'Ray', 'lillian', 'password', 'System_Admin', 7),
-    (8, 'Richie', 'Houston', 'richie', 'password', 'Employee_Manager', 8),
-    (9, 'test', 'test', 'test', 'password','Project_Manager', 8);
+    (5, 'Ayla', 'Moyer', 'ayla', 'password', 'HUMAN_RESOURCE', 5),
+    (6, 'Owen', 'Thomas', 'owen', 'password', 'RESPONSIBLE_ENGINEER', 6),
+    (7, 'Lillian', 'Ray', 'lillian', 'password', 'SYSTEM_ADMIN', 7),
+    (8, 'Richie', 'Houston', 'richie', 'password', 'EMPLOYEE_MANAGER', 8),
+    (9, 'test', 'test', 'test', 'password','PROJECT_MANAGER', 8);
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
