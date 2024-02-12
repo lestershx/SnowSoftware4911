@@ -160,32 +160,31 @@ public class Employee implements Serializable {
         DS
     }
 
-//    /**
-//     * The labour grade of the Employee.
-//     */
-//    private LabourGrade labourGrade;
+    /**
+     * The labour grade of the Employee.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "labourGrade")
+    private LabourGrade labourGrade;
 
     /**
-     * The id of the labour grade of the Employee.
+     * The number of sick days the Employee has taken.
+     * Increases by 1 for each sick day the employee has taken.
      */
-    @Column(name = "labourGradeId")
-    private int labourGradeId;
+    @Column(name = "sickDays")
+    private int sickDaysTaken;
 
-//    /**
-//     * The number of sick days the Employee has taken.
-//     * Increases by 1 for each sick day the employee has taken.
-//     */
-//    private int sickDaysTaken;
+    /**
+     * The number of flex days the Employee has.
+     */
+    @Column(name = "flexDays")
+    private float flexDays;
 
-//    /**
-//     * The number of flex days the Employee has.
-//     */
-//    private float flexDays;
-
-//    /**
-//     * The number of vacation days the Employee has earned.
-//     */
-//    private float vacationDays;
+    /**
+     * The number of vacation days the Employee has earned.
+     */
+    @Column(name = "vacationDays")
+    private float vacationDays;
 
     /**
      * The no argument constructor for an Employee.
@@ -301,89 +300,73 @@ public class Employee implements Serializable {
         this.role = role;
     }
 
-//    /**
-//     * Getter for the labour grade.
-//     *
-//     * @return labourGrade
-//     */
-//    public LabourGrade getLabourGrade() {
-//        return labourGrade;
-//    }
-//
-//    /**
-//     * Setter for the labour grade.
-//     *
-//     * @param labourGrade to set
-//     */
-//    public void setLabourGrade(LabourGrade labourGrade) {
-//        this.labourGrade = labourGrade;
-//    }
-
     /**
-     * Getter for the labour grade id.
-     * @return labourGradeId
+     * Getter for the labour grade.
+     *
+     * @return labourGrade
      */
-    public int getLabourGradeId() {
-        return labourGradeId;
+    public LabourGrade getLabourGrade() {
+        return labourGrade;
     }
 
     /**
-     * Setter for the labour grade id.
-     * @param labourGradeId to set
+     * Setter for the labour grade.
+     *
+     * @param labourGrade to set
      */
-    public void setLabourGradeId(int labourGradeId) {
-        this.labourGradeId = labourGradeId;
+    public void setLabourGrade(LabourGrade labourGrade) {
+        this.labourGrade = labourGrade;
     }
 
-//    /**
-//     * Getter for the sickDaysTaken.
-//     *
-//     * @return sickDaysTaken
-//     */
-//    public int getSickDaysTaken() {
-//        return sickDaysTaken;
-//    }
-//
-//    /**
-//     * Increments the number of sick days taken.
-//     */
-//    public void incrementSickDaysTaken() {
-//        sickDaysTaken++;
-//    }
+    /**
+     * Getter for the sickDaysTaken.
+     *
+     * @return sickDaysTaken
+     */
+    public int getSickDaysTaken() {
+        return sickDaysTaken;
+    }
 
-//    /**
-//     * Getter for flexDays.
-//     *
-//     * @return flexDays
-//     */
-//    public float getFlexDays() {
-//        return flexDays;
-//    }
-//
-//    /**
-//     * Setter for flexDays.
-//     *
-//     * @param flexDays to set
-//     */
-//    public void setFlexDays(float flexDays) {
-//        this.flexDays = flexDays;
-//    }
+    /**
+     * Increments the number of sick days taken.
+     */
+    public void incrementSickDaysTaken() {
+        sickDaysTaken++;
+    }
 
-//    /**
-//     * Getter for vacationDays.
-//     *
-//     * @return vacationDays
-//     */
-//    public float getVacationDays() {
-//        return vacationDays;
-//    }
-//
-//    /**
-//     * Setter for vacationDays.
-//     *
-//     * @param vacationDays to set
-//     */
-//    public void setVacationDays(float vacationDays) {
-//        this.vacationDays = vacationDays;
-//    }
+    /**
+     * Getter for flexDays.
+     *
+     * @return flexDays
+     */
+    public float getFlexDays() {
+        return flexDays;
+    }
+
+    /**
+     * Setter for flexDays.
+     *
+     * @param flexDays to set
+     */
+    public void setFlexDays(float flexDays) {
+        this.flexDays = flexDays;
+    }
+
+    /**
+     * Getter for vacationDays.
+     *
+     * @return vacationDays
+     */
+    public float getVacationDays() {
+        return vacationDays;
+    }
+
+    /**
+     * Setter for vacationDays.
+     *
+     * @param vacationDays to set
+     */
+    public void setVacationDays(float vacationDays) {
+        this.vacationDays = vacationDays;
+    }
 }
