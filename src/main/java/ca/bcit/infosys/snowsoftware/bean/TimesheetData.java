@@ -11,7 +11,8 @@ import java.util.List;
 
 /**
  * The TimesheetData class represents the data related to timesheets.
- * It provides methods to manage timesheet data, such as adding, editing, and saving timesheets.
+ * It provides methods to manage timesheet data, such as adding, editing,
+ * and saving timesheets.
  *
  * @author Amedeo Romano
  * @version 1.0
@@ -21,8 +22,9 @@ import java.util.List;
 public class TimesheetData implements Serializable {
 
     /**
-     * The timesheetEntityManager variable is an instance of the TimesheetEntityManager class.
-     * It is used to manage timesheet data, such as adding, editing, and saving timesheets.
+     * The timesheetEntityManager variable is an instance of the
+     * TimesheetEntityManager class. It is used to manage timesheet data, such
+     * as adding, editing, and saving timesheets.
      */
     @Inject
     private TimesheetEntityManager timesheetEntityManager;
@@ -33,7 +35,7 @@ public class TimesheetData implements Serializable {
     private List<Timesheet> timesheetList;
 
     /**
-     * The currentTimesheet variable represents the currently selected timesheet.
+     * Represents the currently selected timesheet.
      */
     private Timesheet currentTimesheet;
 
@@ -79,9 +81,10 @@ public class TimesheetData implements Serializable {
     /**
      * Refreshes the list of timesheets.
      *
-     * The refreshList method updates the timesheetList field by retrieving the latest
-     * timesheets from the TimesheetEntityManager. It is called when the list of timesheets
-     * needs to be refreshed, such as after adding or editing a timesheet.
+     * The refreshList method updates the timesheetList field by retrieving
+     * the latest timesheets from the TimesheetEntityManager. It is called when
+     * the list of timesheets needs to be refreshed, such as after adding or
+     * editing a timesheet.
      */
     public void refreshList() {
 
@@ -116,8 +119,6 @@ public class TimesheetData implements Serializable {
 
     /**
      * Set the current timesheet.
-     *
-     * This method sets the currently selected timesheet to the provided timesheet.
      *
      * @param currentTimesheet The new current timesheet
      */

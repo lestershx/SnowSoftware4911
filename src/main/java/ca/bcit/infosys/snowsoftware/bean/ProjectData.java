@@ -44,7 +44,6 @@ public class ProjectData implements Serializable {
      */
     private Project newProject;
 
-
     /**
      * Adds a project to the system.
      *

@@ -1,8 +1,10 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Named;
+
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 
 import java.io.Serializable;
@@ -15,6 +17,7 @@ import java.util.List;
  * @author Brandon Chan
  * @version 1.0
  */
+@Named("EmployeeData")
 @SessionScoped
 public class EmployeeData implements Serializable {
 
