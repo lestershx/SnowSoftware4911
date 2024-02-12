@@ -19,7 +19,7 @@
                     <p:ajax event="rowEdit" listener="#{dtAddRowView.onRowEdit}" update=":form:msgs"/>
                     <p:ajax event="rowEditCancel" listener="#{dtAddRowView.onRowCancel}" update=":form:msgs"/>
                     <!-- Project -->
-                    <p:column headerText="Project" style="text-align: center;">
+                    <p:column headerText="Project" styleClass="column-bordered">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="010" style="text-align: center;"/>
@@ -30,32 +30,32 @@
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- WorkPackages -->
-                    <p:column headerText="WP"  style="text-align: center;">
+                    <!-- WorkPackages -->
+                    <p:column headerText="Work Package" styleClass="column-bordered" width="100">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="SICK" />
                             </f:facet>
                             <f:facet name="input">
-                                <p:inputText value="SICK" style="width:100%" label="WP"/>
+                                <p:inputText value="SICK" style="width:100%" label="Work Package"/>
                             </f:facet>
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- Total -->
-                    <p:column headerText="Total" style="text-align: center;">
+                    <!-- Total -->
+                    <p:column headerText="Total Hours (Week)" styleClass="column-bordered" width="150">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
                             </f:facet>
                             <f:facet name="input">
-                                <p:inputText value="4.0" style="width:100%" label="Total"/>
+                                <p:inputText value="4.0" style="width:100%" label="Total Hours (Week)"/>
                             </f:facet>
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- Saturday -->
-                    <p:column headerText="Sat" style="text-align: center;">
+                    <!-- Saturday -->
+                    <p:column headerText="Sat" styleClass="column-bordered">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -67,7 +67,7 @@
                     </p:column>
 
                     <!-- Sunday -->
-                    <p:column headerText="Sun" style="text-align: center;">
+                    <p:column headerText="Sun" styleClass="column-bordered">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -78,8 +78,8 @@
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- Monday -->
-                    <p:column headerText="Mon" style="text-align: center;">
+                    <!-- Monday -->
+                    <p:column headerText="Mon" styleClass="column-bordered">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -90,8 +90,8 @@
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- Tuesday -->
-                    <p:column headerText="Tues" style="text-align: center;">
+                    <!-- Tuesday -->
+                    <p:column headerText="Tues" styleClass="column-bordered">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -103,7 +103,7 @@
                     </p:column>
 
                     <!-- Wednesday -->
-                    <p:column headerText="Wed" style="text-align: center;">
+                    <p:column headerText="Wed" styleClass="column-bordered">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -114,8 +114,8 @@
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- Thursday -->
-                    <p:column headerText="Thur" style="text-align: center;">
+                    <!-- Thursday -->
+                    <p:column headerText="Thur" styleClass="column-bordered" >
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -126,8 +126,8 @@
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- Friday -->
-                    <p:column headerText="Fri" style="text-align: center;">
+                    <!-- Friday -->
+                    <p:column headerText="Fri" styleClass="column-bordered" >
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -138,8 +138,8 @@
                         </p:cellEditor>
                     </p:column>
 
-                  <!-- Notes -->
-                    <p:column headerText="Notes" style="text-align: center;">
+                    <!-- Notes -->
+                    <p:column headerText="Notes" styleClass="column-bordered">
                         <p:cellEditor>
                             <f:facet name="output">
                                 <h:outputText value="4.0"/>
@@ -149,11 +149,16 @@
                             </f:facet>
                         </p:cellEditor>
                     </p:column>
+
+                    <!-- Edit -->
+                    <p:column style="width:6rem">
+                        <p:rowEditor/>
+                    </p:column>
                 </p:dataTable>
 
-              <!-- Last row: Total column -->
+                <!-- Last row: Total column -->
                 <div style="margin-bottom: 50px; padding-bottom: 15px; ">
-                    <div class="sheetCol"><p:outputLabel value="Total"/></div>
+                    <div class="sheetCol"><p:outputLabel value="Total Hours (Week Day)"/></div>
                     <div class="sheetCol"></div>
                     <div class="sheetCol"><p:outputLabel id="total" value="#{totalHours}"/></div>
                     <div class="sheetCol"><p:outputLabel id="totalSun" value="#{dailyHours[0]}"/></div>
@@ -167,9 +172,12 @@
                 <div class="grid mt-3">
                     <div class="col-12">
                         <p:commandButton value="Add new row" process="@this" update=":form:msgs"
-                                         action="#{dtAddRowView.onAddNew()}" oncomplete="PF('products1').addRow();"/>
+                                         action="#{dtAddRowView.onAddNew()}" oncomplete="PF('products1').addRow()"
+                                         style="float: right;"/>
                     </div>
                 </div>
+
+
             </h:form>
         </ui:define>
     </ui:composition>
