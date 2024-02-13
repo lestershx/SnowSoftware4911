@@ -13,3 +13,7 @@ html {
   color: darkslategray;
   font-size: 14px;
 }
+
+.icon {
+  font-size: 25px !important; color: black !important;
+}
