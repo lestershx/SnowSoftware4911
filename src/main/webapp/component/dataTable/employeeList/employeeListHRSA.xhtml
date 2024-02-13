@@ -1,191 +1,188 @@
 <!DOCTYPE html>
 <html
-  xmlns="http://www.w3.org/1999/xhtml"
-  xmlns:h="jakarta.faces.html"
-  xmlns:f="jakarta.faces.core"
-  xmlns:p="http://primefaces.org/ui"
-  xmlns:ui="jakarta.faces.facelets"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="jakarta.faces.facelets"
 >
-  <h:head>
-    <title>IGNORED</title>
-    <!--  <h:outputStylesheet library="css" name="/css/styles.css"/>-->
-  </h:head>
-  <h:body>
-    <ui:composition template="/template/masterTemplate.xhtml">
-      <ui:define name="content">
-        <h:form id="form">
-          <p:growl id="msgs" showDetail="true" />
-          <p:dataTable
-            id="empList"
-            widgetVar="empList"
-            var="employee"
-            value="#{dtAddRowViewBean.employeeList}"
-            editable="true"
-            styleClass="table-bordered"
-            showGridlines="true"
-          >
-            <f:facet name="header">Employee List</f:facet>
-            <p:ajax
-              event="rowEdit"
-              listener="#{dtAddRowViewBean.onRowEdit}"
-              update=":form:msgs"
-            />
-            <p:ajax
-              event="rowEditCancel"
-              listener="#{dtAddRowViewBean.onRowCancel}"
-              update=":form:msgs"
-            />
-            <!-- Employee ID-->
-            <p:column
-              headerText="EMPLOYEE ID"
-              styleClass="column-bordered"
-              width="100"
-              filterBy="#{employee.empID}"
-            >
-              <p:cellEditor>
-                <f:facet name="output">
-                  <h:outputText
-                    value="#{employee.empID}"
-                    style="text-align: center"
-                  />
-                </f:facet>
-                <f:facet name="input">
-                  <p:inputText
-                    id="modelInput"
-                    value="#{employee.empID}"
-                    style="width: 100%"
-                  />
-                </f:facet>
-              </p:cellEditor>
-            </p:column>
-
-            <!-- First Name-->
-            <p:column
-              headerText="FIRST NAME"
-              styleClass="column-bordered"
-              width="100"
-              filterBy="#{employee.firstName}"
-            >
-              <p:cellEditor>
-                <f:facet name="output">
-                  <h:outputText value="#{employee.firstName}" />
-                </f:facet>
-                <f:facet name="input">
-                  <p:inputText
-                    value="#{employee.firstName}"
-                    style="width: 100%"
-                  />
-                </f:facet>
-              </p:cellEditor>
-            </p:column>
-
-            <!-- Last Name -->
-            <p:column
-              headerText="LAST NAME"
-              styleClass="column-bordered"
-              width="100"
-              filterBy="#{employee.lastName}"
-            >
-              <p:cellEditor>
-                <f:facet name="output">
-                  <h:outputText value="#{employee.lastName}" />
-                </f:facet>
-                <f:facet name="input">
-                  <p:inputText
-                    value="#{employee.lastName}"
-                    style="width: 100%"
-                  />
-                </f:facet>
-              </p:cellEditor>
-            </p:column>
-
-            <!-- Labour Grade -->
-            <p:column
-              headerText="LABOUR GRADE"
-              styleClass="column-bordered"
-              width="100"
-              filterBy="#{employee.labourGrade}"
-            >
-              <p:cellEditor>
-                <f:facet name="output">
-                  <h:outputText value="#{employee.labourGrade}" />
-                </f:facet>
-                <f:facet name="input">
-                  <p:inputText
-                    value="#{employee.labourGrade}"
-                    style="width: 100%"
-                  />
-                </f:facet>
-              </p:cellEditor>
-            </p:column>
-
-            <!-- EMP MANAGER -->
-            <p:column
-              headerText="EMP. MANAGER"
-              styleClass="column-bordered"
-              width="100"
-              filterBy="#{employee.empManager}"
-            >
-              <p:cellEditor>
-                <f:facet name="output">
-                  <h:outputText value="#{employee.empManager}" />
-                  <p:commandLink
-                    actionListener="#{dtAddRowViewBean.addEmpManager}"
-                    update=":form:msgs"
-                    style="float: right; font-size: 120%; text-decoration: none"
-                  >
-                    <!-- change icon later -->
-                    <span class="pi pi-user-plus"></span>
-                  </p:commandLink>
-                </f:facet>
-                <f:facet name="input">
-                  <p:inputText
-                    value="#{employee.empManager}"
-                    style="width: 100%"
-                  />
-                </f:facet>
-              </p:cellEditor>
-            </p:column>
-
-            <!-- SUPERVISORS -->
-            <p:column
-              headerText="SUPERVISORS"
-              styleClass="column-bordered"
-              width="100"
-              filterBy="#{employee.supervisors}"
-            >
-              <p:cellEditor>
-                <f:facet name="output">
-                  <h:outputText value="#{employee.supervisors}" />
-                  <p:commandLink
-                    actionListener="#{dtAddRowViewBean.addEmpManager}"
-                    update=":form:msgs"
-                    style="float: right; font-size: 120%; text-decoration: none"
-                  >
-                    <!-- change icon later -->
-                    <span class="pi pi-user-plus"></span>
-                  </p:commandLink>
-                </f:facet>
-                <f:facet name="input">
-                  <p:inputText
-                    value="#{employee.supervisors}"
-                    style="width: 100%"
-                  />
-                </f:facet>
-              </p:cellEditor>
-            </p:column>
-
-            <!-- Row Editor -->
-            <p:column style="width: 6rem">
-              <p:rowEditor
-                editTitle="Edit Row"
-                cancelTitle="Cancel Edit"
-                saveTitle="Save Row"
+<h:head>
+  <title>IGNORED</title>
+</h:head>
+<h:body>
+  <ui:composition>
+    <h:form id="employeeListHRSAForm">
+      <p:growl id="msgs" showDetail="true"/>
+      <p:dataTable
+          id="empList"
+          widgetVar="empList"
+          var="employee"
+          value="#{dtAddRowViewBean.employeeList}"
+          editable="true"
+          styleClass="table-bordered"
+          showGridlines="true"
+      >
+        <f:facet name="header">Employee List</f:facet>
+        <p:ajax
+            event="rowEdit"
+            listener="#{dtAddRowViewBean.onRowEdit}"
+            update=":form:msgs"
+        />
+        <p:ajax
+            event="rowEditCancel"
+            listener="#{dtAddRowViewBean.onRowCancel}"
+            update=":form:msgs"
+        />
+        <!-- Employee ID-->
+        <p:column
+            headerText="EMPLOYEE ID"
+            styleClass="column-bordered"
+            width="100"
+            filterBy="#{employee.empID}"
+        >
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText
+                  value="#{employee.empID}"
+                  style="text-align: center"
               />
-            </p:column>
-          </p:dataTable>
-        </h:form>
-      </ui:define>
-    </ui:composition>
-  </h:body>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText
+                  id="modelInput"
+                  value="#{employee.empID}"
+                  style="width: 100%"
+              />
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+
+        <!-- First Name-->
+        <p:column
+            headerText="FIRST NAME"
+            styleClass="column-bordered"
+            width="100"
+            filterBy="#{employee.firstName}"
+        >
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{employee.firstName}"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText
+                  value="#{employee.firstName}"
+                  style="width: 100%"
+              />
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+
+        <!-- Last Name -->
+        <p:column
+            headerText="LAST NAME"
+            styleClass="column-bordered"
+            width="100"
+            filterBy="#{employee.lastName}"
+        >
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{employee.lastName}"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText
+                  value="#{employee.lastName}"
+                  style="width: 100%"
+              />
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+
+        <!-- Labour Grade -->
+        <p:column
+            headerText="LABOUR GRADE"
+            styleClass="column-bordered"
+            width="100"
+            filterBy="#{employee.labourGrade}"
+        >
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{employee.labourGrade}"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText
+                  value="#{employee.labourGrade}"
+                  style="width: 100%"
+              />
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+
+        <!-- EMP MANAGER -->
+        <p:column
+            headerText="EMP. MANAGER"
+            styleClass="column-bordered"
+            width="100"
+            filterBy="#{employee.empManager}"
+        >
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{employee.empManager}"/>
+              <p:commandLink
+                  actionListener="#{dtAddRowViewBean.addEmpManager}"
+                  update=":form:msgs"
+                  style="float: right; font-size: 120%; text-decoration: none"
+              >
+                <!-- change icon later -->
+                <span class="pi pi-user-plus"></span>
+              </p:commandLink>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText
+                  value="#{employee.empManager}"
+                  style="width: 100%"
+              />
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+
+        <!-- SUPERVISORS -->
+        <p:column
+            headerText="SUPERVISORS"
+            styleClass="column-bordered"
+            width="100"
+            filterBy="#{employee.supervisors}"
+        >
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{employee.supervisors}"/>
+              <p:commandLink
+                  actionListener="#{dtAddRowViewBean.addEmpManager}"
+                  update=":form:msgs"
+                  style="float: right; font-size: 120%; text-decoration: none"
+              >
+                <!-- change icon later -->
+                <span class="pi pi-user-plus"></span>
+              </p:commandLink>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText
+                  value="#{employee.supervisors}"
+                  style="width: 100%"
+              />
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+
+        <!-- Row Editor -->
+        <p:column style="width: 6rem">
+          <p:rowEditor
+              editTitle="Edit Row"
+              cancelTitle="Cancel Edit"
+              saveTitle="Save Row"
+          />
+        </p:column>
+      </p:dataTable>
+    </h:form>
+  </ui:composition>
+</h:body>
 </html>
