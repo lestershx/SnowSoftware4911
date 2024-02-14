@@ -12,6 +12,6 @@ import jakarta.persistence.Entity;
  * @version 1.0
  */
 @Entity
-@DiscriminatorValue("ProjectManager")
+@DiscriminatorValue("PROJECT_MANAGER")
 public class ProjectManager extends Employee {
 }

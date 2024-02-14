@@ -12,6 +12,6 @@ import jakarta.persistence.Entity;
  * @version 1.0
  */
 @Entity
-@DiscriminatorValue("ResponsibleEngineer")
+@DiscriminatorValue("RESPONSIBLE_ENGINEER")
 public class ResponsibleEngineer extends Employee {
 }

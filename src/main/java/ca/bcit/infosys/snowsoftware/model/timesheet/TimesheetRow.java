@@ -48,7 +48,7 @@ public class TimesheetRow implements Serializable {
 
     /** The WorkPackageId. Must be a unique for a given projectId. */
     @Column(name = "workPackageId")
-    private String workPackageId;
+    private int workPackageId;
 
     /**
      * Hours worked on Monday.
@@ -163,7 +163,7 @@ public class TimesheetRow implements Serializable {
      * Getter for workPackageId.
      * @return workPackageId
      */
-    public String getWorkPackageId() {
+    public int getWorkPackageId() {
         return workPackageId;
     }
 
@@ -171,7 +171,7 @@ public class TimesheetRow implements Serializable {
      * Setter for workPackageId.
      * @param workPackageId to set
      */
-    public void setWorkPackageId(String workPackageId) {
+    public void setWorkPackageId(int workPackageId) {
         this.workPackageId = workPackageId;
     }
 
