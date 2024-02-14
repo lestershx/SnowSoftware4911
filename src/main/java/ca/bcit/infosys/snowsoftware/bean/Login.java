@@ -12,7 +12,7 @@ import java.io.Serializable;
 /**
  * The Login class represents a login session for the user.
  *
- * @author Brandon Chan
+ * @author Brandon Chan and Lester Shun
  * @version 1.0
  */
 @Named
@@ -89,7 +89,7 @@ public class Login implements Serializable {
      */
     public String login() {
         if (this.username.isBlank()) {
-            return "failure";
+            return null;
         }
 
         Employee employee = employeeEntityManager.findByUsername(this.username);
@@ -101,7 +101,7 @@ public class Login implements Serializable {
             //uncomment this after merging dev in
 //            Message.getMessage("loginForm",
 //                "messages", "loginError", null);
-            return "failure";
+            return null;
         }
     }
 
@@ -125,7 +125,7 @@ public class Login implements Serializable {
         employeeData.setCurrentEmployee(null);
         loggedIn = false;
         //TODO: possibly destroy session bean instance here
-        return "success";
+        return "login";
     }
 
     //TODO: add methods to check Employee roles to view certain frontend pages.
