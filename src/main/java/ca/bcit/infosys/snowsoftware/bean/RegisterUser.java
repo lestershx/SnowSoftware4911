@@ -27,33 +27,33 @@ public class RegisterUser implements Serializable {
     /**
      * The labour grades that will appear on the front end as a dropdown list.
      */
-    private static Map<String, LabourGrade> labourGradeItems;
+    private static Map<String, Employee.LabourGrade> labourGradeItems;
 
     static {
-        labourGradeItems = new LinkedHashMap<String, LabourGrade>();
-        labourGradeItems.put("P1", LabourGrade.P1);
-        labourGradeItems.put("P2", LabourGrade.P2);
-        labourGradeItems.put("P3", LabourGrade.P3);
-        labourGradeItems.put("P4", LabourGrade.P4);
-        labourGradeItems.put("P5", LabourGrade.P5);
-        labourGradeItems.put("P6", LabourGrade.P6);
-        labourGradeItems.put("JS", LabourGrade.JS);
-        labourGradeItems.put("DS", LabourGrade.DS);
+        labourGradeItems = new LinkedHashMap<String, Employee.LabourGrade>();
+        labourGradeItems.put("P1", Employee.LabourGrade.P1);
+        labourGradeItems.put("P2", Employee.LabourGrade.P2);
+        labourGradeItems.put("P3", Employee.LabourGrade.P3);
+        labourGradeItems.put("P4", Employee.LabourGrade.P4);
+        labourGradeItems.put("P5", Employee.LabourGrade.P5);
+        labourGradeItems.put("P6", Employee.LabourGrade.P6);
+        labourGradeItems.put("JS", Employee.LabourGrade.JS);
+        labourGradeItems.put("DS", Employee.LabourGrade.DS);
     }
 
     /**
      * The labour grades that will appear on the front end as a dropdown list.
      */
-    private static Map<String, Role> roleItems;
+    private static Map<String, Employee.Role> roleItems;
 
     static {
-        roleItems = new LinkedHashMap<String, Role>();
+        roleItems = new LinkedHashMap<String, Employee.Role>();
         roleItems.put("Employee Manager",
-            Role.Employee_Manager);
-        roleItems.put("Project Manager", Role.Project_Manager);
-        roleItems.put("System Admin", Role.System_Admin);
-        roleItems.put("Human Resources", Role.Human_Resource);
-        roleItems.put("Responsible Engineer", Role.Responsible_Engineer);
+            Employee.Role.EMPLOYEE_MANAGER);
+        roleItems.put("Project Manager", Employee.Role.PROJECT_MANAGER);
+        roleItems.put("System Admin", Employee.Role.SYSTEM_ADMIN);
+        roleItems.put("Human Resources", Employee.Role.HUMAN_RESOURCE);
+        roleItems.put("Responsible Engineer", Employee.Role.RESPONSIBLE_ENGINEER);
     }
 
 
@@ -83,31 +83,15 @@ public class RegisterUser implements Serializable {
      */
     private String password;
 
-    /*
-        TODO: The value of the labour grades may be subject to change so be sure to change both
-        the enum and the LabourGradeItems as well
-     */
-
-    /**
-     * The values of different labour grades.
-     */
-    public enum LabourGrade { P1, P2, P3, P4, P5, P6, JS, DS }
-
     /**
      * Represents an employee's labour grade.
      */
-    private LabourGrade labourGrade;
-
-    /**
-     * The values of different roles.
-     */
-    public enum Role { Employee_Manager, Project_Manager, System_Admin, Human_Resource, Responsible_Engineer
-    }
+    private Employee.LabourGrade labourGrade;
 
     /**
      * Represents an employee's role.
      */
-    private Role role;
+    private Employee.Role role;
 
     /**
      * Getter for the firstName.
@@ -177,7 +161,7 @@ public class RegisterUser implements Serializable {
      * Getter for the labourGrade.
      * @return labourGrade
      */
-    public LabourGrade getLabourGrade() {
+    public Employee.LabourGrade getLabourGrade() {
         return labourGrade;
     }
 
@@ -186,7 +170,7 @@ public class RegisterUser implements Serializable {
      * @param labourGrade to be set
      */
     public void setLabourGrade(
-        LabourGrade labourGrade) {
+        Employee.LabourGrade labourGrade) {
         this.labourGrade = labourGrade;
     }
 
@@ -194,7 +178,7 @@ public class RegisterUser implements Serializable {
      * Getter for the labourGradeItems.
      * @return labourGradeItems
      */
-    public Map<String, LabourGrade> getLabourGradeItems() {
+    public Map<String, Employee.LabourGrade> getLabourGradeItems() {
         return labourGradeItems;
     }
 
@@ -202,7 +186,7 @@ public class RegisterUser implements Serializable {
      * Getter for the role.
      * @return labourGrade
      */
-    public Role getRole() {
+    public Employee.Role getRole() {
         return role;
     }
 
@@ -211,7 +195,7 @@ public class RegisterUser implements Serializable {
      * @param role to be set
      */
     public void setRole(
-        Role role) {
+        Employee.Role role) {
         this.role = role;
     }
 
@@ -219,7 +203,7 @@ public class RegisterUser implements Serializable {
      * Getter for the roleItems.
      * @return roleItems
      */
-    public Map<String, Role> getRoleItems() {
+    public Map<String, Employee.Role> getRoleItems() {
         return roleItems;
     }
 
