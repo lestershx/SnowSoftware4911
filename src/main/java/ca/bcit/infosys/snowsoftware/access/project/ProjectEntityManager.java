@@ -1,4 +1,11 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
-public class ProjectEntityManager {
+import jakarta.ejb.Stateless;
+import jakarta.enterprise.context.Dependent;
+
+import java.io.Serializable;
+
+@Dependent
+@Stateless
+public class ProjectEntityManager implements Serializable {
 }

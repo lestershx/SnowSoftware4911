@@ -1,4 +1,11 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
-public class BudgetEntityManager {
+import jakarta.ejb.Stateless;
+import jakarta.enterprise.context.Dependent;
+
+import java.io.Serializable;
+
+@Dependent
+@Stateless
+public class BudgetEntityManager implements Serializable {
 }

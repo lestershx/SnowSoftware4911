@@ -12,6 +12,6 @@ import jakarta.persistence.Entity;
  * @version 1.0
  */
 @Entity
-@DiscriminatorValue("HumanResource")
+@DiscriminatorValue("HUMAN_RESOURCE")
 public class HumanResource extends Employee {
 }
