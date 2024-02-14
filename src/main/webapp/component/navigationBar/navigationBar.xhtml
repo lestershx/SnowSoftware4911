@@ -36,7 +36,7 @@
           <p:menuitem value="Work Packages" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
           <p:menuitem value="Approve Timesheets" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
         </p:menu>
-
+<!-- To Remove -->
           <h:commandLink value="Employees" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
           <h:commandLink value="Projects" rendered="#{nav.projectListAction()}" action="#{nav.projectListAction()}"/>
           <h:commandLink value="Work Packages" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
@@ -51,14 +51,14 @@
         </f:facet>
         <h:outputText value="Reports"/>
         <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
-          <p:menuitem value="Weekly Reports" url="#"/>
-          <p:menuitem value="Monthly Reports" url="#"/>
-          <p:menuitem value="WP Status Reports" />
+          <p:menuitem value="Weekly Reports" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}"/>
+          <p:menuitem value="Monthly Reports" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}"/>
+          <p:menuitem value="WP Status Reports" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" />
         </p:menu>
-
-          <h:commandLink value="Weekly Reports" action="#{nav.weeklyReportAction()}"/>
-          <h:commandLink value="Monthly Reports" action="#{nav.monthlyReportAction()}"/>
-          <h:commandLink value="WP Status Reports" action="#{nav.statusReportAction()}"/>
+<!-- To remove -->
+          <h:commandLink value="Weekly Reports" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}"/>
+          <h:commandLink value="Monthly Reports" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}"/>
+          <h:commandLink value="WP Status Reports" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" />
 
       </p:tab>
     </p:tabView>
