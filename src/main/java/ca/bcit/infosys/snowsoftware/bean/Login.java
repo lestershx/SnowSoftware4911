@@ -98,6 +98,9 @@ public class Login implements Serializable {
             employeeData.setCurrentEmployee(employee);
             return "success";
         } else {
+            //uncomment this after merging dev in
+//            Message.getMessage("loginForm",
+//                "messages", "loginError", null);
             return "failure";
         }
     }
