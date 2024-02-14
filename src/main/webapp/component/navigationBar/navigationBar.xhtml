@@ -12,33 +12,41 @@
 </h:head>
 <h:body>
   <ui:composition>
-  <div class="h-screen max-w-min">
+      <h:form id="form">
+          <div class="h-screen max-w-min">
     <p:tabView orientation="left" styleClass="h-full bg-primary-reverse" widgetVar="tabViewWidget">
-      <p:tab id="timesheetTab" title="Tab 1" styleClass="border-0" onTabShow="">
+      <p:tab id="timesheetTab" title="Timesheet" styleClass="border-0">
+<!--        <p:ajax event="tabChange" listener="#{nav.timesheetAction()}" update=":form:timesheetTab"/>-->
         <f:facet name="title" styleClass="p-0">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
-            <i class="pi pi-clock mx-auto"/>
+            <i class="pi pi-clock mx-auto" style="font-size: 1.5rem"/>
           </div>
         </f:facet>
       </p:tab>
-      <p:tab title="Reports">
+      <p:tab title="Lists" rendered="#{nav.listVisible}">
         <f:facet name="title" styleClass="">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
-            <i class="pi pi-calendar my-0 mx-auto"/>
+            <i class="pi pi-calendar my-0 mx-auto" style="font-size: 1.5rem"/>
           </div>
         </f:facet>
           <h:outputText value="Lists"/>
         <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
-          <p:menuitem value="Employees" url="#"/>
-          <p:menuitem value="Projects" url="#"/>
-          <p:menuitem value="Work Packages" url="#"/>
-          <p:menuitem value="Approve Timesheets" url="#"/>
+          <p:menuitem value="Employees" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
+          <p:menuitem value="Projects" rendered="#{nav.projectListVisible}" action="#{nav.projectListAction()}"/>
+          <p:menuitem value="Work Packages" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
+          <p:menuitem value="Approve Timesheets" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
         </p:menu>
+
+          <h:commandLink value="Employees" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
+          <h:commandLink value="Projects" rendered="#{nav.projectListAction()}" action="#{nav.projectListAction()}"/>
+          <h:commandLink value="Work Packages" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
+          <h:commandLink value="Approve Timesheets" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
+
       </p:tab>
-      <p:tab title="Tab 3" titleStyleClass="">
+      <p:tab title="Reports" titleStyleClass="" rendered="#{nav.reportVisible}">
         <f:facet name="title" styleClass="">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
-            <i class="pi pi-calendar my-0 mx-auto"/>
+            <i class="pi pi-calendar my-0 mx-auto" style="font-size: 1.5rem;"/>
           </div>
         </f:facet>
         <h:outputText value="Reports"/>
@@ -47,35 +55,25 @@
           <p:menuitem value="Monthly Reports" url="#"/>
           <p:menuitem value="WP Status Reports" />
         </p:menu>
+
+          <h:commandLink value="Weekly Reports" action="#{nav.weeklyReportAction()}"/>
+          <h:commandLink value="Monthly Reports" action="#{nav.monthlyReportAction()}"/>
+          <h:commandLink value="WP Status Reports" action="#{nav.statusReportAction()}"/>
+
       </p:tab>
     </p:tabView>
     <div class="bottomContainer flex-column w-4rem">
       <div class="absolute bottom-0">
-      <p:linkButton icon="pi pi-user" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary"/>
-      <p:linkButton icon="pi pi-power-off" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary">
-      </p:linkButton>
+          <h:commandLink action="#{nav.logoutAction()}" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
+              <i class="pi pi-user w-4rem h-4rem" style="font-size: 1.5rem;"/>
+          </h:commandLink>
+          <h:commandLink action="#{nav.logoutAction()}" styleClass="h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
+              <i class="pi pi-power-off w-4rem h-4rem" style="font-size: 1.5rem;"/>
+          </h:commandLink>
       </div>
     </div>
   </div>
-    <script>
-      // function handleTabShow(index) {
-      //   // Get the widgetVar of the tabView
-      //   var tabViewWidgetVar = PF('tabViewWidget');
-      //
-      //   // Get the panel associated with the active tab
-      //   var activePanel = tabViewWidgetVar.jq.children('.ui-tabs-panels').children('.ui-tabs-panel').eq(index);
-      //
-      //   // Add or remove the 'hiddenTabContent' class based on the active tab
-      //   if (index === 0) {
-      //     activePanel.removeClass('hiddenTabContent');
-      //     tabViewWidgetVar.jq.children('.ui-tabs-nav').css('width', '100%');
-      //   } else {
-      //     activePanel.addClass('hiddenTabContent');
-      //     tabViewWidgetVar.jq.children('.ui-tabs-nav').css('width', '');
-      //     alert('Tab 2');
-      //   }
-      // }
-    </script>
-    </ui:composition>
+  </h:form>
+  </ui:composition>
 </h:body>
 </html>

@@ -1,13 +1,14 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import ca.bcit.infosys.snowsoftware.model.employee.*;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
+import java.io.Serial;
 import java.io.Serializable;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
+
 
 /**
  * Handles the navigation process.
@@ -18,62 +19,117 @@ import java.util.Set;
 @Named("nav")
 @SessionScoped
 public class NavigationBar implements Serializable {
-    /**
-     * The serial version UID.
-     */
-    private static final long serialVersionUID = 1L;
+    /* Navigation outcomes */
     public static final String LOGIN_OUTCOME = "login";
     public static final String TIMESHEET_OUTCOME = "timesheet";
     public static final String EMPLOYEE_OUTCOME = "employeeList";
-    public static final String PROJECT_OUTCOME = "project";
-    public static final String WORK_PACKAGE_OUTCOME = "workPackage";
-    public static final String APPROVE_TIMESHEET_OUTCOME = "approveTimesheet";
+    public static final String PROJECT_OUTCOME = "projectList";
+    public static final String WORK_PACKAGE_OUTCOME = "workPackageList";
+    public static final String APPROVE_TIMESHEET_OUTCOME = "approveTimesheetList";
     public static final String WEEKLY_REPORT_OUTCOME = "weeklyReport";
     public static final String MONTHLY_REPORT_OUTCOME = "monthlyReport";
     public static final String STATUS_REPORT_OUTCOME = "statusReport";
     public static final String SETTINGS_OUTCOME = "settings";
     public static final String LOGOUT_OUTCOME = "logout";
-    public static final String FAILURE_OUTCOME = "failure";
+    public static final String ERROR_OUTCOME = "failure";
     public static final String ACCESS_DENIED_OUTCOME = "accessDenied";
 
-    // TODO: should this be in a separate class? like a user class with role?
-    private boolean loggedIn;
-    public boolean isLoggedIn() {
-        return loggedIn;
-    }
-    public void setLoggedIn(boolean loggedIn) {
-        this.loggedIn = loggedIn;
-    }
+    /**
+     * The serial version UID.
+     */
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-    private Set<Role> roles;
-    public Set<Role> getRoles() {
-        return roles;
-    }
-    public void setRoles(Set<Role> roles) {
-        this.roles = roles;
-    }
+    /**
+     * Represents the visibility of the list tab.
+     */
+    private boolean isListVisible = false;
 
-    public enum Role {
-        SYS_ADMIN, EMP_MANAGER, EMPLOYEE, PROJECT_MANAGER, HR_MANAGER, TIMESHEET_APPROVER, RESPONSIBLE_ENGINEER
-    }
+    /**
+     * Represents the visibility of the employee list tab.
+     */
+    private boolean isEmployeeListVisible = false;
 
-//    public class User {
-//        private boolean loggedIn;
-//        private String role;
-//        public boolean isLoggedIn;
-//    }
+    /**
+     * Represents the visibility of the project list tab.
+     */
+    private boolean isProjectListVisible = false;
 
-    // TODO: refactor above
+    /**
+     * Represents the visibility of the work package list tab.
+     * FIXME: This is in some of the wireframes, but unused.
+     */
+    private boolean isWorkPackageListVisible = false;
+
+    /**
+     * Represents the visibility of the approve timesheet list tab.
+     */
+    private boolean isApproveTimesheetListVisible = false;
+
+    /**
+     * Represents the visibility of the report tab.
+     */
+    private boolean isReportVisible = false;
+
+    /**
+     * Represents the visibility of the weekly report tab.
+     */
+    private boolean isWeeklyReportVisible = false;
+
+    /**
+     * Represents the visibility of the monthly report tab.
+     */
+    private boolean isMonthlyReportVisible = false;
+
+    /**
+     * Represents the visibility of the status report tab.
+     */
+    private boolean isStatusReportVisible = false;
+
+    /**
+     * Represents the status of the user, logged in or not.
+     */
+    @Inject
+    private Login login;
+
+    /**
+     * Represents the current employee.
+     * TODO: This is a placeholder, but need a way to get the current employee or role, and differentiate if user is a timesheet approver. Also injecting Employee leads to "Ambiguous dependency: there are multiple beans that match the injection point" warning.
+     */
+//    @Inject
+//    private Employee currentEmployee;
 
     /**
      * Initializes the role to employee.
      */
     @PostConstruct
-    public void init() {
-        // FIXME
-        roles = new HashSet<Role>();
-        roles.add(Role.EMPLOYEE);
-        loggedIn = true;
+    public void init() {;
+//        if (currentEmployee != null) {
+//            if(currentEmployee instanceof SystemAdministrator) {
+//                toggleAdminView();
+//            } else if(currentEmployee instanceof ProjectManager) {
+//                toggleProjectManagerView();
+//            } else if (currentEmployee instanceof ResponsibleEngineer){
+//                toggleResponsibleEngineerView();
+//            } else if (currentEmployee instanceof HumanResource) {
+//                toggleHumanResourceView();
+//            } else if (currentEmployee instanceof TimesheetApprover) {
+//                toggleTimesheetApproverView();
+//            } else if (currentEmployee instanceof EmployeeManager) {
+//                toggleEmployeeManagerView();
+//            } else {
+//                return;
+//            }
+//        }
+        // TODO: remove below after testing
+//        toggleEmployeeManagerView();
+//        toggleProjectManagerView();
+//        toggleAdminView();
+//        toggleHumanResourceView();
+//        toggleResponsibleEngineerView();
+        toggleTimesheetApproverView();
+
+//        toggleAll();
     }
 
     /**
@@ -82,147 +138,225 @@ public class NavigationBar implements Serializable {
     public NavigationBar() {
     }
 
+    private void toggleAll() {
+        this.isListVisible = true;
+        this.isEmployeeListVisible = true;
+        this.isProjectListVisible = true;
+        this.isWorkPackageListVisible = true;
+        this.isApproveTimesheetListVisible = true;
+        this.isReportVisible = true;
+        this.isWeeklyReportVisible = true;
+        this.isMonthlyReportVisible = true;
+        this.isStatusReportVisible = true;
+    }
+
     /**
-     * Navigates to the timesheet page.
-     *
+     * Toggles the Navigation Bar settings for the employee manager.
+     */
+    private void toggleEmployeeManagerView() {
+        this.isListVisible = true;
+        this.isEmployeeListVisible = true;
+        this.isProjectListVisible = true;
+    }
+
+    /**
+     * Toggles the Navigation Bar settings for the project manager.
+     */
+    private void toggleProjectManagerView() {
+        this.isReportVisible = true;
+        this.isWeeklyReportVisible = true;
+        this.isMonthlyReportVisible = true;
+        this.isListVisible = true;
+        this.isProjectListVisible = true;
+        this.isEmployeeListVisible = true;
+    }
+
+    /**
+     * Toggles the Navigation Bar settings for the admin.
+     */
+    private void toggleAdminView() {
+        this.isListVisible = true;
+        this.isApproveTimesheetListVisible = true;
+        this.isEmployeeListVisible = true;
+        this.isProjectListVisible = true;
+    }
+
+    /**
+     * Toggles the Navigation Bar settings for the human resource.
+     */
+    private void toggleHumanResourceView() {
+        this.isListVisible = true;
+        this.isProjectListVisible = true;
+    }
+
+    /**
+     * Toggles the Navigation Bar settings for the responsible engineer.
+     */
+    private void toggleResponsibleEngineerView() {
+        this.isReportVisible = true;
+        this.isStatusReportVisible = true;
+        this.isListVisible = true;
+        this.isProjectListVisible = true;
+    }
+
+    /**
+     * Toggles the Navigation Bar settings for the timesheet approver.
+     */
+    private void toggleTimesheetApproverView() {
+        this.isListVisible = true;
+        this.isApproveTimesheetListVisible = true;
+        this.isProjectListVisible = true;
+    }
+
+    /**
+     * Returns the visibility of the list tab.
+     */
+    public boolean isListVisible() {
+        return isListVisible;
+    }
+
+    /**
+     * Returns the visibility of the report tab.
+     */
+    public boolean isReportVisible() {
+        return isReportVisible;
+    }
+
+    /**
+     * Returns the visibility of the employee list tab.
+     */
+    public boolean isEmployeeListVisible() {
+        return isEmployeeListVisible;
+    }
+
+    /**
+     * Returns the visibility of the project list tab.
+     */
+    public boolean isProjectListVisible() {
+        return isProjectListVisible;
+    }
+
+    /**
+     * Returns the visibility of the work package list tab.
+     */
+    public boolean isWorkPackageListVisible() {
+        return isWorkPackageListVisible;
+    }
+
+    /**
+     * Returns the visibility of the approve timesheet list tab.
+     */
+    public boolean isApproveTimesheetListVisible() {
+        return isApproveTimesheetListVisible;
+    }
+
+    /**
+     * Returns the visibility of the weekly report tab.
+     */
+    public boolean isWeeklyReportVisible() {
+        return isWeeklyReportVisible;
+    }
+
+    /**
+     * Returns the visibility of the monthly report tab.
+     */
+    public boolean isMonthlyReportVisible() {
+        return isMonthlyReportVisible;
+    }
+
+    /**
+     * Returns the visibility of the status report tab.
+     */
+    public boolean isStatusReportVisible() {
+        return isStatusReportVisible;
+    }
+
+    /**
+     * Navigates to the timesheet page. All users can access this page.
      * @return String outcome
      */
-    public String timesheetListAction() {
-        if (isLoggedIn()) {
-            return TIMESHEET_OUTCOME;
-        }
-        return LOGIN_OUTCOME;
+    public String timesheetAction() {
+        return TIMESHEET_OUTCOME;
     }
 
     /**
      * Navigates to the employees list page.
-     *
      * @return String outcome
      */
     public String employeeListAction() {
-        // NOTE: if single view with rendered attribute
-        if (roles.contains(Role.SYS_ADMIN) || roles.contains(Role.HR_MANAGER) || roles.contains(Role.EMP_MANAGER) || roles.contains(Role.PROJECT_MANAGER)) {
-            return EMPLOYEE_OUTCOME;
-        }
-        return ACCESS_DENIED_OUTCOME;
+        return EMPLOYEE_OUTCOME;
     }
 
     /**
      * Navigate to the projects page.
-     *
      * @return String outcome
      */
     public String projectListAction() {
-        if (roles.contains(Role.PROJECT_MANAGER) || roles.contains(Role.SYS_ADMIN) || roles.contains(Role.HR_MANAGER) || roles.contains(Role.EMP_MANAGER)) {
-            return PROJECT_OUTCOME;
-        }
-        return ACCESS_DENIED_OUTCOME;
+        return PROJECT_OUTCOME;
     }
 
     /**
      * Navigate to the work package list page.
-     *
      * @return String outcome
      */
     public String workPackageListAction() {
-        if (roles.contains(Role.PROJECT_MANAGER) || roles.contains(Role.SYS_ADMIN) || roles.contains(Role.HR_MANAGER) || roles.contains(Role.EMP_MANAGER)){
-            return WORK_PACKAGE_OUTCOME;
-        }
-        return ACCESS_DENIED_OUTCOME;
+        return WORK_PACKAGE_OUTCOME;
     }
 
     /**
      * Navigates to the timesheet approval page.
-     *
      * @return String outcome
      */
     public String approveTimesheetListAction() {
-        // NOTE: check timesheet approver and admin?
-        if (roles.contains(Role.TIMESHEET_APPROVER) || roles.contains(Role.SYS_ADMIN)){
-            return APPROVE_TIMESHEET_OUTCOME;
-        }
-        return ACCESS_DENIED_OUTCOME;
+        return APPROVE_TIMESHEET_OUTCOME;
     }
 
     /**
      * Navigates to the weekly reports page.
-     *
      * @return String outcome
      */
     public String weeklyReportAction() {
-        if (roles.contains(Role.PROJECT_MANAGER)) {
-            return WEEKLY_REPORT_OUTCOME;
-        }
-        return ACCESS_DENIED_OUTCOME;
+        return WEEKLY_REPORT_OUTCOME;
     }
 
     /**
      * Navigates to the monthly reports page.
-     *
      * @return String outcome
      */
     public String monthlyReportAction() {
-        if (roles.contains(Role.PROJECT_MANAGER)) {
-            return MONTHLY_REPORT_OUTCOME;
-        }
-        return ACCESS_DENIED_OUTCOME;
+        return MONTHLY_REPORT_OUTCOME;
     }
 
     /**
      * Navigates to the WP Status Reports page.
-     *
      * @return String outcome
      */
     public String statusReportAction() {
-        if (roles.contains(Role.RESPONSIBLE_ENGINEER)) {
-            return STATUS_REPORT_OUTCOME;
-        }
-        return ACCESS_DENIED_OUTCOME;
+        return STATUS_REPORT_OUTCOME;
     }
 
     /**
-     * Navigates to the user settings page. Accessible to all users.
-     *
+     * Navigates to the user settings page.
      * @return String outcome
      */
     public String settingsAction() {
-        if (isLoggedIn()) {
-            return SETTINGS_OUTCOME;
-        }
-        return "";
+        System.out.println("settingsAction");
+        return "settings?faces-redirect=true";
     }
 
     /**
      * Logs out the user.
-     *
      * @return String outcome
      */
     public String logoutAction() {
-        if (isLoggedIn()) {
-            setLoggedIn(false);
-            return LOGOUT_OUTCOME;
-        }
-        return "";
+        return LOGOUT_OUTCOME;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        NavigationBar that = (NavigationBar) o;
-        return isLoggedIn() == that.isLoggedIn() && Objects.equals(roles, that.roles);
+    public String errorAction() {
+        return ERROR_OUTCOME;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(isLoggedIn(), roles);
-    }
-
-    @Override
-    public String toString() {
-        return "NavigationBar{" +
-                "isLoggedIn=" + isLoggedIn() +
-                ", roles=" + roles +
-                '}';
+    public String accessDeniedAction() {
+        return ACCESS_DENIED_OUTCOME;
     }
 }

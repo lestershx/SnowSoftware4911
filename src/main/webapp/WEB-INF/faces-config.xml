@@ -14,4 +14,46 @@
          <var>msgs</var>
       </resource-bundle>
    </application>
+   <navigation-rule>
+      <from-view-id>*</from-view-id>
+      <navigation-case>
+         <from-outcome>timesheet</from-outcome>
+         <to-view-id>/timesheet.xhtml</to-view-id>
+      </navigation-case>
+   </navigation-rule>
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        <navigation-case>
+            <from-outcome>employeeList</from-outcome>
+            <to-view-id>/employeeList.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        <navigation-case>
+            <from-outcome>projectList</from-outcome>
+            <to-view-id>/projectList.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        <navigation-case>
+            <from-outcome>workPackageList</from-outcome>
+            <to-view-id>/workPackageList.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+   <navigation-rule>
+      <from-view-id>*</from-view-id>
+      <navigation-case>
+         <from-outcome>approveTimesheetList</from-outcome>
+         <to-view-id>/approveTimesheetList.xhtml</to-view-id>
+      </navigation-case>
+   </navigation-rule>
+   <navigation-rule>
+      <from-view-id>*</from-view-id>
+      <navigation-case>
+         <from-outcome>settings</from-outcome>
+         <to-view-id>/settings.xhtml</to-view-id>
+      </navigation-case>
+   </navigation-rule>
 </faces-config>
