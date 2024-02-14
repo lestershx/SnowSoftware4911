@@ -4,10 +4,17 @@ import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.transaction.Transactional;
+
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -72,6 +79,7 @@ public class TimesheetData implements Serializable {
      * @param timesheet The timesheet to be edited.
      * @return A string indicating the result of the operation.
      */
+    @Transactional
     public String editTimesheet(Timesheet timesheet) {
         return null;
     }
@@ -82,8 +90,47 @@ public class TimesheetData implements Serializable {
      * @param timesheet The timesheet to be saved.
      * @return A string indicating the result of the save operation.
      */
+    @Transactional
     public String save(Timesheet timesheet) {
-        return null;
+
+        // Unwraps all EditableTimesheetRows into a temp list of TimesheetRows
+        List<TimesheetRow> temp = new ArrayList<>();
+        for (EditableTimesheetRow row : editableTimesheetRows) {
+            temp.add(row.getTimesheetRow());
+        }
+
+        // EM retrieves all Timesheets belonging to this employee
+        Timesheet[] timesheets = timesheetEntityManager.getAll(
+            currentTimesheet.getEmployeeId()
+        );
+
+        /*
+        Check to ensure that the edits to the Timesheet do not introduce a
+        duplicate end date compared to all other Timesheets owned by this
+        employee.
+         */
+        for (Timesheet t : timesheets) {
+            if (t.getEndDate().
+                equals(this.currentTimesheet.getEndDate())
+            ) {
+                FacesContext context = FacesContext.getCurrentInstance();
+                context.addMessage("date", new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Timesheet with end date already exists",
+                    null)
+                );
+                return null;
+            }
+
+        }
+
+        // Merges and refreshes the rows
+        for (TimesheetRow row : temp) {
+            timesheetRowEntityManager.merge(row);
+        }
+
+        refreshRows();
+        return "saved";
     }
 
     /**
@@ -91,6 +138,7 @@ public class TimesheetData implements Serializable {
      *
      * @return A string indicating the result of the submission.
      */
+    @Transactional
     public String submit() {
         return null;
     }
@@ -104,7 +152,36 @@ public class TimesheetData implements Serializable {
      * editing a timesheet.
      */
     public void refreshList() {
+        int id = currentTimesheet.getEmployee().getEmployeeId();
 
+
+        Timesheet[] timesheets = timesheetEntityManager.getAll(id);
+        timesheetList = new ArrayList<>();
+
+        timesheetList.addAll(Arrays.asList(timesheets));
+    }
+
+    /**
+     * Refreshes the list of EditableTimesheetRows.
+     *
+     * The refreshRows method updates the editableTimesheetRows field by
+     * retrieving the latest TimesheetsRows from the TimesheetRowEntityManager.
+     * It is called when prior to rendering the edit Timesheet view, and
+     * converts all TimesheetRows into EditableTimesheetRows so that they can
+     * be edited in place simultaneously.
+     */
+    public void refreshRows() {
+        TimesheetRow[] timesheetRows = timesheetRowEntityManager.findById(
+            currentTimesheet.getTimesheetId());
+        editableTimesheetRows = new ArrayList<>();
+
+        /*
+        For every row retrieved by the EM, created the Editable wrapper class,
+        and it to the list of EditableTimesheetRows.
+         */
+        for (TimesheetRow row : timesheetRows) {
+            editableTimesheetRows.add(new EditableTimesheetRow(row));
+        }
     }
 
     /**
