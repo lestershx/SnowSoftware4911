@@ -63,7 +63,7 @@
     <finalName>4911snowsoftware</finalName>
     <plugins>
       <!-- run provisioned server with defined environment variables for database:
-      MYSQL_DATABASE=snowsoftware_db MYSQL_USER=time MYSQL_PASSWORD=sheet MYSQL_DATASOURCE=snowsoftware_db target/server/bin/standalone.sh
+      MYSQL_DATABASE=snowsoftware MYSQL_USER=time MYSQL_PASSWORD=sheet MYSQL_DATASOURCE=snowsoftware target/server/bin/standalone.sh
       -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

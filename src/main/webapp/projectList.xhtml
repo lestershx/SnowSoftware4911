@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
-<f:view>
-    <h:outputLabel value="project list"/>
-</f:view>
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+  <title>IGNORED</title>
+</h:head>
+<h:body>
+  <ui:composition template="/template/masterTemplate.xhtml">
+    <ui:define name="windowTitle">
+      #{msgs.projectPageTitle}
+    </ui:define>
+    <ui:define name="navigation">
+      <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
+    </ui:define>
+    <ui:define name="content">
+      <h:form id="projectListForm">
+        <p:growl id="projectListFormMsgs" showDetail="true"/>
+        <ui:include src="/component/dataTable/projectList.xhtml"/>
+      </h:form>
+    </ui:define>
+    <ui:define name="footer">
+      <ui:include src="/component/footer/footer.xhtml"/>
+    </ui:define>
+  </ui:composition>
+</h:body>
 </html>
