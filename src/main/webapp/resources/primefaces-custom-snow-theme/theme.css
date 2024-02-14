@@ -1021,10 +1021,10 @@ body .ui-datatable .ui-datatable-footer {
     border-bottom-right-radius: 4px;
 }
 body .ui-datatable .ui-datatable-header {
-    text-align: left;
+    text-align: center;
 }
 body .ui-datatable .ui-datatable-footer {
-    text-align: left;
+    text-align: center;
 }
 body .ui-datatable .ui-paginator {
     padding: 1rem;
@@ -1043,7 +1043,7 @@ body .ui-datatable thead th {
     padding: 1rem 1rem;
     border: 1px solid #d2e3f5;
     border-width: 0 0 1px 0;
-    text-align: left;
+    text-align: center;
     box-sizing: content-box;
     transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, opacity .2s;
 }
