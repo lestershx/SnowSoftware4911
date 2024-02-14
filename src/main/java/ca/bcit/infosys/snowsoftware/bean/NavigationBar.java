@@ -19,19 +19,69 @@ import java.io.Serializable;
 @Named("nav")
 @SessionScoped
 public class NavigationBar implements Serializable {
-    /* Navigation outcomes */
+    /**
+     * Represents the outcome for the login page.
+     */
     public static final String LOGIN_OUTCOME = "login";
+
+    /**
+     * Represents the outcome for the timesheet page.
+     */
     public static final String TIMESHEET_OUTCOME = "timesheet";
+
+    /**
+     * Represents the outcome for the employee list page.
+     */
     public static final String EMPLOYEE_OUTCOME = "employeeList";
+
+    /**
+     * Represents the outcome for the project list page.
+     */
     public static final String PROJECT_OUTCOME = "projectList";
+
+    /**
+     * Represents the outcome for the work package list page.
+     */
     public static final String WORK_PACKAGE_OUTCOME = "workPackageList";
+
+    /**
+     * Represents the outcome for the approve timesheet list page.
+     */
     public static final String APPROVE_TIMESHEET_OUTCOME = "approveTimesheetList";
+
+    /**
+     * Represents the outcome for the weekly report page.
+     */
     public static final String WEEKLY_REPORT_OUTCOME = "weeklyReport";
+
+    /**
+     * Represents the outcome for the monthly report page.
+     */
     public static final String MONTHLY_REPORT_OUTCOME = "monthlyReport";
+
+    /**
+     * Represents the outcome for the status report page.
+     */
     public static final String STATUS_REPORT_OUTCOME = "statusReport";
+
+    /**
+     * Represents the outcome for the settings page.
+     */
     public static final String SETTINGS_OUTCOME = "settings";
+
+    /**
+     * Represents the outcome for the logout page.
+     */
     public static final String LOGOUT_OUTCOME = "logout";
+
+    /**
+     * Represents the outcome for the error page.
+     */
     public static final String ERROR_OUTCOME = "failure";
+
+    /**
+     * Represents the outcome for the access denied page.
+     */
     public static final String ACCESS_DENIED_OUTCOME = "accessDenied";
 
     /**

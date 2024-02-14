@@ -7,15 +7,13 @@
 <h:head>
   <title>IGNORED</title>
   <h:outputStylesheet library="css" name="styles.css"/>
-  <h:outputStylesheet library="css" name="navigationBar.css"/>
-  <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css" />
 </h:head>
 <h:body>
   <ui:composition>
       <h:form id="form">
           <div class="h-screen max-w-min">
     <p:tabView orientation="left" styleClass="h-full bg-primary-reverse" widgetVar="tabViewWidget">
-      <p:tab id="timesheetTab" title="Timesheet" styleClass="border-0">
+      <p:tab id="timesheetTab" title="#{msgs.timesheetText}" styleClass="border-0">
 <!--        <p:ajax event="tabChange" listener="#{nav.timesheetAction()}" update=":form:timesheetTab"/>-->
         <f:facet name="title" styleClass="p-0">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
@@ -23,42 +21,42 @@
           </div>
         </f:facet>
       </p:tab>
-      <p:tab title="Lists" rendered="#{nav.listVisible}">
-        <f:facet name="title" styleClass="">
+      <p:tab title="#{msgs.listsText}" rendered="#{nav.listVisible}">
+        <f:facet name="title">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
             <i class="pi pi-calendar my-0 mx-auto" style="font-size: 1.5rem"/>
           </div>
         </f:facet>
-          <h:outputText value="Lists"/>
+          <h:outputText value="#{msgs.listsText}"/>
         <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
-          <p:menuitem value="Employees" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
-          <p:menuitem value="Projects" rendered="#{nav.projectListVisible}" action="#{nav.projectListAction()}"/>
-          <p:menuitem value="Work Packages" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
-          <p:menuitem value="Approve Timesheets" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
+          <p:menuitem value="#{msgs.employeesText}" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
+          <p:menuitem value="#{msgs.projectsText}" rendered="#{nav.projectListVisible}" action="#{nav.projectListAction()}"/>
+          <p:menuitem value="#{msgs.workPackagesText}" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
+          <p:menuitem value="#{msgs.approveTimesheetsText}" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
         </p:menu>
 <!-- To Remove -->
-          <h:commandLink value="Employees" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
-          <h:commandLink value="Projects" rendered="#{nav.projectListVisible}" action="#{nav.projectListAction()}"/>
-          <h:commandLink value="Work Packages" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
-          <h:commandLink value="Approve Timesheets" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
+          <h:commandLink value="#{msgs.employeesText}" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
+          <h:commandLink value="#{msgs.projectsText}" rendered="#{nav.projectListVisible}" action="#{nav.projectListAction()}"/>
+          <h:commandLink value="#{msgs.workPackagesText}" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
+          <h:commandLink value="#{msgs.approveTimesheetsText}" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
 
       </p:tab>
-      <p:tab title="Reports" titleStyleClass="" rendered="#{nav.reportVisible}">
+      <p:tab title="#{msgs.reportsText}" titleStyleClass="" rendered="#{nav.reportVisible}">
         <f:facet name="title" styleClass="">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
             <i class="pi pi-calendar my-0 mx-auto" style="font-size: 1.5rem;"/>
           </div>
         </f:facet>
-        <h:outputText value="Reports"/>
+        <h:outputText value="#{msgs.reportsText}"/>
         <p:menu styleClass="mt-5 max-w-full p-0 border-noround border-0">
-          <p:menuitem value="Weekly Reports" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}"/>
-          <p:menuitem value="Monthly Reports" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}"/>
-          <p:menuitem value="WP Status Reports" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" />
+          <p:menuitem value="#{msgs.weeklyReportsText}" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}"/>
+          <p:menuitem value="#{msgs.monthlyReportsText}" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}"/>
+          <p:menuitem value="#{msgs.workPackageStatusReportsText}" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" />
         </p:menu>
 <!-- To remove -->
-          <h:commandLink value="Weekly Reports" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}"/>
-          <h:commandLink value="Monthly Reports" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}"/>
-          <h:commandLink value="WP Status Reports" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" />
+          <h:commandLink value="#{msgs.weeklyReportsText}" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}"/>
+          <h:commandLink value="#{msgs.monthlyReportsText}" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}"/>
+          <h:commandLink value="#{msgs.workPackageStatusReportsText}" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" />
 
       </p:tab>
     </p:tabView>
