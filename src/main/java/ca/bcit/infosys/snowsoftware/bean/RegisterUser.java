@@ -25,28 +25,61 @@ public class RegisterUser implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
+     * The labour grades that will appear on the front end as a dropdown list.
+     */
+    private static Map<String, LabourGrade> labourGradeItems;
+
+    static {
+        labourGradeItems = new LinkedHashMap<String, LabourGrade>();
+        labourGradeItems.put("P1", LabourGrade.P1);
+        labourGradeItems.put("P2", LabourGrade.P2);
+        labourGradeItems.put("P3", LabourGrade.P3);
+        labourGradeItems.put("P4", LabourGrade.P4);
+        labourGradeItems.put("P5", LabourGrade.P5);
+        labourGradeItems.put("P6", LabourGrade.P6);
+        labourGradeItems.put("JS", LabourGrade.JS);
+        labourGradeItems.put("DS", LabourGrade.DS);
+    }
+
+    /**
+     * The labour grades that will appear on the front end as a dropdown list.
+     */
+    private static Map<String, Role> roleItems;
+
+    static {
+        roleItems = new LinkedHashMap<String, Role>();
+        roleItems.put("Employee Manager",
+            Role.Employee_Manager);
+        roleItems.put("Project Manager", Role.Project_Manager);
+        roleItems.put("System Admin", Role.System_Admin);
+        roleItems.put("Human Resources", Role.Human_Resource);
+        roleItems.put("Responsible Engineer", Role.Responsible_Engineer);
+    }
+
+
+    /**
      * An injected instance of the EmployeeEntityManager to query the database.
      */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
 
     /**
-     * Represents the new employee's first name
+     * Represents the new employee's first name.
      */
     private String firstName;
 
     /**
-     * Represents the new employee's last name
+     * Represents the new employee's last name.
      */
     private String lastName;
 
     /**
-     * Represents the new employee's username
+     * Represents the new employee's username.
      */
     private String username;
 
     /**
-     * Represents the new employee's password
+     * Represents the new employee's password.
      */
     private String password;
 
@@ -56,27 +89,25 @@ public class RegisterUser implements Serializable {
      */
 
     /**
-     * The values of different labour grades
+     * The values of different labour grades.
      */
-    public enum LabourGrade { P1, P2, P3, P4, P5, P6, JS, DS };
+    public enum LabourGrade { P1, P2, P3, P4, P5, P6, JS, DS }
 
+    /**
+     * Represents an employee's labour grade.
+     */
     private LabourGrade labourGrade;
 
     /**
-     * The labour grades that will appear on the front end as a dropdown list
+     * The values of different roles.
      */
-    private static Map<String, LabourGrade> labourGradeItems;
-    static {
-        labourGradeItems = new LinkedHashMap<String, LabourGrade>();
-        labourGradeItems.put("P1", LabourGrade.P1); // label, value
-        labourGradeItems.put("P2", LabourGrade.P2);
-        labourGradeItems.put("P3", LabourGrade.P3);
-        labourGradeItems.put("P4", LabourGrade.P4);
-        labourGradeItems.put("P5", LabourGrade.P5);
-        labourGradeItems.put("P6", LabourGrade.P6);
-        labourGradeItems.put("JS", LabourGrade.JS);
-        labourGradeItems.put("DS", LabourGrade.DS);
-    };
+    public enum Role { Employee_Manager, Project_Manager, System_Admin, Human_Resource, Responsible_Engineer
+    }
+
+    /**
+     * Represents an employee's role.
+     */
+    private Role role;
 
     /**
      * Getter for the firstName.
@@ -163,7 +194,35 @@ public class RegisterUser implements Serializable {
      * Getter for the labourGradeItems.
      * @return labourGradeItems
      */
-    public Map<String, LabourGrade> getLabourGradeItems() { return labourGradeItems; }
+    public Map<String, LabourGrade> getLabourGradeItems() {
+        return labourGradeItems;
+    }
+
+    /**
+     * Getter for the role.
+     * @return labourGrade
+     */
+    public Role getRole() {
+        return role;
+    }
+
+    /**
+     * Setter for the role.
+     * @param role to be set
+     */
+    public void setRole(
+        Role role) {
+        this.role = role;
+    }
+
+    /**
+     * Getter for the roleItems.
+     * @return roleItems
+     */
+    public Map<String, Role> getRoleItems() {
+        return roleItems;
+    }
+
 
     /**
      * Adds a new employee and adds it to the database.
