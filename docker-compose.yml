@@ -13,7 +13,7 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   wildfly:
-    image: btynn/snowsoftware:latest
+    image: snowsoftware
     restart: always
     depends_on:
       - mysql
