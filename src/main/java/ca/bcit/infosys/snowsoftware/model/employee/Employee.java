@@ -25,7 +25,7 @@ import jakarta.persistence.InheritanceType;
  * It has the following children classes: EmployeeManager,ProjectManager,
  * SystemAdmin, HumanResource, ResponsibleEngineer to indicate a role hierarchy.
  *
- * @author Brandon Chan, Betty Nguyen
+ * @author Brandon Chan
  * @version 1.0
  */
 @Dependent
@@ -34,8 +34,6 @@ import jakarta.persistence.InheritanceType;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(
         name = "role",
-        columnDefinition =
-            "ENUM('EMPLOYEE_MANAGER', 'PROJECT_MANAGER', 'SYSTEM_ADMIN', 'HUMAN_RESOURCE', 'RESPONSIBLE_ENGINEER')",
         discriminatorType = DiscriminatorType.STRING)
 @DiscriminatorValue("Employee")
 public class Employee implements Serializable {
@@ -76,49 +74,11 @@ public class Employee implements Serializable {
     private String password;
 
     /**
-     * Role represents the Employee's role.
-     */
-    public enum Role {
-
-        /**
-         * Employee Manager role.
-         */
-        EMPLOYEE_MANAGER,
-
-        /**
-         * Project Manager role.
-         */
-        PROJECT_MANAGER,
-
-        /**
-         * System Administrator role.
-         */
-        SYSTEM_ADMIN,
-
-        /**
-         * Human Resource role.
-         */
-        HUMAN_RESOURCE,
-
-        /**
-         * Responsible Engineer role.
-         */
-        RESPONSIBLE_ENGINEER
-    }
-
-    /**
-     * The role of the Employee.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role", insertable=false, updatable=false)
-    private Role role;
-
-    /**
      * labourGrade represents an Employee's labour grade.
      * NOTE: the names of the grades are temporary.
      * Should be reviewed and changed later.
      */
-    public enum LabourGrade {
+    public enum LABOURGRADE {
         /**
          * Pay grade level 1.
          */
@@ -165,13 +125,13 @@ public class Employee implements Serializable {
      */
     @Enumerated(EnumType.STRING)
     @Column(name = "labourGrade")
-    private LabourGrade labourGrade;
+    private LABOURGRADE labourGrade;
 
     /**
      * The number of sick days the Employee has taken.
      * Increases by 1 for each sick day the employee has taken.
      */
-    @Column(name = "sickDays")
+    @Column(name = "sickDaysTaken")
     private int sickDaysTaken;
 
     /**
@@ -284,28 +244,11 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Getter for the role.
-     *
-     * @return role
-     */
-    public Role getRole() {
-        return role;
-    }
-
-    /**
-     * Setter for the role.
-     * @param role to set
-     */
-    public void setRole(Role role) {
-        this.role = role;
-    }
-
-    /**
      * Getter for the labour grade.
      *
      * @return labourGrade
      */
-    public LabourGrade getLabourGrade() {
+    public LABOURGRADE getLabourGrade() {
         return labourGrade;
     }
 
@@ -314,7 +257,7 @@ public class Employee implements Serializable {
      *
      * @param labourGrade to set
      */
-    public void setLabourGrade(LabourGrade labourGrade) {
+    public void setLabourGrade(LABOURGRADE labourGrade) {
         this.labourGrade = labourGrade;
     }
 

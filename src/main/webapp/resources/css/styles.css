@@ -1,38 +1,15 @@
-:root {
-  --grey: #537a83;
-  --heading_size: 23px;
-}
-
-html {
-  font-family: Osaka;
-}
-
 body {
-  height: 100vh;
-  width: 100vw;
   margin: 0;
 }
 
-#content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 100%;
+:root {
+  --grey: #537a83;
 }
 
-.heading-form {
-  font-size: var(--heading_size);
-  margin: 0 0 0 8px;
-  padding-bottom: calc(8px + 16px);
+html {
+  height: 100vh;
+  background: #f9fafc;
+  font-family: Osaka;
   color: darkslategray;
   font-size: 14px;
-}
-
-.icon {
-  font-size: 25px !important; color: black !important;
-}
-
-.message {
-  color: red;
 }

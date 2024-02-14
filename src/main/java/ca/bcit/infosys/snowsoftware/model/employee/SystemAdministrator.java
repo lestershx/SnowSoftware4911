@@ -12,6 +12,6 @@ import jakarta.persistence.Entity;
  * @version 1.0
  */
 @Entity
-@DiscriminatorValue("SYSTEM_ADMIN")
+@DiscriminatorValue("SystemAdmin")
 public class SystemAdministrator extends Employee {
 }

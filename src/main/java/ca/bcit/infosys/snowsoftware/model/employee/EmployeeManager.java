@@ -12,6 +12,6 @@ import jakarta.persistence.Entity;
  * @version 1.0
  */
 @Entity
-@DiscriminatorValue("EMPLOYEE_MANAGER")
+@DiscriminatorValue("EmployeeManager")
 public class EmployeeManager extends Employee {
 }
