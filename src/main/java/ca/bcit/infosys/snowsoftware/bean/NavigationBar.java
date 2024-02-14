@@ -127,9 +127,9 @@ public class NavigationBar implements Serializable {
 //        toggleAdminView();
 //        toggleHumanResourceView();
 //        toggleResponsibleEngineerView();
-        toggleTimesheetApproverView();
+//        toggleTimesheetApproverView();
 
-//        toggleAll();
+        toggleAll();
     }
 
     /**

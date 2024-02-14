@@ -38,7 +38,7 @@
         </p:menu>
 <!-- To Remove -->
           <h:commandLink value="Employees" rendered="#{nav.employeeListVisible}" action="#{nav.employeeListAction()}"/>
-          <h:commandLink value="Projects" rendered="#{nav.projectListAction()}" action="#{nav.projectListAction()}"/>
+          <h:commandLink value="Projects" rendered="#{nav.projectListVisible}" action="#{nav.projectListAction()}"/>
           <h:commandLink value="Work Packages" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}"/>
           <h:commandLink value="Approve Timesheets" rendered="#{nav.approveTimesheetListVisible}" action="#{nav.approveTimesheetListAction()}"/>
 
