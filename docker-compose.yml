@@ -6,7 +6,7 @@ services:
 #    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: snowsoftware_db
+      MYSQL_DATABASE: snowsoftware
     ports:
       - "3306:3306"
     volumes:
@@ -25,7 +25,7 @@ services:
     environment:
       MYSQL_HOST: mysql
       MYSQL_PORT: 3306
-      MYSQL_DATABASE: snowsoftware_db
+      MYSQL_DATABASE: snowsoftware
       MYSQL_USER: time
       MYSQL_PASSWORD: sheet
 volumes:
