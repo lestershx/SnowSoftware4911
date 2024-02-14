@@ -341,7 +341,7 @@ public class NavigationBar implements Serializable {
      */
     public String settingsAction() {
         System.out.println("settingsAction");
-        return "settings?faces-redirect=true";
+        return "settings";
     }
 
     /**
