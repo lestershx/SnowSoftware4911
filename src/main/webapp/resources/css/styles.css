@@ -16,7 +16,6 @@ body {
 #content {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
   height: 100%;
   width: 100%;
 }
@@ -26,7 +25,6 @@ body {
   margin: 0 0 0 8px;
   padding-bottom: calc(8px + 16px);
   color: darkslategray;
-  font-size: 14px;
 }
 
 .icon {
@@ -38,6 +36,9 @@ body {
 }
 
 #login-page {
-  display: flex;
-  align-items: center !important;
+  align-items: center
+}
+
+.white-icon .ui-icon {
+  color: white;
 }
