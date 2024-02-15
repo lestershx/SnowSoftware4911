@@ -109,7 +109,7 @@ public class Timesheet implements Serializable {
     private float totalHours;
 
     /**
-     * The List of all details (i.e. rows) that the form contains.
+     * The List of all TimesheetRows that the Timesheet contains.
      */
     @OneToMany(
             cascade = CascadeType.MERGE,

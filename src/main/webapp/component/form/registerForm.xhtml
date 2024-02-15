@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+</h:head>
+<h:body>
+    <ui:composition>
+        <!--register form-->
+        <p:card class="w-6">
+            <h1 class="formHeader">New Employee</h1>
+            <h:form id="registerForm" class="w-full p-5">
+                <div class="flex flex-wrap">
+
+                    <!--first name input field-->
+                    <div class="field p-2">
+                        <span class="ui-float-label">
+                            <p:inputText id="firstNameRegisterInputField" class="h-3rem" value="#{registerEmployee.firstName}"
+                                         required="true" size="23"/>
+                            <p:outputLabel for="@previous" value="#{msgs.firstNameText}"/>
+                        </span>
+                    </div>
+
+                    <!--last name input field-->
+                    <div class="field p-2">
+                        <span class="ui-float-label">
+                            <p:inputText id="lastNameRegisterInputField" class="h-3rem" value="#{registerEmployee.lastName}"
+                                required="true" size="23"/>
+                            <p:outputLabel for="@previous" value="#{msgs.lastNameText}"/>
+                        </span>
+                    </div>
+
+                    <!--username input field-->
+                    <div class="field p-2">
+                        <span class="ui-float-label">
+                            <p:inputText id="usernameRegisterInputField" class="h-3rem" value="#{registerEmployee.username}"
+                                required="true" size="23"/>
+                            <p:outputLabel for="@previous" value="#{msgs.usernameText}"/>
+                        </span>
+                    </div>
+
+                    <!--password input field-->
+                    <div class="field p-2">
+                        <span class="ui-float-label">
+                            <p:password id="passwordRegisterInputField" class="h-3rem"
+                                        value="#{registerEmployee.password}" required="true" toggleMask="true" redisplay="true"/>
+                            <p:outputLabel for="@previous" value="#{msgs.passwordText}"/>
+                        </span>
+                    </div>
+
+                    <!--labour grade dropdown field-->
+                    <div id="labourGradeDiv" class="field col-12 md:col-4 registerDropDownDiv">
+                        <span class="ui-float-label">
+                        <p:selectOneMenu id="labourGradeDropDownField" required="true" value="#{registerEmployee.labourGrade}" class="h-3rem" dynamic="true">
+                            <f:selectItem itemLabel="#{msgs.selectLabourGradeText}" itemValue="" />
+                            <f:selectItems value="#{registerEmployee.labourGradeItems}"/>
+                        </p:selectOneMenu>
+                        </span>
+                    </div>
+
+                    <!--role dropdown field-->
+                    <div class="field col-12 md:col-4 registerDropDownDiv">
+                        <span class="ui-float-label">
+                        <p:selectOneMenu id="roleDropDownField" required="true" value="#{registerEmployee.role}" class="h-3rem" dynamic="true">
+                            <f:selectItem itemLabel="#{msgs.selectRoleText}" itemValue="" />
+                            <f:selectItems value="#{registerEmployee.roleItems}"/>
+                        </p:selectOneMenu>
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="flex flex-row-reverse">
+                    <!--Cancel button TODO: add functionality to this when we create dialogs (pop ups)-->
+                    <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="register.xhtml"/>
+                    <!--Add employee button-->
+                    <p:commandButton style="margin-right: 10px" value="#{msgs.createText}" action="#{registerEmployee.addEmployee()}"/>
+                </div>
+
+            </h:form>
+        </p:card>
+    </ui:composition>
+</h:body>
+</html>
