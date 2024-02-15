@@ -1,12 +1,12 @@
-DROP DATABASE IF EXISTS snowsoftware_db;
-CREATE DATABASE IF NOT EXISTS snowsoftware_db;
+DROP DATABASE IF EXISTS snowsoftware;
+CREATE DATABASE IF NOT EXISTS snowsoftware;
 
 CREATE USER IF NOT EXISTS 'time'@'localhost' IDENTIFIED BY 'sheet';
 CREATE USER IF NOT EXISTS 'time'@'%' IDENTIFIED BY 'sheet';
-GRANT ALL ON snowsoftware_db.* TO 'time'@'localhost';
-GRANT ALL ON snowsoftware_db.* TO 'time'@'%';
+GRANT ALL ON snowsoftware.* TO 'time'@'localhost';
+GRANT ALL ON snowsoftware.* TO 'time'@'%';
 
-USE snowsoftware_db;
+USE snowsoftware;
 
 -- CREATE TABLE EMPLOYEE
 -- might need auto increment in id but leaving it like this for now to seed data
