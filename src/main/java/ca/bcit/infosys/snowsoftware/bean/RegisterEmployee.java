@@ -12,14 +12,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * The RegisterUser class represents a new employee being registered.
+ * The RegisterEmployee class represents a new employee being registered.
  *
  * @author Izabelle Datayan
  * @version 1.0
  */
 @Named
 @SessionScoped
-public class RegisterUser implements Serializable {
+public class RegisterEmployee implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -53,7 +53,8 @@ public class RegisterUser implements Serializable {
         roleItems.put("Project Manager", Employee.Role.PROJECT_MANAGER);
         roleItems.put("System Admin", Employee.Role.SYSTEM_ADMIN);
         roleItems.put("Human Resources", Employee.Role.HUMAN_RESOURCE);
-        roleItems.put("Responsible Engineer", Employee.Role.RESPONSIBLE_ENGINEER);
+        roleItems.put("Responsible Engineer",
+            Employee.Role.RESPONSIBLE_ENGINEER);
     }
 
 
