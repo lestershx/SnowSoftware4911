@@ -10,79 +10,85 @@
 </h:head>
 <h:body>
   <ui:composition>
-    <p:dataTable id="workPackages" widgetVar="workPackages" var="wp" value="placeholder"
-                 editable="true" showGridlines="true">
-      <f:facet name="header">#{msgs.projectText.toUpperCase()}</f:facet>
-      <!--        <p:ajax event="rowEdit" listener="#{dtAddRowView.onRowEdit}" update=":form:msgs"/>-->
-      <!--        <p:ajax event="rowEditCancel" listener="#{dtAddRowView.onRowCancel}" update=":form:msgs"/>-->
-      <!-- ID of work Packages -->
-      <p:column headerText="ID" styleClass="column-bordered" width="100">
-        <p:cellEditor>
-          <f:facet name="output">
-            <h:outputText value="placeholder" styleClass="data-table-cell-text"/>
-          </f:facet>
-          <f:facet name="input">
-            <p:inputText id="modelInput" value="placeholder" width="100"/>
-          </f:facet>
-        </p:cellEditor>
-      </p:column>
-      <!-- Project ID -->
-      <p:column headerText="#{msgs.projectIDText}" styleClass="column-bordered" width="100">
-        <p:cellEditor>
-          <f:facet name="output">
-            <h:outputText value="placeholder"/>
-          </f:facet>
-          <f:facet name="input">
-            <p:inputText value="" width="100" label="#{msgs.projectIDText}"/>
-          </f:facet>
-        </p:cellEditor>
-      </p:column>
-      <!-- Estimated Budget ID -->
-      <p:column headerText="#{msgs.estimatedBudgetID}" styleClass="column-bordered" width="100">
-        <p:cellEditor>
-          <f:facet name="output">
-            <h:outputText value="placeholder"/>
-          </f:facet>
-          <f:facet name="input">
-            <p:inputText value="placeholder" width="100" label="#{msgs.estimatedBudgetID}"/>
-          </f:facet>
-        </p:cellEditor>
-      </p:column>
-      <!-- Date Created -->
-      <p:column headerText="#{msgs.dateCreatedText}" styleClass="column-bordered" width="100">
-        <p:cellEditor>
-          <f:facet name="output">
-            <h:outputText value="placeholder"/>
-          </f:facet>
-          <f:facet name="input">
-            <p:inputText value="placeholder" width="100" label="#{msgs.dateCreatedText}"/>
-          </f:facet>
-        </p:cellEditor>
-      </p:column>
-      <!-- Engineer -->
-      <p:column headerText="#{msgs.engineerText}" styleClass="column-bordered" width="100">
-        <p:cellEditor>
-          <f:facet name="output">
-            <h:outputText value="placeholder"/>
-          </f:facet>
-          <f:facet name="input">
-            <p:selectOneMenu value="placeholder" width="100">
-              <f:selectItem itemLabel="Select Engineer" itemValue=""/>
-              <f:selectItem itemLabel="Engineer 1" itemValue="Engineer 1"/>
-              <f:selectItem itemLabel="Engineer 2" itemValue="Engineer 2"/>
-            </p:selectOneMenu>
-          </f:facet>
-        </p:cellEditor>
-      </p:column>
-      <!-- edit -->
-      <p:column width="20">
-        <util:primeFacesIcon icon="pencil"/>
-      </p:column>
-      <!-- archive -->
-      <p:column width="20">
-        <util:primeFacesIcon icon="inbox"/>
-      </p:column>
-    </p:dataTable>
+    <div>
+      <!--      append project id to this facet tag-->
+      <p:dataTable id="workPackages" widgetVar="workPackages" var="wp" value="placeholder"
+                   editable="true" showGridlines="true"
+                   paginator="true" rows="10"
+                   rowsPerPageTemplate="5,10,20" paginatorTemplate="{FirstPageLink} {PreviousPageLink}
+                 {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
+        <f:facet name="header">#{msgs.projectIDText.toUpperCase()}#{msgs.tab}</f:facet>
+        <!--        <p:ajax event="rowEdit" listener="#{dtAddRowView.onRowEdit}" update=":form:msgs"/>-->
+        <!--        <p:ajax event="rowEditCancel" listener="#{dtAddRowView.onRowCancel}" update=":form:msgs"/>-->
+        <!-- WP ID -->
+        <p:column headerText="#{msgs.wpIDText}" styleClass="column-bordered" width="100">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="placeholder"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText value="" width="100" label="#{msgs.wpIDText}"/>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- Budget ID -->
+        <p:column headerText="#{msgs.budgetIDText}" styleClass="column-bordered" width="100">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="placeholder"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText value="placeholder" width="100" label="#{msgs.budgetIDText}"/>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- Estimated Budget ID -->
+        <p:column headerText="#{msgs.estimatedBudgetID}" styleClass="column-bordered" width="100">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="placeholder"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText value="placeholder" width="100" label="#{msgs.estimatedBudgetID}"/>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- Date Created -->
+        <p:column headerText="#{msgs.dateCreatedText}" styleClass="column-bordered" width="100">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="placeholder"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText value="placeholder" width="100" label="#{msgs.dateCreatedText}"/>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- Engineer -->
+        <p:column headerText="#{msgs.engineerText}" styleClass="column-bordered" width="100">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="placeholder"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:selectOneMenu value="placeholder" width="100">
+                <f:selectItem itemLabel="Select Engineer" itemValue=""/>
+                <f:selectItem itemLabel="Engineer 1" itemValue="Engineer 1"/>
+                <f:selectItem itemLabel="Engineer 2" itemValue="Engineer 2"/>
+              </p:selectOneMenu>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- edit -->
+        <p:column width="20">
+          <util:primeFacesIcon icon="pencil"/>
+        </p:column>
+        <!-- archive -->
+        <p:column width="20">
+          <util:primeFacesIcon icon="inbox"/>
+        </p:column>
+      </p:dataTable>
+    </div>
   </ui:composition>
 </h:body>
 </html>

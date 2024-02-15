@@ -5,7 +5,6 @@
 
 .table-container:first-child {
   width: 60%;margin-right: 2%;
-
 }
 
 .table-container:last-child {
@@ -14,4 +13,14 @@
 
 .data-table-cell-text {
   text-align: center;
+}
+
+#table-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#workPackages {
+  height: 100%;
 }

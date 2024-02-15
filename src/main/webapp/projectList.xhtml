@@ -16,10 +16,19 @@
       <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
     </ui:define>
     <ui:define name="content">
-      <h:form id="projectListForm">
-        <p:growl id="projectListFormMsgs" showDetail="true"/>
-        <ui:include src="/component/dataTable/projectList.xhtml"/>
-      </h:form>
+      <div id="table-content" class="h-full">
+        <h:form>
+          <div class="flex flex-row w-full justify-content-between">
+            <h1>#{msgs.projectsText}</h1>
+            <ui:include src="/component/navigationBar/projectFilterBar.xhtml"/>
+            <div class="flex align-items-center">
+              <!-- add action to button-->
+              <p:commandButton value="#{msgs.addNewProjectText}" icon="pi pi-plus-circle" styleClass="white-icon"/>
+            </div>
+          </div>
+          <ui:include src="/component/dataTable/projectList.xhtml"/>
+        </h:form>
+      </div>
     </ui:define>
     <ui:define name="footer">
       <ui:include src="/component/footer/footer.xhtml"/>
