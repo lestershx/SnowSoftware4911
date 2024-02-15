@@ -34,6 +34,10 @@ public class EmployeeData implements Serializable {
      */
     private Employee currentEmployee;
 
+    /**
+     * Represents a list of employees visible for certain roles and pages, such
+     * as Employee Manager, Human Resources, etc.
+     */
     private List<Employee> employeeList;
 
     /**
@@ -56,10 +60,18 @@ public class EmployeeData implements Serializable {
         ie if you are a PM, employeeList should only show employees associated
         with the projects you are managing.
      */
-    public void refreshList() {
 
+    /**
+     * Returns all employees required in view based on role.
+     */
+    public void refreshList() {
+//        employeeEntityManager.getAll();
     }
 
+    /**
+     * Changes the current employee's password.
+     * @return string for navigation
+     */
     public String changePassword() {
         return null;
     }
