@@ -24,8 +24,9 @@ services:
     volumes:
       - ./target:/path/to/server
     environment:
+      DATASOURCE_NAME: snowsoftware
       MYSQL_HOST: mysql
-      MYSQL_PORT: 3306
+      MYSQL_PORT: "3306"
       MYSQL_DATABASE: snowsoftware
       MYSQL_USER: time
       MYSQL_PASSWORD: sheet

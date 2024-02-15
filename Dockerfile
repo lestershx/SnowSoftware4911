@@ -14,6 +14,7 @@ FROM quay.io/wildfly/wildfly-runtime-jdk17:latest
 COPY --chown=jboss:root target/server $JBOSS_HOME
 
 # Set environment variables for MySQL
+ENV DATASOURCE_NAME snowsoftware
 ENV MYSQL_ROOT_PASSWORD=root
 ENV MYSQL_DATABASE=snowsoftware
 ENV MYSQL_USER=time
