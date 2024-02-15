@@ -1,0 +1,18 @@
+.select-menu {
+    width: 100px;
+}
+
+.formHeader{
+    padding-left: 30px;
+}
+
+.registerDropDownDiv{
+    width: 238px; !important;
+}
+
+.ui-selectonemenu{
+    width: 100% !important;
+}
+.ui-selectonemenu-label{
+    width: 100% !important;
+}
