@@ -23,7 +23,7 @@ import java.io.Serializable;
 
 @Dependent
 @Entity
-@Table(name = "Employee")
+@Table(name = "Project")
 public class Project {
 
     @Serial
@@ -240,6 +240,5 @@ public class Project {
     public void setProjectEmployeeId(int projectEmployeeId) {
         this.projectEmployeeId = projectEmployeeId;
     }
-
 
 }
