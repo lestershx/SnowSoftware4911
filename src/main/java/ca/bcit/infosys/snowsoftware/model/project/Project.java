@@ -100,6 +100,9 @@ public class Project {
     @Column(name = "projectEmployeeId")
     private int projectEmployeeId;
 
+    /**
+     * Constructor for the Project class.
+     */
     public Project() {
     }
 
