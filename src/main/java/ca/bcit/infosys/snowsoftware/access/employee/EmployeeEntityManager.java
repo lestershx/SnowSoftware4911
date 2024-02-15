@@ -4,6 +4,7 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
@@ -73,10 +74,15 @@ public class EmployeeEntityManager implements Serializable {
      * @return Employee
      */
     public Employee findByUsername(String username) {
-        TypedQuery<Employee> query = entityManager.createQuery(
+        try {
+            TypedQuery<Employee> query = entityManager.createQuery(
                 "SELECT e from Employee e WHERE e.username LIKE :username "
-                        + "ESCAPE '!'", Employee.class);
-        query.setParameter("username", "%" + username + "%");
-        return query.getSingleResult();
+                    + "ESCAPE '!'", Employee.class);
+            query.setParameter("username", "%" + username + "%");
+            return query.getSingleResult();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
     }
 }

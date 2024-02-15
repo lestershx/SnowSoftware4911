@@ -12,7 +12,7 @@ import java.io.Serializable;
 /**
  * The Login class represents a login session for the user.
  *
- * @author Brandon Chan
+ * @author Brandon Chan and Lester Shun
  * @version 1.0
  */
 @Named
@@ -38,8 +38,12 @@ public class Login implements Serializable {
      */
     private String password;
 
-//    @Inject
-//    private EmployeeData employeeData;
+    /**
+     * An instance of the EmployeeData class used to hold Employee state for
+     * the frontend.
+     */
+    @Inject
+    private EmployeeData employeeData;
 
     /**
      * Represents status of the user, logged in or not.
@@ -85,17 +89,19 @@ public class Login implements Serializable {
      */
     public String login() {
         if (this.username.isBlank()) {
-            return "failure";
+            return null;
         }
 
         Employee employee = employeeEntityManager.findByUsername(this.username);
         if (employee != null && employee.getPassword().equals(this.password)) {
             loggedIn = true;
-//            employeeData.setCurrentEmployee(temp);
+            employeeData.setCurrentEmployee(employee);
             return "success";
         } else {
-            System.out.println("failure");
-            return "failure";
+            //uncomment this after merging dev in
+//            Message.getMessage("loginForm",
+//                "messages", "loginError", null);
+            return null;
         }
     }
 
@@ -116,10 +122,10 @@ public class Login implements Serializable {
      * @return String for navigation in the frontend
      */
     public String logout() {
-//        employeeData.setCurrentEmployee(null);
+        employeeData.setCurrentEmployee(null);
         loggedIn = false;
         //TODO: possibly destroy session bean instance here
-        return "success";
+        return "login";
     }
 
     //TODO: add methods to check Employee roles to view certain frontend pages.
