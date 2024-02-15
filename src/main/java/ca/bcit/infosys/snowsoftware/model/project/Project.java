@@ -11,7 +11,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.io.Serial;
-import java.io.Serializable;
+import java.time.LocalDate;
+import java.math.BigDecimal;
 
 /**
  * This class represents a Project in the Snow Software Solutions
@@ -77,13 +78,14 @@ public class Project {
      * ProjectStatus represents the status of a project.
      */
     public enum ProjectStatus {
-        OPEN, CLOSED
+        open, closed
     }
 
     /**
      * The status of the project.
      */
     @Column(name = "projectStatus")
+    @Enumerated(EnumType.STRING)
     private ProjectStatus projectStatus;
 
     /**
@@ -118,7 +120,7 @@ public class Project {
     /**
      * Getter for the created date.
      */
-    public int getCreatedDate() {
+    public LocalDate getCreatedDate() {
         return createdDate;
     }
 
@@ -132,7 +134,7 @@ public class Project {
         /**
      * Getter for the created date.
      */
-    public int getModifiedDate() {
+    public LocalDate getModifiedDate() {
         return modifiedDate;
     }
 

@@ -9,6 +9,7 @@ import jakarta.inject.Named;
 import java.io.Serial;
 import java.io.Serializable;
 
+
 /**
  * The Login class represents a login session for the user.
  *
@@ -27,7 +28,7 @@ public class Login implements Serializable {
      */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
-
+    
     /**
      * Represents the username inputted in the login page from the frontend.
      */
@@ -87,7 +88,6 @@ public class Login implements Serializable {
         if (this.username.isBlank()) {
             return "failure";
         }
-
         Employee employee = employeeEntityManager.findByUsername(this.username);
         if (employee != null && employee.getPassword().equals(this.password)) {
             loggedIn = true;

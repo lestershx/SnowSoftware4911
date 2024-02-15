@@ -7,7 +7,9 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * Handles CRUD operations for the Project class.
@@ -76,7 +78,7 @@ public class ProjectEntityManager implements Serializable {
     public List<Project> getAllProjects() {
         String queryString = "SELECT p FROM Project p";
          TypedQuery<Project> query = entityManager.createQuery(queryString, Project.class);
-         return java.util.List<Project> projects = query.getResultList();
+         return query.getResultList();
     };
 
 
