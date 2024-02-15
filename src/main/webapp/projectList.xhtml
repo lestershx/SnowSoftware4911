@@ -3,7 +3,8 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
 <h:head>
   <title>IGNORED</title>
 </h:head>
@@ -16,10 +17,16 @@
       <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
     </ui:define>
     <ui:define name="content">
-      <h:form id="projectListForm">
-        <p:growl id="projectListFormMsgs" showDetail="true"/>
-        <ui:include src="/component/dataTable/projectList.xhtml"/>
-      </h:form>
+      <div id="table-content">
+        <h:form>
+          <div class="flex justify-content-start">
+            <h1>#{msgs.projectsText}</h1>
+            <ui:include src="/component/navigationBar/projectFilterBar.xhtml"/>
+          </div>
+          <ui:include src="/component/dataTable/projectList.xhtml"/>
+        </h:form>
+      </div>
+
     </ui:define>
     <ui:define name="footer">
       <ui:include src="/component/footer/footer.xhtml"/>

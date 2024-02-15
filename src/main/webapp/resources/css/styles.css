@@ -16,7 +16,7 @@ body {
 #content {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   height: 100%;
   width: 100%;
 }
@@ -35,4 +35,9 @@ body {
 
 .message {
   color: red;
+}
+
+#login-page {
+  display: flex;
+  align-items: center !important;
 }
