@@ -167,6 +167,9 @@ public class Employee implements Serializable {
     @Column(name = "labourGrade")
     private LabourGrade labourGrade;
 
+    /**
+     * The labour grade id of the Employee.
+     */
     @Column(name = "labourGradeId")
     private int labourGradeId;
 
