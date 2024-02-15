@@ -70,24 +70,41 @@ public class TimesheetData implements Serializable {
     private List<EditableTimesheetRow> editableTimesheetRows;
 
     /**
-     * Adds a timesheet to the timesheet data.
+     * Creates a new instance of currentTimesheet and returns a navigation
+     * string. This method is called when an employee clicks "Create Timesheet".
+     * Functionality for persisting the currentTimesheet is in submit().
      *
-     * @param timesheet The timesheet to be added.
-     * @return A string indicating the result of the operation.
+     * @return A string to navigate to the createTimesheet.xhtml page
      */
-    public String addTimesheet(Timesheet timesheet) {
-        return null;
+    public String addTimesheet() {
+        currentTimesheet = new Timesheet();
+
+        return "newTimesheet";
     }
 
     /**
-     * Edits the given timesheet.
+     * Creates a new instance of editableTimesheetRows and returns a navigation
+     * string. This method is called when an employee clicks "Edit Timesheet".
+     * Functionality for persisting the edited Timesheet is in save().
      *
-     * @param timesheet The timesheet to be edited.
-     * @return A string indicating the result of the operation.
+     * @param timesheet to edit
+     *
+     * @return A string to navigate to the editTimesheet.xhtml page
      */
     @Transactional
     public String editTimesheet(Timesheet timesheet) {
-        return null;
+
+        TimesheetRow[] rows = timesheetRowEntityManager.
+            findById(timesheet.getTimesheetId());
+
+        // Creates new instance of editableTimesheetRows and adds wrapper class
+        editableTimesheetRows = new ArrayList<>();
+
+        for (TimesheetRow row : rows) {
+            editableTimesheetRows.add(new EditableTimesheetRow(row));
+        }
+
+        return "edit";
     }
 
     /**
