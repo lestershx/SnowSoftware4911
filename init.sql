@@ -20,6 +20,7 @@ CREATE TABLE Employee
     password VARCHAR(30) NOT NULL,
     role ENUM('EMPLOYEE_MANAGER', 'PROJECT_MANAGER', 'SYSTEM_ADMIN', 'HUMAN_RESOURCE', 'RESPONSIBLE_ENGINEER'),
     labourGrade ENUM('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'JS', 'DS') NOT NULL,
+    labourGradeId INT NOT NULL,
     sickDays INT,
     flexDays FLOAT,
     vacationDays FLOAT,
@@ -221,17 +222,17 @@ VALUES
 
 -- Populating employee data
 INSERT INTO Employee (employeeId, firstName, lastName, username, password, role,
-                      labourGrade, sickDays, flexDays, vacationDays)
+                      labourGrade, labourGradeId, sickDays, flexDays, vacationDays)
 VALUES
-    (1, 'Betty', 'Nguyen', 'uwu', 'password', null, 'DS', 1, 3.0, 14.3),
-    (2, 'Jake', 'Walker', 'jake', 'password', null, 'P1', 2, 3.0, 11.0),
-    (3, 'Zackery', 'Aneurin', 'zackery', 'password', null, 'P2', 3, 2.0, 12.3),
-    (4, 'Cara', 'Walls', 'cara', 'password', null, 'P3', 4, 3.6, 13.3),
-    (5, 'Ayla', 'Moyer', 'ayla', 'password', 'HUMAN_RESOURCE', 'P4', 2, 3.5, 12.9),
-    (6, 'Owen', 'Thomas', 'owen', 'password', 'RESPONSIBLE_ENGINEER', 'P5', 3, 3.3, 13.4),
-    (7, 'Lillian', 'Ray', 'lillian', 'password', 'SYSTEM_ADMIN', 'P6', 5, 2.3, 13.2),
-    (8, 'Richie', 'Houston', 'richie', 'password', 'EMPLOYEE_MANAGER', 'JS', 2, 4.9, 10.2),
-    (9, 'test', 'test', 'test', 'password','PROJECT_MANAGER', 'P1', 1, 5.3, 11.1);
+    (1, 'Betty', 'Nguyen', 'uwu', 'password', null, 'DS', 8, 1, 3.0, 14.3),
+    (2, 'Jake', 'Walker', 'jake', 'password', null, 'P1', 1, 1, 3.0, 11.0),
+    (3, 'Zackery', 'Aneurin', 'zackery', 'password', null, 'P2', 1, 3, 2.0, 12.3),
+    (4, 'Cara', 'Walls', 'cara', 'password', null, 'P3', 3, 4, 3.6, 13.3),
+    (5, 'Ayla', 'Moyer', 'ayla', 'password', 'HUMAN_RESOURCE', 'P4', 4, 2, 3.5, 12.9),
+    (6, 'Owen', 'Thomas', 'owen', 'password', 'RESPONSIBLE_ENGINEER', 'P5', 5, 3, 3.3, 13.4),
+    (7, 'Lillian', 'Ray', 'lillian', 'password', 'SYSTEM_ADMIN', 'P6', 6, 5, 2.3, 13.2),
+    (8, 'Richie', 'Houston', 'richie', 'password', 'EMPLOYEE_MANAGER', 'JS', 7, 2, 4.9, 10.2),
+    (9, 'test', 'test', 'test', 'password','PROJECT_MANAGER', 'P1',  1, 1, 5.3, 11.1);
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES

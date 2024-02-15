@@ -168,6 +168,12 @@ public class Employee implements Serializable {
     private LabourGrade labourGrade;
 
     /**
+     * The labour grade id of the Employee.
+     */
+    @Column(name = "labourGradeId")
+    private int labourGradeId;
+
+    /**
      * The number of sick days the Employee has taken.
      * Increases by 1 for each sick day the employee has taken.
      */
@@ -316,6 +322,24 @@ public class Employee implements Serializable {
      */
     public void setLabourGrade(LabourGrade labourGrade) {
         this.labourGrade = labourGrade;
+    }
+
+    /**
+     * Getter for the labour grade id.
+     *
+     * @return labourGradeId
+     */
+    public int getLabourGradeId() {
+        return labourGradeId;
+    }
+
+    /**
+     * Setter for the labour grade id.
+     *
+     * @param labourGradeId to set
+     */
+    public void setLabourGradeId(int labourGradeId) {
+        this.labourGradeId = labourGradeId;
     }
 
     /**
