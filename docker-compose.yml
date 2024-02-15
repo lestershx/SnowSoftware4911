@@ -31,4 +31,6 @@ services:
       MYSQL_PASSWORD: sheet
 volumes:
   mysql:
+    name: snowsoftware-mysql
   wildfly:
+    name: snowsoftware-wildfly
