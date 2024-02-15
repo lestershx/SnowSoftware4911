@@ -11,7 +11,7 @@
 <h:body>
     <ui:composition>
         <!--register form-->
-        <p:card class="w-5">
+        <p:card class="w-6">
             <h1 class="formHeader">New Employee</h1>
             <h:form id="registerForm" class="w-full p-5">
                 <div class="flex flex-wrap">
@@ -19,7 +19,7 @@
                     <!--first name input field-->
                     <div class="field p-2">
                         <span class="ui-float-label">
-                            <p:inputText id="firstNameRegisterInputField" class="h-3rem" value="#{registerUser.firstName}"
+                            <p:inputText id="firstNameRegisterInputField" class="h-3rem" value="#{registerEmployee.firstName}"
                                          required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.firstNameText}"/>
                         </span>
@@ -28,7 +28,7 @@
                     <!--last name input field-->
                     <div class="field p-2">
                         <span class="ui-float-label">
-                            <p:inputText id="lastNameRegisterInputField" class="h-3rem" value="#{registerUser.lastName}"
+                            <p:inputText id="lastNameRegisterInputField" class="h-3rem" value="#{registerEmployee.lastName}"
                                 required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.lastNameText}"/>
                         </span>
@@ -37,7 +37,7 @@
                     <!--username input field-->
                     <div class="field p-2">
                         <span class="ui-float-label">
-                            <p:inputText id="usernameRegisterInputField" class="h-3rem" value="#{registerUser.username}"
+                            <p:inputText id="usernameRegisterInputField" class="h-3rem" value="#{registerEmployee.username}"
                                 required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.usernameText}"/>
                         </span>
@@ -47,27 +47,27 @@
                     <div class="field p-2">
                         <span class="ui-float-label">
                             <p:password id="passwordRegisterInputField" class="h-3rem"
-                                value="#{registerUser.password}" required="true" toggleMask="true" redisplay="true"/>
+                                        value="#{registerEmployee.password}" required="true" toggleMask="true" redisplay="true"/>
                             <p:outputLabel for="@previous" value="#{msgs.passwordText}"/>
                         </span>
                     </div>
 
                     <!--labour grade dropdown field-->
-                    <div id="labourGradeDiv" class="field col-12 md:col-4">
+                    <div id="labourGradeDiv" class="field col-12 md:col-4 registerDropDownDiv">
                         <span class="ui-float-label">
-                        <p:selectOneMenu id="labourGradeDropDownField" required="true" style="width: 199px" value="#{registerUser.labourGrade}" class="h-3rem" dynamic="true">
+                        <p:selectOneMenu id="labourGradeDropDownField" required="true" value="#{registerEmployee.labourGrade}" class="h-3rem" dynamic="true">
                             <f:selectItem itemLabel="#{msgs.selectLabourGradeText}" itemValue="" />
-                            <f:selectItems value="#{registerUser.labourGradeItems}"/>
+                            <f:selectItems value="#{registerEmployee.labourGradeItems}"/>
                         </p:selectOneMenu>
                         </span>
                     </div>
 
                     <!--role dropdown field-->
-                    <div class="field col-12 md:col-4">
+                    <div class="field col-12 md:col-4 registerDropDownDiv">
                         <span class="ui-float-label">
-                        <p:selectOneMenu id="roleDropDownField" required="true" style="width: 199px" value="#{registerUser.role}" class="h-3rem" dynamic="true">
+                        <p:selectOneMenu id="roleDropDownField" required="true" value="#{registerEmployee.role}" class="h-3rem" dynamic="true">
                             <f:selectItem itemLabel="#{msgs.selectRoleText}" itemValue="" />
-                            <f:selectItems value="#{registerUser.roleItems}"/>
+                            <f:selectItems value="#{registerEmployee.roleItems}"/>
                         </p:selectOneMenu>
                         </span>
                     </div>
@@ -77,9 +77,9 @@
 
                 <div class="flex flex-row-reverse">
                     <!--Cancel button TODO: add functionality to this when we create dialogs (pop ups)-->
-                    <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="login.xhtml"/>
+                    <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="register.xhtml"/>
                     <!--Add employee button-->
-                    <p:commandButton style="margin-right: 10px" value="#{msgs.createText}" action="#{registerUser.addEmployee()}"/>
+                    <p:commandButton style="margin-right: 10px" value="#{msgs.createText}" action="#{registerEmployee.addEmployee()}"/>
                 </div>
 
             </h:form>

@@ -302,4 +302,6 @@ public class TimesheetRow implements Serializable {
     public void setNotes(String notes) {
         this.notes = notes;
     }
+
+
 }
