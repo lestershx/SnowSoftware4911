@@ -3,7 +3,7 @@ version: "3.8"
 services:
   mysql:
     image: mysql:latest
-#    restart: always
+    # restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: snowsoftware
@@ -13,8 +13,9 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   wildfly:
-    image: snowsoftware
-    restart: always
+    # pulls from image registry
+    image: btynn/snowsoftware:latest
+    # restart: always
     depends_on:
       - mysql
     ports:
