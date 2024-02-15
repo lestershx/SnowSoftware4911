@@ -303,11 +303,5 @@ public class TimesheetRow implements Serializable {
         this.notes = notes;
     }
 
-    /**
-     * Calculates the
-     * @return
-     */
-    public float calculateRowHours() {
 
-    }
 }
