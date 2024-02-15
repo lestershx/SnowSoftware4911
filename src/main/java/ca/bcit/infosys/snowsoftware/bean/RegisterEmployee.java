@@ -5,6 +5,8 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -27,7 +29,7 @@ public class RegisterEmployee implements Serializable {
     /**
      * The labour grades that will appear on the front end as a dropdown list.
      */
-    private static Map<String, Employee.LabourGrade> labourGradeItems;
+    private static final Map<String, Employee.LabourGrade> labourGradeItems;
 
     static {
         labourGradeItems = new LinkedHashMap<String, Employee.LabourGrade>();
@@ -44,7 +46,7 @@ public class RegisterEmployee implements Serializable {
     /**
      * The labour grades that will appear on the front end as a dropdown list.
      */
-    private static Map<String, Employee.Role> roleItems;
+    private static final Map<String, Employee.Role> roleItems;
 
     static {
         roleItems = new LinkedHashMap<String, Employee.Role>();
@@ -67,32 +69,42 @@ public class RegisterEmployee implements Serializable {
     /**
      * Represents the new employee's first name.
      */
+    @NotBlank(message = fieldRequired)
     private String firstName;
 
     /**
      * Represents the new employee's last name.
      */
+    @NotBlank(message = fieldRequired)
     private String lastName;
 
     /**
      * Represents the new employee's username.
      */
+    @NotBlank(message = fieldRequired)
     private String username;
 
     /**
      * Represents the new employee's password.
      */
+    @NotBlank(message = fieldRequired)
     private String password;
 
     /**
      * Represents an employee's labour grade.
      */
+    @NotNull
     private Employee.LabourGrade labourGrade;
 
     /**
      * Represents an employee's role.
      */
     private Employee.Role role;
+
+    /**
+     * A string used for input validation.
+     */
+    private final String fieldRequired = "This field is required";
 
     /**
      * Getter for the firstName.
@@ -213,8 +225,16 @@ public class RegisterEmployee implements Serializable {
      * Adds a new employee and adds it to the database.
      */
     public void addEmployee() {
-        //TODO: not sure which employee to use, right now its using the one from model/employee/Employee
         Employee employee = new Employee();
+        employee.setFirstName(firstName);
+        employee.setLastName(lastName);
+        employee.setUsername(username);
+        employee.setPassword(password);
+        employee.setLabourGrade(labourGrade);
+        if (role != null) {
+            employee.setRole(role);
+        }
+
         employeeEntityManager.persist(employee);
     }
 
