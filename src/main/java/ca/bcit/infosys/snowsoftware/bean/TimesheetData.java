@@ -11,7 +11,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
-
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,6 +29,12 @@ import java.util.List;
 @Named("TimesheetData")
 @SessionScoped
 public class TimesheetData implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /** Represents the number of hours in a day. */
+    private static final float HOURS_IN_DAY = 24.00f;
 
     /**
      * The timesheetEntityManager variable is an instance of the
@@ -134,13 +140,57 @@ public class TimesheetData implements Serializable {
     }
 
     /**
-     * Submits the current timesheet.
+     * Submits the current timesheet in the process of creation.
      *
      * @return A string indicating the result of the submission.
      */
     @Transactional
     public String submit() {
-        return null;
+
+        /*
+        For each day in every TimesheetRow of currentTimesheet, check to make
+        sure that hours worked in that day does not exceed 24 hours.
+         */
+        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
+
+            float[] weeklyHours = {row.getMonHours(), row.getTueHours(),
+                row.getWedHours(), row.getThuHours(), row.getFriHours(),
+                row.getSatHours(), row.getSunHours()};
+            for (float hour : weeklyHours) {
+                if (hour > HOURS_IN_DAY) {
+                    FacesContext context = FacesContext.getCurrentInstance();
+                    context.addMessage(null, new FacesMessage(
+                        FacesMessage.SEVERITY_ERROR,
+                        "Cannot exceed 24 hours worked in 1 day",
+                        null)
+                    );
+                    return "";
+                }
+            }
+        }
+
+        for (Timesheet t : timesheetList) {
+            if (t.getEndDate().equals(
+                this.currentTimesheet.getEndDate()
+            )) {
+                FacesContext context = FacesContext.getCurrentInstance();
+                context.addMessage(null, new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Timesheet with end date already exists",
+                    null)
+                );
+                return null;
+            }
+        }
+
+        // If the above checks pass, persist the currentTimesheet and its rows
+        timesheetEntityManager.persist(currentTimesheet);
+        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
+            timesheetRowEntityManager.persist(row);
+        }
+
+        refreshList();
+        return "success";
     }
 
     /**

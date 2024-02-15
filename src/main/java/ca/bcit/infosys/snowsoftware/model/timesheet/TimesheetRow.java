@@ -302,4 +302,12 @@ public class TimesheetRow implements Serializable {
     public void setNotes(String notes) {
         this.notes = notes;
     }
+
+    /**
+     * Calculates the
+     * @return
+     */
+    public float calculateRowHours() {
+
+    }
 }
