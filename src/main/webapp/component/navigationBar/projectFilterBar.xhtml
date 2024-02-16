@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body>
+  <ui:composition>
+    <div class="mt-3">
+      <p:tabMenu activeIndex="#{param.i}">
+        <!-- outcomes need to be sourced-->
+        <p:menuitem value="#{msgs.allProjectsText}" outcome="">
+          <f:param name="i" value="0"/>
+        </p:menuitem>
+        <p:menuitem value="#{msgs.openText}" outcome="">
+          <f:param name="i" value="1"/>
+        </p:menuitem>
+        <p:menuitem value="#{msgs.closedText}" outcome="">
+          <f:param name="i" value="2"/>
+        </p:menuitem>
+        <p:menuitem value="#{msgs.archivedText}" outcome="">
+          <f:param name="i" value="3"/>
+        </p:menuitem>
+      </p:tabMenu>
+    </div>
+  </ui:composition>
+</h:body>
+</html>
