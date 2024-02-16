@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="timesheet.css"/>
+</h:head>
+<h:body>
+  <ui:composition template="/template/masterTemplate.xhtml">
+    <ui:define name="content">
+      <div class="card">
+        <h:form id="timesheetList-form">
+          <div class="ui-g">
+            <div class="ui-g-4"><h2>#{msgs.tsl}</h2></div>
+            <!-- Display tab: All timesheet, tentative, approved, denied -->
+            <div class="ui-g-6">
+              <p:commandButton value="#{msgs.allTimesheet}" action="#{Bean.filterByStatus('')}"
+                               update="tsList"/>
+              <p:commandButton value="#{msgs.tentative}" action="#{Bean.filterByStatus('Tentative')}"
+                               update="tsList"/>
+              <p:commandButton value="#{msgs.approved}" action="#{Bean.filterByStatus('Approved')}"
+                               update="tsList"/>
+              <p:commandButton value="#{msgs.denied}" action="#{Bean.filterByStatus('Denied')}"
+                               update="tsList"/>
+            </div>
+            <div class="ui-g-2 right-align">
+              <p:commandButton value="#{msgs.newTimesheet}" process="@this" update="tsList"
+                               action="#{Bean.addRows}" icon="pi pi-plus"/>
+            </div>
+          </div>
+          <p:dataTable
+              id="tsList"
+              widgetVar="tsList"
+              var="tsl"
+              value="#{Bean.filteredEmployeeList}"
+              styleClass="table-bordered"
+              showGridlines="true"
+              paginator="true"
+              paginatorPosition="bottom"
+              paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink}
+              {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+              currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} records"
+              rowsPerPageTemplate="5,10,{ShowAll|'All'}"
+              allowUnsorting="true"
+              sortMode="multiple"
+          >
+            <p:column style="display:none;">
+              <f:facet name="header">
+                <h:outputText value="#{msgs.select}"/>
+              </f:facet>
+              <h:outputText value="#{tsl.selectSortingProperty ? 1 : 0}"/>
+            </p:column>
+
+            <!-- Select Column -->
+            <p:column headerText="#{msgs.select}" sortBy="#{tsl.selectSortingProperty}">
+              <f:facet name="header">
+                <h:outputText value="#{msgs.select}"/>
+              </f:facet>
+              <p:selectBooleanButton value="#{DtAddRowViewBean.selectedTimesheet[tsl]}"/>
+            </p:column>
+
+            <!-- Timesheet Column -->
+            <p:column headerText="#{msgs.ts}" sortBy="#{tsl.timesheet}" filterBy="#{tsl.timesheet}">
+              <h:outputText value="#{tsl.timesheet}"/>
+            </p:column>
+
+            <!-- Version ID Column -->
+            <p:column headerText="#{msgs.versionId}" sortBy="#{tsl.versionId}" filterBy="#{tsl.versionId}">
+              <h:outputText value="#{tsl.versionId}"/>
+            </p:column>
+
+            <!-- Created Date Column -->
+            <p:column headerText="#{msgs.created}" sortBy="#{tsl.createdDate}"
+                      filterBy="#{tsl.createdDate}">
+              <p:outputLabel value="#{tsl.createdDate}">
+                <f:convertDateTime pattern="MM/dd/yyyy"/>
+              </p:outputLabel>
+            </p:column>
+
+            <!-- End Date Column -->
+            <p:column headerText="#{msgs.end}" sortBy="#{tsl.endDate}" filterBy="#{tsl.endDate}">
+              <p:outputLabel value="#{tsl.endDate}">
+                <f:convertDateTime pattern="MM/dd/yyyy"/>
+              </p:outputLabel>
+            </p:column>
+
+            <!-- Total Hours Column -->
+            <p:column headerText="#{msgs.totalHours}" sortBy="#{tsl.totalHours}"
+                      filterBy="#{tsl.totalHours}">
+              <h:outputText value="#{tsl.totalHours}"/>
+            </p:column>
+
+            <!-- Approval Status Column -->
+            <p:column headerText="#{msgs.appStatus}" sortBy="#{tsl.approvalStatus}"
+                      filterBy="#{tsl.approvalStatus}">
+              <h:outputText value="#{tsl.approvalStatus}"/>
+            </p:column>
+
+            <!-- Project Column -->
+            <p:column headerText="#{msgs.project}" sortBy="#{tsl.project}" filterBy="#{tsl.project}">
+              <h:outputText value="#{tsl.project}"/>
+            </p:column>
+
+            <!-- Actions Column -->
+            <p:column exportable="false">
+              <p:commandButton icon="pi pi-search" update=":dialogs:view-timesheet-content"
+                               oncomplete="PF('viewTimesheetDialog').show()"
+                               styleClass="view-button rounded-button ui-button-success" process="@this">
+                <f:setPropertyActionListener value="#{tsl}" target="#{Bean.selectedTimesheet}"/>
+                <p:resetInput target=":dialogs:view-timesheet-content"/>
+              </p:commandButton>
+
+              <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-archive"
+                               process="@this"
+                               action="#{Bean.archiveTimesheet}">
+                <f:setPropertyActionListener value="#{tsl}" target="#{Bean.selectedTimesheet}"/>
+              </p:commandButton>
+            </p:column>
+          </p:dataTable>
+        </h:form>
+      </div>
+    </ui:define>
+  </ui:composition>
+</h:body>
+</html>

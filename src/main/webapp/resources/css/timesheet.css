@@ -1,0 +1,91 @@
+body {
+  font-family: 'Osaka', sans-serif;
+}
+.tables-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ui-datatable-header {
+  text-align: center;
+}
+
+.ui-datatable th {
+  text-align: center;
+}
+
+.table-container:first-child {
+  width: 60%;
+  margin-right: 2%;
+
+}
+
+.table-container:last-child {
+  width: 40%;
+}
+
+.table-bordered {
+  border: 1px solid #ddd;
+}
+.column-bordered {
+  border: 1px solid #ddd;
+}
+
+.sheetCol {
+  display: inline-block;
+  background-color: white;
+  margin-bottom: 50px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.grid {
+  margin-top: 3rem;
+}
+.timesheet-footer {
+  text-align: center;
+}
+
+.col-timesheet {
+  text-align: center;
+}
+
+.employee-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+
+}
+.employee-info > div {
+  display: grid;
+  grid-template-columns: 150px 150px;
+  gap: 10px;
+  align-items: center;
+}
+
+.label {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.timesheet-footeer-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.timesheet-footeer-container > div {
+  display: grid;
+  grid-template-columns: 150px 150px;
+  gap: 10px;
+  align-items: center;
+}
+.custom-icon {
+  font-size: 4em;
+}
+
+.right-align {
+    text-align: right;
+}
