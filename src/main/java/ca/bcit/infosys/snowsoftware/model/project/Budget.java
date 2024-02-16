@@ -1,8 +1,13 @@
 package ca.bcit.infosys.snowsoftware.model.project;
 
-import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
+
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -37,24 +42,22 @@ public class Budget implements Serializable {
     private LocalDate modifiedDate;
 
     /**
-     * The person who last modified the budget.
+     * The name of the person who last modified the budget.
      *
-     * Note: Need to clarify if one employee can modify many budgets or many employees
-     * can modify many budgets. If mapping many to many, a collection of budgets need
-     * to be added to employee?
+     * Note: Future improvements can be made by linking this to the actual
+     * Employee using the employeeId.
      */
-    @ManyToOne
-    @JoinColumn(name = "employeeId", updatable = false, insertable = false)
     @Column(name = "modifiedBy")
-    private Employee modifiedBy;
+    private String modifiedBy;
 
     /**
-     * The person who created the budget.
+     * The name of the person who created the budget.
+     *
+     * Note: Future improvements can be made by linking this to the actual
+     * Employee using the employeeId.
      */
-    @ManyToOne
-    @JoinColumn(name = "employeeId", updatable = false, insertable = false)
     @Column(name = "createdBy")
-    private Employee createdBy;
+    private String createdBy;
 
     /**
      * The date the budget was created.
@@ -66,49 +69,49 @@ public class Budget implements Serializable {
      * Number of P1 level person days.
      */
     @Column(name = "P1PersonDays")
-    private float P1PersonDays;
+    private float p1PersonDays;
 
     /**
      * Number of P2 level person days.
      */
     @Column(name = "P2PersonDays")
-    private float P2PersonDays;
+    private float p2PersonDays;
 
     /**
      * Number of P3 level person days.
      */
     @Column(name = "P3PersonDays")
-    private float P3PersonDays;
+    private float p3PersonDays;
 
     /**
      * Number of P4 level person days.
      */
     @Column(name = "P4PersonDays")
-    private float P4PersonDays;
+    private float p4PersonDays;
 
     /**
      * Number of P5 level person days.
      */
     @Column(name = "P5PersonDays")
-    private float P5PersonDays;
+    private float p5PersonDays;
 
     /**
      * Number of P6 level person days.
      */
     @Column(name = "P6PersonDays")
-    private float P6PersonDays;
+    private float p6PersonDays;
 
     /**
      * Number of JS level person days.
      */
     @Column(name = "JSPersonDays")
-    private float JSPersonDays;
+    private float jsPersonDays;
 
     /**
      * Number of DS level person days.
      */
     @Column(name = "DSPersonDays")
-    private float DSPersonDays;
+    private float dsPersonDays;
 
     /**
      * No argument constructor.
@@ -149,34 +152,34 @@ public class Budget implements Serializable {
     }
 
     /**
-     * Getter for the person who last modified the budget.
+     * Getter for the name of the person who last modified the budget.
      * @return modifiedBy
      */
-    public Employee getModifiedBy() {
+    public String getModifiedBy() {
         return modifiedBy;
     }
 
     /**
-     * Setter for the person who last modified the budget.
+     * Setter for the name of the person who last modified the budget.
      * @param modifiedBy the person to set
      */
-    public void setModifiedBy(Employee modifiedBy) {
+    public void setModifiedBy(String modifiedBy) {
         this.modifiedBy = modifiedBy;
     }
 
     /**
-     * Getter for the person who created the budget.
+     * Getter for the name of the person who created the budget.
      * @return createdBy
      */
-    public Employee getCreatedBy() {
+    public String getCreatedBy() {
         return createdBy;
     }
 
     /**
-     * Setter for the person who created the budget.
+     * Setter for the name of the person who created the budget.
      * @param createdBy the person to set
      */
-    public void setCreatedBy(Employee createdBy) {
+    public void setCreatedBy(String createdBy) {
         this.createdBy = createdBy;
     }
 
@@ -201,15 +204,15 @@ public class Budget implements Serializable {
      * @return P1PersonDays
      */
     public float getP1PersonDays() {
-        return P1PersonDays;
+        return p1PersonDays;
     }
 
     /**
      * Setter for the number of P1 level person days.
-     * @param p1PersonDays to set
+     * @param p1PD to set
      */
-    public void setP1PersonDays(float p1PersonDays) {
-        P1PersonDays = p1PersonDays;
+    public void setP1PersonDays(float p1PD) {
+        this.p1PersonDays = p1PD;
     }
 
     /**
@@ -217,15 +220,15 @@ public class Budget implements Serializable {
      * @return P2PersonDays
      */
     public float getP2PersonDays() {
-        return P2PersonDays;
+        return p2PersonDays;
     }
 
     /**
      * Setter for the number of P2 level person days.
-     * @param p2PersonDays to set
+     * @param p2PD to set
      */
-    public void setP2PersonDays(float p2PersonDays) {
-        P2PersonDays = p2PersonDays;
+    public void setP2PersonDays(float p2PD) {
+        this.p2PersonDays = p2PD;
     }
 
     /**
@@ -233,15 +236,15 @@ public class Budget implements Serializable {
      * @return P3PersonDays
      */
     public float getP3PersonDays() {
-        return P3PersonDays;
+        return p3PersonDays;
     }
 
     /**
      * Setter for the number of P3 level person days.
-     * @param p3PersonDays to set
+     * @param p3PD to set
      */
-    public void setP3PersonDays(float p3PersonDays) {
-        P3PersonDays = p3PersonDays;
+    public void setP3PersonDays(float p3PD) {
+        this.p3PersonDays = p3PD;
     }
 
     /**
@@ -249,15 +252,15 @@ public class Budget implements Serializable {
      * @return P4PersonDays
      */
     public float getP4PersonDays() {
-        return P4PersonDays;
+        return p4PersonDays;
     }
 
     /**
      * Setter for the number of P4 level person days.
-     * @param p4PersonDays to set
+     * @param p4PD to set
      */
-    public void setP4PersonDays(float p4PersonDays) {
-        P4PersonDays = p4PersonDays;
+    public void setP4PersonDays(float p4PD) {
+        this.p4PersonDays = p4PD;
     }
 
     /**
@@ -265,15 +268,15 @@ public class Budget implements Serializable {
      * @return P5PersonDays
      */
     public float getP5PersonDays() {
-        return P5PersonDays;
+        return p5PersonDays;
     }
 
     /**
      * Setter for the number of P5 level person days.
-     * @param p5PersonDays to set
+     * @param p5PD to set
      */
-    public void setP5PersonDays(float p5PersonDays) {
-        P5PersonDays = p5PersonDays;
+    public void setP5PersonDays(float p5PD) {
+        this.p5PersonDays = p5PD;
     }
 
     /**
@@ -281,15 +284,15 @@ public class Budget implements Serializable {
      * @return P6PersonDays
      */
     public float getP6PersonDays() {
-        return P6PersonDays;
+        return p6PersonDays;
     }
 
     /**
      * Setter for the number of P6 level person days.
-     * @param p6PersonDays to set
+     * @param p6PD to set
      */
-    public void setP6PersonDays(float p6PersonDays) {
-        P6PersonDays = p6PersonDays;
+    public void setP6PersonDays(float p6PD) {
+        this.p6PersonDays = p6PD;
     }
 
     /**
@@ -297,15 +300,15 @@ public class Budget implements Serializable {
      * @return JSPersonDays
      */
     public float getJSPersonDays() {
-        return JSPersonDays;
+        return jsPersonDays;
     }
 
     /**
      * Setter for the number of JS level person days.
-     * @param JSPersonDays to set
+     * @param jsPD to set
      */
-    public void setJSPersonDays(float JSPersonDays) {
-        this.JSPersonDays = JSPersonDays;
+    public void setJSPersonDays(float jsPD) {
+        this.jsPersonDays = jsPD;
     }
 
     /**
@@ -313,14 +316,14 @@ public class Budget implements Serializable {
      * @return DSPersonDays
      */
     public float getDSPersonDays() {
-        return DSPersonDays;
+        return dsPersonDays;
     }
 
     /**
      * Setter for the number of DS level person days.
-     * @param DSPersonDays to set
+     * @param dsPD to set
      */
-    public void setDSPersonDays(float DSPersonDays) {
-        this.DSPersonDays = DSPersonDays;
+    public void setDSPersonDays(float dsPD) {
+        this.dsPersonDays = dsPD;
     }
 }
