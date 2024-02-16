@@ -150,7 +150,7 @@ CREATE TABLE WorkPackage
     projectId INT,
     parentWorkPackageId INT,
     budgetId INT,
-    estimateBudgetId INT,
+    estimatedBudgetId INT,
     PRIMARY KEY(workPackageId)
 );
 
@@ -197,7 +197,7 @@ ALTER TABLE WorkPackage
     ADD CONSTRAINT fk_WorkPackage_Budget
         FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackage_WorkPackageEstimate
-        FOREIGN KEY (estimateBudgetId) REFERENCES WorkPackageEstimate(workPackageId) ON UPDATE CASCADE;
+        FOREIGN KEY (estimatedBudgetId) REFERENCES WorkPackageEstimate(workPackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageEstimate
     ADD CONSTRAINT fk_WorkPackageEstimate_Budget
@@ -312,7 +312,7 @@ VALUES
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
                          responsibleEngineerId, projectId, parentWorkPackageId,
-                         budgetId, estimateBudgetId)
+                         budgetId, estimatedBudgetId)
 VALUES
     (1, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 5, 1, NULL, 1, 1),
     (2, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 5, 1, 1, 1, 1),

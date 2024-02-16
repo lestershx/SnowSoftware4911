@@ -79,8 +79,5 @@ public class ProjectEntityManager implements Serializable {
         String queryString = "SELECT p FROM Project p";
          TypedQuery<Project> query = entityManager.createQuery(queryString, Project.class);
          return query.getResultList();
-    };
-
-
-
+    }
 }

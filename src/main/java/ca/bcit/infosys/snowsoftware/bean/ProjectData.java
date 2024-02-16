@@ -8,6 +8,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -43,6 +44,12 @@ public class ProjectData implements Serializable {
      * The newProject variable represents a new project to be added to the system.
      */
     private Project newProject;
+
+    //delete if this is already on dev
+    public void Project() {
+        //keep initialization method
+        projectList = new ArrayList<>();
+    }
 
     /**
      * Adds a project to the system.
@@ -91,5 +98,13 @@ public class ProjectData implements Serializable {
      */
     public String editBudget(Budget budget) {
         return null;
+    }
+
+    public List<Project> getProjectList() {
+        if (projectList != null) {
+            projectList.clear();
+        }
+        projectList = projectEntityManager.getAllProjects();
+        return projectList;
     }
 }

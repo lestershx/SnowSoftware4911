@@ -12,7 +12,8 @@
   <ui:composition>
     <h:form id="projectListForm">
       <p:growl id="projectListFormMsgs" showDetail="true"/>
-      <p:dataTable id="projectList" widgetVar="project" var="project" value="placeholder"
+      <p:dataTable id="projectList" value="#{ProjectData.projectList}"
+                   widgetVar="project" var="project"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
                    rowsPerPageTemplate="5,10,20" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks}
@@ -24,10 +25,10 @@
         <p:column headerText="#{msgs.idText}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder" styleClass="data-table-cell-text"/>
+              <h:outputText value="#{project.projectId}" styleClass="data-table-cell-text"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText id="modelInput" value="placeholder" width="100"/>
+              <p:inputText id="modelInput" value="#{project.projectId}" width="100"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -35,10 +36,10 @@
         <p:column headerText="#{msgs.projectNameText}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder"/>
+              <h:outputText value="#{project.projectName}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.WPText}"/>
+              <p:inputText value="#{project.projectName}" width="100" label="#{msgs.WPText}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -46,10 +47,10 @@
         <p:column headerText="#{msgs.projectDescText}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder"/>
+              <h:outputText value="#{project.projectDescription}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.totalText}"/>
+              <p:inputText value="#{project.projectDescription}" width="100" label="#{msgs.totalText}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -57,10 +58,10 @@
         <p:column headerText="#{msgs.dateCreatedText}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder"/>
+              <h:outputText value="#{project.createdDate}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.dateCreatedText}"/>
+              <p:inputText value="#{project.createdDate}" width="100" label="#{msgs.dateCreatedText}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -68,35 +69,36 @@
         <p:column headerText="#{msgs.budgetCostText}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder"/>
+              <h:outputText value="#{project.budget}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.budgetText}"/>
+              <p:inputText value="#{project.budget}" width="100" label="#{msgs.budgetText}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
-        <!-- Budget Days -->
-        <p:column headerText="#{msgs.budgetDaysText}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.budgetText}"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
+<!--        NEED TO VERIFY IF THIS IS NECESSARY -->
+<!--        &lt;!&ndash; Budget Days &ndash;&gt;-->
+<!--        <p:column headerText="#{msgs.budgetDaysText}" styleClass="column-bordered" width="100">-->
+<!--          <p:cellEditor>-->
+<!--            <f:facet name="output">-->
+<!--              <h:outputText value="placeholder"/>-->
+<!--            </f:facet>-->
+<!--            <f:facet name="input">-->
+<!--              <p:inputText value="placeholder" width="100" label="#{msgs.budgetText}"/>-->
+<!--            </f:facet>-->
+<!--          </p:cellEditor>-->
+<!--        </p:column>-->
         <!-- Status -->
         <p:column headerText="#{msgs.statusText}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder"/>
+              <h:outputText value="#{project.projectStatus}"/>
             </f:facet>
             <f:facet name="input">
-              <p:selectOneMenu value="placeholder" width="100">
+              <p:selectOneMenu value="#{project.projectStatus}" width="100">
                 <f:selectItem itemLabel="Open" itemValue="Open"/>
-                <f:selectItem itemLabel="In Progress" itemValue="In Progress"/>
                 <f:selectItem itemLabel="Closed" itemValue="Closed"/>
+                <f:selectItem itemLabel="Archived" itemValue="Archived"/>
               </p:selectOneMenu>
             </f:facet>
           </p:cellEditor>
