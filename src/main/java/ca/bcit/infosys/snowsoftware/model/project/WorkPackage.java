@@ -118,7 +118,6 @@ public class WorkPackage {
     /**
      * Setter for the created date.
     */
-
     public void setCreatedDate(LocalDate createdDate) {
         this.createdDate = createdDate;
     }
@@ -143,7 +142,6 @@ public class WorkPackage {
     public String getModifiedBy() {
         return modifiedBy;
     }
-
 
     /**
      * Setter for the modified by.
@@ -183,7 +181,6 @@ public class WorkPackage {
     /**
      * Getter for the project id.
     */
-
     public int getProjectId() {
         return projectId;
     }

@@ -38,7 +38,7 @@ public class WorkPackageEntityManager implements Serializable {
         return entityManager.find(WorkPackage.class, workPackageId);
     }
 
-        /**
+    /**
      * Persist WP record into the database. WP ID must be unique.
      *
      * @param workPackage the record to be persisted.
