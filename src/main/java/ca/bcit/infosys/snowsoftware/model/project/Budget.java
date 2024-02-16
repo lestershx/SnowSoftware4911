@@ -8,13 +8,14 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
 
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
- * Need description.
+ * Represents a Budget in the Snow Software Solution enterprise system.
+ * Handles the number of person-days for each P-level which is used for
+ * project management and calculation of charges.
  *
  * @author Betty Nguyen
  * @version 1.0
