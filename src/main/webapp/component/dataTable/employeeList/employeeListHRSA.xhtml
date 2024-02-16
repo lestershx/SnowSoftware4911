@@ -1,188 +1,117 @@
 <!DOCTYPE html>
 <html
-    xmlns="http://www.w3.org/1999/xhtml"
-    xmlns:h="jakarta.faces.html"
-    xmlns:f="jakarta.faces.core"
-    xmlns:p="http://primefaces.org/ui"
-    xmlns:ui="jakarta.faces.facelets"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:util="jakarta.faces.composite/util"
 >
-<h:head>
-  <title>IGNORED</title>
-</h:head>
-<h:body>
-  <ui:composition>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
     <h:form id="employeeListHRSAForm">
-      <p:growl id="msgs" showDetail="true"/>
+      <p:growl id="employeeListHRSAForm-msgs" showDetail="true" />
+
       <p:dataTable
-          id="empList"
-          widgetVar="empList"
-          var="employee"
-          value="#{dtAddRowViewBean.employeeList}"
-          editable="true"
-          styleClass="table-bordered"
-          showGridlines="true"
+        id="empListHRSAtable"
+        widgetVar="empListHRSAtable"
+        var="employee"
+        value="placeholder"
+        editable="true"
+        styleClass="column-bordered"
+        showGridlines="true"
+        paginator="true"
+        paginatorPosition="bottom"
+        paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"
+        currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
+        rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"
       >
-        <f:facet name="header">Employee List</f:facet>
-        <p:ajax
-            event="rowEdit"
-            listener="#{dtAddRowViewBean.onRowEdit}"
-            update=":form:msgs"
-        />
-        <p:ajax
-            event="rowEditCancel"
-            listener="#{dtAddRowViewBean.onRowCancel}"
-            update=":form:msgs"
-        />
         <!-- Employee ID-->
         <p:column
-            headerText="EMPLOYEE ID"
-            styleClass="column-bordered"
-            width="100"
-            filterBy="#{employee.empID}"
+          headerText="#{msgs.employeeListEmployeeIDText}"
+          styleClass="data-table-cell-text"
+          filterBy="#{employee.employeeID}"
         >
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText
-                  value="#{employee.empID}"
-                  style="text-align: center"
-              />
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText
-                  id="modelInput"
-                  value="#{employee.empID}"
-                  style="width: 100%"
-              />
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="placeholder" />
         </p:column>
 
         <!-- First Name-->
         <p:column
-            headerText="FIRST NAME"
-            styleClass="column-bordered"
-            width="100"
-            filterBy="#{employee.firstName}"
+          headerText="#{msgs.employeeListFirstNameText}"
+          styleClass="data-table-cell-text"
+          width="100"
+          filterBy="#{employee.firstName}"
         >
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{employee.firstName}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText
-                  value="#{employee.firstName}"
-                  style="width: 100%"
-              />
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="placeholder" />
         </p:column>
 
         <!-- Last Name -->
         <p:column
-            headerText="LAST NAME"
-            styleClass="column-bordered"
-            width="100"
-            filterBy="#{employee.lastName}"
+          headerText="#{msgs.employeeListLastNameText}"
+          styleClass="data-table-cell-text"
+          filterBy="#{employee.lastName}"
         >
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{employee.lastName}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText
-                  value="#{employee.lastName}"
-                  style="width: 100%"
-              />
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="placeholder" />
         </p:column>
 
         <!-- Labour Grade -->
         <p:column
-            headerText="LABOUR GRADE"
-            styleClass="column-bordered"
-            width="100"
-            filterBy="#{employee.labourGrade}"
+          headerText="#{msgs.employeeListLabourGradeText}"
+          styleClass="data-table-cell-text"
+          filterBy="#{employee.labourGrade}"
         >
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{employee.labourGrade}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText
-                  value="#{employee.labourGrade}"
-                  style="width: 100%"
-              />
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="placeholder" />
         </p:column>
 
         <!-- EMP MANAGER -->
         <p:column
-            headerText="EMP. MANAGER"
-            styleClass="column-bordered"
-            width="100"
-            filterBy="#{employee.empManager}"
+          headerText="#{msgs.employeeListEmpManagerText}"
+          styleClass="data-table-cell-text"
+          filterBy="#{employee.empManager}"
         >
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{employee.empManager}"/>
-              <p:commandLink
-                  actionListener="#{dtAddRowViewBean.addEmpManager}"
-                  update=":form:msgs"
-                  style="float: right; font-size: 120%; text-decoration: none"
-              >
-                <!-- change icon later -->
-                <span class="pi pi-user-plus"></span>
-              </p:commandLink>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText
-                  value="#{employee.empManager}"
-                  style="width: 100%"
-              />
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="placeholder" />
+
+          <util:primeFacesIcon icon="user-plus" />
         </p:column>
 
         <!-- SUPERVISORS -->
         <p:column
-            headerText="SUPERVISORS"
-            styleClass="column-bordered"
-            width="100"
-            filterBy="#{employee.supervisors}"
+          headerText="SUPERVISORS"
+          styleClass="data-table-cell-text"
+          filterBy="#{employee.supervisors}"
         >
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{employee.supervisors}"/>
-              <p:commandLink
-                  actionListener="#{dtAddRowViewBean.addEmpManager}"
-                  update=":form:msgs"
-                  style="float: right; font-size: 120%; text-decoration: none"
-              >
-                <!-- change icon later -->
-                <span class="pi pi-user-plus"></span>
-              </p:commandLink>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText
-                  value="#{employee.supervisors}"
-                  style="width: 100%"
-              />
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="placeholder" />
+          <util:primeFacesIcon icon="user-plus" />
         </p:column>
 
-        <!-- Row Editor -->
-        <p:column style="width: 6rem">
-          <p:rowEditor
-              editTitle="Edit Row"
-              cancelTitle="Cancel Edit"
-              saveTitle="Save Row"
-          />
+        <!-- Edit Employee -->
+        <p:column>
+          <util:primeFacesIcon icon="pencil" />
         </p:column>
+        <p:button
+          value="#{msgs.newEmployeeText}"
+          styleClass="ui-button-outlined"
+          icon="pi pi-plus"
+        />
+
+        <!-- Add new employee -->
+        <p:columnGroup type="footer">
+          <p:row>
+            <p:column colspan="5"> </p:column>
+            <p:column>
+              <f:facet name="footer">
+                <p:button
+                  value="#{msgs.newEmployeeText}"
+                  styleClass="ui-button-outlined"
+                  icon="pi pi-plus"
+                />
+              </f:facet>
+            </p:column>
+          </p:row>
+        </p:columnGroup>
       </p:dataTable>
     </h:form>
-  </ui:composition>
-</h:body>
+  </h:body>
 </html>
