@@ -277,32 +277,37 @@ VALUES
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
                      projectName, projectDescription, projectStatus, budget, projectEmployeeId)
 VALUES
-INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
-                     projectName, projectDescription, projectStatus, budget, projectEmployeeId)
-VALUES
-    (1, '2022-01-01', '2022-01-05', 'Betty', 'Betty', 'Project1', 'This is project 1', 'open', 1000000, 1),
-    (2, '2022-02-01', '2022-02-05', 'Betty', 'Betty', 'Project2', 'This is project 2', 'closed', 2000000, 1),
-    (3, '2022-03-01', '2022-03-05', 'Betty', 'Betty', 'Project3', 'This is project 3', 'archived', 1500000, 1),
-    (4, '2022-04-01', '2022-04-05', 'Betty', 'Betty', 'Project4', 'This is project 4', 'open', 1800000, 1),
-    (5, '2022-05-01', '2022-05-05', 'Betty', 'Betty', 'Project5', 'This is project 5', 'closed', 1300000, 1),
-    (6, '2022-06-01', '2022-06-05', 'Betty', 'Betty', 'Project6', 'This is project 6', 'archived', 1700000, 1),
-    (7, '2022-07-01', '2022-07-05', 'Betty', 'Betty', 'Project7', 'This is project 7', 'open', 1100000, 1),
-    (8, '2022-08-01', '2022-08-05', 'Betty', 'Betty', 'Project8', 'This is project 8', 'closed', 1600000, 1),
-    (9, '2022-09-01', '2022-09-05', 'Betty', 'Betty', 'Project9', 'This is project 9', 'archived', 1400000, 1),
-    (10, '2022-10-01', '2022-10-05', 'Betty', 'Betty', 'Project10', 'This is project 10', 'open', 1500000, 1),
-    (11, '2022-11-01', '2022-11-05', 'Betty', 'Betty', 'Project11', 'This is project 11', 'closed', 1600000, 1),
-    (12, '2022-12-01', '2022-12-05', 'Betty', 'Betty', 'Project12', 'This is project 12', 'archived', 1700000, 1),
-    (13, '2023-01-01', '2023-01-05', 'Betty', 'Betty', 'Project13', 'This is project 13', 'open', 1800000, 1),
-    (14, '2023-02-01', '2023-02-05', 'Betty', 'Betty', 'Project14', 'This is project 14', 'closed', 1900000, 1),
-    (15, '2023-03-01', '2023-03-05', 'Betty', 'Betty', 'Project15', 'This is project 15', 'archived', 2000000, 1);
+    (1, '2021-01-01', '2021-01-12', 'Betty', 'Betty', 'Project1', 'This is database requirement', 'open', 33010230, 1),
     (2, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 'Project 2', 'React requirement', 'open', 200000000, 2),
     (3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'Project 3', 'JSF requirement', 'closed', 3000000, 3),
-    (4, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'Project 4', 'JSF requirement', 'closed', 300000000, 3);
+    (4, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'Project 4', 'JSF requirement', 'closed', 300000000, 3),
+    (5, '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'Project5', 'This is database requirement', 'open', 20240000, 1),
+    (6, '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'Project6', 'This is database requirement', 'closed', 3403000, 1),
+    (7, '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'Project7', 'This is database requirement', 'open', 7000400, 1),
+    (8, '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'Project8', 'This is database requirement', 'open', 20240000, 1),
+    (9, '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'Project9', 'This is database requirement', 'closed', 3403000, 1),
+    (10, '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'Project10', 'This is database requirement', 'open', 7000400, 1),
+    (11, '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'Project11', 'This is database requirement', 'open', 20240000, 1),
+    (12, '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'Project12', 'This is database requirement', 'closed', 3403000, 1),
+    (13, '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'Project13', 'This is database requirement', 'open', 7000400, 1),
+    (14, '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'Project14', 'This is database requirement', 'closed', 3403000, 1),
+    (15, '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'Project15', 'This is database requirement', 'open', 7000400, 1);
 
 -- Populating ProjectEmployee data
 INSERT INTO ProjectEmployee (projectId, employeeId)
 VALUES
     (1, 1), -- Employee 1 assigned to Project 1
+    (5, 1),
+    (6, 1),
+    (7, 1),
+    (8, 1),
+    (9, 1),
+    (10, 1),
+    (11, 1),
+    (12, 1),
+    (13, 1),
+    (14, 1),
+    (15, 1),
     (1, 2), -- Employee 2 assigned to Project 1
     (2, 3), -- Employee 3 assigned to Project 2
     (2, 4), -- Employee 4 assigned to Project 2

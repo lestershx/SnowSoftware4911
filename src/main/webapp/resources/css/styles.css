@@ -54,3 +54,8 @@ body {
 .ui-paginator-top {
   display: none !important;
 }
+
+/* Override cell padding for PrimeFaces DataTable */
+body .ui-datatable .ui-datatable-data>tr>td {
+  padding: 10px !important;
+}

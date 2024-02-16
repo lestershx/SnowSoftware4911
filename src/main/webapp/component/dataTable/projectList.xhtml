@@ -22,7 +22,7 @@
         <!--        <p:ajax event="rowEdit" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!--        <p:ajax event="rowEditCancel" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!-- ID of project -->
-        <p:column headerText="#{msgs.idText}" styleClass="column-bordered" width="100">
+        <p:column headerText="#{msgs.idText}" styleClass="column-bordered" width="50">
           <p:cellEditor>
             <f:facet name="output">
               <h:outputText value="#{project.projectId}" styleClass="data-table-cell-text"/>
@@ -39,12 +39,12 @@
               <h:outputText value="#{project.projectName}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{project.projectName}" width="100" label="#{msgs.WPText}"/>
+              <p:inputText value="#{project.projectName}" width="90" label="#{msgs.WPText}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
         <!-- Description -->
-        <p:column headerText="#{msgs.projectDescText}" styleClass="column-bordered" width="100">
+        <p:column headerText="#{msgs.projectDescText}" styleClass="column-bordered" width="200">
           <p:cellEditor>
             <f:facet name="output">
               <h:outputText value="#{project.projectDescription}"/>
@@ -62,6 +62,39 @@
             </f:facet>
             <f:facet name="input">
               <p:inputText value="#{project.createdDate}" width="100" label="#{msgs.dateCreatedText}"/>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- Date Modified -->
+        <p:column headerText="#{msgs.dateModifiedText}" styleClass="column-bordered" width="100">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{project.modifiedDate}"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText value="#{project.modifiedDate}" width="100" label="#{msgs.dateModifiedText}"/>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- Created By -->
+        <p:column headerText="#{msgs.createdByText}" styleClass="column-bordered" width="80">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{project.createdBy}"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText value="#{project.createdBy}" width="100" label="#{msgs.createdByText}"/>
+            </f:facet>
+          </p:cellEditor>
+        </p:column>
+        <!-- Modified By -->
+        <p:column headerText="#{msgs.modifiedByText}" styleClass="column-bordered" width="90">
+          <p:cellEditor>
+            <f:facet name="output">
+              <h:outputText value="#{project.modifiedBy}"/>
+            </f:facet>
+            <f:facet name="input">
+              <p:inputText value="#{project.modifiedBy}" width="100" label="#{msgs.modifiedByText}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -89,7 +122,7 @@
 <!--          </p:cellEditor>-->
 <!--        </p:column>-->
         <!-- Status -->
-        <p:column headerText="#{msgs.statusText}" styleClass="column-bordered" width="100">
+        <p:column headerText="#{msgs.statusText}" styleClass="column-bordered" width="50">
           <p:cellEditor>
             <f:facet name="output">
               <h:outputText value="#{project.projectStatus}"/>
