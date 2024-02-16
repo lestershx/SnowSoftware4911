@@ -1,6 +1,7 @@
 package ca.bcit.infosys.snowsoftware.model.project;
 
 import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 
 import jakarta.enterprise.context.Dependent;
@@ -21,7 +22,7 @@ import jakarta.persistence.Table;
 @Dependent
 @Entity
 @Table(name = "WorkPackage")
-public class WorkPackage {
+public class WorkPackage implements Serializable{
 
 	@Serial
     private static final long serialVersionUID = 1L;
