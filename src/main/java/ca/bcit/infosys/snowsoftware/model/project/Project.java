@@ -84,12 +84,12 @@ public class Project {
         /**
          *  project is open.
          */
-        open,
+        OPEN,
 
         /**
          * project is closed.
          */
-        closed
+        CLOSED
     }
 
     /**
@@ -136,7 +136,7 @@ public class Project {
 
     /**
      * Getter for the created date.
-     * @return createddate
+     * @return createdDate
      */
     public LocalDate getCreatedDate() {
         return createdDate;
@@ -152,7 +152,7 @@ public class Project {
 
     /**
      * Getter for the created date.
-     * @return modifieddate
+     * @return modifiedDate
      */
     public LocalDate getModifiedDate() {
         return modifiedDate;
