@@ -2,10 +2,64 @@ package ca.bcit.infosys.snowsoftware.access.project;
 
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
+import java.io.Serial;
 import java.io.Serializable;
+
+import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
 
 @Dependent
 @Stateless
 public class WorkPackageEntityManager implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Represents an instance of the EntityManager to use JPA methods.
+     */
+    @PersistenceContext(unitName = "snow-software-solutions")
+    private EntityManager entityManager;
+
+    /**
+     * Find a WP from the database.
+     *
+     * @param workPackageId primary key of the WP record.
+     * @return the WorkPackage with key = workPackageId, null if not found.
+     */
+    public WorkPackage find(int workPackageId) {
+        return entityManager.find(WorkPackage.class, workPackageId);
+    }
+
+        /**
+     * Persist WP record into the database. WP ID must be unique.
+     *
+     * @param workPackage the record to be persisted.
+     */
+    public void persist(WorkPackage workPackage) {
+        entityManager.persist(workPackage);
+        entityManager.flush();
+    }
+
+    /**
+     * Merge WP record fields into existing database record.
+     *
+     * @param workPackage the record to be merged.
+     */
+    public void merge(WorkPackage workPackage) {
+        entityManager.merge(workPackage);
+    }
+
+    /**
+     * Remove WP record from the database.
+     *
+     * @param workPackageId primary key of the WP record.
+     */
+    public void remove(int workPackageId) {
+        WorkPackage wp = find(workPackageId);
+        entityManager.remove(wp);
+    }
+
 }
