@@ -12,7 +12,7 @@
   <ui:composition>
     <h:form id="projectListForm">
       <p:growl id="projectListFormMsgs" showDetail="true"/>
-      <p:dataTable id="projectList" value="#{ProjectData.projectList}"
+      <p:dataTable id="projectList" value="#{ProjectData.getProjectList(EmployeeData.currentEmployee)}"
                    widgetVar="project" var="project"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
@@ -69,10 +69,10 @@
         <p:column headerText="#{msgs.budgetCostText}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{project.budget}"/>
+              <h:outputText value="#{ProjectData.formatBudget(project.budget)}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{project.budget}" width="100" label="#{msgs.budgetText}"/>
+              <p:inputText value="#{ProjectData.formatBudget(project.budget)}" width="100" label="#{msgs.budgetText}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>

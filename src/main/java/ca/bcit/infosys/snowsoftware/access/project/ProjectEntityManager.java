@@ -71,13 +71,18 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
-     * Get all Project records from the database.
+     * Get all Project records from the database
+     * that are assigned to the specified Project Manager.
      *
-     * @return a list of all Projects.
+     * @return a list of all Projects assigned to the
+     *         Project Manager.
      */
-    public List<Project> getAllProjects() {
-        String queryString = "SELECT p FROM Project p";
-         TypedQuery<Project> query = entityManager.createQuery(queryString, Project.class);
-         return query.getResultList();
+    public List<Project> getAllProjects(int employeeId) {
+        String queryString = "SELECT p FROM Project p "
+            + "WHERE p.projectEmployeeId = :employeeId";
+
+        return entityManager.createQuery(queryString, Project.class)
+            .setParameter("employeeId", employeeId)
+            .getResultList();
     }
 }
