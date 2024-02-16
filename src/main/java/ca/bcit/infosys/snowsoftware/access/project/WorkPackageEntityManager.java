@@ -4,11 +4,16 @@ import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-
 import java.io.Serial;
 import java.io.Serializable;
-
 import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
+
+/**
+ * Handles CRUD operations for the WorkPackage class.
+ *
+ * @author Buck Sin
+ * @version 1.0
+ */
 
 @Dependent
 @Stateless
