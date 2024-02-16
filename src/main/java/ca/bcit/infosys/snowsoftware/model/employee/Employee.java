@@ -167,6 +167,18 @@ public class Employee implements Serializable {
     private List<WorkPackage> workPackagesManaged;
 
     /**
+     * Boolean represents if employee is Human Resources staff.
+     */
+    @Column(name = "isHR")
+    private boolean isHumanResources;
+
+    /**
+     * Boolean represents if employee is System Administrator.
+     */
+    @Column(name = "isSA")
+    private boolean isSystemAdmin;
+
+    /**
      * The no argument constructor for an Employee.
      * Used to create new employees from within the application.
      */
@@ -381,5 +393,37 @@ public class Employee implements Serializable {
      */
     public void setWorkPackagesManaged(List<WorkPackage> workPackagesManaged) {
         this.workPackagesManaged = workPackagesManaged;
+    }
+
+    /**
+     * Getter for isHumanResources.
+     * @return isHumanResources
+     */
+    public boolean isHumanResources() {
+        return isHumanResources;
+    }
+
+    /**
+     * Setter for isHumanResources.
+     * @param humanResources to be set
+     */
+    public void setHumanResources(boolean humanResources) {
+        isHumanResources = humanResources;
+    }
+
+    /**
+     * Getter for isSystemAdmin.
+     * @return isSystemAdmin
+     */
+    public boolean isSystemAdmin() {
+        return isSystemAdmin;
+    }
+
+    /**
+     * Setter for isSystemAdmin.
+     * @param systemAdmin to be set
+     */
+    public void setSystemAdmin(boolean systemAdmin) {
+        isSystemAdmin = systemAdmin;
     }
 }
