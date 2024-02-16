@@ -24,7 +24,7 @@ import jakarta.persistence.Table;
 @Table(name = "WorkPackage")
 public class WorkPackage implements Serializable{
 
-	@Serial
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
@@ -227,5 +227,4 @@ public class WorkPackage implements Serializable{
     public int getEstimatedBudgetId() {
         return estimatedBudgetId;
     }
-
 }
