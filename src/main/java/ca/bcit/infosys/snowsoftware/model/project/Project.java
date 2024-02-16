@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.model.project;
 
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,6 +10,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 
 import java.io.Serial;
 import java.time.LocalDate;
@@ -109,10 +112,11 @@ public class Project {
     private BigDecimal budget;
 
     /**
-     * The employee id of the project manager.
+     * The employee that manages the project.
      */
-    @Column(name = "projectEmployeeId")
-    private int projectEmployeeId;
+    @ManyToOne
+    @JoinColumn(name = "employeeId")
+    private Employee projectManager;
 
     /**
      * Constructor for the Project class.
@@ -122,6 +126,7 @@ public class Project {
 
     /**
      * Getter for the project id.
+     * @return projectId
      */
     public int getProjectId() {
         return projectId;
@@ -129,6 +134,7 @@ public class Project {
 
     /**
      * Setter for the project id.
+     * @param projectId to be set
      */
     public void setProjectId(int projectId) {
         this.projectId = projectId;
@@ -136,6 +142,7 @@ public class Project {
 
     /**
      * Getter for the created date.
+     * @return createdDate
      */
     public LocalDate getCreatedDate() {
         return createdDate;
@@ -143,13 +150,15 @@ public class Project {
 
     /**
      * Setter for the created date.
+     * @param createdDate to be set
      */
     public void setCreatedDate(LocalDate createdDate) {
         this.createdDate = createdDate;
     }
 
-        /**
+    /**
      * Getter for the created date.
+     * @return modifiedDate
      */
     public LocalDate getModifiedDate() {
         return modifiedDate;
@@ -157,6 +166,7 @@ public class Project {
 
     /**
      * Setter for the created date.
+     * @param modifiedDate to be set
      */
     public void setModifiedDate(LocalDate modifiedDate) {
         this.modifiedDate = modifiedDate;
@@ -164,6 +174,7 @@ public class Project {
 
     /**
      * Getter for the modified by.
+     * @return modifiedBy
      */     
     public String getModifiedBy() {
         return modifiedBy;
@@ -171,6 +182,7 @@ public class Project {
 
     /**
      * Setter for the modified by.
+     * @param modifiedBy to be set
      */
     public void setModifiedBy(String modifiedBy) {
         this.modifiedBy = modifiedBy;
@@ -178,6 +190,7 @@ public class Project {
 
     /**
      * Getter for the created by.
+     * @return createdBy
      */
     public String getCreatedBy() {
         return createdBy;
@@ -185,6 +198,7 @@ public class Project {
 
     /**
      * Setter for the created by.
+     * @param createdBy to be set
      */
     public void setCreatedBy(String createdBy) {
         this.createdBy = createdBy;
@@ -192,6 +206,7 @@ public class Project {
 
     /**
      * Getter for the project name.
+     * @return projectName
      */
     public String getProjectName() {
         return projectName;
@@ -199,6 +214,7 @@ public class Project {
 
     /**
      * Setter for the project name.
+     * @param projectName to be set
      */
     public void setProjectName(String projectName) {
         this.projectName = projectName;
@@ -206,6 +222,7 @@ public class Project {
 
     /**
      * Getter for the project description.
+     * @return projectDescription
      */
     public String getProjectDescription() {
         return projectDescription;
@@ -213,6 +230,7 @@ public class Project {
 
     /**
      * Setter for the project description.
+     * @param projectDescription to be set
      */
     public void setProjectDescription(String projectDescription) {
         this.projectDescription = projectDescription;
@@ -220,6 +238,7 @@ public class Project {
 
     /**
      * Getter for the project status.
+     * @return projectStatus
      */
     public ProjectStatus getProjectStatus() {
         return projectStatus;
@@ -227,6 +246,7 @@ public class Project {
 
     /**
      * Setter for the project status.
+     * @param projectStatus to be set
      */
     public void setProjectStatus(ProjectStatus projectStatus) {
         this.projectStatus = projectStatus;
@@ -234,6 +254,7 @@ public class Project {
 
     /**
      * Getter for the budget.
+     * @return budget
      */
     public BigDecimal getBudget() {
         return budget;
@@ -241,23 +262,25 @@ public class Project {
 
     /**
      * Setter for the budget.
+     * @param budget to be set.
      */
     public void setBudget(BigDecimal budget) {
         this.budget = budget;
     }
 
     /**
-     * Getter for the project employee id.
+     * Getter for the projectManager.
+     * @return projectManager.
      */
-    public int getProjectEmployeeId() {
-        return projectEmployeeId;
+    public Employee getProjectManager() {
+        return projectManager;
     }
 
     /**
-     * Setter for the project employee id.
+     * Setter for the projectManager.
+     * @param projectManager to set
      */
-    public void setProjectEmployeeId(int projectEmployeeId) {
-        this.projectEmployeeId = projectEmployeeId;
+    public void setProjectManager(Employee projectManager) {
+        this.projectManager = projectManager;
     }
-
 }

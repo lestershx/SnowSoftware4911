@@ -1,5 +1,7 @@
 package ca.bcit.infosys.snowsoftware.model.employee;
 
+import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,15 +11,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.FetchType;
 
 import java.io.Serial;
 import java.io.Serializable;
-
-import jakarta.persistence.DiscriminatorValue;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.DiscriminatorType;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
+import java.util.List;
 
 /**
  * This class represents an Employee in the Snow Software Solutions
@@ -31,13 +31,6 @@ import jakarta.persistence.InheritanceType;
 @Dependent
 @Entity
 @Table(name = "Employee")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "role",
-        columnDefinition =
-            "ENUM('EMPLOYEE_MANAGER', 'PROJECT_MANAGER', 'SYSTEM_ADMIN', 'HUMAN_RESOURCE', 'RESPONSIBLE_ENGINEER')",
-        discriminatorType = DiscriminatorType.STRING)
-@DiscriminatorValue("Employee")
 public class Employee implements Serializable {
 
     @Serial
@@ -74,44 +67,6 @@ public class Employee implements Serializable {
      */
     @Column(name = "password")
     private String password;
-
-    /**
-     * Role represents the Employee's role.
-     */
-    public enum Role {
-
-        /**
-         * Employee Manager role.
-         */
-        EMPLOYEE_MANAGER,
-
-        /**
-         * Project Manager role.
-         */
-        PROJECT_MANAGER,
-
-        /**
-         * System Administrator role.
-         */
-        SYSTEM_ADMIN,
-
-        /**
-         * Human Resource role.
-         */
-        HUMAN_RESOURCE,
-
-        /**
-         * Responsible Engineer role.
-         */
-        RESPONSIBLE_ENGINEER
-    }
-
-    /**
-     * The role of the Employee.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role", insertable=false, updatable=false)
-    private Role role;
 
     /**
      * labourGrade represents an Employee's labour grade.
@@ -192,6 +147,37 @@ public class Employee implements Serializable {
      */
     @Column(name = "vacationDays")
     private float vacationDays;
+
+    /**
+     * The projects the employee manages.
+     */
+    @OneToMany(
+            cascade = CascadeType.MERGE,
+            mappedBy = "projectManager",
+            fetch = FetchType.EAGER)
+    private List<Project> projectsManaged;
+
+    /**
+     * The work packages the employee manages.
+     */
+    @OneToMany(
+            cascade = CascadeType.MERGE,
+            mappedBy = "workPackage",
+            fetch = FetchType.EAGER
+    )
+    private List<WorkPackage> workPackagesManaged;
+
+    /**
+     * Boolean represents if employee is Human Resources staff.
+     */
+    @Column(name = "isHR")
+    private boolean isHumanResources;
+
+    /**
+     * Boolean represents if employee is System Administrator.
+     */
+    @Column(name = "isSA")
+    private boolean isSystemAdmin;
 
     /**
      * The no argument constructor for an Employee.
@@ -291,23 +277,6 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Getter for the role.
-     *
-     * @return role
-     */
-    public Role getRole() {
-        return role;
-    }
-
-    /**
-     * Setter for the role.
-     * @param role to set
-     */
-    public void setRole(Role role) {
-        this.role = role;
-    }
-
-    /**
      * Getter for the labour grade.
      *
      * @return labourGrade
@@ -393,5 +362,69 @@ public class Employee implements Serializable {
      */
     public void setVacationDays(float vacationDays) {
         this.vacationDays = vacationDays;
+    }
+
+    /**
+     * Getter for projectsManaged.
+     * @return projectsManaged
+     */
+    public List<Project> getProjectsManaged() {
+        return projectsManaged;
+    }
+
+    /**
+     * Setter for projectsManaged.
+     * @param projectsManaged to be set
+     */
+    public void setProjectsManaged(List<Project> projectsManaged) {
+        this.projectsManaged = projectsManaged;
+    }
+
+    /**
+     * Getter for workPackagesManaged.
+     * @return workPackagesManaged
+     */
+    public List<WorkPackage> getWorkPackagesManaged() {
+        return workPackagesManaged;
+    }
+
+    /**
+     * Setter for workPackagesManaged.
+     * @param workPackagesManaged to be set
+     */
+    public void setWorkPackagesManaged(List<WorkPackage> workPackagesManaged) {
+        this.workPackagesManaged = workPackagesManaged;
+    }
+
+    /**
+     * Getter for isHumanResources.
+     * @return isHumanResources
+     */
+    public boolean isHumanResources() {
+        return isHumanResources;
+    }
+
+    /**
+     * Setter for isHumanResources.
+     * @param humanResources to be set
+     */
+    public void setHumanResources(boolean humanResources) {
+        isHumanResources = humanResources;
+    }
+
+    /**
+     * Getter for isSystemAdmin.
+     * @return isSystemAdmin
+     */
+    public boolean isSystemAdmin() {
+        return isSystemAdmin;
+    }
+
+    /**
+     * Setter for isSystemAdmin.
+     * @param systemAdmin to be set
+     */
+    public void setSystemAdmin(boolean systemAdmin) {
+        isSystemAdmin = systemAdmin;
     }
 }
