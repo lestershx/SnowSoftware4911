@@ -81,15 +81,21 @@ public class Project {
      * ProjectStatus represents the status of a project.
      */
     public enum ProjectStatus {
+
         /**
-         *  project is open.
+         * The project status is open.
          */
         OPEN,
 
         /**
-         * project is closed.
+         * The project status is closed.
          */
-        CLOSED
+        CLOSED,
+
+        /**
+         * The project has been deleted, thus archived.
+         */
+        ARCHIVED
     }
 
     /**
