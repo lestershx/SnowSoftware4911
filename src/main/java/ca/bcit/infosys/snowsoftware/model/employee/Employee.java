@@ -119,6 +119,7 @@ public class Employee implements Serializable {
      * Should be reviewed and changed later.
      */
     public enum LabourGrade {
+
         /**
          * Pay grade level 1.
          */
