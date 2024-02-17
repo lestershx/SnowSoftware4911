@@ -10,7 +10,7 @@
 <h:body>
   <ui:composition>
     <!--login form-->
-    <p:card class="w-4">
+    <p:card class="w-30rem">
       <h:form id="loginForm" class="w-full p-5">
         <h1 class="heading-form">#{msgs.loginText.toUpperCase()}</h1>
         <!--username input field-->
@@ -32,6 +32,7 @@
             </span>
             <h:message for="passwordLoginInputField" styleClass="message"/>
         </div>
+        <p:message for="loginForm"/>
         <!--login button-->
         <div class="flex justify-content-end">
           <h:commandButton value="#{msgs.loginText}" action="#{login.login()}"/>
