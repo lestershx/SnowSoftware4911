@@ -45,7 +45,7 @@ CREATE TABLE Timesheet
     createdDate DATE NOT NULL,
     modifiedDate DATE,
     endDate DATE NOT NULL,
-    approvalStatus ENUM('pending', 'approved', 'denied') NOT NULL,
+    approvalStatus ENUM('TENTATIVE', 'APPROVED', 'DENIED') NOT NULL,
     overtime FLOAT,
     flextime FLOAT,
     totalHours FLOAT,
@@ -102,7 +102,7 @@ CREATE TABLE Project
     modifiedBy VARCHAR(50),
     projectName VARCHAR(50),
     projectDescription VARCHAR(100),
-    projectStatus ENUM('open', 'closed'),
+    projectStatus ENUM('OPEN', 'CLOSED', 'ARCHIVED'),
     budget DECIMAL,
     projectEmployeeId INT NOT NULL,
     PRIMARY KEY(projectId)
