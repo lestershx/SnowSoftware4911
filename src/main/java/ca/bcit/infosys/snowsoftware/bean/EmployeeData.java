@@ -3,9 +3,76 @@ package ca.bcit.infosys.snowsoftware.bean;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
-import java.io.Serializable;
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import jakarta.inject.Inject;
 
+import java.io.Serializable;
+import java.util.List;
+
+/**
+ * The EmployeeData class represents the data related to Employees that will
+ * be used in the frontend.
+ *
+ * @author Brandon Chan
+ * @version 1.0
+ */
 @Named("EmployeeData")
 @SessionScoped
 public class EmployeeData implements Serializable {
+
+    /**
+     * The employeeEntityManager variable is an instance of the
+     * EmployeeEntityManager class.
+     * It handles CRUD functionality for the Employee entity.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
+
+    /**
+     * Represents the currently logged in employee.
+     */
+    private Employee currentEmployee;
+
+    /**
+     * Represents a list of employees visible for certain roles and pages, such
+     * as Employee Manager, Human Resources, etc.
+     */
+    private List<Employee> employeeList;
+
+    /**
+     * Getter for the currentEmployee.
+     * @return currentEmployee
+     */
+    public Employee getCurrentEmployee() {
+        return currentEmployee;
+    }
+
+    /**
+     * Setter for the currentEmployee.
+     * @param currentEmployee to be set
+     */
+    public void setCurrentEmployee(Employee currentEmployee) {
+        this.currentEmployee = currentEmployee;
+    }
+
+    /* TODO: this method should refresh list based on your role.
+        ie if you are a PM, employeeList should only show employees associated
+        with the projects you are managing.
+     */
+
+    /**
+     * Returns all employees required in view based on role.
+     */
+    public void refreshList() {
+//        employeeEntityManager.getAll();
+    }
+
+    /**
+     * Changes the current employee's password.
+     * @return string for navigation
+     */
+    public String changePassword() {
+        return null;
+    }
 }

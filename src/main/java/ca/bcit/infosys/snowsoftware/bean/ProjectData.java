@@ -3,7 +3,6 @@ package ca.bcit.infosys.snowsoftware.bean;
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.model.project.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;

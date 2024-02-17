@@ -10,19 +10,32 @@
 <h:body>
   <ui:composition template="/template/masterTemplate.xhtml">
     <ui:define name="windowTitle">
-      #{msgs.workPackagePageTitle}
+      #{msgs.projectPageTitle}
     </ui:define>
     <ui:define name="navigation">
       <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
     </ui:define>
     <ui:define name="content">
-      <h:form id="projectListForm">
-        <p:growl id="projectListFormMsgs" showDetail="true"/>
-        <h:form id="workPackageForm">
-          <p:growl id="msgs" showDetail="true"/>
+      <div id="table-content">
+        <h:form>
+          <div class="flex flex-row w-full justify-content-between">
+            <div class="card pb-3">
+              <h:form>
+                <p:breadCrumb>
+                  <p:menuitem value=""/>
+                  <p:menuitem value="#{msgs.projectText}"/>
+                  <p:menuitem value="#{msgs.WPsText}"/>
+                </p:breadCrumb>
+              </h:form>
+            </div>
+            <div class="flex align-items-center">
+              <!-- add action to button-->
+              <p:commandButton value="#{msgs.addNewWPText}" icon="pi pi-plus-circle" styleClass="white-icon"/>
+            </div>
+          </div>
           <ui:include src="/component/dataTable/workPackageList.xhtml"/>
         </h:form>
-      </h:form>
+      </div>
     </ui:define>
     <ui:define name="footer">
       <ui:include src="/component/footer/footer.xhtml"/>
