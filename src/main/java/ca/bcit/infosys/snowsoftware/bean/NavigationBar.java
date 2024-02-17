@@ -390,7 +390,6 @@ public class NavigationBar implements Serializable {
      * @return String outcome
      */
     public String settingsAction() {
-        System.out.println("settingsAction");
         return "settings";
     }
 
