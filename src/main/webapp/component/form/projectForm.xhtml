@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+</h:head>
+<h:body>
+    <ui:composition>
+        <h:head>
+            <h:outputStylesheet library="css" name="projectForm.css"/>
+        </h:head>
+
+        <!--register form-->
+        <p:card class="w-6">
+            <h1 class="formHeader">#{msgs.addNewProjectText}</h1>
+            <h:form id="projectForm" class="w-full p-5">
+                <div class="flex flex-wrap">
+
+                    <!--Project Name input field-->
+                    <div class="field p-2">
+                        <span class="ui-float-label">
+                            <p:inputText id="projectNameInputField" class="h-3rem" value="#{projectBean.projectName}"
+                                         required="true" size="23"/>
+                            <p:outputLabel for="@previous" value="#{msgs.projectNameText.toUpperCase()}"/>
+                        </span>
+                    </div>
+
+                    <!--Start Date date picker-->
+                    <div class="field p-2">
+                        <p:outputLabel for="button" value="#{msgs.startDateText.toUpperCase()}" />
+                        <p:datePicker id="button" value="#{projectBean.createdDate}" showIcon="true" />
+                    </div>
+
+                    <!--Project Description input field-->
+                    <div class="field p-2">
+                        <span>
+                            <p:outputLabel for="projectDescriptionInputArea" value="#{msgs.projectDescText.toUpperCase()}"/>
+                            <p:inputTextarea id="projectDescriptionInputArea" rows="6" cols="33" value="#{projectBean.description}"
+                                styleClass="fixed-size-textarea"/>
+                        </span>
+                    </div>
+
+                    <!--labour grade dropdown field-->
+                    <div id="projectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
+                        <span>
+                            <p:outputLabel for="@next" value="#{msgs.statusText.toUpperCase()}"/>
+                            <p:selectOneMenu id="projectStatusDropDownField" required="true" value="#{projectBean.projectStatus}" class="h-3rem" dynamic="true">
+                                <f:selectItems value="#{projectBean.projectStatusItems}"/>
+                            </p:selectOneMenu>
+                        </span>
+                    </div>
+
+                    <div class="field p-2">
+                            <p:outputLabel for="budgetInput" value="#{msgs.budgetCostText.toUpperCase()}" />
+                            <p:inputNumber id="budgetInput" value="#{projectBean.projectBudget}"/>
+                    </div>
+                </div>
+
+
+                <div class="flex flex-row-reverse">
+                    <!--Cancel button TODO: add functionality to this when we create dialogs (pop ups)-->
+                    <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="register.xhtml"/>
+                    <!--Add employee button-->
+                    <p:commandButton style="margin-right: 10px" value="#{msgs.createText}" action="#{registerEmployee.addEmployee()}"/>
+                </div>
+
+            </h:form>
+        </p:card>
+    </ui:composition>
+</h:body>
+</html>
