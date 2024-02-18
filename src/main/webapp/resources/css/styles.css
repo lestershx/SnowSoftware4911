@@ -27,7 +27,6 @@ body {
   font-size: var(--heading_size);
   margin: 0 0 0 8px;
   padding-bottom: calc(8px + 16px);
-  color: darkslategray;
 }
 
 .icon {
@@ -46,14 +45,14 @@ body {
   color: white;
 }
 
-.ui-datatable-tablewrapper {
-  height: 70vh !important;
+.ui-datatable, .ui-datatable-tablewrapper {
+  height: 100%;
 }
 
-/* Hide top pagination */
-.ui-paginator-top {
-  display: none !important;
-}
+/*!* Hide top pagination *!*/
+/*.ui-paginator-top {*/
+/*  display: none !important;*/
+/*}*/
 
 /* Override cell padding for PrimeFaces DataTable */
 body .ui-datatable .ui-datatable-data>tr>td {

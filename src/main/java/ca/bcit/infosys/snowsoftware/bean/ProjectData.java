@@ -6,6 +6,7 @@ import ca.bcit.infosys.snowsoftware.model.project.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * The ProjectData class represents the data related to projects.
@@ -50,14 +52,21 @@ public class ProjectData implements Serializable {
      * The projectList variable represents a list of projects.
      */
     private List<Project> projectList;
+    private String selectedTabOutcome;
 
     /**
      * The newProject variable represents a new project to be added to the system.
      */
     private Project newProject;
 
+    /**
+     * A map to hold the status labels for a project.
+     */
     private static Map<String, Project.ProjectStatus> statusItems;
 
+    /**
+     * Static definition of project labels to project status.
+     */
     static {
         statusItems = new LinkedHashMap<>();
         statusItems.put("Open", Project.ProjectStatus.OPEN);
@@ -65,11 +74,18 @@ public class ProjectData implements Serializable {
         statusItems.put("Archived", Project.ProjectStatus.ARCHIVED);
     }
 
+    /**
+     * The default project status for a new project.
+     */
     private Project.ProjectStatus status = Project.ProjectStatus.OPEN;
 
+    /**
+     * Constructor: initializes the project list.
+     */
     @PostConstruct
     public void ProjectData() {
         projectList = new ArrayList<>();
+        selectedTabOutcome = "ALL";
     }
 
     /**
@@ -81,10 +97,18 @@ public class ProjectData implements Serializable {
         return statusItems;
     }
 
+    /**
+     * Gets the selected project status.
+     * @return the selected status.
+     */
     public Project.ProjectStatus getStatus() {
         return status;
     }
 
+    /**
+     * Sets the selected project status.
+     * @param status the selected status
+     */
     public void setStatus(Project.ProjectStatus status) {
         this.status = status;
     }
@@ -157,11 +181,29 @@ public class ProjectData implements Serializable {
      *         the specified Project Manager
      */
     public List<Project> getProjectList() {
-//        employeeId = 1; // remove this after
-        if (projectList != null) {
-            projectList.clear();
-        }
-        projectList = projectEntityManager.getAllProjects();
+        projectList.clear();
+        projectList = projectEntityManager.getProjectsByStatus(selectedTabOutcome);
         return projectList;
+    }
+
+    public String getSelectedTabOutcome() {
+        return selectedTabOutcome;
+    }
+
+    public void filterProjectList(String selectedTabOutcome, int i) {
+        setActiveIndex(i);
+        this.selectedTabOutcome = selectedTabOutcome;
+        projectList.clear();
+        projectList = projectEntityManager.getProjectsByStatus(selectedTabOutcome);
+    }
+
+    private int activeIndex;
+
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
     }
 }

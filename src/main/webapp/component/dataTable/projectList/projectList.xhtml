@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:util="jakarta.faces.composite/util">
 <h:head>
   <title>IGNORED</title>
 </h:head>
-<h:body>
+<h:body >
   <ui:composition>
     <h:form id="projectListForm">
       <p:growl id="projectListFormMsgs" showDetail="true"/>
-      <p:dataTable id="projectList" value="#{ProjectData.getProjectList()}"
+      <p:dataTable id="projectList" value="#{ProjectData.projectList}"
                    widgetVar="project" var="project"
                    editable="true" showGridlines="true"
-                   paginator="true" rows="10"
-                   rowsPerPageTemplate="5,10,20" paginatorTemplate="{FirstPageLink} {PreviousPageLink}
-                   {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
+                   paginator="true" rows="9"
+                   paginatorTemplate="{FirstPageLink} {PreviousPageLink}
+                   {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                   paginatorPosition="bottom" emptyMessage=""
+                   rowStyle="height: 50px;">
         <!--        <p:ajax event="rowEdit" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!--        <p:ajax event="rowEditCancel" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!-- Project Code -->

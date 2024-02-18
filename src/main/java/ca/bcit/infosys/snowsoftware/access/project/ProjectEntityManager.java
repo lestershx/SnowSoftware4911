@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * Handles CRUD operations for the Project class.
  *
- * @author Buck Sin
+ * @author Buck Sin, Betty Nguyen
  * @version 1.0
  */
 
@@ -79,8 +79,25 @@ public class ProjectEntityManager implements Serializable {
      * @return a list of all Projects assigned to the
      *         Project Manager.
      */
-    public List<Project> getAllProjects() {
-        return entityManager.createQuery("SELECT p FROM Project p", Project.class)
-            .getResultList();
+    public List<Project> getProjectsByStatus(String status) {
+        if (status.equals("OPEN")) {
+            return entityManager.createQuery("SELECT p FROM Project p WHERE "
+                    + "p.projectStatus = :status", Project.class)
+                .setParameter("status", Project.ProjectStatus.OPEN)
+                .getResultList();
+        } else if (status.equals("CLOSED")) {
+            return entityManager.createQuery("SELECT p FROM Project p WHERE "
+                    + "p.projectStatus = :status", Project.class)
+                .setParameter("status", Project.ProjectStatus.CLOSED)
+                .getResultList();
+        } else if (status.equals("ARCHIVED")) {
+            return entityManager.createQuery("SELECT p FROM Project p WHERE "
+                    + "p.projectStatus = :status", Project.class)
+                .setParameter("status", Project.ProjectStatus.ARCHIVED)
+                .getResultList();
+        } else {
+            return entityManager.createQuery("SELECT p FROM Project p", Project.class)
+                .getResultList();
+        }
     }
 }
