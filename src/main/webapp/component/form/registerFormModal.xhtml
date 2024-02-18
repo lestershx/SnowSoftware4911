@@ -10,11 +10,11 @@
 </h:head>
 <h:body>
     <ui:composition>
+        <p:commandButton value="#{msgs.createEmployeeText}" type="button" onclick="PF('dlg1').show();" />
+        <p:dialog header="#{msgs.newEmployeeText}" widgetVar="dlg1" modal="true" minHeight="100" width="600">
         <!--register form-->
-        <p:card class="w-6">
-            <h1 class="formHeader">New Employee</h1>
             <h:form id="registerForm" class="w-full p-5">
-                <div class="flex flex-wrap">
+                <div class="flex flex-wrap registerFormInputContainer">
 
                     <!--first name input field-->
                     <div class="field p-2">
@@ -76,14 +76,12 @@
 
 
                 <div class="flex flex-row-reverse">
-                    <!--Cancel button TODO: add functionality to this when we create dialogs (pop ups)-->
-                    <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="register.xhtml"/>
                     <!--Add employee button-->
                     <p:commandButton style="margin-right: 10px" value="#{msgs.createText}" action="#{registerEmployee.addEmployee()}"/>
                 </div>
 
             </h:form>
-        </p:card>
+        </p:dialog>
     </ui:composition>
 </h:body>
 </html>
