@@ -161,7 +161,6 @@ public class ChangePassword implements Serializable {
      * the FacesContext.
      */
     public void changePassword() {
-        System.out.println("changePasswordInvoked");
         FacesContext context = FacesContext.getCurrentInstance();
 
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
@@ -195,8 +194,6 @@ public class ChangePassword implements Serializable {
         }
 
         List<String> complexityErrors = isValidPassword(newPassword);
-
-        System.out.println(complexityErrors);
 
         if (!complexityErrors.isEmpty()) {
             for (String errorMessage : complexityErrors) {
