@@ -6,6 +6,7 @@ import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -79,25 +80,20 @@ public class ProjectEntityManager implements Serializable {
      *         Project Manager.
      */
     public List<Project> getProjectsByStatus(String status) {
+        TypedQuery<Project> query = entityManager.
+            createQuery("SELECT p FROM Project p WHERE "
+            + "p.projectStatus = :status", Project.class);
         if (status.equals("OPEN")) {
-            return entityManager.createQuery("SELECT p FROM Project p WHERE "
-                    + "p.projectStatus = :status", Project.class).
-                setParameter("status", Project.ProjectStatus.OPEN).
+            return query.setParameter("status", Project.ProjectStatus.OPEN).
                 getResultList();
         } else if (status.equals("CLOSED")) {
-            return entityManager.createQuery("SELECT p FROM Project p WHERE "
-                    + "p.projectStatus = :status", Project.class).
-                setParameter("status", Project.ProjectStatus.CLOSED).
+            return query.setParameter("status", Project.ProjectStatus.CLOSED).
                 getResultList();
         } else if (status.equals("ARCHIVED")) {
-            return entityManager.createQuery("SELECT p FROM Project p WHERE "
-                    + "p.projectStatus = :status", Project.class).
-                setParameter("status", Project.ProjectStatus.ARCHIVED).
+            return query.setParameter("status", Project.ProjectStatus.ARCHIVED).
                 getResultList();
         } else {
-            return entityManager.
-                createQuery("SELECT p FROM Project p", Project.class).
-                getResultList();
+            return query.getResultList();
         }
     }
 }
