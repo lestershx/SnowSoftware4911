@@ -93,7 +93,9 @@ public class ProjectEntityManager implements Serializable {
             return query.setParameter("status", Project.ProjectStatus.ARCHIVED).
                 getResultList();
         } else {
-            return query.getResultList();
+            return entityManager.
+                createQuery("SELECT p FROM Project p", Project.class).
+                getResultList();
         }
     }
 }
