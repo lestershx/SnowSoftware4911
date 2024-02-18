@@ -1,8 +1,5 @@
 package ca.bcit.infosys.snowsoftware.model.timesheet;
 
-
-//import ca.bcit.infosys.snowsoftware.timesheet.Timesheet;
-
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,7 +29,6 @@ public class TimesheetRow implements Serializable {
     @ManyToOne
     @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
     private Timesheet timesheet;
-
 
     /**
      * The Id of the TimesheetRow.
