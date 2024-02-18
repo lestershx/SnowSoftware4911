@@ -9,16 +9,16 @@
 </h:head>
 <h:body >
   <ui:composition>
-    <h:form id="projectListForm">
+    <h:form id="projectListForm" class="h-full">
       <p:growl id="projectListFormMsgs" showDetail="true"/>
       <p:dataTable id="projectList" value="#{ProjectData.projectList}"
                    widgetVar="project" var="project"
                    editable="true" showGridlines="true"
-                   paginator="true" rows="9"
+                   paginator="true"
+                   rowsPerPageTemplate="15,30"
                    paginatorTemplate="{FirstPageLink} {PreviousPageLink}
                    {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                   paginatorPosition="bottom" emptyMessage=""
-                   rowStyle="height: 50px;">
+                   paginatorPosition="bottom">
         <!--        <p:ajax event="rowEdit" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!--        <p:ajax event="rowEditCancel" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!-- Project Code -->
