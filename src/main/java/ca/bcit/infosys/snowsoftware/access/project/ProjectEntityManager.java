@@ -6,8 +6,6 @@ import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
-import jakarta.transaction.Transactional;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -76,28 +74,30 @@ public class ProjectEntityManager implements Serializable {
      * Get all Project records from the database
      * that are assigned to the specified Project Manager.
      *
+     * @param status the status of the project
      * @return a list of all Projects assigned to the
      *         Project Manager.
      */
     public List<Project> getProjectsByStatus(String status) {
         if (status.equals("OPEN")) {
             return entityManager.createQuery("SELECT p FROM Project p WHERE "
-                    + "p.projectStatus = :status", Project.class)
-                .setParameter("status", Project.ProjectStatus.OPEN)
-                .getResultList();
+                    + "p.projectStatus = :status", Project.class).
+                setParameter("status", Project.ProjectStatus.OPEN).
+                getResultList();
         } else if (status.equals("CLOSED")) {
             return entityManager.createQuery("SELECT p FROM Project p WHERE "
-                    + "p.projectStatus = :status", Project.class)
-                .setParameter("status", Project.ProjectStatus.CLOSED)
-                .getResultList();
+                    + "p.projectStatus = :status", Project.class).
+                setParameter("status", Project.ProjectStatus.CLOSED).
+                getResultList();
         } else if (status.equals("ARCHIVED")) {
             return entityManager.createQuery("SELECT p FROM Project p WHERE "
-                    + "p.projectStatus = :status", Project.class)
-                .setParameter("status", Project.ProjectStatus.ARCHIVED)
-                .getResultList();
+                    + "p.projectStatus = :status", Project.class).
+                setParameter("status", Project.ProjectStatus.ARCHIVED).
+                getResultList();
         } else {
-            return entityManager.createQuery("SELECT p FROM Project p", Project.class)
-                .getResultList();
+            return entityManager.
+                createQuery("SELECT p FROM Project p", Project.class).
+                getResultList();
         }
     }
 }
