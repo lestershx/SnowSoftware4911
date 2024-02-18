@@ -4,6 +4,7 @@ import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -12,7 +13,9 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The ProjectData class represents the data related to projects.
@@ -53,19 +56,38 @@ public class ProjectData implements Serializable {
      */
     private Project newProject;
 
-    // delete if this is already on dev
-    public void Project() {
-        // keep initialization method
-        projectList = new ArrayList<>();
-        // check that current employee is PM (equals method needs to be debugged
-        // to make sure that the values actually match
-        // assuming check is already done, delete this
-//        if (currentEmployee.getRole().equals(Employee.Role.PROJECT_MANAGER)) {
-//            currentEmployee = employeeData.getCurrentEmployee();
-//        }
+    private static Map<String, Project.ProjectStatus> statusItems;
+
+    static {
+        statusItems = new LinkedHashMap<>();
+        statusItems.put("Open", Project.ProjectStatus.OPEN);
+        statusItems.put("Closed", Project.ProjectStatus.CLOSED);
+        statusItems.put("Archived", Project.ProjectStatus.ARCHIVED);
     }
 
+    private Project.ProjectStatus status = Project.ProjectStatus.OPEN;
 
+    @PostConstruct
+    public void ProjectData() {
+        projectList = new ArrayList<>();
+    }
+
+    /**
+     * Getter for the status items stored in the map.
+     *
+     * @return statusItems as a Map
+     */
+    public Map<String, Project.ProjectStatus> getStatusItems() {
+        return statusItems;
+    }
+
+    public Project.ProjectStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(Project.ProjectStatus status) {
+        this.status = status;
+    }
 
     /**
      * Adds a project to the system.
@@ -134,12 +156,12 @@ public class ProjectData implements Serializable {
      * @return the list of all projects under management of
      *         the specified Project Manager
      */
-    public List<Project> getProjectList(int employeeId) {
-        employeeId = 1; // remove this after
+    public List<Project> getProjectList() {
+//        employeeId = 1; // remove this after
         if (projectList != null) {
             projectList.clear();
         }
-        projectList = projectEntityManager.getAllProjects(employeeId);
+        projectList = projectEntityManager.getAllProjects();
         return projectList;
     }
 }

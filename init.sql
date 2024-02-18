@@ -248,8 +248,8 @@ VALUES
    (1, 1, '2024-02-01', NULL, '2024-02-07', 'approved', 5, 2, 40, 1),
    (2, 2, '2024-02-01', NULL, '2024-02-07', 'approved', 7, 0, 40, 1),
    (3, 3, '2024-02-01', NULL, '2024-02-07', 'approved', 10, 3, 40, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-07', 'pending', 1, 4, 55, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-07', 'pending', 2, 6, 65, 1);
+   (4, 4, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 1, 4, 55, 1),
+   (5, 5, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 2, 6, 65, 1);
 
 -- Populating TimesheetRow data
 INSERT INTO TimesheetRow (timesheetRowId, timesheetId, projectId, workPackageId, monHours,

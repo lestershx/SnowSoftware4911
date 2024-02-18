@@ -12,7 +12,7 @@
   <ui:composition>
     <h:form id="projectListForm">
       <p:growl id="projectListFormMsgs" showDetail="true"/>
-      <p:dataTable id="projectList" value="#{ProjectData.getProjectList(EmployeeData.currentEmployee)}"
+      <p:dataTable id="projectList" value="#{ProjectData.getProjectList()}"
                    widgetVar="project" var="project"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
@@ -22,44 +22,27 @@
         <!--        <p:ajax event="rowEditCancel" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!-- Project Code -->
         <p:column headerText="#{msgs.projectCode}" styleClass="column-bordered" width="100">
-          <f:facet name="output">
-            <!--              <h:outputText value="#{project.projectCode}"/>-->
-          </f:facet>
+          <!--              <h:outputText value="#{project.projectCode}"/>-->
         </p:column>
         <!-- Project Name -->
         <p:column headerText="#{msgs.projectName}" styleClass="column-bordered" width="100">
-          <f:facet name="output">
-            <h:outputText value="#{project.projectName}"/>
-          </f:facet>
+          <h:outputText value="#{project.projectName}"/>
         </p:column>
         <!-- Description -->
         <p:column headerText="#{msgs.projectDesc}" styleClass="column-bordered" width="200">
-          <f:facet name="output">
-            <h:outputText value="#{project.projectDescription}"/>
-          </f:facet>
+          <h:outputText value="#{project.projectDescription}"/>
         </p:column>
         <!-- Date Created -->
         <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
-          <f:facet name="output">
-            <h:outputText value="#{project.createdDate}"/>
-          </f:facet>
+          <h:outputText value="#{project.createdDate}"/>
         </p:column>
         <!-- Budget Cost -->
         <p:column headerText="#{msgs.budgetCost}" styleClass="column-bordered" width="100">
-          <f:facet name="output">
-            <h:outputText value="#{ProjectData.formatBudget(project.budget)}"/>
-          </f:facet>
+          <h:outputText value="#{ProjectData.formatBudget(project.budget)}"/>
         </p:column>
         <!-- Status -->
         <p:column headerText="#{msgs.status}" styleClass="column-bordered" width="50">
-          <div class="field col-12 md:col-4">
-            <p:outputLabel for="@next" value="#{project.projectStatus}"/>
-            <p:selectOneMenu id="projectStatus" value="#{project.projectStatus}" width="100">
-              <f:selectItem itemLabel="Open" itemValue="Open"/>
-              <f:selectItem itemLabel="Closed" itemValue="Closed"/>
-              <f:selectItem itemLabel="Archived" itemValue="Archived"/>
-            </p:selectOneMenu>
-          </div>
+          <h:outputText value="#{project.projectStatus}"/>
         </p:column>
         <!-- Add Employees -->
         <p:column width="20">

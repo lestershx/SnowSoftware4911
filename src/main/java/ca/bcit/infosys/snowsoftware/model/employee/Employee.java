@@ -148,36 +148,36 @@ public class Employee implements Serializable {
     @Column(name = "vacationDays")
     private float vacationDays;
 
-    /**
-     * The projects the employee manages.
-     */
-    @OneToMany(
-            cascade = CascadeType.MERGE,
-            mappedBy = "projectManager",
-            fetch = FetchType.EAGER)
-    private List<Project> projectsManaged;
+//    /**
+//     * The projects the employee manages.
+//     */
+//    @OneToMany(
+//            cascade = CascadeType.MERGE,
+//            mappedBy = "projectManager",
+//            fetch = FetchType.EAGER)
+//    private List<Project> projectsManaged;
 
-    /**
-     * The work packages the employee manages.
-     */
-    @OneToMany(
-            cascade = CascadeType.MERGE,
-            mappedBy = "workPackage",
-            fetch = FetchType.EAGER
-    )
-    private List<WorkPackage> workPackagesManaged;
+//    /**
+//     * The work packages the employee manages.
+//     */
+//    @OneToMany(
+//            cascade = CascadeType.MERGE,
+//            mappedBy = "workPackage",
+//            fetch = FetchType.EAGER
+//    )
+//    private List<WorkPackage> workPackagesManaged;
 
-    /**
-     * Boolean represents if employee is Human Resources staff.
-     */
-    @Column(name = "isHR")
-    private boolean isHumanResources;
+//    /**
+//     * Boolean represents if employee is Human Resources staff.
+//     */
+//    @Column(name = "isHR")
+//    private boolean isHumanResources;
 
-    /**
-     * Boolean represents if employee is System Administrator.
-     */
-    @Column(name = "isSA")
-    private boolean isSystemAdmin;
+//    /**
+//     * Boolean represents if employee is System Administrator.
+//     */
+//    @Column(name = "isSA")
+//    private boolean isSystemAdmin;
 
     /**
      * The no argument constructor for an Employee.
@@ -364,67 +364,67 @@ public class Employee implements Serializable {
         this.vacationDays = vacationDays;
     }
 
-    /**
-     * Getter for projectsManaged.
-     * @return projectsManaged
-     */
-    public List<Project> getProjectsManaged() {
-        return projectsManaged;
-    }
+//    /**
+//     * Getter for projectsManaged.
+//     * @return projectsManaged
+//     */
+//    public List<Project> getProjectsManaged() {
+//        return projectsManaged;
+//    }
+//
+//    /**
+//     * Setter for projectsManaged.
+//     * @param projectsManaged to be set
+//     */
+//    public void setProjectsManaged(List<Project> projectsManaged) {
+//        this.projectsManaged = projectsManaged;
+//    }
 
-    /**
-     * Setter for projectsManaged.
-     * @param projectsManaged to be set
-     */
-    public void setProjectsManaged(List<Project> projectsManaged) {
-        this.projectsManaged = projectsManaged;
-    }
+//    /**
+//     * Getter for workPackagesManaged.
+//     * @return workPackagesManaged
+//     */
+//    public List<WorkPackage> getWorkPackagesManaged() {
+//        return workPackagesManaged;
+//    }
+//
+//    /**
+//     * Setter for workPackagesManaged.
+//     * @param workPackagesManaged to be set
+//     */
+//    public void setWorkPackagesManaged(List<WorkPackage> workPackagesManaged) {
+//        this.workPackagesManaged = workPackagesManaged;
+//    }
+//
+//    /**
+//     * Getter for isHumanResources.
+//     * @return isHumanResources
+//     */
+//    public boolean isHumanResources() {
+//        return isHumanResources;
+//    }
+//
+//    /**
+//     * Setter for isHumanResources.
+//     * @param humanResources to be set
+//     */
+//    public void setHumanResources(boolean humanResources) {
+//        isHumanResources = humanResources;
+//    }
 
-    /**
-     * Getter for workPackagesManaged.
-     * @return workPackagesManaged
-     */
-    public List<WorkPackage> getWorkPackagesManaged() {
-        return workPackagesManaged;
-    }
-
-    /**
-     * Setter for workPackagesManaged.
-     * @param workPackagesManaged to be set
-     */
-    public void setWorkPackagesManaged(List<WorkPackage> workPackagesManaged) {
-        this.workPackagesManaged = workPackagesManaged;
-    }
-
-    /**
-     * Getter for isHumanResources.
-     * @return isHumanResources
-     */
-    public boolean isHumanResources() {
-        return isHumanResources;
-    }
-
-    /**
-     * Setter for isHumanResources.
-     * @param humanResources to be set
-     */
-    public void setHumanResources(boolean humanResources) {
-        isHumanResources = humanResources;
-    }
-
-    /**
-     * Getter for isSystemAdmin.
-     * @return isSystemAdmin
-     */
-    public boolean isSystemAdmin() {
-        return isSystemAdmin;
-    }
-
-    /**
-     * Setter for isSystemAdmin.
-     * @param systemAdmin to be set
-     */
-    public void setSystemAdmin(boolean systemAdmin) {
-        isSystemAdmin = systemAdmin;
-    }
+//    /**
+//     * Getter for isSystemAdmin.
+//     * @return isSystemAdmin
+//     */
+//    public boolean isSystemAdmin() {
+//        return isSystemAdmin;
+//    }
+//
+//    /**
+//     * Setter for isSystemAdmin.
+//     * @param systemAdmin to be set
+//     */
+//    public void setSystemAdmin(boolean systemAdmin) {
+//        isSystemAdmin = systemAdmin;
+//    }
 }

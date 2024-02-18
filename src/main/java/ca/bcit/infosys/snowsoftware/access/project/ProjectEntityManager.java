@@ -7,6 +7,8 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import jakarta.transaction.Transactional;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
@@ -77,12 +79,8 @@ public class ProjectEntityManager implements Serializable {
      * @return a list of all Projects assigned to the
      *         Project Manager.
      */
-    public List<Project> getAllProjects(int employeeId) {
-        String queryString = "SELECT p FROM Project p "
-            + "WHERE p.projectEmployeeId = :employeeId";
-
-        return entityManager.createQuery(queryString, Project.class)
-            .setParameter("employeeId", employeeId)
+    public List<Project> getAllProjects() {
+        return entityManager.createQuery("SELECT p FROM Project p", Project.class)
             .getResultList();
     }
 }
