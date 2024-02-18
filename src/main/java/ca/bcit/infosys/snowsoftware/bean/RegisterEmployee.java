@@ -22,7 +22,7 @@ import java.util.ResourceBundle;
  * @author Izabelle Datayan
  * @version 1.0
  */
-@Named("registerEmployee")
+@Named("RegisterEmployee")
 @SessionScoped
 public class RegisterEmployee implements Serializable {
 

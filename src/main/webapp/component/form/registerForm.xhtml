@@ -20,7 +20,7 @@
           <div class="field p-2">
                         <span class="ui-float-label">
                             <p:inputText id="firstNameRegisterInputField" class="h-3rem"
-                                         value="#{registerEmployee.firstName}"
+                                         value="#{RegisterEmployee.firstName}"
                                          required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.firstNameText}"/>
                         </span>
@@ -30,7 +30,7 @@
           <div class="field p-2">
                         <span class="ui-float-label">
                             <p:inputText id="lastNameRegisterInputField" class="h-3rem"
-                                         value="#{registerEmployee.lastName}"
+                                         value="#{RegisterEmployee.lastName}"
                                          required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.lastNameText}"/>
                         </span>
@@ -40,7 +40,7 @@
           <div class="field p-2">
                         <span class="ui-float-label">
                             <p:inputText id="usernameRegisterInputField" class="h-3rem"
-                                         value="#{registerEmployee.username}"
+                                         value="#{RegisterEmployee.username}"
                                          required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.usernameText}"/>
                             <p:message for="usernameRegisterInputField" />
@@ -51,7 +51,7 @@
           <div class="field p-2">
                         <span class="ui-float-label">
                             <p:password id="passwordRegisterInputField" class="h-3rem"
-                                        value="#{registerEmployee.password}" required="true" toggleMask="true"
+                                        value="#{RegisterEmployee.password}" required="true" toggleMask="true"
                                         redisplay="true"/>
                             <p:outputLabel for="@previous" value="#{msgs.passwordText}"/>
                         </span>
@@ -61,9 +61,9 @@
           <div id="labourGradeDiv" class="field col-12 md:col-4 registerDropDownDiv">
                         <span class="ui-float-label">
                         <p:selectOneMenu id="labourGradeDropDownField" required="true"
-                                         value="#{registerEmployee.labourGrade}" class="h-3rem" dynamic="true">
+                                         value="#{RegisterEmployee.labourGrade}" class="h-3rem" dynamic="true">
                             <f:selectItem itemLabel="#{msgs.selectLabourGradeText}" itemValue=""/>
-                            <f:selectItems value="#{registerEmployee.labourGradeItems}"/>
+                            <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
                         </p:selectOneMenu>
                         </span>
           </div>
@@ -71,10 +71,10 @@
           <!--role dropdown field-->
           <div class="field col-12 md:col-4 registerDropDownDiv">
                         <span class="ui-float-label">
-                        <p:selectOneMenu id="roleDropDownField" required="true" value="#{registerEmployee.role}"
+                        <p:selectOneMenu id="roleDropDownField" required="true" value="#{RegisterEmployee.role}"
                                          class="h-3rem" dynamic="true">
                             <f:selectItem itemLabel="#{msgs.selectRoleText}" itemValue=""/>
-                            <f:selectItems value="#{registerEmployee.roleItems}"/>
+                            <f:selectItems value="#{RegisterEmployee.roleItems}"/>
                         </p:selectOneMenu>
                         </span>
           </div>
@@ -87,7 +87,7 @@
           <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="register.xhtml"/>
           <!--Add employee button-->
           <p:commandButton style="margin-right: 10px" value="#{msgs.createText}"
-                           action="#{registerEmployee.addEmployee()}"/>
+                           action="#{RegisterEmployee.addEmployee()}"/>
         </div>
 
       </h:form>

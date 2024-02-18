@@ -20,7 +20,7 @@ import java.util.ResourceBundle;
  * @author Amedeo Romano
  * @version 1.0
  */
-@Named("changePassword")
+@Named("ChangePassword")
 @RequestScoped
 public class ChangePassword implements Serializable {
 
