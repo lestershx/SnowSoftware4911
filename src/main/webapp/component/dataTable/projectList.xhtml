@@ -16,131 +16,60 @@
                    widgetVar="project" var="project"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
-                   rowsPerPageTemplate="5,10,20" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks}
-                 {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
-        <f:facet name="header">#{msgs.projectText.toUpperCase()}</f:facet>
+                   rowsPerPageTemplate="5,10,20" paginatorTemplate="{FirstPageLink} {PreviousPageLink}
+                   {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
         <!--        <p:ajax event="rowEdit" listener="" update=":projectListForm:projectListFormMsgs"/>-->
         <!--        <p:ajax event="rowEditCancel" listener="" update=":projectListForm:projectListFormMsgs"/>-->
-        <!-- ID of project -->
-        <p:column headerText="#{msgs.idText}" styleClass="column-bordered" width="50">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.projectId}" styleClass="data-table-cell-text"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText id="modelInput" value="#{project.projectId}" width="100"/>
-            </f:facet>
-          </p:cellEditor>
+        <!-- Project Code -->
+        <p:column headerText="#{msgs.projectCode}" styleClass="column-bordered" width="100">
+          <f:facet name="output">
+            <!--              <h:outputText value="#{project.projectCode}"/>-->
+          </f:facet>
         </p:column>
         <!-- Project Name -->
-        <p:column headerText="#{msgs.projectNameText}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.projectName}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{project.projectName}" width="90" label="#{msgs.WPText}"/>
-            </f:facet>
-          </p:cellEditor>
+        <p:column headerText="#{msgs.projectName}" styleClass="column-bordered" width="100">
+          <f:facet name="output">
+            <h:outputText value="#{project.projectName}"/>
+          </f:facet>
         </p:column>
         <!-- Description -->
-        <p:column headerText="#{msgs.projectDescText}" styleClass="column-bordered" width="200">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.projectDescription}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{project.projectDescription}" width="100" label="#{msgs.totalText}"/>
-            </f:facet>
-          </p:cellEditor>
+        <p:column headerText="#{msgs.projectDesc}" styleClass="column-bordered" width="200">
+          <f:facet name="output">
+            <h:outputText value="#{project.projectDescription}"/>
+          </f:facet>
         </p:column>
         <!-- Date Created -->
-        <p:column headerText="#{msgs.dateCreatedText}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.createdDate}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{project.createdDate}" width="100" label="#{msgs.dateCreatedText}"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
-        <!-- Date Modified -->
-        <p:column headerText="#{msgs.dateModifiedText}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.modifiedDate}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{project.modifiedDate}" width="100" label="#{msgs.dateModifiedText}"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
-        <!-- Created By -->
-        <p:column headerText="#{msgs.createdByText}" styleClass="column-bordered" width="80">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.createdBy}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{project.createdBy}" width="100" label="#{msgs.createdByText}"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
-        <!-- Modified By -->
-        <p:column headerText="#{msgs.modifiedByText}" styleClass="column-bordered" width="90">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.modifiedBy}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{project.modifiedBy}" width="100" label="#{msgs.modifiedByText}"/>
-            </f:facet>
-          </p:cellEditor>
+        <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
+          <f:facet name="output">
+            <h:outputText value="#{project.createdDate}"/>
+          </f:facet>
         </p:column>
         <!-- Budget Cost -->
-        <p:column headerText="#{msgs.budgetCostText}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{ProjectData.formatBudget(project.budget)}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{ProjectData.formatBudget(project.budget)}" width="100" label="#{msgs.budgetText}"/>
-            </f:facet>
-          </p:cellEditor>
+        <p:column headerText="#{msgs.budgetCost}" styleClass="column-bordered" width="100">
+          <f:facet name="output">
+            <h:outputText value="#{ProjectData.formatBudget(project.budget)}"/>
+          </f:facet>
         </p:column>
-<!--        NEED TO VERIFY IF THIS IS NECESSARY -->
-<!--        &lt;!&ndash; Budget Days &ndash;&gt;-->
-<!--        <p:column headerText="#{msgs.budgetDaysText}" styleClass="column-bordered" width="100">-->
-<!--          <p:cellEditor>-->
-<!--            <f:facet name="output">-->
-<!--              <h:outputText value="placeholder"/>-->
-<!--            </f:facet>-->
-<!--            <f:facet name="input">-->
-<!--              <p:inputText value="placeholder" width="100" label="#{msgs.budgetText}"/>-->
-<!--            </f:facet>-->
-<!--          </p:cellEditor>-->
-<!--        </p:column>-->
         <!-- Status -->
-        <p:column headerText="#{msgs.statusText}" styleClass="column-bordered" width="50">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{project.projectStatus}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:selectOneMenu value="#{project.projectStatus}" width="100">
-                <f:selectItem itemLabel="Open" itemValue="Open"/>
-                <f:selectItem itemLabel="Closed" itemValue="Closed"/>
-                <f:selectItem itemLabel="Archived" itemValue="Archived"/>
-              </p:selectOneMenu>
-            </f:facet>
-          </p:cellEditor>
+        <p:column headerText="#{msgs.status}" styleClass="column-bordered" width="50">
+          <div class="field col-12 md:col-4">
+            <p:outputLabel for="@next" value="#{project.projectStatus}"/>
+            <p:selectOneMenu id="projectStatus" value="#{project.projectStatus}" width="100">
+              <f:selectItem itemLabel="Open" itemValue="Open"/>
+              <f:selectItem itemLabel="Closed" itemValue="Closed"/>
+              <f:selectItem itemLabel="Archived" itemValue="Archived"/>
+            </p:selectOneMenu>
+          </div>
         </p:column>
-        <!-- edit -->
+        <!-- Add Employees -->
+        <p:column width="20">
+          <util:primeFacesIcon icon="user-plus"/>
+        </p:column>
+        <!-- Edit Projects -->
         <p:column width="20">
           <util:primeFacesIcon icon="pencil"/>
         </p:column>
-        <!-- archive -->
+        <!-- Archive Projects -->
         <p:column width="20">
           <util:primeFacesIcon icon="inbox"/>
         </p:column>

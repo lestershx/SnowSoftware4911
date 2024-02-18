@@ -13,16 +13,16 @@
     <div class="mt-3">
       <p:tabMenu activeIndex="#{param.i}">
         <!-- outcomes need to be sourced-->
-        <p:menuitem value="#{msgs.allProjectsText}" outcome="">
+        <p:menuitem value="#{msgs.allProjects}" outcome="">
           <f:param name="i" value="0"/>
         </p:menuitem>
-        <p:menuitem value="#{msgs.openText}" outcome="">
+        <p:menuitem value="#{msgs.open}" outcome="">
           <f:param name="i" value="1"/>
         </p:menuitem>
-        <p:menuitem value="#{msgs.closedText}" outcome="">
+        <p:menuitem value="#{msgs.closed}" outcome="">
           <f:param name="i" value="2"/>
         </p:menuitem>
-        <p:menuitem value="#{msgs.archivedText}" outcome="">
+        <p:menuitem value="#{msgs.archived}" outcome="">
           <f:param name="i" value="3"/>
         </p:menuitem>
       </p:tabMenu>

@@ -47,7 +47,7 @@ body {
 }
 
 .ui-datatable-tablewrapper {
-  height: 60vh !important;
+  height: 70vh !important;
 }
 
 /* Hide top pagination */
@@ -58,4 +58,9 @@ body {
 /* Override cell padding for PrimeFaces DataTable */
 body .ui-datatable .ui-datatable-data>tr>td {
   padding: 10px !important;
+}
+
+/* Override text alignment for PrimeFaces DataTable */
+body .ui-datatable.ui-datatable-gridlines .ui-datatable-data>tr>td {
+  text-align: center !important;
 }
