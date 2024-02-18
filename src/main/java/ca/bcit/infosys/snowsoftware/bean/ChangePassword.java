@@ -217,17 +217,4 @@ public class ChangePassword implements Serializable {
             context.addMessage(null, message);
         }
     }
-
-    /**
-     * Initializes the ChangePassword object.
-     * This method is annotated with @PostConstruct, indicating that
-     * it will be executed after the ChangePassword object is constructed
-     * and its dependencies are injected.
-     * It mocks the login by setting the currentEmployee using the
-     * employeeEntityManager.
-     */
-    @PostConstruct
-    public void init() {
-        employeeData.mockLogin();
-    }
 }

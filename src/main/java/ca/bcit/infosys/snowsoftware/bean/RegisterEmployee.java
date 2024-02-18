@@ -3,6 +3,8 @@ package ca.bcit.infosys.snowsoftware.bean;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.validation.constraints.NotBlank;
@@ -12,6 +14,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.ResourceBundle;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
@@ -19,7 +22,7 @@ import java.util.Map;
  * @author Izabelle Datayan
  * @version 1.0
  */
-@Named
+@Named("registerEmployee")
 @SessionScoped
 public class RegisterEmployee implements Serializable {
 
@@ -51,12 +54,12 @@ public class RegisterEmployee implements Serializable {
     static {
         roleItems = new LinkedHashMap<String, Employee.Role>();
         roleItems.put("Employee Manager",
-            Employee.Role.EMPLOYEE_MANAGER);
+                Employee.Role.EMPLOYEE_MANAGER);
         roleItems.put("Project Manager", Employee.Role.PROJECT_MANAGER);
         roleItems.put("System Admin", Employee.Role.SYSTEM_ADMIN);
         roleItems.put("Human Resources", Employee.Role.HUMAN_RESOURCE);
         roleItems.put("Responsible Engineer",
-            Employee.Role.RESPONSIBLE_ENGINEER);
+                Employee.Role.RESPONSIBLE_ENGINEER);
     }
 
 
@@ -108,6 +111,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Getter for the firstName.
+     *
      * @return firstName
      */
     public String getFirstName() {
@@ -116,6 +120,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Setter for the firstName.
+     *
      * @param firstName to be set
      */
     public void setFirstName(String firstName) {
@@ -124,6 +129,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Getter for the lastName.
+     *
      * @return lastName
      */
     public String getLastName() {
@@ -132,6 +138,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Setter for the lastName.
+     *
      * @param lastName to be set
      */
     public void setLastName(String lastName) {
@@ -140,6 +147,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Getter for the username.
+     *
      * @return username
      */
     public String getUsername() {
@@ -148,6 +156,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Setter for the username.
+     *
      * @param username to be set
      */
     public void setUsername(String username) {
@@ -156,6 +165,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Getter for the password.
+     *
      * @return password
      */
     public String getPassword() {
@@ -164,6 +174,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Setter for the password.
+     *
      * @param password to be set
      */
     public void setPassword(String password) {
@@ -172,6 +183,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Getter for the labourGrade.
+     *
      * @return labourGrade
      */
     public Employee.LabourGrade getLabourGrade() {
@@ -180,15 +192,17 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Setter for the labourGrade.
+     *
      * @param labourGrade to be set
      */
     public void setLabourGrade(
-        Employee.LabourGrade labourGrade) {
+            Employee.LabourGrade labourGrade) {
         this.labourGrade = labourGrade;
     }
 
     /**
      * Getter for the labourGradeItems.
+     *
      * @return labourGradeItems
      */
     public Map<String, Employee.LabourGrade> getLabourGradeItems() {
@@ -197,6 +211,7 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Getter for the role.
+     *
      * @return labourGrade
      */
     public Employee.Role getRole() {
@@ -205,15 +220,17 @@ public class RegisterEmployee implements Serializable {
 
     /**
      * Setter for the role.
+     *
      * @param role to be set
      */
     public void setRole(
-        Employee.Role role) {
+            Employee.Role role) {
         this.role = role;
     }
 
     /**
      * Getter for the roleItems.
+     *
      * @return roleItems
      */
     public Map<String, Employee.Role> getRoleItems() {
@@ -222,9 +239,27 @@ public class RegisterEmployee implements Serializable {
 
 
     /**
-     * Adds a new employee and adds it to the database.
+     * Adds a new employee to the system.
+     *
+     * @return A string indicating the outcome of the add operation. Possible
+     *      values are "success" if the employee was added
+     *      successfully, and "failure" if the employee's username already
+     *      exists in the database.
      */
-    public void addEmployee() {
+    public String addEmployee() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+                context.getViewRoot().getLocale());
+
+        if (usernameAlreadyExists(username)) {
+            FacesMessage message = new FacesMessage(bundle.getString(
+                    "usernameAlreadyExists"));
+            message.setSeverity(FacesMessage.SEVERITY_ERROR);
+            context.addMessage("registerForm:usernameRegisterInputField",
+                    message);
+            return "failure";
+        }
+
         Employee employee = new Employee();
         employee.setFirstName(firstName);
         employee.setLastName(lastName);
@@ -236,7 +271,18 @@ public class RegisterEmployee implements Serializable {
         }
 
         employeeEntityManager.persist(employee);
+
+        return "success";
     }
 
-
+    /**
+     * Checks if a given username already exists in the employee database.
+     *
+     * @param inputUsername The username to check.
+     * @return true if the username already exists, false otherwise.
+     */
+    public boolean usernameAlreadyExists(String inputUsername) {
+        Employee employee = employeeEntityManager.findByUsername(inputUsername);
+        return employee != null;
+    }
 }

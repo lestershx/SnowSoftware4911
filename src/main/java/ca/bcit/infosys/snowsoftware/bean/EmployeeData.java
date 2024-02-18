@@ -83,8 +83,4 @@ public class EmployeeData implements Serializable {
         }
         return false;
     }
-
-    public void mockLogin() {
-        this.currentEmployee = employeeEntityManager.findByUsername("jake");
-    }
 }
