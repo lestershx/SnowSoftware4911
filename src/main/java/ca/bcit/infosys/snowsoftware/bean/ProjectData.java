@@ -70,7 +70,7 @@ public class ProjectData implements Serializable {
      * @param projectId The ID of the project to be deleted.
      * @return A string indicating the success or failure of the operation.
      */
-    public String deleteProject(int projectId) {
+    public String deleteProject(String projectId) {
         return null;
     }
 
