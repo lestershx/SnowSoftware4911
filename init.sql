@@ -23,7 +23,7 @@ CREATE TABLE Employee
     flexDays FLOAT,
     vacationDays FLOAT,
     isHumanResource BOOLEAN,
-    isSA BOOLEAN,
+    isSystemAdmin BOOLEAN,
     PRIMARY KEY(employeeId)
 );
 
@@ -237,18 +237,18 @@ VALUES
     (8, 'P6', 266);
 
 -- Populating employee data
-INSERT INTO Employee (employeeId, firstName, lastName, username, password,
-                      labourGradeId, sickDays, flexDays, vacationDays)
+INSERT INTO Employee (employeeId, firstName, lastName, username, password, labourGradeId, sickDays,
+                      flexDays, vacationDays, isHumanResource, isSystemAdmin)
 VALUES
-    (1, 'Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3),
-    (2, 'Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0),
-    (3, 'Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3),
-    (4, 'Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3),
-    (5, 'Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9),
-    (6, 'Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4),
-    (7, 'Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2),
-    (8, 'Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2),
-    (9, 'test', 'test', 'test', 'password', 1, 1, 5.3, 11.1);
+    (1, 'Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false),
+    (2, 'Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false),
+    (3, 'Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false),
+    (4, 'Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false),
+    (5, 'Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false),
+    (6, 'Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false),
+    (7, 'Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false),
+    (8, 'Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false),
+    (9, 'test', 'test', 'test', 'password', 1, 1, 5.3, 11.1, false, true);
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
