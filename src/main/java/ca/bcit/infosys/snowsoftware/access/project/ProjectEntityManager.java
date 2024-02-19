@@ -37,7 +37,7 @@ public class ProjectEntityManager implements Serializable {
      * @param projectId primary key of the Project record.
      * @return the Project with key = projectId, null if not found.
      */
-    public Project find(int projectId) {
+    public Project find(String projectId) {
         return entityManager.find(Project.class, projectId);
     }
 
@@ -65,7 +65,7 @@ public class ProjectEntityManager implements Serializable {
      *
      * @param projectId primary key of the Project record.
      */
-    public void remove(int projectId) {
+    public void remove(String projectId) {
         Project project = find(projectId);
         entityManager.remove(project);
     }
@@ -80,7 +80,4 @@ public class ProjectEntityManager implements Serializable {
          TypedQuery<Project> query = entityManager.createQuery(queryString, Project.class);
          return query.getResultList();
     };
-
-
-
 }

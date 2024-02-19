@@ -258,8 +258,7 @@ public class RegisterEmployee implements Serializable {
         employee.setLastName(lastName);
         employee.setUsername(username);
         employee.setPassword(password);
-        employee.setLabourGrade(labourGrade);
-        employee.setHumanResources(isHumanResource);
+        employee.setHumanResource(isHumanResource);
         employee.setSystemAdmin(isSystemAdmin);
 
         employeeEntityManager.persist(employee);
