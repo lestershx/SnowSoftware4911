@@ -3,21 +3,13 @@ package ca.bcit.infosys.snowsoftware.model.employee;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-
 import java.io.Serial;
 import java.io.Serializable;
 
-import jakarta.persistence.DiscriminatorValue;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.DiscriminatorType;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
 
 /**
  * This class represents an Employee in the Snow Software Solutions
@@ -31,13 +23,6 @@ import jakarta.persistence.InheritanceType;
 @Dependent
 @Entity
 @Table(name = "Employee")
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(
-        name = "role",
-        columnDefinition =
-            "ENUM('EMPLOYEE_MANAGER', 'PROJECT_MANAGER', 'SYSTEM_ADMIN', 'HUMAN_RESOURCE', 'RESPONSIBLE_ENGINEER')",
-        discriminatorType = DiscriminatorType.STRING)
-@DiscriminatorValue("Employee")
 public class Employee implements Serializable {
 
     @Serial
@@ -76,49 +61,12 @@ public class Employee implements Serializable {
     private String password;
 
     /**
-     * Role represents the Employee's role.
-     */
-    public enum Role {
-
-        /**
-         * Employee Manager role.
-         */
-        EMPLOYEE_MANAGER,
-
-        /**
-         * Project Manager role.
-         */
-        PROJECT_MANAGER,
-
-        /**
-         * System Administrator role.
-         */
-        SYSTEM_ADMIN,
-
-        /**
-         * Human Resource role.
-         */
-        HUMAN_RESOURCE,
-
-        /**
-         * Responsible Engineer role.
-         */
-        RESPONSIBLE_ENGINEER
-    }
-
-    /**
-     * The role of the Employee.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role", insertable=false, updatable=false)
-    private Role role;
-
-    /**
      * labourGrade represents an Employee's labour grade.
      * NOTE: the names of the grades are temporary.
      * Should be reviewed and changed later.
      */
     public enum LabourGrade {
+
         /**
          * Pay grade level 1.
          */
@@ -161,13 +109,6 @@ public class Employee implements Serializable {
     }
 
     /**
-     * The labour grade of the Employee.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "labourGrade")
-    private LabourGrade labourGrade;
-
-    /**
      * The labour grade id of the Employee.
      */
     @Column(name = "labourGradeId")
@@ -191,6 +132,19 @@ public class Employee implements Serializable {
      */
     @Column(name = "vacationDays")
     private float vacationDays;
+
+
+    /**
+     * Boolean represents if employee is Human Resources staff.
+     */
+    @Column(name = "isHumanResource")
+    private boolean isHumanResource;
+
+    /**
+     * Boolean represents if employee is System Administrator.
+     */
+    @Column(name = "isSystemAdmin")
+    private boolean isSystemAdmin;
 
     /**
      * The no argument constructor for an Employee.
@@ -290,41 +244,6 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Getter for the role.
-     *
-     * @return role
-     */
-    public Role getRole() {
-        return role;
-    }
-
-    /**
-     * Setter for the role.
-     * @param role to set
-     */
-    public void setRole(Role role) {
-        this.role = role;
-    }
-
-    /**
-     * Getter for the labour grade.
-     *
-     * @return labourGrade
-     */
-    public LabourGrade getLabourGrade() {
-        return labourGrade;
-    }
-
-    /**
-     * Setter for the labour grade.
-     *
-     * @param labourGrade to set
-     */
-    public void setLabourGrade(LabourGrade labourGrade) {
-        this.labourGrade = labourGrade;
-    }
-
-    /**
      * Getter for the labour grade id.
      *
      * @return labourGradeId
@@ -392,5 +311,37 @@ public class Employee implements Serializable {
      */
     public void setVacationDays(float vacationDays) {
         this.vacationDays = vacationDays;
+    }
+
+    /**
+     * Getter for isHumanResource.
+     * @return isHumanResource
+     */
+    public boolean isHumanResource() {
+        return isHumanResource;
+    }
+
+    /**
+     * Setter for isHumanResource.
+     * @param humanResource to be set
+     */
+    public void setHumanResource(boolean humanResource) {
+        isHumanResource = humanResource;
+    }
+
+    /**
+     * Getter for isSystemAdmin.
+     * @return isSystemAdmin
+     */
+    public boolean isSystemAdmin() {
+        return isSystemAdmin;
+    }
+
+    /**
+     * Setter for isSystemAdmin.
+     * @param systemAdmin to be set
+     */
+    public void setSystemAdmin(boolean systemAdmin) {
+        isSystemAdmin = systemAdmin;
     }
 }

@@ -120,7 +120,7 @@ public class WorkPackageData implements Serializable {
      * @param projectId projectId
      *
      **/
-    public void refreshList(int projectId) {
+    public void refreshList(String projectId) {
     }
 
     /**
