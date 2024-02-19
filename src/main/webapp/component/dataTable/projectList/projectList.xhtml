@@ -19,11 +19,9 @@
                    paginatorTemplate="{FirstPageLink} {PreviousPageLink}
                    {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                    paginatorPosition="bottom">
-        <!--        <p:ajax event="rowEdit" listener="" update=":projectListForm:projectListFormMsgs"/>-->
-        <!--        <p:ajax event="rowEditCancel" listener="" update=":projectListForm:projectListFormMsgs"/>-->
-        <!-- Project Code -->
-        <p:column headerText="#{msgs.projectCode}" styleClass="column-bordered" width="100">
-          <!--              <h:outputText value="#{project.projectCode}"/>-->
+        <!-- Project ID -->
+        <p:column headerText="#{msgs.projectID}" styleClass="column-bordered" width="100">
+          <h:outputText value="#{project.projectId}"/>
         </p:column>
         <!-- Project Name -->
         <p:column headerText="#{msgs.projectName}" styleClass="column-bordered" width="100">
@@ -42,7 +40,7 @@
           <h:outputText value="#{ProjectData.formatBudget(project.budget)}"/>
         </p:column>
         <!-- Status -->
-        <p:column headerText="#{msgs.status}" styleClass="column-bordered" width="50">
+        <p:column headerText="#{msgs.status}" styleClass="column-bordered" width="100">
           <h:outputText value="#{project.projectStatus}"/>
         </p:column>
         <!-- Add Employees -->
