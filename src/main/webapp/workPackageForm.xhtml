@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui" xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+   <title>IGNORED</title>
+</h:head>
+<h:body>
+   <ui:composition template="/template/masterTemplate.xhtml">
+      <ui:define name="windowTitle">
+         #{msgs.projectPageTitle}
+      </ui:define>
+      <ui:define name="navigation">
+         <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
+      </ui:define>
+      <ui:define name="content">
+<!-- start -->
+          <h:form id="workPackageForm">
+         <div class="card p-5">
+            <h:outputText value="#{msgs.workPackageFormTitle}" styleClass="card-title">test</h:outputText>
+            <p:panelGrid columns="2">
+                <h:panelGroup>
+                    <p:outputLabel for="projectId" value="#{msgs.projectIDText}" styleClass="block" />
+                    <p:inputText id="projectId" styleClass="block" value="#{workPackageForm.projectId}"/>
+
+                    <p:outputLabel for="engineerSelect" value="#{msgs.engineerText}" styleClass="block" />
+
+                    <p:selectOneMenu id="engineerSelect" styleClass="block" value="#{workPackageForm.selectedEngineer}" converter="javax.faces.String">
+                        <f:selectItems value="#{workPackageForm.engineers}" var="engineer" itemValue="#{engineer}" itemLabel="#{engineer}" />
+                        <p:ajax event="change" update="selectedEngineerIndex" />
+                    </p:selectOneMenu>
+
+
+
+<!--                    <p:selectOneMenu id="engineerSelect" styleClass="block" value="#{workPackageForm.selectedEngineer}">-->
+<!--                        <f:selectItems value = "#{workPackageForm.engineers}" />-->
+<!--                    </p:selectOneMenu>-->
+                </h:panelGroup>
+                <h:panelGroup>
+<!--                    table -->
+                    <ui:include src="/component/dataTable/budgetTable.xhtml"/>
+
+                </h:panelGroup>
+<!--                buttons -->
+                <f:facet name="footer">
+                    <p:commandButton value="#{msgs.createText}" action="#{workPackageForm.submit}"/>
+                    <p:commandButton value="#{msgs.createText}" />
+                </f:facet>
+            </p:panelGrid>
+         </div>
+          </h:form>
+<!-- end -->
+      </ui:define>
+      <ui:define name="footer">
+         <ui:include src="/component/footer/footer.xhtml"/>
+      </ui:define>
+   </ui:composition>
+</h:body>
+</html>
