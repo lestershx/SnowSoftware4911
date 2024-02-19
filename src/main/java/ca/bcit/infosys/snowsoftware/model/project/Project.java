@@ -111,12 +111,12 @@ public class Project {
     @Column(name = "budget")
     private BigDecimal budget;
 
-//    /**
-//     * The employee that manages the project.
-//     */
-//    @ManyToOne
-//    @JoinColumn(name = "employeeId")
-//    private Employee projectManager;
+    /**
+     * The employee that manages the project.
+     */
+    @ManyToOne
+    @JoinColumn(name = "employeeId")
+    private Employee projectManager;
 
     /**
      * Constructor for the Project class.
@@ -268,19 +268,19 @@ public class Project {
         this.budget = budget;
     }
 
-//    /**
-//     * Getter for the projectManager.
-//     * @return projectManager.
-//     */
-//    public Employee getProjectManager() {
-//        return projectManager;
-//    }
-//
-//    /**
-//     * Setter for the projectManager.
-//     * @param projectManager to set
-//     */
-//    public void setProjectManager(Employee projectManager) {
-//        this.projectManager = projectManager;
-//    }
+    /**
+     * Getter for the projectManager.
+     * @return projectManager.
+     */
+    public Employee getProjectManager() {
+        return projectManager;
+    }
+
+    /**
+     * Setter for the projectManager.
+     * @param projectManager to set
+     */
+    public void setProjectManager(Employee projectManager) {
+        this.projectManager = projectManager;
+    }
 }
