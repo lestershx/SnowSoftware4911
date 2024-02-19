@@ -10,18 +10,19 @@
 </h:head>
 <h:body>
   <h:form id="timesheetForm">
-    <div class="ui-g-4">
-      <h2>
-        #{msgs.ts}
-        <p:commandLink styleClass="edit-icon"
-                       title="#{msgs.editTable}"
-                       action="#{Bean.toggleEditMode}"
-                       immediate="true">
-          <i class="pi pi-pencil custom-icon"></i>
-          <p:ajax update="timesheetForm"/>
-        </p:commandLink>
-      </h2>
-
+    <div class="ui-g">
+      <div class="ui-g-4">
+        <h2>
+          #{msgs.timesheetPageTitle}
+          <p:commandLink styleClass="edit-icon"
+                         title="#{msgs.editTable}"
+                         action="#{Bean.toggleEditMode}"
+                         immediate="true">
+            <i class="pi pi-pencil custom-icon"></i>
+            <p:ajax update="timesheetForm"/>
+          </p:commandLink>
+        </h2>
+      </div>
     </div>
 
     <p:growl id="timesheetForm-msgs" showDetail="true"/>
