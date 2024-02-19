@@ -10,68 +10,67 @@
 </h:head>
 <h:body>
     <ui:composition>
-
-
-            <p:dataTable id="budgetTable" var="row" value="#{budgetTable.rows}" rows="10" editabale="true" editMode="cell" widgetVar="cellBudgets">
-<!--                TODO: edit value-->
-
-                <!-- Column: LabourGrade -->
-                <p:column headerText="#{msgs.labourGradeText}">
-                    <h:outputText value="#{row.labourGrade}" />
-                </p:column>
-                <!-- Column 2: Labour Rate ($/day) -->
-                <p:column headerText="#{msgs.labourRateText}">
-<!--                    <p:cellEditor>-->
-<!--                        <f:facet name="output">-->
-<!--                            <h:outputText value="#{row.labourRate}" />-->
-<!--                        </f:facet>-->
-<!--                        <f:facet name="input">-->
-                            <p:inputText value="#{row.labourRate}" styleClass="editableColumn" />
-<!--                        </f:facet>-->
-<!--                    </p:cellEditor>-->
-                </p:column>
-                <!-- Column: Person-Days -->
-                <p:column headerText="#{msgs.personDaysText}">
-                    <p:cellEditor>
-                        <f:facet name="output">
-                            <h:outputText value="#{row.personDays}" />
+        <p:dataTable id="budgetTable" var="row" value="#{budgetTable.rows}" rows="10" editable="true" editMode="cell" widgetVar="cellBudgets">
+            <!-- TODO: currently not triggering update -->
+            <p:ajax event="cellEdit" listener="#{budgetTable.onCellEdit}" update=":workPackageForm:budgetTable @this totalFooter" />
+            <!-- Column: LabourGrade -->
+            <p:column headerText="#{msgs.labourGradeText}">
+                <h:outputText value="#{row.labourGrade}" />
+            </p:column>
+            <!-- Column 2: Labour Rate ($/day) -->
+            <p:column headerText="#{msgs.labourRateText}">
+                <p:cellEditor>
+                    <f:facet name="output">
+                        <h:outputText value="#{row.labourRate}" />
+                    </f:facet>
+                    <f:facet name="input">
+                        <p:inputText value="#{row.labourRate}" styleClass="editableColumn" />
+<!--                            <p:ajax event="blur" listener="#{budgetTable.onCellEdit}" process="@this" update=":budgetTable" />-->
+                    </f:facet>
+                </p:cellEditor>
+            </p:column>
+            <!-- Column: Person-Days -->
+            <p:column headerText="#{msgs.personDaysText}">
+                <p:cellEditor>
+                    <f:facet name="output">
+                        <h:outputText value="#{row.personDays}" />
+                    </f:facet>
+                    <f:facet name="input">
+                        <p:inputText value="#{row.personDays}" styleClass="editableColumn" />
+                    </f:facet>
+                </p:cellEditor>
+            </p:column>
+            <!-- Column: Cost ($) -->
+            <p:column headerText="#{msgs.costText}">
+                <p:cellEditor>
+                    <f:facet name="output">
+                        <h:outputText value="#{row.cost}" />
+                    </f:facet>
+                    <f:facet name="input">
+                        <p:inputText value="#{row.cost}" styleClass="editableColumn" />
+                    </f:facet>
+                </p:cellEditor>
+            </p:column>
+            <!-- Footer with totals -->
+            <p:columnGroup type="footer" id="totalFooter">
+                <p:row>
+                    <p:column colspan="2" style="text-align:right" footerText="#{msgs.totalsFooterText}"/>
+                    <p:column>
+                        <f:facet name="footer">
+                            <h:outputText id="totalPersonDays" value="#{budgetTable.totalPersonDays}">
+                            </h:outputText>
                         </f:facet>
-                        <f:facet name="input">
-                            <p:inputText value="#{row.personDays}" styleClass="editableColumn" />
+                    </p:column>
+                    <p:column>
+                        <f:facet name="footer">
+                            <h:outputText value="#{budgetTable.totalCosts}">
+                                <f:convertNumber type="currency" currencySymbol="$"/>
+                            </h:outputText>
                         </f:facet>
-                    </p:cellEditor>
-                </p:column>
-                <!-- Column: Cost ($) -->
-                <p:column headerText="#{msgs.costText}">
-                    <p:cellEditor>
-                        <f:facet name="output">
-                            <h:outputText value="#{row.cost}" />
-                        </f:facet>
-                        <f:facet name="input">
-                            <p:inputText value="#{row.cost}" styleClass="editableColumn" />
-                        </f:facet>
-                    </p:cellEditor>
-                </p:column>
-                <p:columnGroup type="footer">
-                    <p:row>
-                        <p:column colspan="2" style="text-align:right" footerText="Totals:"/>
-                        <p:column>
-                            <f:facet name="footer">
-                                <h:outputText value="#{budgetTable.totalPersonDays}">
-                                </h:outputText>
-                            </f:facet>
-                        </p:column>
-                        <p:column>
-                            <f:facet name="footer">
-                                <h:outputText value="#{budgetTable.totalCosts}">
-                                    <f:convertNumber type="currency" currencySymbol="$"/>
-                                </h:outputText>
-                            </f:facet>
-                        </p:column>
-                    </p:row>
-                </p:columnGroup>
-            </p:dataTable>
-        
+                    </p:column>
+                </p:row>
+            </p:columnGroup>
+        </p:dataTable>
     </ui:composition>
 </h:body>
 </html>
