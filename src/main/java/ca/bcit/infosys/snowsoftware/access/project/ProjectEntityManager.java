@@ -38,7 +38,7 @@ public class ProjectEntityManager implements Serializable {
      * @param projectId primary key of the Project record.
      * @return the Project with key = projectId, null if not found.
      */
-    public Project find(int projectId) {
+    public Project find(String projectId) {
         return entityManager.find(Project.class, projectId);
     }
 
@@ -66,7 +66,7 @@ public class ProjectEntityManager implements Serializable {
      *
      * @param projectId primary key of the Project record.
      */
-    public void remove(int projectId) {
+    public void remove(String projectId) {
         Project project = find(projectId);
         entityManager.remove(project);
     }
@@ -76,26 +76,31 @@ public class ProjectEntityManager implements Serializable {
      * that are assigned to the specified Project Manager.
      *
      * @param status the status of the project
-     * @return a list of all Projects assigned to the
-     *         Project Manager.
+     * @param employeeId the id of the current employee
+     * @return a list of all Projects assigned to the Project Manager.
      */
-    public List<Project> getProjectsByStatus(String status) {
-        TypedQuery<Project> query = entityManager.
-            createQuery("SELECT p FROM Project p WHERE "
-            + "p.projectStatus = :status", Project.class);
-        if (status.equals("OPEN")) {
-            return query.setParameter("status", Project.ProjectStatus.OPEN).
-                getResultList();
-        } else if (status.equals("CLOSED")) {
-            return query.setParameter("status", Project.ProjectStatus.CLOSED).
-                getResultList();
-        } else if (status.equals("ARCHIVED")) {
-            return query.setParameter("status", Project.ProjectStatus.ARCHIVED).
-                getResultList();
+    public List<Project> getProjectsByStatus(String status, int employeeId) {
+        String queryProject = "SELECT p FROM Project p JOIN Employee e ON "
+            + "p.createdBy = e.firstName WHERE e.employeeId = :employeeId";
+        String queryStatus;
+        if (!status.equals("ALL")) {
+            queryStatus = " AND p.projectStatus = :projectStatus";
+            TypedQuery<Project> query = entityManager.createQuery(
+                    queryProject + queryStatus, Project.class).
+                setParameter("employeeId", employeeId);
+            if (status.equals("OPEN")) {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.OPEN).getResultList();
+            } else if (status.equals("CLOSED")) {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.CLOSED).getResultList();
+            } else {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.ARCHIVED).getResultList();
+            }
         } else {
-            return entityManager.
-                createQuery("SELECT p FROM Project p", Project.class).
-                getResultList();
+            return entityManager.createQuery(queryProject, Project.class).
+                setParameter("employeeId", employeeId).getResultList();
         }
     }
 }

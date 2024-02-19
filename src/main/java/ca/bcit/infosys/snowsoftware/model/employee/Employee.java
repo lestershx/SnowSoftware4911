@@ -117,13 +117,6 @@ public class Employee implements Serializable {
     }
 
     /**
-     * The labour grade of the Employee.
-     */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "labourGrade")
-    private LabourGrade labourGrade;
-
-    /**
      * The labour grade id of the Employee.
      */
     @Column(name = "labourGradeId")
@@ -274,24 +267,6 @@ public class Employee implements Serializable {
      */
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    /**
-     * Getter for the labour grade.
-     *
-     * @return labourGrade
-     */
-    public LabourGrade getLabourGrade() {
-        return labourGrade;
-    }
-
-    /**
-     * Setter for the labour grade.
-     *
-     * @param labourGrade to set
-     */
-    public void setLabourGrade(LabourGrade labourGrade) {
-        this.labourGrade = labourGrade;
     }
 
     /**

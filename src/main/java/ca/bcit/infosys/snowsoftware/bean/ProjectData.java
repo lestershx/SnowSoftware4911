@@ -100,6 +100,7 @@ public class ProjectData implements Serializable {
     public void init() {
         projectList = new ArrayList<>();
         selectedTabOutcome = "ALL";
+        currentEmployee = employeeData.getCurrentEmployee();
     }
 
     /**
@@ -153,7 +154,7 @@ public class ProjectData implements Serializable {
      * @param projectId The ID of the project to be deleted.
      * @return A string indicating the success or failure of the operation.
      */
-    public String deleteProject(int projectId) {
+    public String deleteProject(String projectId) {
         return null;
     }
 
@@ -198,7 +199,8 @@ public class ProjectData implements Serializable {
     public List<Project> getProjectList() {
         projectList.clear();
         projectList = projectEntityManager.
-            getProjectsByStatus(selectedTabOutcome);
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
         return projectList;
     }
 
@@ -213,7 +215,8 @@ public class ProjectData implements Serializable {
         this.selectedTabOutcome = selectedTab;
         projectList.clear();
         projectList = projectEntityManager.
-            getProjectsByStatus(selectedTabOutcome);
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
     }
 
     /**

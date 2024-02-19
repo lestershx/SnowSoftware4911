@@ -33,7 +33,7 @@ public class WorkPackage implements Serializable{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "workPackageId")
-    private int workPackageId;
+    private String workPackageId;
 
     /**
      * The creation date.
@@ -59,35 +59,35 @@ public class WorkPackage implements Serializable{
     @Column(name = "createdBy")
     private String createdBy;
 
-    /**
-     * The id of the responsible eng. of the work package.
-    */
-    @Column(name = "responsibleEngineerId")
-    private int responsibleEngineerId;
+//    /**
+//     * The id of the responsible eng. of the work package.
+//    */
+//    @Column(name = "responsibleEngineerId")
+//    private int responsibleEngineerId;
 
     /**
      * The id of the parent project of the work package.
     */
     @Column(name = "projectId")
-    private int projectId;
+    private String projectId;
 
     /**
      * The id of the parent work package.
     */
     @Column(name = "parentWorkPackageId")
-    private int parentWorkPackageId;
+    private String parentWorkPackageId;
 
-    /**
-     * The id of the work package budget.
-    */
-    @Column(name = "budgetId")
-    private int budgetId;
+//    /**
+//     * The id of the work package budget.
+//    */
+//    @Column(name = "budgetId")
+//    private int budgetId;
 
-    /**
-     * The id of the initial estimate of the work package.
-    */
-    @Column(name = "estimatedBudgetId")
-    private int estimatedBudgetId;
+//    /**
+//     * The id of the initial estimate of the work package.
+//    */
+//    @Column(name = "estimatedBudgetId")
+//    private int estimatedBudgetId;
 
     /**
      * Constructor for the WorkPackage class.
@@ -98,14 +98,14 @@ public class WorkPackage implements Serializable{
     /**
      * Getter for the wp id.
     */
-    public int getWorkPackageId() {
+    public String getWorkPackageId() {
         return workPackageId;
     }
 
     /**
      * Setter for the wp id.
     */
-    public void setWorkPackageId(int workPackageId) {
+    public void setWorkPackageId(String workPackageId) {
         this.workPackageId = workPackageId;
     }
 
@@ -165,66 +165,66 @@ public class WorkPackage implements Serializable{
         this.createdBy = createdBy;
     }
 
-    /**
-     * Getter for the responsible engineer id.
-    */
-    public int getResponsibleEngineerId() {
-        return responsibleEngineerId;
-    }
-
-    /**
-     * Setter for the responsible engineer id.
-    */
-    public void setResponsibleEngineerId(int responsibleEngineerId) {
-        this.responsibleEngineerId = responsibleEngineerId;
-    }
+//    /**
+//     * Getter for the responsible engineer id.
+//    */
+//    public int getResponsibleEngineerId() {
+//        return responsibleEngineerId;
+//    }
+//
+//    /**
+//     * Setter for the responsible engineer id.
+//    */
+//    public void setResponsibleEngineerId(int responsibleEngineerId) {
+//        this.responsibleEngineerId = responsibleEngineerId;
+//    }
 
     /**
      * Getter for the project id.
     */
-    public int getProjectId() {
+    public String getProjectId() {
         return projectId;
     }
 
     /**
      * Setter for the project id.
     */
-    public void setProjectId(int projectId) {
+    public void setProjectId(String projectId) {
         this.projectId = projectId;
     }
 
     /**
      * Getter for the parent work package id.
     */
-    public int getParentWorkPackageId() {
+    public String getParentWorkPackageId() {
         return parentWorkPackageId;
     }
 
     /**
      * Setter for the parent work package id.
     */
-    public void setParentWorkPackageId(int parentWorkPackageId) {
+    public void setParentWorkPackageId(String parentWorkPackageId) {
         this.parentWorkPackageId = parentWorkPackageId;
     }
 
-    /**
-     * Getter for the budget id.
-    */
-    public int getBudgetId() {
-        return budgetId;
-    }
+//    /**
+//     * Getter for the budget id.
+//    */
+//    public int getBudgetId() {
+//        return budgetId;
+//    }
+//
+//    /**
+//     * Setter for the budget id.
+//    */
+//    public void setBudgetId(int budgetId) {
+//        this.budgetId = budgetId;
+//    }
 
-    /**
-     * Setter for the budget id.
-    */
-    public void setBudgetId(int budgetId) {
-        this.budgetId = budgetId;
-    }
-
-    /**
-     * Getter for the estimated budget id.
-    */
-    public int getEstimatedBudgetId() {
-        return estimatedBudgetId;
-    }
+//    /**
+//     * Getter for the estimated budget id.
+//    */
+//    public int getEstimatedBudgetId() {
+//        return estimatedBudgetId;
+//    }
 }

@@ -39,7 +39,7 @@ public class Project {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "projectId")
-    private int projectId;
+    private String projectId;
 
     /**
      * The first name of the Employee.
@@ -128,7 +128,7 @@ public class Project {
      * Getter for the project id.
      * @return projectId
      */
-    public int getProjectId() {
+    public String getProjectId() {
         return projectId;
     }
 
@@ -136,7 +136,7 @@ public class Project {
      * Setter for the project id.
      * @param projectId to be set
      */
-    public void setProjectId(int projectId) {
+    public void setProjectId(String projectId) {
         this.projectId = projectId;
     }
 
