@@ -12,7 +12,7 @@
   <h:form id="timesheetForm">
     <div class="ui-g-4">
       <h2>
-        #{msgs.tsl}
+        #{msgs.ts}
         <p:commandLink styleClass="edit-icon"
                        title="#{msgs.editTable}"
                        action="#{Bean.toggleEditMode}"
@@ -242,16 +242,17 @@
       </p:dataTable>
     </div>
     <br/>
-    <div class="grid mt-3" style="#{not Bean.editMode ? 'display: none;' : ''}">
+    <div id="parentContainer" class="grid mt-3" style="#{not Bean.editMode ? 'display: none;' : ''}">
       <div class="col-12">
         <p:commandButton value="#{msgs.newRow}"
                          process="@this"
-                         update=":timesheetForm:timesheetForm-msgs timesheet"
+                         update=":timesheetForm:timesheetForm-msgs timesheet :parentContainer"
                          action="#{Bean.onAddNew()}"
                          oncomplete="PF('timesheet').addRow()"
                          rendered="#{Bean.editMode}"/>
       </div>
     </div>
+
     <!-- Overtime, flex, Pin and Approval Status -->
     <div class="timesheet-footeer-container">
       <!-- Overtime Hours -->
