@@ -108,7 +108,7 @@ CREATE TABLE WorkPackageEmployee
 DROP TABLE IF EXISTS Project;
 CREATE TABLE Project
 (
-    projectId VARCHAR(30) NOT NULL UNIQUE AUTO_INCREMENT,
+    projectId VARCHAR(30) NOT NULL UNIQUE,
     createdDate DATE,
     modifiedDate DATE,
     createdBy VARCHAR(50),
@@ -160,8 +160,6 @@ CREATE TABLE WorkPackage
     modifiedBy VARCHAR(50),
     projectId VARCHAR(30),
     parentWorkPackageId VARCHAR(30),
-    budgetId INT,
-    estimateBudgetId INT,
     PRIMARY KEY(workPackageId)
 );
 
@@ -206,23 +204,24 @@ ALTER TABLE WorkPackageEmployee
     ADD CONSTRAINT fk_workpackageEmployee_workpackage
         FOREIGN KEY (workpackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
+-- Add constraints with ON DELETE and ON UPDATE actions
 ALTER TABLE WorkPackage
     ADD CONSTRAINT fk_WorkPackage_Project
         FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackage_WorkPackage
-        FOREIGN KEY (parentWorkPackageId) REFERENCES WorkPackage(workpackageId) ON UPDATE CASCADE,
-    ADD CONSTRAINT fk_WorkPackage_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
-    ADD CONSTRAINT fk_WorkPackage_WorkPackageEstimate
-        FOREIGN KEY (estimateBudgetId) REFERENCES WorkPackageEstimate(workPackageId) ON UPDATE CASCADE;
+        FOREIGN KEY (parentWorkPackageId) REFERENCES WorkPackage(workpackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageEstimate
     ADD CONSTRAINT fk_WorkPackageEstimate_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE;
+        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageBudget
     ADD CONSTRAINT fk_WorkPackageBudget_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE;
+        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_WorkPackageBudget_WorkPackage
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 
 -- Populating labourGradeRate data
@@ -262,11 +261,12 @@ INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
-   (1, 1, '2024-02-01', NULL, '2024-02-07', 'approved', 5, 2, 40, 1),
-   (2, 2, '2024-02-01', NULL, '2024-02-07', 'approved', 7, 0, 40, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-07', 'approved', 10, 3, 40, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-07', 'pending', 1, 4, 55, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-07', 'pending', 2, 6, 65, 1);
+   (1, 1, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 5, 2, 40, 1),
+   (2, 2, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 7, 0, 40, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 10, 3, 40, 1),
+   (4, 4, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 1, 4, 55, 1),
+   (5, 5, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 2, 6, 65, 1);
+
 
 -- Populating TimesheetRow data
 INSERT INTO TimesheetRow (timesheetRowId, timesheetId, projectId, workPackageId, monHours,
@@ -312,23 +312,6 @@ VALUES
     ('E', 2, 'ASSIGNED'),
     ('F', 3, 'ASSIGNED');
 
--- Populating WorkPackageEmployee data
-INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
-VALUES
-    ('A1', 1, 'MANAGED'),
-    ('B1', 2, 'MANAGED'),
-    ('C1', 3, 'MANAGED'),
-    ('D1', 8, 'MANAGED'),
-    ('E1', 9, 'MANAGED'),
-    ('F1', 9, 'MANAGED'),
-    ('A2', 2, 'ASSIGNED'),
-    ('B2', 3, 'ASSIGNED'),
-    ('C2', 2, 'ASSIGNED'),
-    ('D2', 3, 'ASSIGNED'),
-    ('E2', 2, 'ASSIGNED'),
-    ('F2', 3, 'ASSIGNED');
-
-
 -- Populating Budget data
 INSERT INTO Budget (budgetId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
                     P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
@@ -358,6 +341,40 @@ VALUES
     (23, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
     (24, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100);
 
+-- Populating WorkPackage data
+INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
+                         projectId, parentWorkPackageId)
+VALUES
+    ('A1', '2021-01-01', '2021-01-01', NULL, NULL, 'A', 'A1'),
+    ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
+    ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
+    ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
+    ('E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
+    ('F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
+    ('A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A', 'A2'),
+    ('B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
+    ('C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
+    ('D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
+    ('E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
+    ('F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2');
+
+-- Populating WorkPackageEmployee data
+INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
+VALUES
+    ('A1', 1, 'MANAGED'),
+    ('B1', 2, 'MANAGED'),
+    ('C1', 3, 'MANAGED'),
+    ('D1', 8, 'MANAGED'),
+    ('E1', 9, 'MANAGED'),
+    ('F1', 9, 'MANAGED'),
+    ('A2', 2, 'ASSIGNED'),
+    ('B2', 3, 'ASSIGNED'),
+    ('C2', 2, 'ASSIGNED'),
+    ('D2', 3, 'ASSIGNED'),
+    ('E2', 2, 'ASSIGNED'),
+    ('F2', 3, 'ASSIGNED');
+
+
 -- Populating WorkPackageEstimate data
 INSERT INTO WorkPackageEstimate (workPackageId, budgetId)
 VALUES
@@ -373,23 +390,6 @@ VALUES
     ('D2', 10),
     ('E2', 11),
     ('F2', 12);
-
--- Populating WorkPackage data
-INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
-                        projectId, parentWorkPackageId, budgetId, estimateBudgetId)
-VALUES
-    ('A1', '2021-01-01', '2021-01-01', NULL, NULL, 'A', NULL, 13, 1),
-    ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', NULL, 14, 2),
-    ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', NULL, 15, 3),
-    ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', NULL, 16, 4),
-    ('E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', NULL, 17, 5),
-    ('F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', NULL, 18, 6),
-    ('A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A', NULL, 19, 7),
-    ('B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', NULL, 20, 8),
-    ('C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', NULL, 21, 9),
-    ('D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', NULL, 22, 10),
-    ('E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', NULL, 23, 11),
-    ('F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', NULL, 24, 12);
 
 -- Populating WorkPackageBudget data
 INSERT INTO WorkPackageBudget (workPackageId, budgetId)
