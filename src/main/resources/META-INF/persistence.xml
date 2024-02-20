@@ -4,14 +4,19 @@
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
              version="3.0">
   <persistence-unit name="snow-software-solutions">
-	<jta-data-source>java:jboss/datasources/snowsoftware</jta-data-source>
-	<class>ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet</class>
-	<class>ca.bcit.infosys.snowsoftware.model.employee.Employee</class>
-	<properties>
-		<property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
-		<property name="hibernate.hbm2ddl.auto" value="validate"/>
-		<property name="hibernate.show_sql" value="false"/>
-		<property name="hibernate.format_sql" value="true"/>
-	</properties>
+    <jta-data-source>java:jboss/datasources/snowsoftware</jta-data-source>
+    <class>ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet</class>
+    <class>ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow</class>
+    <class>ca.bcit.infosys.snowsoftware.model.employee.Employee</class>
+    <class>ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage</class>
+    <class>ca.bcit.infosys.snowsoftware.model.project.Project</class>
+    <class>ca.bcit.infosys.snowsoftware.model.budget.Budget</class>
+
+    <properties>
+      <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+      <property name="hibernate.hbm2ddl.auto" value="validate"/>
+      <property name="hibernate.show_sql" value="false"/>
+      <property name="hibernate.format_sql" value="true"/>
+    </properties>
   </persistence-unit>
 </persistence>

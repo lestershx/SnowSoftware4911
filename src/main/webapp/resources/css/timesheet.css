@@ -69,14 +69,14 @@ body {
   margin-bottom: 5px;
 }
 
-.timesheet-footeer-container {
+.timesheet-footer-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-bottom: 20px;
 }
 
-.timesheet-footeer-container > div {
+.timesheet-footer-container > div {
   display: grid;
   grid-template-columns: 150px 150px;
   gap: 10px;

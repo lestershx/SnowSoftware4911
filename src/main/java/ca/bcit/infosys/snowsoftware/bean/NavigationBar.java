@@ -15,7 +15,7 @@ import java.io.Serializable;
  * @author Greg Song
  * @version 1.0
  */
-@Named("nav")
+@Named("NavigationBar")
 @SessionScoped
 public class NavigationBar implements Serializable {
     /**

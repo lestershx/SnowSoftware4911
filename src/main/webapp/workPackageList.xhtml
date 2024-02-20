@@ -23,23 +23,21 @@
               <h:form>
                 <p:breadCrumb>
                   <p:menuitem value=""/>
-                  <p:menuitem value="#{msgs.projectText}"/>
-                  <p:menuitem value="#{msgs.WPsText}"/>
+                  <p:menuitem value="#{msgs.project}"/>
+                  <p:menuitem value="#{msgs.WPs}"/>
                 </p:breadCrumb>
               </h:form>
             </div>
             <div class="flex align-items-center">
               <!-- add action to button-->
-              <p:commandButton value="#{msgs.addNewWPText}" icon="pi pi-plus-circle" styleClass="white-icon"/>
+              <p:commandButton value="#{msgs.addNewWP}" icon="pi pi-plus-circle" styleClass="white-icon"/>
             </div>
           </div>
           <ui:include src="/component/dataTable/workPackageList.xhtml"/>
         </h:form>
       </div>
     </ui:define>
-    <ui:define name="footer">
-      <ui:include src="/component/footer/footer.xhtml"/>
-    </ui:define>
+    
   </ui:composition>
 </h:body>
 </html>

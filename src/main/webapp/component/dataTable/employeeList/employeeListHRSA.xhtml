@@ -31,7 +31,7 @@
       >
         <!-- Employee ID-->
         <p:column
-          headerText="#{msgs.employeeListEmployeeIDText}"
+          headerText="#{msgs.employeeListEmployeeID}"
           styleClass="data-table-cell-text"
           filterBy="#{employee.employeeID}"
         >
@@ -40,7 +40,7 @@
 
         <!-- First Name-->
         <p:column
-          headerText="#{msgs.employeeListFirstNameText}"
+          headerText="#{msgs.employeeListFirstName}"
           styleClass="data-table-cell-text"
           width="100"
           filterBy="#{employee.firstName}"
@@ -50,7 +50,7 @@
 
         <!-- Last Name -->
         <p:column
-          headerText="#{msgs.employeeListLastNameText}"
+          headerText="#{msgs.employeeListLastName}"
           styleClass="data-table-cell-text"
           filterBy="#{employee.lastName}"
         >
@@ -59,7 +59,7 @@
 
         <!-- Labour Grade -->
         <p:column
-          headerText="#{msgs.employeeListLabourGradeText}"
+          headerText="#{msgs.employeeListLabourGrade}"
           styleClass="data-table-cell-text"
           filterBy="#{employee.labourGrade}"
         >
@@ -68,7 +68,7 @@
 
         <!-- EMP MANAGER -->
         <p:column
-          headerText="#{msgs.employeeListEmpManagerText}"
+          headerText="#{msgs.employeeListEmpManager}"
           styleClass="data-table-cell-text"
           filterBy="#{employee.empManager}"
         >
@@ -92,7 +92,7 @@
           <util:primeFacesIcon icon="pencil" />
         </p:column>
         <p:button
-          value="#{msgs.newEmployeeText}"
+          value="#{msgs.newEmployee}"
           styleClass="ui-button-outlined"
           icon="pi pi-plus"
         />
@@ -104,7 +104,7 @@
             <p:column>
               <f:facet name="footer">
                 <p:button
-                  value="#{msgs.newEmployeeText}"
+                  value="#{msgs.newEmployee}"
                   styleClass="ui-button-outlined"
                   icon="pi pi-plus"
                 />

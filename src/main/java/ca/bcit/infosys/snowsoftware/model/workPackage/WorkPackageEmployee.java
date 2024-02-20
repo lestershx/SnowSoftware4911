@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.model.project;
+package ca.bcit.infosys.snowsoftware.model.workPackage;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.persistence.Column;

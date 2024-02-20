@@ -68,6 +68,16 @@ public class Employee implements Serializable {
     public enum LabourGrade {
 
         /**
+         * Pay grade Junior Manager.
+         */
+        JS,
+
+        /**
+         * Pay grade Director Manager.
+         */
+        DS,
+
+        /**
          * Pay grade level 1.
          */
         P1,
@@ -98,14 +108,9 @@ public class Employee implements Serializable {
         P6,
 
         /**
-         * Pay grade Junior Manager.
+         * If no pay grade selected.
          */
-        JS,
-
-        /**
-         * Pay grade Director Manager.
-         */
-        DS
+        NONE
     }
 
     /**
