@@ -1,6 +1,6 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
-import ca.bcit.infosys.snowsoftware.model.project.Budget;
+import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
