@@ -1,3 +1,21 @@
 .fixed-size-textarea {
     height: 100px;
+    resize: none;
+}
+
+.output-label-above {
+    color: #656E9D;
+    display: flex;
+    flex-direction: column;
+}
+
+#formInputs {
+    display: flex;
+    flex-direction: row;
+}
+
+#projectIdNameDescDiv {
+}
+
+#projectManagerBudgetStatusDiv {
 }

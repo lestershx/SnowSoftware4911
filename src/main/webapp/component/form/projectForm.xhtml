@@ -16,47 +16,66 @@
 
         <!--register form-->
         <p:card class="w-6">
-            <h1 class="formHeader">#{msgs.addNewProjectText}</h1>
+            <h1 class="formHeader">#{msgs.addNewProject}</h1>
             <h:form id="projectForm" class="w-full p-5">
-                <div class="flex flex-wrap">
+                <div id="formInputs" class="flex flex-wrap">
 
-                    <!--Project Name input field-->
-                    <div class="field p-2">
-                        <span class="ui-float-label">
-                            <p:inputText id="projectNameInputField" class="h-3rem" value="#{projectBean.projectName}"
-                                         required="true" size="23"/>
-                            <p:outputLabel for="@previous" value="#{msgs.projectNameText.toUpperCase()}"/>
-                        </span>
-                    </div>
+                    <div id="projectIdNameDescDiv">
+                        <!--Project Id input field-->
+                        <div class="field p-2">
+                            <span class="ui-float-label">
+                                <p:inputText id="projectIdInputField" class="h-3rem" value="#{ProjectBean.projectId}"
+                                             required="true" size="23"/>
+                                <p:outputLabel for="@previous" value="#{msgs.projectId.toUpperCase()}"/>
+                            </span>
+                        </div>
 
-                    <!--Start Date date picker-->
-                    <div class="field p-2">
-                        <p:outputLabel for="button" value="#{msgs.startDateText.toUpperCase()}" />
-                        <p:datePicker id="button" value="#{projectBean.createdDate}" showIcon="true" />
-                    </div>
+                        <!--Project Name input field-->
+                        <div class="field p-2">
+                            <span class="ui-float-label">
+                                <p:inputText id="projectNameInputField" class="h-3rem" value="#{ProjectBean.projectName}"
+                                             required="true" size="23"/>
+                                <p:outputLabel for="@previous" value="#{msgs.projectName.toUpperCase()}"/>
+                            </span>
+                        </div>
 
                     <!--Project Description input field-->
-                    <div class="field p-2">
-                        <span>
-                            <p:outputLabel for="projectDescriptionInputArea" value="#{msgs.projectDescText.toUpperCase()}"/>
-                            <p:inputTextarea id="projectDescriptionInputArea" rows="6" cols="33" value="#{projectBean.description}"
-                                styleClass="fixed-size-textarea"/>
-                        </span>
+                        <div class="field p-2">
+                            <span class="output-label-above">
+                                <p:outputLabel for="projectDescriptionInputArea" value="#{msgs.projectDesc.toUpperCase()}"/>
+                                <p:inputTextarea id="projectDescriptionInputArea" rows="6" cols="33" value="#{ProjectBean.description}"
+                                    styleClass="fixed-size-textarea" autoResize="false"/>
+                            </span>
+                        </div>
                     </div>
 
-                    <!--labour grade dropdown field-->
-                    <div id="projectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
-                        <span>
-                            <p:outputLabel for="@next" value="#{msgs.statusText.toUpperCase()}"/>
-                            <p:selectOneMenu id="projectStatusDropDownField" required="true" value="#{projectBean.projectStatus}" class="h-3rem" dynamic="true">
-                                <f:selectItems value="#{projectBean.projectStatusItems}"/>
-                            </p:selectOneMenu>
-                        </span>
-                    </div>
+                    <div id="projectManagerBudgetStatusDiv">
+                        <!-- Project Manager Display field-->
+                        <div class="field p-2">
+                            <span class="output-label-above">
+                                <p:outputLabel for="projectManager" value="#{msgs.manager.toUpperCase()}" />
+                                <p:inputText id="projectManager" value="#{ProjectBean.projectManager.firstName} #{ProjectBean.projectManager.lastName}"
+                                             readonly="true"/>
+                            </span>
+                        </div>
 
-                    <div class="field p-2">
-                            <p:outputLabel for="budgetInput" value="#{msgs.budgetCostText.toUpperCase()}" />
-                            <p:inputNumber id="budgetInput" value="#{projectBean.projectBudget}"/>
+                        <!-- Project Budget Input field-->
+                        <div class="field p-2">
+                            <span class="output-label-above">
+                                <p:outputLabel for="budgetInput" value="#{msgs.budgetCost.toUpperCase()}" />
+                                <p:inputNumber id="budgetInput" value="#{ProjectBean.projectBudget}"/>
+                            </span>
+                        </div>
+
+                        <!--Project Status dropdown field-->
+                        <div id="projectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
+                            <span class="output-label-above">
+                                <p:outputLabel for="@next" value="#{msgs.status.toUpperCase()}"/>
+                                <p:selectOneMenu id="projectStatusDropDownField" required="true" value="#{ProjectBean.projectStatus}" class="h-3rem" dynamic="true">
+                                    <f:selectItems value="#{ProjectBean.projectStatusItems}"/>
+                                </p:selectOneMenu>
+                            </span>
+                        </div>
                     </div>
                 </div>
 
@@ -65,7 +84,7 @@
                     <!--Cancel button TODO: add functionality to this when we create dialogs (pop ups)-->
                     <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="register.xhtml"/>
                     <!--Add employee button-->
-                    <p:commandButton style="margin-right: 10px" value="#{msgs.createText}" action="#{registerEmployee.addEmployee()}"/>
+                    <p:commandButton style="margin-right: 10px" value="#{msgs.add}" action="#{ProjectBean.addProject()}"/>
                 </div>
 
             </h:form>
