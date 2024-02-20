@@ -15,6 +15,11 @@ import jakarta.resource.spi.work.Work;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
+import org.primefaces.model.FilterMeta;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortMeta;
 
 /**
  * The WorkPackageData class represents the data related to work packages.
@@ -26,7 +31,10 @@ import java.util.List;
  */
 @Named("WorkPackageData")
 @SessionScoped
-public class WorkPackageData implements Serializable {
+public class WorkPackageData extends LazyDataModel<WorkPackage> implements Serializable {
+
+    @Inject
+    private ProjectData projectData;
 
     /**
      * The WorkPackageEntityManager class is responsible for managing work
@@ -61,6 +69,17 @@ public class WorkPackageData implements Serializable {
      * work package before it is added or saved.
      */
     private WorkPackage newWorkPackage;
+
+    private List<WorkPackage> workPackageList;
+
+    private int currentPage = 1;
+    private int pageSize = 10;
+
+    @PostConstruct
+    public void init() {
+        workPackageList = new ArrayList<>();
+        load(currentPage, pageSize, null, null);
+    }
 
     /**
      * The addWorkPackage method is used to add a new work package to the list
@@ -163,10 +182,12 @@ public class WorkPackageData implements Serializable {
      *
      * @return The list of work packages in the project.
      */
-    public List<WorkPackage> getProjectWorkPackageList(String pid) {
-        List<WorkPackage> workPackageList;
-        workPackageList = workPackageEntityManager.getWorkPackagesInProject(pid);
+    public List<WorkPackage> getWorkPackageList() {
         return workPackageList;
+    }
+
+    public void setWorkPackageList(List<WorkPackage> workPackageList) {
+        this.workPackageList = workPackageList;
     }
 
     /**
@@ -187,5 +208,27 @@ public class WorkPackageData implements Serializable {
      */
     public void setNewWorkPackage(WorkPackage newWorkPackage) {
         this.newWorkPackage = newWorkPackage;
+    }
+
+    @Override
+    public int count(Map<String, FilterMeta> map) {
+        return 0;
+    }
+
+    /**
+     *
+     * @param first the index of the first row to retrieve from the dataset
+     * @param pageSize
+     * @param map
+     * @param map1
+     * @return
+     */
+    @Override
+    public List<WorkPackage> load(int first, int pageSize, Map<String, SortMeta> map, Map<String, FilterMeta> map1) {
+        workPackageList.clear();
+        workPackageList = workPackageEntityManager.getWorkPackagesInProject(
+            projectData.getCurrentProject().getProjectId(), first, pageSize);
+        setRowCount(workPackageEntityManager.countWorkPackagesInProject());
+        return workPackageList;
     }
 }

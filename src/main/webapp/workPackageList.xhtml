@@ -17,13 +17,16 @@
     </ui:define>
     <ui:define name="content">
       <div id="table-content">
-        <h:form>
           <div class="flex flex-row w-full justify-content-between">
             <div class="card pb-3">
               <h:form>
                 <p:breadCrumb>
-                  <p:menuitem value=""/>
-                  <p:menuitem value="#{msgs.project}"/>
+<!--                  need to decide where home will take the user-->
+                  <p:menuitem value="" />
+                  <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
+<!--                  need to create project details page to redirect to and update url-->
+                  <p:menuitem value="#{ProjectData.currentProject.projectId}"
+                              url="/4911snowsoftware/projectList?id=#{ProjectData.currentProject.projectId}"/>
                   <p:menuitem value="#{msgs.WPs}"/>
                 </p:breadCrumb>
               </h:form>
@@ -34,7 +37,6 @@
             </div>
           </div>
           <ui:include src="/component/dataTable/workPackageList.xhtml"/>
-        </h:form>
       </div>
     </ui:define>
     

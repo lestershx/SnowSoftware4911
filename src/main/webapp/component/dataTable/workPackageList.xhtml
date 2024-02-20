@@ -11,8 +11,8 @@
 <h:body>
   <ui:composition>
     <div>
-      <p:dataTable id="workPackageList" value="#{WorkPackageData.getProjectWorkPackageList('A1')}"
-                   widgetVar="project" var="project"
+      <p:dataTable id="workPackageList" value="#{WorkPackageData.workPackageList}"
+                   widgetVar="wp" var="wp"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
                    rowsPerPageTemplate="10,15,20"
@@ -21,47 +21,17 @@
                    paginatorPosition="bottom">
         <!-- WP ID -->
         <p:column headerText="#{msgs.wpID}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder"/>
+              <h:outputText value="#{wp.workPackageId}"/>
             </f:facet>
-            <f:facet name="input">
-              <p:inputText value="" width="100" label="#{msgs.wpID}"/>
-            </f:facet>
-          </p:cellEditor>
         </p:column>
         <!-- Budget ID -->
-        <p:column headerText="#{msgs.budgetID}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.budgetID}"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
         <!-- Estimated Budget ID -->
-        <p:column headerText="#{msgs.estimatedBudgetID}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.estimatedBudgetID}"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
         <!-- Date Created -->
         <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="placeholder"/>
+              <h:outputText value="#{wp.createdDate}"/>
             </f:facet>
-            <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.dateCreated}"/>
-            </f:facet>
-          </p:cellEditor>
         </p:column>
         <!-- Engineer -->
         <p:column headerText="#{msgs.engineer}" styleClass="column-bordered" width="100">

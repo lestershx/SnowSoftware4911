@@ -6,6 +6,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
@@ -29,6 +30,8 @@ public class WorkPackageEntityManager implements Serializable {
      */
     @PersistenceContext(unitName = "snow-software-solutions")
     private EntityManager entityManager;
+
+    private List<WorkPackage> workPackages = new ArrayList<>();
 
     /**
      * Find a WP from the database.
@@ -76,9 +79,19 @@ public class WorkPackageEntityManager implements Serializable {
      * @param pid the project ID
      * @return a list of work packages belonging to the project
      */
-    public List<WorkPackage> getWorkPackagesInProject(String pid) {
-        return entityManager.createQuery(
+    public List<WorkPackage> getWorkPackagesInProject(String pid, int first, int pageSize) {
+        workPackages.clear();
+        workPackages = entityManager.createQuery(
             "SELECT w FROM WorkPackage w WHERE w.projectId = :projectId",
-            WorkPackage.class).setParameter("projectId", pid).getResultList();
+            WorkPackage.class).setParameter("projectId", pid).
+            setFirstResult(first). // Set the first result index for pagination
+            setMaxResults(pageSize). // Set the maximum number of results to retrieve for pagination
+            getResultList();
+        return workPackages;
+    }
+
+    // Count total work packages for a specific project
+    public int countWorkPackagesInProject() {
+        return workPackages.size();
     }
 }
