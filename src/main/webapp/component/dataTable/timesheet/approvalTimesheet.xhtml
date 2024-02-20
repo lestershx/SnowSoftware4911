@@ -14,7 +14,7 @@
         <p:growl id="msgs" showdetail="true"/>
         <h2>#{msgs.approvalTs}</h2>
         <p:dataTable id="approvalTimesheet" var="appTs"
-                     value="#{Bean.approvalTimesheet}"
+                     value="placeholder"
                      styleClass="column-bordered"
                      showGridlines="true" border="1">
             <!-- Employee -->
@@ -43,9 +43,8 @@
             </p:column>
             <!-- View Approve Timesheet -->
             <p:column width="20">
-                <util:primeFacesIcon icon="file-o"/>
+                <util:primeFacesIcon icon="file"/>
             </p:column>
-
             <!-- Approve Timesheet-->
             <p:column width="20">
                 <util:primeFacesIcon icon="check"/>
