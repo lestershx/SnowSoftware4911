@@ -5,12 +5,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 /**
  * This class represents a work package (WP) in the Snow Software Solutions
@@ -60,12 +55,6 @@ public class WorkPackage implements Serializable{
     private String createdBy;
 
     /**
-     * The id of the responsible eng. of the work package.
-    */
-    @Column(name = "responsibleEngineerId")
-    private int responsibleEngineerId;
-
-    /**
      * The id of the parent project of the work package.
     */
     @Column(name = "projectId")
@@ -76,18 +65,6 @@ public class WorkPackage implements Serializable{
     */
     @Column(name = "parentWorkPackageId")
     private String parentWorkPackageId;
-
-    /**
-     * The id of the work package budget.
-    */
-    @Column(name = "budgetId")
-    private int budgetId;
-
-    /**
-     * The id of the initial estimate of the work package.
-    */
-    @Column(name = "estimatedBudgetId")
-    private int estimatedBudgetId;
 
     /**
      * Constructor for the WorkPackage class.
@@ -166,20 +143,6 @@ public class WorkPackage implements Serializable{
     }
 
     /**
-     * Getter for the responsible engineer id.
-    */
-    public int getResponsibleEngineerId() {
-        return responsibleEngineerId;
-    }
-
-    /**
-     * Setter for the responsible engineer id.
-    */
-    public void setResponsibleEngineerId(int responsibleEngineerId) {
-        this.responsibleEngineerId = responsibleEngineerId;
-    }
-
-    /**
      * Getter for the project id.
     */
     public String getProjectId() {
@@ -205,26 +168,5 @@ public class WorkPackage implements Serializable{
     */
     public void setParentWorkPackageId(String parentWorkPackageId) {
         this.parentWorkPackageId = parentWorkPackageId;
-    }
-
-    /**
-     * Getter for the budget id.
-    */
-    public int getBudgetId() {
-        return budgetId;
-    }
-
-    /**
-     * Setter for the budget id.
-    */
-    public void setBudgetId(int budgetId) {
-        this.budgetId = budgetId;
-    }
-
-    /**
-     * Getter for the estimated budget id.
-    */
-    public int getEstimatedBudgetId() {
-        return estimatedBudgetId;
     }
 }

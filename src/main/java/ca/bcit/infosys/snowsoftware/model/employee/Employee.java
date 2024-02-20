@@ -1,7 +1,5 @@
 package ca.bcit.infosys.snowsoftware.model.employee;
 
-import ca.bcit.infosys.snowsoftware.model.project.Project;
-import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,13 +7,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.FetchType;
-
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.List;
+
 
 /**
  * This class represents an Employee in the Snow Software Solutions
@@ -139,35 +133,17 @@ public class Employee implements Serializable {
     @Column(name = "vacationDays")
     private float vacationDays;
 
-    /**
-     * The projects the employee manages.
-     */
-    @OneToMany(
-            cascade = CascadeType.MERGE,
-            mappedBy = "projectManager",
-            fetch = FetchType.EAGER)
-    private List<Project> projectsManaged;
-
-    /**
-     * The work packages the employee manages.
-     */
-    @OneToMany(
-            cascade = CascadeType.MERGE,
-            mappedBy = "workPackage",
-            fetch = FetchType.EAGER
-    )
-    private List<WorkPackage> workPackagesManaged;
 
     /**
      * Boolean represents if employee is Human Resources staff.
      */
-    @Column(name = "isHR")
-    private boolean isHumanResources;
+    @Column(name = "isHumanResource")
+    private boolean isHumanResource;
 
     /**
      * Boolean represents if employee is System Administrator.
      */
-    @Column(name = "isSA")
+    @Column(name = "isSystemAdmin")
     private boolean isSystemAdmin;
 
     /**
@@ -338,51 +314,19 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Getter for projectsManaged.
-     * @return projectsManaged
+     * Getter for isHumanResource.
+     * @return isHumanResource
      */
-    public List<Project> getProjectsManaged() {
-        return projectsManaged;
+    public boolean isHumanResource() {
+        return isHumanResource;
     }
 
     /**
-     * Setter for projectsManaged.
-     * @param projectsManaged to be set
+     * Setter for isHumanResource.
+     * @param humanResource to be set
      */
-    public void setProjectsManaged(List<Project> projectsManaged) {
-        this.projectsManaged = projectsManaged;
-    }
-
-    /**
-     * Getter for workPackagesManaged.
-     * @return workPackagesManaged
-     */
-    public List<WorkPackage> getWorkPackagesManaged() {
-        return workPackagesManaged;
-    }
-
-    /**
-     * Setter for workPackagesManaged.
-     * @param workPackagesManaged to be set
-     */
-    public void setWorkPackagesManaged(List<WorkPackage> workPackagesManaged) {
-        this.workPackagesManaged = workPackagesManaged;
-    }
-
-    /**
-     * Getter for isHumanResources.
-     * @return isHumanResources
-     */
-    public boolean isHumanResources() {
-        return isHumanResources;
-    }
-
-    /**
-     * Setter for isHumanResources.
-     * @param humanResources to be set
-     */
-    public void setHumanResources(boolean humanResources) {
-        isHumanResources = humanResources;
+    public void setHumanResource(boolean humanResource) {
+        isHumanResource = humanResource;
     }
 
     /**

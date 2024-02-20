@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.model.project;
 
-import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -10,8 +9,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
 
 import java.io.Serial;
 import java.time.LocalDate;
@@ -110,13 +107,6 @@ public class Project {
      */
     @Column(name = "budget")
     private BigDecimal budget;
-
-    /**
-     * The employee that manages the project.
-     */
-    @ManyToOne
-    @JoinColumn(name = "employeeId")
-    private Employee projectManager;
 
     /**
      * Constructor for the Project class.
@@ -266,21 +256,5 @@ public class Project {
      */
     public void setBudget(BigDecimal budget) {
         this.budget = budget;
-    }
-
-    /**
-     * Getter for the projectManager.
-     * @return projectManager.
-     */
-    public Employee getProjectManager() {
-        return projectManager;
-    }
-
-    /**
-     * Setter for the projectManager.
-     * @param projectManager to set
-     */
-    public void setProjectManager(Employee projectManager) {
-        this.projectManager = projectManager;
     }
 }
