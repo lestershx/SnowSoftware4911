@@ -97,7 +97,7 @@ public class WorkPackageData implements Serializable {
      * @param workPackageId The ID of the work package to be deleted.
      * @return A string representing the status of the operation.
      */
-    public String deleteWorkPackage(int workPackageId) {
+    public String deleteWorkPackage(String workPackageId) {
         return null;
     }
 
