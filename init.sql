@@ -248,7 +248,8 @@ VALUES
     ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false),
     ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false),
     ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false),
-    ('test', 'test', 'test', 'password', 1, 1, 5.3, 11.1, false, true);
+    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true);
+    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false);
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
