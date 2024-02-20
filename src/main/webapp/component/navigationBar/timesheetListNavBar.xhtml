@@ -17,7 +17,7 @@
                             action="#{TimesheetData.filterByStatus('ALL', 0)}"
                             outcome="timesheetList">
                 </p:menuitem>
-                <p:menuitem value="#{msgs.pending}"
+                <p:menuitem value="#{msgs.tentative}"
                             update="timesheetActiveTab timesheetListForm:tsList"
                             action="#{TimesheetData.filterByStatus('PENDING', 1)}"
                             outcome="timesheetList">
@@ -27,7 +27,7 @@
                             action="#{TimesheetData.filterByStatus('APPROVED', 2)}"
                             outcome="timesheetList">
                 </p:menuitem>
-                <p:menuitem value="#{msgs.rejected}"
+                <p:menuitem value="#{msgs.denied}"
                             update="timesheetActiveTab timesheetListForm:tsList"
                             action="#{TimesheetData.filterByStatus('REJECTED', 3)}"
                             outcome="timesheetList">
