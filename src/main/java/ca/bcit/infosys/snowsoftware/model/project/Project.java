@@ -257,4 +257,14 @@ public class Project {
     public void setBudget(BigDecimal budget) {
         this.budget = budget;
     }
+    
+    /**
+     * Outputs the project info as a string
+     * @return project info as a string
+     */
+    public String toString() {
+    	return "ID: " + projectId + 
+        "\nNAME: " + projectName + 
+        "\nPROJECT_DESC: " + projectDescription;
+    }
 }

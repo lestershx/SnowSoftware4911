@@ -1,15 +1,19 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
 import ca.bcit.infosys.snowsoftware.model.project.Project;
-
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -102,5 +106,69 @@ public class ProjectEntityManager implements Serializable {
             return entityManager.createQuery(queryProject, Project.class).
                 setParameter("employeeId", employeeId).getResultList();
         }
+    }
+    public List<Project> getAllProjects() {
+        String queryString = "SELECT p FROM Project p";
+         TypedQuery<Project> query = entityManager.createQuery(queryString, 
+        		 Project.class);
+         return query.getResultList();
+    };
+    
+    /**
+     * Retrieve all employees associated to a project
+     * @param projectId the id of the project
+     * @return a list of ProjectEmployee objects with list of WP worked by 
+     * each employee
+     */
+    public List<ProjectEmployee> getEmployeesByProject(String projectId) {
+    	try {
+        	//first query to retrieve all the projectEmployee objects
+    		String queryString = "SELECT e FROM ProjectEmployee e WHERE "
+    				+ "e.projectId = :projectId";
+            TypedQuery<ProjectEmployee> query = entityManager
+            		.createQuery(queryString, ProjectEmployee.class);
+            query.setParameter("projectId", projectId);
+            List<ProjectEmployee> projectEmployeeList =  query.getResultList();
+            
+            //second query to get all work packages in this project
+        	String queryString2 = "SELECT e FROM WorkPackageEmployee e JOIN "
+        			+ "e.workPackage w WHERE w.projectId = :projectId";
+            TypedQuery<WorkPackageEmployee> query2 = entityManager
+            		.createQuery(queryString2, WorkPackageEmployee.class);
+            query2.setParameter("projectId", projectId);
+            List<WorkPackageEmployee> workPackageEmployeeList = query2
+            		.getResultList();
+        	
+            //map the work packages associated with each employee to each 
+            //projectEmployee object
+        	HashMap<Integer, List<String>> employeeWorkPackagesMap = 
+        			new HashMap<Integer, List<String>>();
+
+            for(int i = 0; i < workPackageEmployeeList.size(); i++) {
+            	int employeeId = workPackageEmployeeList.get(i)
+            			.getEmployeeId();
+            	String workPackageId = workPackageEmployeeList.get(i)
+            			.getWorkPackageId();
+            	
+            	if(employeeWorkPackagesMap.containsKey(employeeId)) {
+            		employeeWorkPackagesMap.get(employeeId).add(workPackageId);
+            	} else {
+            		employeeWorkPackagesMap.put(employeeId, 
+            				new ArrayList<String>(){{add(workPackageId);}} );
+            	}            	
+            }
+            
+            for(int i = 0; i < projectEmployeeList.size(); i++) {
+            	int employeeId = projectEmployeeList.get(i).getEmployeeId();
+            	if(employeeWorkPackagesMap.containsKey(employeeId)) {
+            		projectEmployeeList.get(i).setAssociatedWorkPackageIds
+            		(employeeWorkPackagesMap.get(employeeId));
+            	}
+            }
+
+            return projectEmployeeList;
+    	} catch (NoResultException e) {
+    		return null;
+    	}        
     }
 }
