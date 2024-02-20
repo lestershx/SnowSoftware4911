@@ -21,13 +21,10 @@
           <h:form>
             <div class="flex flex-row w-full justify-content-between">
               <p:breadCrumb>
-                <!--                  need to decide where home will take the user-->
+                <!-- need to decide where home will take the user-->
                 <p:menuitem value=""/>
                 <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
-                <!--                  need to create project details page to redirect to and update url-->
-                <p:menuitem value="#{ProjectData.currentProject.projectId}"
-                            url="/4911snowsoftware/projectList?id=#{ProjectData.currentProject.projectId}"/>
-                <p:menuitem value="#{msgs.WPs}"/>
+                <p:menuitem value="#{ProjectData.currentProject.projectId}"/>
               </p:breadCrumb>
               <div class="flex align-items-center">
                 <!-- add action to button-->
