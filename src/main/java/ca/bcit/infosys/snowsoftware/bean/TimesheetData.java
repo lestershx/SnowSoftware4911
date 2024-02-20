@@ -310,12 +310,11 @@ public class TimesheetData implements Serializable {
     }
 
     /**
-     * Initializes list of timesheets belonging to an employee.
+     * Initializes list of Timesheets belonging to an employee.
      *
      */
-    public void initializeList() {
-        //int id = e.getEmpNumber();
-        int id = 2;
+    public void initializeList(int id) {
+
         Timesheet[] timesheets = timesheetEntityManager.getAll(id);
         timesheetList = new ArrayList<>();
 
@@ -325,6 +324,8 @@ public class TimesheetData implements Serializable {
 
     }
 
+
+    // TODO: REMOVE AFTER TESTING
     public void test() {
         currentTimesheet = timesheetEntityManager.find(2);
 
@@ -336,11 +337,34 @@ public class TimesheetData implements Serializable {
             editableTimesheetRows.add(new EditableTimesheetRow(tr));
         }
 
-        System.out.println("HELLO");
-        System.out.println("HELLO");
-        System.out.println("HELLO");
-        System.out.println("HELLO");
-        System.out.println("HELLO");
-        System.out.println("HELLO");
+    }
+
+    /**
+     * Deletes a Timesheet.
+     * @param timesheet to delete
+     * @return navigation string
+     */
+    @Transactional
+    public String deleteTimesheet(Timesheet timesheet) {
+
+        timesheetList.remove(timesheet);
+        //TODO: DELETE ALL ROWS, FLUSH, DELETE TIMESHEET
+
+
+        return "success";
+    }
+
+    /**
+     * Deletes a row in the process of editing a timesheet.
+     * @param row to delete
+     * @return navigation string
+     */
+    public String deleteEditableRow(EditableTimesheetRow row) {
+
+        editableTimesheetRows.remove(row);
+        timesheetRowEntityManager.remove(row.getTimesheetRow());
+        refreshRows();
+
+        return "deleted";
     }
 }

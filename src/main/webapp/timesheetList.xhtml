@@ -6,8 +6,7 @@
       xmlns:f="http://xmlns.jcp.org/jsf/core"
 >
 <f:metadata>
-  <f:viewAction action="#{TimesheetData.initializeList()}"/>
-
+  <f:viewAction action="#{TimesheetData.initializeList(employeeData.currentEmployee.employeeId)}"/>
 </f:metadata>
 
 <h:head>

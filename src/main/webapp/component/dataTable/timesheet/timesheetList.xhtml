@@ -48,20 +48,6 @@
               sortMode="multiple"
           >
 
-<!--            <p:column style="display:none;">-->
-<!--              <f:facet name="header">-->
-<!--                <h:outputText value="#{msgs.select}"/>-->
-<!--              </f:facet>-->
-<!--              <h:outputText value="#{tsl.selectSortingProperty ? 1 : 0}"/>-->
-<!--            </p:column>-->
-
-<!--            &lt;!&ndash; Select Column &ndash;&gt;-->
-<!--            <p:column headerText="#{msgs.select}" sortBy="#{tsl.selectSortingProperty}">-->
-<!--              <f:facet name="header">-->
-<!--                <h:outputText value="#{msgs.select}"/>-->
-<!--              </f:facet>-->
-<!--              <p:selectBooleanButton value="#{DtAddRowViewBean.selectedTimesheet[tsl]}"/>-->
-<!--            </p:column>-->
 
             <!-- Timesheet Column -->
             <p:column headerText="#{msgs.ts}" sortBy="#{tsl.timesheetId}" filterBy="#{tsl.timesheetId}">
@@ -101,7 +87,7 @@
             </p:column>
 
 
-            <!-- Actions Column -->
+             Actions Column
 <!--            <p:column exportable="false">-->
 <!--              <p:commandButton icon="pi pi-search" update=":dialogs:view-timesheet-content"-->
 <!--                               oncomplete="PF('viewTimesheetDialog').show()"-->
@@ -112,7 +98,7 @@
 
 <!--              <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-archive"-->
 <!--                               process="@this"-->
-<!--                               action="#{Bean.archiveTimesheet}">-->
+<!--                               action="#{TimesheetData.archiveTimesheet}">-->
 <!--                <f:setPropertyActionListener value="#{tsl}" target="#{Bean.selectedTimesheet}"/>-->
 <!--              </p:commandButton>-->
 <!--            </p:column>-->
