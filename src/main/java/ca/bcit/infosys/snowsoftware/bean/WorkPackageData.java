@@ -2,8 +2,8 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
-import ca.bcit.infosys.snowsoftware.model.project.Budget;
-import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
