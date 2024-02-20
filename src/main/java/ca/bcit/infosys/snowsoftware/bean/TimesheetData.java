@@ -308,4 +308,39 @@ public class TimesheetData implements Serializable {
         List<EditableTimesheetRow> editableTimesheetRows) {
         this.editableTimesheetRows = editableTimesheetRows;
     }
+
+    /**
+     * Initializes list of timesheets belonging to an employee.
+     *
+     */
+    public void initializeList() {
+        //int id = e.getEmpNumber();
+        int id = 2;
+        Timesheet[] timesheets = timesheetEntityManager.getAll(id);
+        timesheetList = new ArrayList<>();
+
+        for (Timesheet timesheet : timesheets) {
+            timesheetList.add(timesheet);
+        }
+
+    }
+
+    public void test() {
+        currentTimesheet = timesheetEntityManager.find(2);
+
+        TimesheetRow[] timesheetRows = timesheetRowEntityManager.findById(2);
+
+        editableTimesheetRows = new ArrayList<>();
+
+        for (TimesheetRow tr : timesheetRows) {
+            editableTimesheetRows.add(new EditableTimesheetRow(tr));
+        }
+
+        System.out.println("HELLO");
+        System.out.println("HELLO");
+        System.out.println("HELLO");
+        System.out.println("HELLO");
+        System.out.println("HELLO");
+        System.out.println("HELLO");
+    }
 }

@@ -35,7 +35,7 @@
               id="tsList"
               widgetVar="tsList"
               var="tsl"
-              value="#{Bean.filteredEmployeeList}"
+              value="#{TimesheetData.timesheetList}"
               styleClass="table-bordered"
               showGridlines="true"
               paginator="true"
@@ -47,24 +47,25 @@
               allowUnsorting="true"
               sortMode="multiple"
           >
-            <p:column style="display:none;">
-              <f:facet name="header">
-                <h:outputText value="#{msgs.select}"/>
-              </f:facet>
-              <h:outputText value="#{tsl.selectSortingProperty ? 1 : 0}"/>
-            </p:column>
 
-            <!-- Select Column -->
-            <p:column headerText="#{msgs.select}" sortBy="#{tsl.selectSortingProperty}">
-              <f:facet name="header">
-                <h:outputText value="#{msgs.select}"/>
-              </f:facet>
-              <p:selectBooleanButton value="#{DtAddRowViewBean.selectedTimesheet[tsl]}"/>
-            </p:column>
+<!--            <p:column style="display:none;">-->
+<!--              <f:facet name="header">-->
+<!--                <h:outputText value="#{msgs.select}"/>-->
+<!--              </f:facet>-->
+<!--              <h:outputText value="#{tsl.selectSortingProperty ? 1 : 0}"/>-->
+<!--            </p:column>-->
+
+<!--            &lt;!&ndash; Select Column &ndash;&gt;-->
+<!--            <p:column headerText="#{msgs.select}" sortBy="#{tsl.selectSortingProperty}">-->
+<!--              <f:facet name="header">-->
+<!--                <h:outputText value="#{msgs.select}"/>-->
+<!--              </f:facet>-->
+<!--              <p:selectBooleanButton value="#{DtAddRowViewBean.selectedTimesheet[tsl]}"/>-->
+<!--            </p:column>-->
 
             <!-- Timesheet Column -->
-            <p:column headerText="#{msgs.ts}" sortBy="#{tsl.timesheet}" filterBy="#{tsl.timesheet}">
-              <h:outputText value="#{tsl.timesheet}"/>
+            <p:column headerText="#{msgs.ts}" sortBy="#{tsl.timesheetId}" filterBy="#{tsl.timesheetId}">
+              <h:outputText value="#{tsl.timesheetId}"/>
             </p:column>
 
             <!-- Version ID Column -->
@@ -76,14 +77,14 @@
             <p:column headerText="#{msgs.created}" sortBy="#{tsl.createdDate}"
                       filterBy="#{tsl.createdDate}">
               <p:outputLabel value="#{tsl.createdDate}">
-                <f:convertDateTime pattern="MM/dd/yyyy"/>
+<!--                <f:convertDateTime pattern="MM/dd/yyyy"/>-->
               </p:outputLabel>
             </p:column>
 
             <!-- End Date Column -->
             <p:column headerText="#{msgs.end}" sortBy="#{tsl.endDate}" filterBy="#{tsl.endDate}">
               <p:outputLabel value="#{tsl.endDate}">
-                <f:convertDateTime pattern="MM/dd/yyyy"/>
+<!--                <f:convertDateTime pattern="MM/dd/yyyy"/>-->
               </p:outputLabel>
             </p:column>
 
@@ -99,26 +100,22 @@
               <h:outputText value="#{tsl.approvalStatus}"/>
             </p:column>
 
-            <!-- Project Column -->
-            <p:column headerText="#{msgs.project}" sortBy="#{tsl.project}" filterBy="#{tsl.project}">
-              <h:outputText value="#{tsl.project}"/>
-            </p:column>
 
             <!-- Actions Column -->
-            <p:column exportable="false">
-              <p:commandButton icon="pi pi-search" update=":dialogs:view-timesheet-content"
-                               oncomplete="PF('viewTimesheetDialog').show()"
-                               styleClass="view-button rounded-button ui-button-success" process="@this">
-                <f:setPropertyActionListener value="#{tsl}" target="#{Bean.selectedTimesheet}"/>
-                <p:resetInput target=":dialogs:view-timesheet-content"/>
-              </p:commandButton>
+<!--            <p:column exportable="false">-->
+<!--              <p:commandButton icon="pi pi-search" update=":dialogs:view-timesheet-content"-->
+<!--                               oncomplete="PF('viewTimesheetDialog').show()"-->
+<!--                               styleClass="view-button rounded-button ui-button-success" process="@this">-->
+<!--                <f:setPropertyActionListener value="#{tsl}" target="#{Bean.selectedTimesheet}"/>-->
+<!--                <p:resetInput target=":dialogs:view-timesheet-content"/>-->
+<!--              </p:commandButton>-->
 
-              <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-archive"
-                               process="@this"
-                               action="#{Bean.archiveTimesheet}">
-                <f:setPropertyActionListener value="#{tsl}" target="#{Bean.selectedTimesheet}"/>
-              </p:commandButton>
-            </p:column>
+<!--              <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-archive"-->
+<!--                               process="@this"-->
+<!--                               action="#{Bean.archiveTimesheet}">-->
+<!--                <f:setPropertyActionListener value="#{tsl}" target="#{Bean.selectedTimesheet}"/>-->
+<!--              </p:commandButton>-->
+<!--            </p:column>-->
           </p:dataTable>
         </h:form>
       </div>

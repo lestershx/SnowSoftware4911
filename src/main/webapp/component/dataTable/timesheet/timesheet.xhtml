@@ -4,6 +4,12 @@
       xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
 >
+
+<f:metadata>
+  <f:viewAction action="#{TimesheetData.test()}"/>
+
+</f:metadata>
+
 <h:head>
   <title>IGNORED</title>
   <h:outputStylesheet library="css" name="timesheet.css"/>
@@ -47,7 +53,7 @@
 
     <!--Datatable for Timesheet-->
     <div>
-      <p:dataTable id="timesheet" var="timesheetRow" value="#{TimesheetData.currentTimesheet.timesheetRows}"
+      <p:dataTable id="timesheet" var="editableRow" value="#{TimesheetData.editableTimesheetRows}"
                    editable="true" showGridlines="true" styleClass="table-bordered">
         <p:ajax event="rowEdit" listener="#{TimesheetData.onRowEdit}" update=":timesheet-form:msgs"/>
         <p:ajax event="rowEditCancel" listener="#{TimesheetData.onRowCancel}" update=":timesheet-form:msgs"/>
@@ -55,10 +61,10 @@
         <p:column headerText="#{msgs.project}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.projectId}"/>
+              <h:outputText value="#{editableRow.timesheetRow.projectId}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText id="modelInput" value="#{timesheetRow.projectId}" minValue="0.0"
+              <p:inputText id="modelInput" value="#{editableRow.timesheetRow.projectId}" minValue="0.0"
                            maxValue="24.0"/>
             </f:facet>
           </p:cellEditor>
@@ -68,10 +74,10 @@
         <p:column headerText="#{msgs.workPackage}" styleClass="table-bordered">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.workPackageId}"/>
+              <h:outputText value="#{editableRow.timesheetRow.workPackageId}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.workPackageId}" minValue="0.0" maxValue="24.0"/>
+              <p:inputText value="#{editableRow.timesheetRow.workPackageId}" minValue="0.0" maxValue="24.0"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -80,10 +86,10 @@
         <p:column headerText="#{msgs.total}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.satHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.satHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.satHours}" label="Total Hours (Week)"/>
+              <p:inputText value="#{editableRow.timesheetRow.satHours}" label="Total Hours (Week)"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -92,10 +98,10 @@
         <p:column headerText="#{msgs.saturday}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.satHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.satHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.satHours}" label="Sat" minValue="0.0" maxValue="24.0"/>
+              <p:inputText value="#{editableRow.timesheetRow.satHours}" label="Sat" minValue="0.0" maxValue="24.0"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -104,10 +110,10 @@
         <p:column headerText="#{msgs.sunday}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.sunHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.sunHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.sunHours}" label="Sun" minValue="0.0" maxValue="24.0"/>
+              <p:inputText value="#{editableRow.timesheetRow.sunHours}" label="Sun" minValue="0.0" maxValue="24.0"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -116,10 +122,10 @@
         <p:column headerText="#{msgs.monday}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.monHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.monHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.monHours}" label="Mon"/>
+              <p:inputText value="#{editableRow.timesheetRow.monHours}" label="Mon"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -128,10 +134,10 @@
         <p:column headerText="#{msgs.tuesday}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.tueHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.tueHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.tueHours}" label="Tues"/>
+              <p:inputText value="#{editableRow.timesheetRow.tueHours}" label="Tues"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -140,10 +146,10 @@
         <p:column headerText="#{msgs.wednesday}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.wedHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.wedHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.wedHours}" label="Wen"/>
+              <p:inputText value="#{editableRow.timesheetRow.wedHours}" label="Wen"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -152,10 +158,10 @@
         <p:column headerText="#{msgs.thursday}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.thuHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.thuHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.thuHours}" label="Thur"/>
+              <p:inputText value="#{editableRow.timesheetRow.thuHours}" label="Thur"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -164,10 +170,10 @@
         <p:column headerText="#{msgs.friday}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.friHours}"/>
+              <h:outputText value="#{editableRow.timesheetRow.friHours}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.friHours}" label="Fri"/>
+              <p:inputText value="#{editableRow.timesheetRow.friHours}" label="Fri"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -176,10 +182,10 @@
         <p:column headerText="#{msgs.notes}">
           <p:cellEditor>
             <f:facet name="output">
-              <h:outputText value="#{timesheetRow.notes}"/>
+              <h:outputText value="#{editableRow.timesheetRow.notes}"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="#{timesheetRow.notes}" label="Notes"/>
+              <p:inputText value="#{editableRow.timesheetRow.notes}" label="Notes"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
