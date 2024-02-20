@@ -2,6 +2,7 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -98,9 +99,8 @@ public class Login implements Serializable {
             employeeData.setCurrentEmployee(employee);
             return "success";
         } else {
-            //uncomment this after merging dev in
-//            Message.getMessage("loginForm",
-//                "messages", "loginError", null);
+            Message.getMessage("loginForm",
+                "messages", "loginError", null);
             return null;
         }
     }

@@ -15,19 +15,23 @@
   <h:outputStylesheet library="css" name="timesheet.css"/>
 </h:head>
 <h:body>
-  <h:form id="timesheet-form">
-    <div class="ui-g-4">
-      <h2>
-        <span>#{msgs.tsl}
-          <!-- <p:commandLink styleClass="edit-icon" title="#{msgs.editTable}"
-          action="#{Bean.toggleEditMode}"> -->
-          <!-- <i class="pi pi-pencil custom-icon"></i> -->
-          <!-- <f:param name="editMode" value="#{timesheetBean.editMode}" /> -->
-          <!-- </p:commandLink> -->
-        </span>
-      </h2>
+  <h:form id="timesheetForm">
+    <div class="ui-g">
+      <div class="ui-g-4">
+        <h2>
+          #{msgs.timesheetPageTitle}
+          <p:commandLink styleClass="edit-icon"
+                         title="#{msgs.editTable}"
+                         action="#{Bean.toggleEditMode}"
+                         immediate="true">
+            <i class="pi pi-pencil custom-icon"></i>
+            <p:ajax update="timesheetForm"/>
+          </p:commandLink>
+        </h2>
+      </div>
     </div>
-    <p:growl id="msgs" showDetail="true"/>
+
+    <p:growl id="timesheetForm-msgs" showDetail="true"/>
     <div class="employee-info">
       <div>
         <p class="label">#{msgs.weekNum}</p>
@@ -49,149 +53,147 @@
         <p class="label">#{msgs.weekEnd}</p>
         <p>#{msgs.placeholder}</p>
       </div>
+      <div class="timesheet-header-buttons" style="#{Bean.editMode ? '' : 'display: none;'}">
+        <p:commandButton value="#{msgs.save}"
+                         process="@this"
+                         update="timesheetForm"
+                         action="#{Bean.saveEdits}"
+                         styleClass="save-button"/>
+        <p:commandButton value="#{msgs.cancel}"
+                         process="@this"
+                         update="timesheetForm"
+                         action="#{Bean.cancelEdits}"
+                         styleClass="cancel-button"/>
+      </div>
     </div>
 
     <!--Datatable for Timesheet-->
     <div>
-      <p:dataTable id="timesheet" var="editableRow" value="#{TimesheetData.editableTimesheetRows}"
-                   editable="true" showGridlines="true" styleClass="table-bordered">
-        <p:ajax event="rowEdit" listener="#{TimesheetData.onRowEdit}" update=":timesheet-form:msgs"/>
-        <p:ajax event="rowEditCancel" listener="#{TimesheetData.onRowCancel}" update=":timesheet-form:msgs"/>
+      <p:dataTable id="timesheet" var="editableRow"
+                   value="#{TimesheetData.editableTimesheetRows}"
+                   editable="#{TimesheetData.editMode}"
+                   showGridlines="true"
+                   styleClass="table-bordered">
 
         <p:column headerText="#{msgs.project}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.projectId}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText id="modelInput" value="#{editableRow.timesheetRow.projectId}" minValue="0.0"
-                           maxValue="24.0"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.projectId}"
+                       rendered="#{TimesheetData.editMode}"/>
+          <h:outputText value="{editableRow.timesheetRow.projectId}"
+                        rendered="#{not TimesheetData.editMode}"/>
         </p:column>
 
         <!-- WorkPackages -->
-        <p:column headerText="#{msgs.workPackage}" styleClass="table-bordered">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.workPackageId}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.workPackageId}" minValue="0.0" maxValue="24.0"/>
-            </f:facet>
-          </p:cellEditor>
+        <p:column headerText="#{msgs.workPackage}">
+          <h:inputText value="#{editableRow.timesheetRow.workPackageId}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.workPackageId}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Total -->
-        <p:column headerText="#{msgs.total}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.satHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.satHours}" label="Total Hours (Week)"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
+<!--        <p:column headerText="#{msgs.total}">-->
+<!--          <h:inputText value="#{editableRow.timesheetRow.totalHours}"-->
+<!--                       rendered="#{TimesheetData.editMode}"-->
+<!--                       disabled="#{not TimesheetData.editMode}"/>-->
+<!--          <h:outputText value="editableRow.timesheetRow.totalHours"-->
+<!--                        rendered="#{not TimesheetData.editMode}"-->
+<!--                        disabled="#{not TimesheetData.editMode}"/>-->
+<!--        </p:column>-->
 
         <!-- Saturday -->
         <p:column headerText="#{msgs.saturday}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.satHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.satHours}" label="Sat" minValue="0.0" maxValue="24.0"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.satHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       minValue="0.0"
+                       maxValue="24.0"/>
+          <h:outputText value="#{editableRow.timesheetRow.satHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Sunday -->
         <p:column headerText="#{msgs.sunday}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.sunHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.sunHours}" label="Sun" minValue="0.0" maxValue="24.0"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.sunHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       minValue="0.0"
+                       maxValue="24.0"/>
+          <h:outputText value="#{editableRow.timesheetRow.sunHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Monday -->
         <p:column headerText="#{msgs.monday}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.monHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.monHours}" label="Mon"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.monHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       minValue="0.0"
+                       maxValue="24.0"/>
+          <h:outputText value="#{editableRow.timesheetRow.monHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Tuesday -->
         <p:column headerText="#{msgs.tuesday}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.tueHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.tueHours}" label="Tues"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.tueHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       minValue="0.0"
+                       maxValue="24.0"/>
+          <h:outputText value="#{editableRow.timesheetRow.tueHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Wednesday -->
         <p:column headerText="#{msgs.wednesday}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.wedHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.wedHours}" label="Wen"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.wedHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       minValue="0.0"
+                       maxValue="24.0"/>
+          <h:outputText value="#{editableRow.timesheetRow.wedHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Thursday -->
         <p:column headerText="#{msgs.thursday}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.thuHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.thuHours}" label="Thur"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.thuHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       minValue="0.0"
+                       maxValue="24.0"/>
+          <h:outputText value="#{editableRow.timesheetRow.thuHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Friday -->
         <p:column headerText="#{msgs.friday}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.friHours}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.friHours}" label="Fri"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:inputText value="#{editableRow.timesheetRow.friHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       minValue="0.0"
+                       maxValue="24.0"/>
+          <h:outputText value="#{editableRow.timesheetRow.friHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Notes -->
         <p:column headerText="#{msgs.notes}">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="#{editableRow.timesheetRow.notes}"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="#{editableRow.timesheetRow.notes}" label="Notes"/>
-            </f:facet>
-          </p:cellEditor>
-        </p:column>
-
-        <p:column headerText="#{msgs.action}" style="width:6rem">
-          <p:rowEditor editTitle="Edit Row" cancelTitle="Cancel Edit" saveTitle="Save Row"/>
+          <h:inputText value="#{editableRow.timesheetRow.notes}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.notes}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Total for each day -->
         <p:columnGroup type="footer" styleClass="timesheet-footer">
@@ -242,27 +244,51 @@
         </p:columnGroup>
       </p:dataTable>
     </div>
-    <div class="grid mt-3">
+    <br/>
+    <div id="parentContainer" class="grid mt-3" style="#{not Bean.editMode ? 'display: none;' : ''}">
       <div class="col-12">
-        <p:commandButton value="#{msgs.newRow}" process="@this" update=":timesheet-form:msgs"
-                         action="#{TimesheetData.onAddNew()}" oncomplete="PF('timesheet').addRow()"/>
+        <p:commandButton value="#{msgs.newRow}"
+                         process="@this"
+                         update=":timesheetForm:timesheetForm-msgs timesheet :parentContainer"
+                         action="#{Bean.onAddNew()}"
+                         oncomplete="PF('timesheet').addRow()"
+                         rendered="#{Bean.editMode}"/>
       </div>
     </div>
+
     <!-- Overtime, flex, Pin and Approval Status -->
-    <div class="timesheet-footeer-container">
+    <div class="timesheet-footer-container">
       <!-- Overtime Hours -->
       <div>
         <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
-        <h:inputText id="overtimeHours" value="#{Bean.overtimeHours}">
-          <f:ajax event="change" listener="#{Bean.handleOvertimeChange}" execute="@this" render="@this"/>
-        </h:inputText>
+        <h:panelGroup rendered="#{Bean.isEditMode()}">
+          <h:inputText id="overtimeHours"
+                       value="placeholder">
+            <f:ajax event="change"
+                    listener="#{Bean.handleOvertimeChange}"
+                    execute="@this"
+                    render="@this"/>
+          </h:inputText>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{not Bean.isEditMode()}">
+          <h:outputText value="placeholder"/>
+        </h:panelGroup>
       </div>
       <!-- Enter PIN to Sign -->
       <div>
         <h:outputLabel for="pin" value="#{msgs.enterPin}"/>
-        <h:inputSecret id="pin" value="#{yourBean.pin}">
-          <f:ajax event="change" listener="#{Bean.handlePinChange}" execute="@this" render="@this"/>
-        </h:inputSecret>
+        <h:panelGroup rendered="#{Bean.isEditMode()}">
+          <h:inputSecret id="pin" value="placeholder"
+                         disabled="#{not Bean.isEditMode()}">
+            <f:ajax event="change"
+                    listener="#{Bean.handlePinChange}"
+                    execute="@this"
+                    render="@this"/>
+          </h:inputSecret>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{not Bean.isEditMode()}">
+          <h:outputText value="********"/>
+        </h:panelGroup>
       </div>
       <!-- Flextime Hours -->
       <div>

@@ -14,6 +14,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 /**
@@ -36,14 +37,15 @@ public class RegisterEmployee implements Serializable {
 
     static {
         LABOUR_GRADE_ITEMS = new LinkedHashMap<>();
+        LABOUR_GRADE_ITEMS.put("Select Labour Grade", Employee.LabourGrade.NONE);
+        LABOUR_GRADE_ITEMS.put("JS", Employee.LabourGrade.JS);
+        LABOUR_GRADE_ITEMS.put("DS", Employee.LabourGrade.DS);
         LABOUR_GRADE_ITEMS.put("P1", Employee.LabourGrade.P1);
         LABOUR_GRADE_ITEMS.put("P2", Employee.LabourGrade.P2);
         LABOUR_GRADE_ITEMS.put("P3", Employee.LabourGrade.P3);
         LABOUR_GRADE_ITEMS.put("P4", Employee.LabourGrade.P4);
         LABOUR_GRADE_ITEMS.put("P5", Employee.LabourGrade.P5);
         LABOUR_GRADE_ITEMS.put("P6", Employee.LabourGrade.P6);
-        LABOUR_GRADE_ITEMS.put("JS", Employee.LabourGrade.JS);
-        LABOUR_GRADE_ITEMS.put("DS", Employee.LabourGrade.DS);
     }
 
     /**
@@ -93,6 +95,8 @@ public class RegisterEmployee implements Serializable {
      */
     @NotNull
     private boolean isSystemAdmin;
+
+    private String selectedRole;
 
     /**
      * A string used for input validation.
@@ -231,6 +235,15 @@ public class RegisterEmployee implements Serializable {
         isSystemAdmin = systemAdmin;
     }
 
+    // Getter and setter for selectedRole
+    public String getSelectedRole() {
+        return selectedRole;
+    }
+
+    public void setSelectedRole(String selectedRole) {
+        this.selectedRole = selectedRole;
+    }
+
     /**
      * Adds a new employee to the system.
      *
@@ -240,6 +253,9 @@ public class RegisterEmployee implements Serializable {
      *      exists in the database.
      */
     public String addEmployee() {
+
+        //TODO: fix the error messaging for employee username being used and employee labourgrade
+
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
                 context.getViewRoot().getLocale());
@@ -250,7 +266,34 @@ public class RegisterEmployee implements Serializable {
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
             context.addMessage("registerForm:usernameRegisterInputField",
                     message);
-            return "failure";
+        }
+
+        isHumanResource = Objects.equals(selectedRole, "HUMAN_RESOURCES");
+
+        isSystemAdmin = Objects.equals(selectedRole, "SYSTEM_ADMIN");
+
+        int labourGradeId = 0;
+        System.out.println("Labour grade is: " + labourGrade);
+        System.out.println("Labour grade ID is: " + labourGradeId);
+
+        switch (labourGrade) {
+            case JS -> labourGradeId = 1;
+            case DS -> labourGradeId = 2;
+            case P1 -> labourGradeId = 3;
+            case P2 -> labourGradeId = 4;
+            case P3 -> labourGradeId = 5;
+            case P4 -> labourGradeId = 6;
+            case P5 -> labourGradeId = 7;
+            case P6 -> labourGradeId = 8;
+            case NONE -> {
+                FacesMessage
+                    message = new FacesMessage(bundle.getString(
+                    "noLabourGradeSelected"));
+                message.setSeverity(FacesMessage.SEVERITY_ERROR);
+                context.addMessage("registerForm:labourGradeDropDownField",
+                    message);
+            }
+            default -> System.out.println("No labour grade selected");
         }
 
         Employee employee = new Employee();
@@ -258,10 +301,20 @@ public class RegisterEmployee implements Serializable {
         employee.setLastName(lastName);
         employee.setUsername(username);
         employee.setPassword(password);
+        employee.setLabourGradeId(labourGradeId);
         employee.setHumanResource(isHumanResource);
         employee.setSystemAdmin(isSystemAdmin);
 
         employeeEntityManager.persist(employee);
+
+        firstName = "";
+        lastName = "";
+        username = "";
+        password = "";
+        labourGrade = Employee.LabourGrade.JS;
+        isHumanResource = false;
+        isSystemAdmin = false;
+
 
         return "success";
     }

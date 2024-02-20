@@ -69,6 +69,17 @@ public class TimesheetData implements Serializable {
      */
     private List<EditableTimesheetRow> editableTimesheetRows;
 
+    private boolean editMode = true;
+
+
+    public boolean isEditMode() {
+        return editMode;
+    }
+
+    public void setEditMode(boolean editMode) {
+        this.editMode = editMode;
+    }
+
     /**
      * Creates a new instance of currentTimesheet and returns a navigation
      * string. This method is called when an employee clicks "Create Timesheet".
