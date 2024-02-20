@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.model.project;
+package ca.bcit.infosys.snowsoftware.model.budget;
 
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Entity;

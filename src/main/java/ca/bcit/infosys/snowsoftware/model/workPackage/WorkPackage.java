@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.model.project;
+package ca.bcit.infosys.snowsoftware.model.workPackage;
 
 import java.io.Serial;
 import java.io.Serializable;
