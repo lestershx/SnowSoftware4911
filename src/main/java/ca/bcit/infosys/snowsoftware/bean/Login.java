@@ -127,26 +127,4 @@ public class Login implements Serializable {
         //TODO: possibly destroy session bean instance here
         return "login";
     }
-    
-    /**
-     * Determines if the currently logged in user is an HR role.
-     * @return boolean
-     */
-    public Boolean isHR() {
-        if (loggedIn && employeeData.getCurrentEmployee() != null) {
-    	    return employeeData.getCurrentEmployee().isHumanResource();
-    	}
-    	return false;
-    }
-    
-    /**
-     * Determines if the currently logged in user is a systems admin role.
-     * @return boolean
-     */
-    public Boolean isSA() {
-        if (loggedIn && employeeData.getCurrentEmployee() != null) {
-    	    return employeeData.getCurrentEmployee().isSystemAdmin();
-    	}
-    	return false;
-    }
 }
