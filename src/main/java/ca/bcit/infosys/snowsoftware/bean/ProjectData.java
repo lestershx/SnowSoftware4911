@@ -1,20 +1,28 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
-import ca.bcit.infosys.snowsoftware.model.project.Budget;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The ProjectData class represents the data related to projects.
- * It provides methods to manage project data, such as adding, editing, and deleting projects.
+ * It provides methods to manage project data, such as adding,
+ * editing, and deleting projects.
  *
- * @author Amedeo Romano
+ * @author Amedeo Romano, Buck Sin, Betty Nguyen
  * @version 1.0
  */
 @Named("ProjectData")
@@ -22,8 +30,32 @@ import java.util.List;
 public class ProjectData implements Serializable {
 
     /**
-     * The projectEntityManager variable is an instance of the ProjectEntityManager class.
-     * It is used to manage project entities, such as adding, editing, and deleting projects.
+     * A map to hold the status labels for a project.
+     */
+    private static Map<String, Project.ProjectStatus> statusItems;
+
+    static {
+        statusItems = new LinkedHashMap<>();
+        statusItems.put("Open", Project.ProjectStatus.OPEN);
+        statusItems.put("Closed", Project.ProjectStatus.CLOSED);
+        statusItems.put("Archived", Project.ProjectStatus.ARCHIVED);
+    }
+
+    /**
+     * Used to get the current employee logged in.
+     */
+    @Inject
+    private EmployeeData employeeData;
+
+    /**
+     * The current employee logged in to the system.
+     */
+    private Employee currentEmployee;
+
+    /**
+     * The projectEntityManager variable is an instance of
+     * the ProjectEntityManager class. It is used to manage
+     * project entities, such as adding, editing, and deleting projects.
      */
     @Inject
     private ProjectEntityManager projectEntityManager;
@@ -40,9 +72,61 @@ public class ProjectData implements Serializable {
     private List<Project> projectList;
 
     /**
-     * The newProject variable represents a new project to be added to the system.
+     * The selected filter tab for filtering projects by status.
+     */
+    private String selectedTabOutcome;
+
+    /**
+     * The newProject variable represents a new project to be
+     * added to the system.
      */
     private Project newProject;
+
+    /**
+     * The current active filter tab for filtering projects.
+     */
+    private int activeIndex;
+
+    /**
+     * The default project status for a new project.
+     */
+    private Project.ProjectStatus status = Project.ProjectStatus.OPEN;
+
+    /**
+     * Constructor: initializes the project list and sets active
+     * filter tab to 'ALL' projects.
+     */
+    @PostConstruct
+    public void init() {
+        projectList = new ArrayList<>();
+        selectedTabOutcome = "ALL";
+        currentEmployee = employeeData.getCurrentEmployee();
+    }
+
+    /**
+     * Getter for the status items stored in the map.
+     *
+     * @return statusItems as a Map
+     */
+    public Map<String, Project.ProjectStatus> getStatusItems() {
+        return statusItems;
+    }
+
+    /**
+     * Gets the selected project status.
+     * @return the selected status.
+     */
+    public Project.ProjectStatus getStatus() {
+        return status;
+    }
+
+    /**
+     * Sets the selected project status.
+     * @param status the selected status
+     */
+    public void setStatus(Project.ProjectStatus status) {
+        this.status = status;
+    }
 
     /**
      * Adds a project to the system.
@@ -70,7 +154,7 @@ public class ProjectData implements Serializable {
      * @param projectId The ID of the project to be deleted.
      * @return A string indicating the success or failure of the operation.
      */
-    public String deleteProject(int projectId) {
+    public String deleteProject(String projectId) {
         return null;
     }
 
@@ -86,10 +170,68 @@ public class ProjectData implements Serializable {
     /**
      * Edits the budget of a project.
      *
-     * @param budget The budget object representing the new budget to be assigned to the project.
+     * @param budget The budget object representing the new budget
+     *               to be assigned to the project.
      * @return A string indicating the success or failure of the operation.
      */
     public String editBudget(Budget budget) {
         return null;
+    }
+
+    /**
+     * Formats the budget for readability.
+     *
+     * @param budget the budget to format
+     * @return the formatted budget
+     */
+    public String formatBudget(BigDecimal budget) {
+        DecimalFormat df = new DecimalFormat("#,###");
+        return df.format(new BigDecimal(String.valueOf(budget)));
+    }
+
+    /**
+     * Gets the list of all projects in the database
+     * that are assigned to the specified Project Manager.
+     *
+     * @return the list of all projects under management of
+     *         the specified Project Manager
+     */
+    public List<Project> getProjectList() {
+        projectList.clear();
+        projectList = projectEntityManager.
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
+        return projectList;
+    }
+
+    /**
+     * Gets the list of all projects by filter in the database
+     * that are assigned to the specified Project Manager.
+     * @param selectedTab the selected filter tab
+     * @param i the current active index
+     */
+    public void filterProjectList(String selectedTab, int i) {
+        setActiveIndex(i);
+        this.selectedTabOutcome = selectedTab;
+        projectList.clear();
+        projectList = projectEntityManager.
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Gets the current active filter tab index.
+     * @return the active filter tab index
+     */
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    /**
+     * Sets the current active filter tab index.
+     * @param activeIndex to set
+     */
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
     }
 }

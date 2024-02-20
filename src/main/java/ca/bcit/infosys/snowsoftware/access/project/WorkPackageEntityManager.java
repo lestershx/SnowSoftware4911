@@ -6,7 +6,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.io.Serial;
 import java.io.Serializable;
-import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 
 /**
  * Handles CRUD operations for the WorkPackage class.
@@ -34,7 +34,7 @@ public class WorkPackageEntityManager implements Serializable {
      * @param workPackageId primary key of the WP record.
      * @return the WorkPackage with key = workPackageId, null if not found.
      */
-    public WorkPackage find(int workPackageId) {
+    public WorkPackage find(String workPackageId) {
         return entityManager.find(WorkPackage.class, workPackageId);
     }
 
@@ -62,7 +62,7 @@ public class WorkPackageEntityManager implements Serializable {
      *
      * @param workPackageId primary key of the WP record.
      */
-    public void remove(int workPackageId) {
+    public void remove(String workPackageId) {
         WorkPackage wp = find(workPackageId);
         entityManager.remove(wp);
     }

@@ -2,8 +2,8 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
-import ca.bcit.infosys.snowsoftware.model.project.Budget;
-import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -97,7 +97,7 @@ public class WorkPackageData implements Serializable {
      * @param workPackageId The ID of the work package to be deleted.
      * @return A string representing the status of the operation.
      */
-    public String deleteWorkPackage(int workPackageId) {
+    public String deleteWorkPackage(String workPackageId) {
         return null;
     }
 
@@ -120,7 +120,7 @@ public class WorkPackageData implements Serializable {
      * @param projectId projectId
      *
      **/
-    public void refreshList(int projectId) {
+    public void refreshList(String projectId) {
     }
 
     /**
