@@ -10,6 +10,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.resource.spi.work.Work;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -48,26 +49,6 @@ public class WorkPackageData implements Serializable {
      * work package.
      */
     private WorkPackage currentWorkPackage;
-
-    /**
-     * The workPackageList variable represents a list of work packages.
-     *
-     * Work packages are entities that contain information and data related to
-     * different tasks or activities.
-     *
-     * This list is used within the WorkPackageData class to store and manage
-     * the work packages associated with a project.
-     */
-    private List<WorkPackage> workPackageList;
-
-    /**
-     * Post construct initialization method that instantiates
-     * lists.
-     */
-    @PostConstruct
-    public void init() {
-        workPackageList = new ArrayList<>();
-    }
 
     /**
      * The newWorkPackage variable represents a new work package that is being
@@ -182,22 +163,10 @@ public class WorkPackageData implements Serializable {
      *
      * @return The list of work packages in the project.
      */
-    public List<WorkPackage> getWorkPackageList(String pid) {
-        workPackageList.clear();
+    public List<WorkPackage> getProjectWorkPackageList(String pid) {
+        List<WorkPackage> workPackageList;
         workPackageList = workPackageEntityManager.getWorkPackagesInProject(pid);
         return workPackageList;
-    }
-
-    /**
-     * Sets the list of work packages.
-     *
-     * This method updates the work package list in the WorkPackageData object
-     * with the provided list of work packages.
-     *
-     * @param workPackageList The list of work packages to be set.
-     */
-    public void setWorkPackageList(List<WorkPackage> workPackageList) {
-        this.workPackageList = workPackageList;
     }
 
     /**
@@ -219,6 +188,4 @@ public class WorkPackageData implements Serializable {
     public void setNewWorkPackage(WorkPackage newWorkPackage) {
         this.newWorkPackage = newWorkPackage;
     }
-
-
 }

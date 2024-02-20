@@ -11,7 +11,7 @@
 <h:body>
   <ui:composition>
     <div>
-      <p:dataTable id="workPackageList" value="#{WorkPackageData.workPackageList}"
+      <p:dataTable id="workPackageList" value="#{WorkPackageData.getProjectWorkPackageList('A1')}"
                    widgetVar="project" var="project"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
