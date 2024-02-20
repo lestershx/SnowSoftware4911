@@ -32,9 +32,10 @@
             </span>
             <h:message for="passwordLoginInputField" styleClass="message"/>
         </div>
+        <p:message for="loginForm"/>
         <!--login button-->
         <div class="flex justify-content-end">
-          <h:commandButton value="#{msgs.loginText}" action="#{login.login()}"/>
+          <p:commandButton class="ui-button primary-color" value="#{msgs.loginText}" action="#{login.login()}" ajax="false"/>
         </div>
       </h:form>
     </p:card>
