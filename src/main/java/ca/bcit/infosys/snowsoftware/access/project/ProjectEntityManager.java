@@ -7,6 +7,7 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.List;
 /**
  * Handles CRUD operations for the Project class.
  *
- * @author Buck Sin
+ * @author Buck Sin, Betty Nguyen
  * @version 1.0
  */
 
@@ -71,13 +72,35 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
-     * Get all Project records from the database.
+     * Get all Project records from the database
+     * that are assigned to the specified Project Manager.
      *
-     * @return a list of all Projects.
+     * @param status the status of the project
+     * @param employeeId the id of the current employee
+     * @return a list of all Projects assigned to the Project Manager.
      */
-    public List<Project> getAllProjects() {
-        String queryString = "SELECT p FROM Project p";
-         TypedQuery<Project> query = entityManager.createQuery(queryString, Project.class);
-         return query.getResultList();
-    };
+    public List<Project> getProjectsByStatus(String status, int employeeId) {
+        String queryProject = "SELECT p FROM Project p JOIN Employee e ON "
+            + "p.createdBy = e.firstName WHERE e.employeeId = :employeeId";
+        String queryStatus;
+        if (!status.equals("ALL")) {
+            queryStatus = " AND p.projectStatus = :projectStatus";
+            TypedQuery<Project> query = entityManager.createQuery(
+                    queryProject + queryStatus, Project.class).
+                setParameter("employeeId", employeeId);
+            if (status.equals("OPEN")) {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.OPEN).getResultList();
+            } else if (status.equals("CLOSED")) {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.CLOSED).getResultList();
+            } else {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.ARCHIVED).getResultList();
+            }
+        } else {
+            return entityManager.createQuery(queryProject, Project.class).
+                setParameter("employeeId", employeeId).getResultList();
+        }
+    }
 }

@@ -397,7 +397,7 @@ body .ui-selectonebutton>.ui-button:not(:last-child), body .ui-selectmanybutton>
     border-right-width: 0;
 }
 @media(max-width: 640px) {
-    body .ui-selectonebutton>div.ui-button: not(:last-child), body .ui-selectmanybutton>div.ui-button:not(:last-child) {
+    body .ui-selectonebutton>div.ui-button:not(:last-child), body .ui-selectmanybutton>div.ui-button:not(:last-child) {
     border-bottom-width: 0;
     border-right-width: 1px;
 }
@@ -415,7 +415,7 @@ body .ui-selectonebutton>div.ui-button:last-child, body .ui-selectmanybutton>div
     border-bottom-width: 1px;
 }
 }@media(max-width: 640px) {
-    body .ui-dataview-layout-options>div.ui-button: not(:last-child) {
+    body .ui-dataview-layout-options>div.ui-button:not(:last-child) {
     border-bottom-width: 1px;
     border-right-width: 0;
 }
