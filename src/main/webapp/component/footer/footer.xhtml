@@ -12,6 +12,10 @@
     <h:outputStylesheet library="css" name="styles.css" />
   </h:head>
   <h:body>
-    <h:footer><small>#{msgs.coprightText}</small></h:footer>
+    <ui:composition>
+      <div class="footer static bottom-0">
+        <p>#{msgs.coprightText}</p>
+      </div>
+    </ui:composition>
   </h:body>
 </html>
