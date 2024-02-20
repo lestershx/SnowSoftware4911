@@ -26,9 +26,9 @@ class NavigationBarTest {
         assertEquals("login", NavigationBar.LOGIN_OUTCOME);
         assertEquals("timesheet", NavigationBar.TIMESHEET_OUTCOME);
         assertEquals("employeeList", NavigationBar.EMPLOYEE_OUTCOME);
-        assertEquals("project", NavigationBar.PROJECT_OUTCOME);
-        assertEquals("workPackage", NavigationBar.WORK_PACKAGE_OUTCOME);
-        assertEquals("approveTimesheet", NavigationBar.APPROVE_TIMESHEET_OUTCOME);
+        assertEquals("projectList", NavigationBar.PROJECT_OUTCOME);
+        assertEquals("workPackageList", NavigationBar.WORK_PACKAGE_OUTCOME);
+        assertEquals("approveTimesheetList", NavigationBar.APPROVE_TIMESHEET_OUTCOME);
         assertEquals("weeklyReport", NavigationBar.WEEKLY_REPORT_OUTCOME);
         assertEquals("monthlyReport", NavigationBar.MONTHLY_REPORT_OUTCOME);
         assertEquals("statusReport", NavigationBar.STATUS_REPORT_OUTCOME);
