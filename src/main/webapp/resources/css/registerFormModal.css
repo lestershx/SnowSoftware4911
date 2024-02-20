@@ -17,6 +17,14 @@ body .ui-dialog .ui-dialog-titlebar {
     width: 238px !important;
 }
 
+.registerFormLeftInputPadding {
+    padding-right: 32px !important;
+}
+
+.registerFormRightInputPadding {
+    padding-left: 32px !important;
+}
+
 .ui-selectonemenu{
     width: 100% !important;
 }
@@ -31,4 +39,9 @@ body .ui-dialog .ui-dialog-titlebar {
 
 .registerFormInputContainer {
     padding-bottom: 9px;
+}
+
+.registerFormRadioButtons {
+    display: flex;
+    flex-direction: column;
 }
