@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
-import ca.bcit.infosys.snowsoftware.model.employee.*;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -47,7 +46,8 @@ public class NavigationBar implements Serializable {
     /**
      * Represents the outcome for the approve timesheet list page.
      */
-    public static final String APPROVE_TIMESHEET_OUTCOME = "approveTimesheetList";
+    public static final String APPROVE_TIMESHEET_OUTCOME =
+            "approveTimesheetList";
 
     /**
      * Represents the outcome for the weekly report page.
@@ -93,48 +93,48 @@ public class NavigationBar implements Serializable {
     /**
      * Represents the visibility of the list tab.
      */
-    private boolean isListVisible = false;
+    private boolean isListVisible;
 
     /**
      * Represents the visibility of the employee list tab.
      */
-    private boolean isEmployeeListVisible = false;
+    private boolean isEmployeeListVisible;
 
     /**
      * Represents the visibility of the project list tab.
      */
-    private boolean isProjectListVisible = false;
+    private boolean isProjectListVisible;
 
     /**
      * Represents the visibility of the work package list tab.
      * FIXME: This is in some of the wireframes, but unused.
      */
-    private boolean isWorkPackageListVisible = false;
+    private boolean isWorkPackageListVisible;
 
     /**
      * Represents the visibility of the approve timesheet list tab.
      */
-    private boolean isApproveTimesheetListVisible = false;
+    private boolean isApproveTimesheetListVisible;
 
     /**
      * Represents the visibility of the report tab.
      */
-    private boolean isReportVisible = false;
+    private boolean isReportVisible;
 
     /**
      * Represents the visibility of the weekly report tab.
      */
-    private boolean isWeeklyReportVisible = false;
+    private boolean isWeeklyReportVisible;
 
     /**
      * Represents the visibility of the monthly report tab.
      */
-    private boolean isMonthlyReportVisible = false;
+    private boolean isMonthlyReportVisible;
 
     /**
      * Represents the visibility of the status report tab.
      */
-    private boolean isStatusReportVisible = false;
+    private boolean isStatusReportVisible;
 
     /**
      * Represents the status of the user, logged in or not.
@@ -143,8 +143,17 @@ public class NavigationBar implements Serializable {
     private Login login;
 
     /**
+     * Constructs a new NavigationBar object.
+     */
+    public NavigationBar() {
+    }
+
+    /**
      * Represents the current employee.
-     * TODO: This is a placeholder, but need a way to get the current employee or role, and differentiate if user is a timesheet approver. Also injecting Employee leads to "Ambiguous dependency: there are multiple beans that match the injection point" warning.
+     * TODO: This is a placeholder, but need a way to get the current
+     * employee or role, and differentiate if user is a timesheet approver.
+     * Also injecting Employee leads to "Ambiguous dependency: there are
+     * multiple beans that match the injection point" warning.
      */
 //    @Inject
 //    private Employee currentEmployee;
@@ -153,7 +162,7 @@ public class NavigationBar implements Serializable {
      * Initializes the role to employee.
      */
     @PostConstruct
-    public void init() {;
+    public void init() {
 //        if (currentEmployee != null) {
 //            if(currentEmployee instanceof SystemAdministrator) {
 //                toggleAdminView();
@@ -171,6 +180,16 @@ public class NavigationBar implements Serializable {
 //                return;
 //            }
 //        }
+        this.isListVisible = false;
+        this.isEmployeeListVisible = false;
+        this.isProjectListVisible = false;
+        this.isWorkPackageListVisible = false;
+        this.isApproveTimesheetListVisible = false;
+        this.isReportVisible = false;
+        this.isWeeklyReportVisible = false;
+        this.isMonthlyReportVisible = false;
+        this.isStatusReportVisible = false;
+
         // TODO: remove below after testing
 //        toggleEmployeeManagerView();
 //        toggleProjectManagerView();
@@ -180,12 +199,6 @@ public class NavigationBar implements Serializable {
 //        toggleTimesheetApproverView();
 
         toggleAll();
-    }
-
-    /**
-     * Constructs a new NavigationBar object.
-     */
-    public NavigationBar() {
     }
 
     private void toggleAll() {
@@ -260,6 +273,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the list tab.
+     * @return boolean
      */
     public boolean isListVisible() {
         return isListVisible;
@@ -267,6 +281,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the report tab.
+     * @return boolean
      */
     public boolean isReportVisible() {
         return isReportVisible;
@@ -274,6 +289,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the employee list tab.
+     * @return boolean
      */
     public boolean isEmployeeListVisible() {
         return isEmployeeListVisible;
@@ -281,6 +297,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the project list tab.
+     * @return boolean
      */
     public boolean isProjectListVisible() {
         return isProjectListVisible;
@@ -288,6 +305,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the work package list tab.
+     * @return boolean
      */
     public boolean isWorkPackageListVisible() {
         return isWorkPackageListVisible;
@@ -295,6 +313,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the approve timesheet list tab.
+     * @return boolean
      */
     public boolean isApproveTimesheetListVisible() {
         return isApproveTimesheetListVisible;
@@ -302,6 +321,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the weekly report tab.
+     * @return boolean
      */
     public boolean isWeeklyReportVisible() {
         return isWeeklyReportVisible;
@@ -309,6 +329,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the monthly report tab.
+     * @return boolean
      */
     public boolean isMonthlyReportVisible() {
         return isMonthlyReportVisible;
@@ -316,6 +337,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the status report tab.
+     * @return boolean
      */
     public boolean isStatusReportVisible() {
         return isStatusReportVisible;
@@ -401,10 +423,18 @@ public class NavigationBar implements Serializable {
         return LOGOUT_OUTCOME;
     }
 
+    /**
+     * Navigates to the error page.
+     * @return String outcome
+     */
     public String errorAction() {
         return ERROR_OUTCOME;
     }
 
+    /**
+     * Navigates to the access denied page.
+     * @return String outcome
+     */
     public String accessDeniedAction() {
         return ACCESS_DENIED_OUTCOME;
     }
