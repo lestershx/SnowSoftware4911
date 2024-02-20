@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui">
 <h:head>
@@ -16,17 +17,17 @@
       <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
     </ui:define>
     <ui:define name="content">
-      <div id="table-content" class="h-full">
-        <h:form>
+      <div id="table-content">
+        <h:form id="projectListPage">
           <div class="flex flex-row w-full justify-content-between">
-            <h1>#{msgs.projectsText}</h1>
+            <h1>#{msgs.projects}</h1>
             <ui:include src="/component/navigationBar/projectFilterBar.xhtml"/>
             <div class="flex align-items-center">
               <!-- add action to button-->
-              <p:commandButton value="#{msgs.addNewProjectText}" icon="pi pi-plus-circle" styleClass="white-icon"/>
+              <p:commandButton value="#{msgs.addNewProject}" icon="pi pi-plus-circle" styleClass="white-icon"/>
             </div>
           </div>
-          <ui:include src="/component/dataTable/projectList.xhtml"/>
+          <ui:include src="/component/dataTable/projectList/projectList.xhtml"/>
         </h:form>
       </div>
     </ui:define>

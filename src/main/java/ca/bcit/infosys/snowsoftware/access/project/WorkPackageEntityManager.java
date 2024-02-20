@@ -6,7 +6,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.io.Serial;
 import java.io.Serializable;
-import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 
 /**
  * Handles CRUD operations for the WorkPackage class.
