@@ -38,7 +38,7 @@
               value="#{TimesheetData.timesheetList}"
               styleClass="table-bordered"
               showGridlines="true"
-              paginator="true"
+              paginator="true" rows="10"
               paginatorPosition="bottom"
               paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink}
               {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
@@ -46,6 +46,7 @@
               rowsPerPageTemplate="5,10,{ShowAll|'All'}"
               allowUnsorting="true"
               sortMode="multiple"
+              lazy="false"
           >
 
 

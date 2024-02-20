@@ -16,7 +16,7 @@ import java.io.Serializable;
  * @author Brandon Chan and Lester Shun
  * @version 1.0
  */
-@Named
+@Named("Login")
 @SessionScoped
 public class Login implements Serializable {
 

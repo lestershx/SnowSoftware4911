@@ -1,5 +1,6 @@
-package ca.bcit.infosys.snowsoftware.model.project;
+package ca.bcit.infosys.snowsoftware.model.workPackage;
 
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
