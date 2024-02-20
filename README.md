@@ -127,11 +127,11 @@ Enter the password. The password is "root" (without the quotes).
 
 ```show databases;```
 
-You should see a database called snowsoftware_db
+You should see a database called snowsoftware
 
 5. Check if the database is populated by using these commands:
 
-```use snowsoftware_db;```
+```use snowsoftware;```
 
 ```show tables;```
 

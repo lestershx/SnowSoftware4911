@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body>
+  <ui:composition>
+    <div class="mt-3">
+      <p:tabMenu id="projectActiveTab" activeIndex="#{ProjectData.activeIndex}">
+        <p:menuitem value="#{msgs.allProjects}" update="projectActiveTab projectListForm:projectList"
+                    action="#{ProjectData.filterProjectList('ALL', 0)}"
+                    outcome="projectList">
+        </p:menuitem>
+        <p:menuitem value="#{msgs.open}" update="projectActiveTab projectListForm:projectList"
+                    action="#{ProjectData.filterProjectList('OPEN', 1)}"
+                    outcome="projectList">
+        </p:menuitem>
+        <p:menuitem value="#{msgs.closed}" update="projectActiveTab projectListForm:projectList"
+                    action="#{ProjectData.filterProjectList('CLOSED', 2)}"
+                    outcome="projectList">
+        </p:menuitem>
+        <p:menuitem value="#{msgs.archived}" update="projectActiveTab projectListForm:projectList"
+                    action="#{ProjectData.filterProjectList('ARCHIVED', 3)}"
+                    outcome="projectList">
+        </p:menuitem>
+      </p:tabMenu>
+    </div>
+  </ui:composition>
+</h:body>
+</html>

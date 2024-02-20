@@ -4,7 +4,6 @@ import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.project.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.WorkPackage;
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -14,7 +13,8 @@ import java.util.List;
 
 /**
  * The WorkPackageData class represents the data related to work packages.
- * It provides methods to manage work package data, such as adding, editing, and deleting work packages.
+ * It provides methods to manage work package data, such as adding, editing,
+ * and deleting work packages.
  *
  * @author Amedeo Romano
  * @version 1.0
@@ -24,46 +24,56 @@ import java.util.List;
 public class WorkPackageData implements Serializable {
 
     /**
-     * The WorkPackageEntityManager class is responsible for managing work package entities.
-     * It provides methods to perform operations on work package entities, such as adding, editing, and deleting work packages.
+     * The WorkPackageEntityManager class is responsible for managing work
+     * package entities. It provides methods to perform operations on work
+     * package entities, such as adding, editing, and deleting work packages.
      */
     @Inject
     private WorkPackageEntityManager workPackageEntityManager;
 
     /**
-     * The BudgetEntityManager class is responsible for managing budgets for work packages.
+     * The BudgetEntityManager class is responsible for managing budgets
+     * for work packages.
      * It provides methods to add, edit, and retrieve budget information.
      */
     @Inject
     private BudgetEntityManager budgetEntityManager;
 
     /**
-     * The currentWorkPackage variable represents the currently selected work package.
+     * The currentWorkPackage variable represents the currently selected
+     * work package.
      */
     private WorkPackage currentWorkPackage;
 
     /**
      * The workPackageList variable represents a list of work packages.
      *
-     * Work packages are entities that contain information and data related to different tasks or activities.
+     * Work packages are entities that contain information and data related to
+     * different tasks or activities.
      *
-     * This list is used within the WorkPackageData class to store and manage the work packages associated with a project.
+     * This list is used within the WorkPackageData class to store and manage
+     * the work packages associated with a project.
      */
     private List<WorkPackage> workPackageList;
 
     /**
-     * The newWorkPackage variable represents a new work package that is being added or edited.
+     * The newWorkPackage variable represents a new work package that is being
+     * added or edited.
      *
-     * Work packages are entities that contain information and data related to different tasks or activities.
+     * Work packages are entities that contain information and data related to
+     * different tasks or activities.
      *
-     * This variable is used within the WorkPackageData class to hold the new work package before it is added or saved.
+     * This variable is used within the WorkPackageData class to hold the new
+     * work package before it is added or saved.
      */
     private WorkPackage newWorkPackage;
 
     /**
-     * The addWorkPackage method is used to add a new work package to the list of work packages.
+     * The addWorkPackage method is used to add a new work package to the list
+     * of work packages.
      *
-     * A work package is an entity that contains information and data related to different tasks or activities.
+     * A work package is an entity that contains information and data related
+     * to different tasks or activities.
      *
      * @return A string representing the status of the operation.
      */
@@ -87,14 +97,12 @@ public class WorkPackageData implements Serializable {
      * @param workPackageId The ID of the work package to be deleted.
      * @return A string representing the status of the operation.
      */
-    public String deleteWorkPackage(int workPackageId) {
+    public String deleteWorkPackage(String workPackageId) {
         return null;
     }
 
     /**
-     * Saves the current work package.
-     *
-     * This method is called to save the changes made to the current work package.
+     * Saves the changes made to the current work package.
      *
      * @return A string representing the status of the operation.
      */
@@ -105,16 +113,19 @@ public class WorkPackageData implements Serializable {
     /**
      * Refreshes the list of work packages for the specified project.
      *
-     * This method updates the list of work packages displayed in the user interface
-     * to reflect any changes made to the work packages of the specified project.
+     * This method updates the list of work packages displayed in the user
+     * interface to reflect any changes made to the work packages of the
+     * specified project.
+     *
+     * @param projectId projectId
      *
      **/
-    public void refreshList(int projectId) {
+    public void refreshList(String projectId) {
     }
 
     /**
      * Adds the budget to the work package.
-     * A budget represents the financial resources allocated for the work package.
+     * A budget is the financial resources allocated to the work package.
      *
      * @return A string representing the status of the operation.
      */
@@ -127,7 +138,7 @@ public class WorkPackageData implements Serializable {
      *
      * This method updates the budget information of the specified work package.
      *
-     * @param budget The budget object representing the updated budget information.
+     * @param budget budget object representing the updated budget information.
      * @return A string representing the status of the operation.
      */
     public String editBudget(Budget budget) {
@@ -146,16 +157,14 @@ public class WorkPackageData implements Serializable {
     /**
      * Sets the current work package.
      *
-     * @param currentWorkPackage The work package to set as the current work package.
+     * @param currentWorkPackage work package to set
      */
     public void setCurrentWorkPackage(WorkPackage currentWorkPackage) {
         this.currentWorkPackage = currentWorkPackage;
     }
 
     /**
-     * Retrieves the list of work packages.
-     *
-     * This method returns the list of work packages stored in the workPackageList field.
+     * Retrieves the list of work packages stored in the workPackageList.
      *
      * @return The list of work packages.
      */
@@ -166,7 +175,8 @@ public class WorkPackageData implements Serializable {
     /**
      * Sets the list of work packages.
      *
-     * This method updates the work package list in the WorkPackageData object with the provided list of work packages.
+     * This method updates the work package list in the WorkPackageData object
+     * with the provided list of work packages.
      *
      * @param workPackageList The list of work packages to be set.
      */
@@ -188,7 +198,7 @@ public class WorkPackageData implements Serializable {
      *
      * This method sets the provided work package as the new work package.
      *
-     * @param newWorkPackage The work package object to be set as the new work package.
+     * @param newWorkPackage The work package object to be set.
      */
     public void setNewWorkPackage(WorkPackage newWorkPackage) {
         this.newWorkPackage = newWorkPackage;

@@ -3,11 +3,88 @@
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:util="jakarta.faces.composite/util"
+>
 <h:head>
   <title>IGNORED</title>
   <h:outputStylesheet library="css" name="styles.css"/>
+    <h:outputStylesheet library="css" name="primeicons.css"/>
+    <h:outputStylesheet library="css" name="primeflex.css"/>
+    <h:outputStylesheet library="css" name="navigationBar.css"/>
 </h:head>
 <h:body>
+  <ui:composition>
+      <div class="h-screen max-w-min color">
+          <h:form>
+    <p:tabView orientation="left" styleClass="h-full bg-primary-reverse flex" widgetVar="tabViewWidget">
+      <p:tab id="timesheetTab" title="#{msgs.timesheetText}" styleClass="border-0">
+        <f:facet name="title" styleClass="p-0">
+          <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+            <i class="pi pi-file mx-auto" style="font-size: 1.5rem"/>
+          </div>
+        </f:facet>
+      </p:tab>
+      <p:tab title="#{msgs.listsText}" rendered="#{nav.listVisible}">
+        <f:facet name="title">
+          <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+            <i class="pi pi-list my-0 mx-auto" style="font-size: 1.5rem"/>
+          </div>
+        </f:facet>
+        <h:outputText value="#{msgs.listsText}"/>
+        <div class="ui-menu mt-5 max-w-full p-0 border-noround border-0 bg-primary-reverse">
+          <ul class="ui-menu-list ui-helper-reset">
+              <li class="ui-menuitem ui-widget ui-corner-all ">
+                  <h:commandLink value="#{msgs.employeesText}" rendered="#{nav.isEmployeeListVisible()}" action="#{nav.employeeListAction()}" styleClass="ui-menuitem-link"/>
+              </li>
+              <li class="ui-menuitem ui-widget ui-corner-all ">
+                  <h:commandLink value="#{msgs.projectsText}" rendered="#{nav.isProjectListVisible()}" action="#{nav.projectListAction()}" styleClass="ui-menuitem-link"/>
+              </li>
+              <li class="ui-menuitem ui-widget ui-corner-all ">
+                  <h:commandLink value="#{msgs.workPackagesText}" rendered="#{nav.isWorkPackageListVisible()}" action="#{nav.workPackageListAction()}" styleClass="ui-menuitem-link"/>
+              </li>
+              <li class="ui-menuitem ui-widget ui-corner-all ">
+                  <h:commandLink value="#{msgs.approveTimesheetsText}" rendered="#{nav.workPackageListVisible}" action="#{nav.workPackageListAction()}" styleClass="ui-menuitem-link"/>
+              </li>
+          </ul>
+        </div>
+      </p:tab>
+      <p:tab title="#{msgs.reportsText}" titleStyleClass="" rendered="#{nav.reportVisible}">
+        <f:facet name="title" styleClass="">
+          <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+            <i class="pi pi-chart-line my-0 mx-auto" style="font-size: 1.5rem;"/>
+          </div>
+        </f:facet>
+        <h:outputText value="#{msgs.reportsText}"/>
+          <div class="ui-menu mt-5 max-w-full p-0 border-noround border-0 bg-primary-reverse">
+          <ul class="ui-menu-list ui-helper-reset">
+              <li class="ui-menuitem ui-widget ui-corner-all ">
+                  <h:commandLink value="#{msgs.weeklyReportsText}" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}" styleClass="ui-menuitem-link"/>
+                </li>
+              <li class="ui-menuitem ui-widget ui-corner-all ">
+                  <h:commandLink value="#{msgs.monthlyReportsText}" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}" styleClass="ui-menuitem-link"/>
+              </li>
+              <li class="ui-menuitem ui-widget ui-corner-all ">
+                  <h:commandLink value="#{msgs.workPackageStatusReportsText}" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" styleClass="ui-menuitem-link"/>
+              </li>
+          </ul>
+          </div>
+      </p:tab>
+    </p:tabView>
+          </h:form>
+    <div class="bottomContainer flex-column w-4rem">
+      <div class="absolute bottom-0">
+          <h:form>
+          <h:commandLink action="#{nav.logoutAction()}" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
+              <i class="pi pi-user w-4rem h-4rem" style="font-size: 1.5rem;"/>
+          </h:commandLink>
+          <h:commandLink action="#{nav.logoutAction()}" styleClass="h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
+              <i class="pi pi-power-off w-4rem h-4rem" style="font-size: 1.5rem;"/>
+          </h:commandLink>
+          </h:form>
+      </div>
+    </div>
+  </div>
+  </ui:composition>
 </h:body>
 </html>

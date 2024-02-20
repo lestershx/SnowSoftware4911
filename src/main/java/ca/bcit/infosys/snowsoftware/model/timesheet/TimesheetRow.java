@@ -1,8 +1,5 @@
 package ca.bcit.infosys.snowsoftware.model.timesheet;
 
-
-//import ca.bcit.infosys.snowsoftware.timesheet.Timesheet;
-
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,7 +30,6 @@ public class TimesheetRow implements Serializable {
     @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
     private Timesheet timesheet;
 
-
     /**
      * The Id of the TimesheetRow.
      */
@@ -44,11 +40,11 @@ public class TimesheetRow implements Serializable {
 
     /** The projectId. */
     @Column(name = "projectId")
-    private int projectId;
+    private String projectId;
 
     /** The WorkPackageId. Must be a unique for a given projectId. */
     @Column(name = "workPackageId")
-    private int workPackageId;
+    private String workPackageId;
 
     /**
      * Hours worked on Monday.
@@ -147,7 +143,7 @@ public class TimesheetRow implements Serializable {
      * Getter for projectId.
      * @return projectId
      */
-    public int getProjectId() {
+    public String getProjectId() {
         return projectId;
     }
 
@@ -155,7 +151,7 @@ public class TimesheetRow implements Serializable {
      * Setter for projectId.
      * @param projectId to set
      */
-    public void setProjectId(int projectId) {
+    public void setProjectId(String projectId) {
         this.projectId = projectId;
     }
 
@@ -163,7 +159,7 @@ public class TimesheetRow implements Serializable {
      * Getter for workPackageId.
      * @return workPackageId
      */
-    public int getWorkPackageId() {
+    public String getWorkPackageId() {
         return workPackageId;
     }
 
@@ -171,7 +167,7 @@ public class TimesheetRow implements Serializable {
      * Setter for workPackageId.
      * @param workPackageId to set
      */
-    public void setWorkPackageId(int workPackageId) {
+    public void setWorkPackageId(String workPackageId) {
         this.workPackageId = workPackageId;
     }
 

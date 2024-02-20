@@ -1,15 +1,49 @@
-body {
-  margin: 0;
-}
-
-:root {
-  --grey: #537a83;
-}
-
-html {
-  height: 100vh;
-  background: #f9fafc;
+html, body {
   font-family: Osaka;
-  color: darkslategray;
-  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body > * {
+  max-width: 100%;
+}
+
+.heading-form {
+  margin: -10px 0 0 10px;
+  padding-bottom: calc(8px + 16px);
+}
+
+.message {
+  color: red;
+}
+
+.icon {
+  font-size: 25px !important; color: black !important;
+}
+
+.white-icon .ui-icon {
+  color: white;
+}
+
+/* Override cell padding for PrimeFaces DataTable */
+.ui-datatable .ui-datatable-data>tr>td {
+  padding: 10px !important;
+}
+
+/* Override text alignment for PrimeFaces DataTable */
+.ui-datatable.ui-datatable-gridlines .ui-datatable-data>tr>td {
+  text-align: center !important;
+}
+
+.ui-datatable .ui-datatable-tablewrapper {
+  max-height: calc(100vh - 200px);
 }
