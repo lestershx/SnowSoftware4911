@@ -10,6 +10,7 @@
     <h:outputStylesheet library="css" name="timesheet.css"/>
 </h:head>
 <h:body>
+  <ui:composition>
     <h:form id="approvalTimesheet-form">
         <p:growl id="msgs" showdetail="true"/>
         <h2>#{msgs.approvalTs}</h2>
@@ -55,5 +56,6 @@
             </p:column>
         </p:dataTable>
     </h:form>
+  </ui:composition>
 </h:body>
 </html>

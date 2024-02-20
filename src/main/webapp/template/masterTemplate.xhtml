@@ -13,18 +13,20 @@
   <h:outputStylesheet library="css" name="navigationBar.css"/>
 </h:head>
 <h:body>
-  <div id="navigation">
-    <ui:insert name="navigation">
-      <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
-    </ui:insert>
-  </div>
-  <div id="content" class="pt-3 pb-3 pl-5 pr-5 h-full w-full flex justify-content-center">
-    <ui:insert name="content"/>
-  </div>
-  <div id="footer" class="relative w-full py-4 my-4">
-    <ui:insert name="footer">
-      <ui:include src="/component/footer/footer.xhtml"/>
-    </ui:insert>
+  <div id="bodyContainer" class="flex h-screen">
+    <div id="navigation">
+      <ui:insert name="navigation">
+        <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
+      </ui:insert>
+    </div>
+    <div id="contentContainer" class="py-3 px-5 w-full h-full">
+      <div id="content" class="flex w-full justify-content-center">
+        <ui:insert name="content"/>
+      </div>
+      <div id="footer" class="relative w-full py-4 my-4">
+        <ui:insert name="footer" />
+      </div>
+    </div>
   </div>
   <ui:debug/>
 </h:body>
