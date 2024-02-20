@@ -251,6 +251,12 @@ public class ProjectData implements Serializable {
         this.currentProject = currentProject;
     }
 
+    /**
+     * Gets the current project selected by id.
+     *
+     * @param pid the project id.
+     * @return redirection to the selected project details page.
+     */
     public String getCurrentProjectById(String pid) {
         setCurrentProject(projectEntityManager.find(pid));
         return "projectDetails";

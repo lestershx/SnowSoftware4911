@@ -4,12 +4,14 @@ import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import jakarta.persistence.TypedQuery;
 
 /**
  * Handles CRUD operations for the WorkPackage class.
@@ -17,7 +19,6 @@ import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
  * @author Buck Sin
  * @version 1.0
  */
-
 @Dependent
 @Stateless
 public class WorkPackageEntityManager implements Serializable {
@@ -31,6 +32,9 @@ public class WorkPackageEntityManager implements Serializable {
     @PersistenceContext(unitName = "snow-software-solutions")
     private EntityManager entityManager;
 
+    /**
+     * The list of work packages in a project.
+     */
     private List<WorkPackage> workPackages = new ArrayList<>();
 
     /**
@@ -77,21 +81,85 @@ public class WorkPackageEntityManager implements Serializable {
      * project identified by project ID.
      *
      * @param pid the project ID
+     * @param first the first index of the dataset
+     * @param pageSize the page size for pagination
      * @return a list of work packages belonging to the project
      */
-    public List<WorkPackage> getWorkPackagesInProject(String pid, int first, int pageSize) {
-        workPackages.clear();
-        workPackages = entityManager.createQuery(
+    public List<WorkPackage> getWorkPackagesInProject(
+        String pid, int first, int pageSize) {
+        return entityManager.createQuery(
             "SELECT w FROM WorkPackage w WHERE w.projectId = :projectId",
-            WorkPackage.class).setParameter("projectId", pid).
-            setFirstResult(first). // Set the first result index for pagination
-            setMaxResults(pageSize). // Set the maximum number of results to retrieve for pagination
-            getResultList();
-        return workPackages;
+                WorkPackage.class).setParameter("projectId", pid).
+                // Set the first result index for pagination
+                setFirstResult(first).
+                // Set the maximum number of results to retrieve for pagination
+                setMaxResults(pageSize).getResultList();
     }
 
-    // Count total work packages for a specific project
+    /**
+     * Counts the total work packages for a specific project.
+     *
+     * @return the number of work package records.
+     */
     public int countWorkPackagesInProject() {
         return workPackages.size();
+    }
+
+    /**
+     * Gets the Budget ID of the specified work package.
+     *
+     * @param wpid the work package id.
+     * @return the budget id.
+     */
+    public int getBudgetIdByWorkPackage(String wpid) {
+        return entityManager.createQuery(
+                "SELECT wb.budgetId FROM WorkPackage w"
+                    + " INNER JOIN WorkPackageBudget wb ON"
+                    + " w.workPackageId = wb.workPackageId WHERE"
+                    + " w.workPackageId = :workPackageId", Integer.class).
+            setParameter("workPackageId", wpid).getSingleResult();
+    }
+
+    /**
+     * Gets the Estimated Budget ID of the specified work package.
+     *
+     * @param wpid the work package id.
+     * @return the estimated budget id.
+     */
+    public int getEstimatedBudgetIdByWorkPackage(String wpid) {
+        return entityManager.createQuery(
+                "SELECT wb.budgetId FROM WorkPackage w "
+                    + "INNER JOIN WorkPackageEstimate wb ON"
+                    + " w.workPackageId = wb.workPackageId "
+                    + "WHERE w.workPackageId = :workPackageId",
+                Integer.class).
+            setParameter("workPackageId", wpid).
+            getSingleResult();
+    }
+
+    /**
+     * Gets the Employee ID of the Responsible Engineer who
+     * manages the specified work package.
+     *
+     * @param wpid the work package id.
+     * @return the employee id of the Responsible Engineer
+     *         who manages the specified work package
+     */
+    public int getResponsibleEngineerId(String wpid) {
+        TypedQuery<Integer> query = entityManager.createQuery(
+            "SELECT we.employeeId "
+                + "FROM WorkPackageEmployee we "
+                + "JOIN WorkPackage w ON we.workPackageId = w.workPackageId "
+                + "WHERE w.workPackageId = :workPackageId "
+                + "AND we.associatedType = 'MANAGED'", Integer.class);
+        query.setParameter("workPackageId", wpid);
+        List<Integer> results = query.getResultList();
+        if (!results.isEmpty()) {
+            // Get the managed employee per work package (can only have one)
+            return results.get(0);
+        } else {
+            // Indicate no managed employee found
+            return -1;
+        }
     }
 }

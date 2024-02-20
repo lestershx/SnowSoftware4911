@@ -1,16 +1,15 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
-import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.Budget;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import jakarta.resource.spi.work.Work;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -26,13 +25,31 @@ import org.primefaces.model.SortMeta;
  * It provides methods to manage work package data, such as adding, editing,
  * and deleting work packages.
  *
- * @author Amedeo Romano
+ * This class extends Prime Faces Lazy Data Model to lazy load data into the
+ * data tables.
+ *
+ * @author Amedeo Romano, Betty Nguye
  * @version 1.0
  */
 @Named("WorkPackageData")
 @SessionScoped
-public class WorkPackageData extends LazyDataModel<WorkPackage> implements Serializable {
+public class WorkPackageData extends LazyDataModel<WorkPackage>
+    implements Serializable {
 
+    /**
+     * The first index of the first row for the dataset.
+     */
+    private static final int FIRST_INDEX = 0;
+
+    /**
+     * The number of set pages for pagination.
+     */
+    private static final int PAGE_SIZE = 10;
+
+    /**
+     * The ProjectData class that stores Project related
+     * information.
+     */
     @Inject
     private ProjectData projectData;
 
@@ -53,6 +70,13 @@ public class WorkPackageData extends LazyDataModel<WorkPackage> implements Seria
     private BudgetEntityManager budgetEntityManager;
 
     /**
+     * The EmployeeEntityManager that handles CRUD operations
+     * for the Employee table.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
+
+    /**
      * The currentWorkPackage variable represents the currently selected
      * work package.
      */
@@ -70,15 +94,18 @@ public class WorkPackageData extends LazyDataModel<WorkPackage> implements Seria
      */
     private WorkPackage newWorkPackage;
 
+    /**
+     * The list of work packages that are a part
+     * of the selected projet.
+     */
     private List<WorkPackage> workPackageList;
 
-    private int currentPage = 1;
-    private int pageSize = 10;
-
+    /**
+     * Post construct method that initializes the list of work packages.
+     */
     @PostConstruct
     public void init() {
         workPackageList = new ArrayList<>();
-        load(currentPage, pageSize, null, null);
     }
 
     /**
@@ -183,9 +210,15 @@ public class WorkPackageData extends LazyDataModel<WorkPackage> implements Seria
      * @return The list of work packages in the project.
      */
     public List<WorkPackage> getWorkPackageList() {
+        workPackageList = load(FIRST_INDEX, PAGE_SIZE, null, null);
         return workPackageList;
     }
 
+    /**
+     * Sets the list of work packages.
+     *
+     * @param workPackageList to set
+     */
     public void setWorkPackageList(List<WorkPackage> workPackageList) {
         this.workPackageList = workPackageList;
     }
@@ -210,25 +243,91 @@ public class WorkPackageData extends LazyDataModel<WorkPackage> implements Seria
         this.newWorkPackage = newWorkPackage;
     }
 
+    /**
+     * Override count method returns the number of entries in the
+     * work package dataset.
+     *
+     * @param map A map containing filter metadata (not used in this method).
+     * @return The total number of work packages in the project.
+     */
     @Override
     public int count(Map<String, FilterMeta> map) {
-        return 0;
+        return workPackageEntityManager.countWorkPackagesInProject();
     }
 
     /**
+     * Loads a list of work packages based on pagination
+     * settings, sorting, and filtering criteria.
      *
-     * @param first the index of the first row to retrieve from the dataset
-     * @param pageSize
-     * @param map
-     * @param map1
-     * @return
+     * @param first     The index of the first record to load.
+     * @param pageSize  The maximum number of records to load.
+     * @param map       A map containing sorting metadata
+     *                  (not used in this method).
+     * @param map1      A map containing filter metadata
+     *                  (not used in this method).
+     * @return A list of work packages loaded according to the
+     *         specified pagination settings.
      */
     @Override
-    public List<WorkPackage> load(int first, int pageSize, Map<String, SortMeta> map, Map<String, FilterMeta> map1) {
-        workPackageList.clear();
-        workPackageList = workPackageEntityManager.getWorkPackagesInProject(
-            projectData.getCurrentProject().getProjectId(), first, pageSize);
+    public List<WorkPackage> load(
+        int first, int pageSize, Map<String, SortMeta> map,
+        Map<String, FilterMeta> map1) {
+        List<WorkPackage> workPackages = workPackageEntityManager.
+            getWorkPackagesInProject(
+                projectData.getCurrentProject().getProjectId(), first, pageSize
+            );
         setRowCount(workPackageEntityManager.countWorkPackagesInProject());
-        return workPackageList;
+        return workPackages;
+    }
+
+    /**
+     * Gets the budget id from the join table WorkPackageBudget.
+     *
+     * @param wpid the work package id.
+     * @return the budget id linked to the work package.
+     */
+    public int getWorkPackageBudgetId(String wpid) {
+        return workPackageEntityManager.getBudgetIdByWorkPackage(wpid);
+    }
+
+    /**
+     * Gets the estimated budget id from the join table WorkPackageEstimate.
+     *
+     * @param wpid the work package id.
+     * @return the estimate budget id linked to the work package.
+     */
+    public int getWorkPackageEstimatedBudgetId(String wpid) {
+        return workPackageEntityManager.getEstimatedBudgetIdByWorkPackage(wpid);
+    }
+
+    /**
+     * Gets the Responsible Engineer's name who manages the work
+     * package for the project.
+     *
+     * @param wpid the work package id
+     * @return the name of the Responsible Engineer managing the
+     *         work package, otherwise returns a message stating
+     *         no assigned Responsible Engineer for work package
+     */
+    public String getWorkPackageResponsibleEngineer(String wpid) {
+        int responsibleEngineerId = workPackageEntityManager.
+            getResponsibleEngineerId(wpid);
+        if (responsibleEngineerId == -1) {
+            return "No assigned Responsible Engineer";
+        } else {
+            Employee re = getResponsibleEngineer(responsibleEngineerId);
+            return re.getFirstName();
+        }
+    }
+
+    /**
+     * Get the Responsible Engineer who is an Employee
+     * by Employee ID.
+     *
+     * @param reid the employee id of the Responsible Engineer.
+     * @return the Employee who manages the work package.
+     */
+    public Employee getResponsibleEngineer(int reid) {
+        return employeeEntityManager.find(reid);
     }
 }
