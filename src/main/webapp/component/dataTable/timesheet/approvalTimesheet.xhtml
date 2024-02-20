@@ -3,64 +3,59 @@
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
+      xmlns:util="jakarta.faces.composite/util"
 >
 <h:head>
-  <title>IGNORED</title>
-  <h:outputStylesheet library="css" name="timesheet.css"/>
+    <title>IGNORED</title>
+    <h:outputStylesheet library="css" name="timesheet.css"/>
 </h:head>
 <h:body>
   <ui:composition>
     <h:form id="approvalTimesheet-form">
-    <p:growl id="msgs" showdetail="true"/>
-    <h2>#{msgs.approvalTs}</h2>
-    <p:dataTable id="approvalTimesheet" var="appTs" value="#{Bean.approvalTimesheet}" styleClass="column-bordered"
-                 showGridlines="true" border="1">
-      <!-- Employee -->
-      <p:column headerText="#{msgs.empName}">
-        <f:facet name="output">
-          <h:outputText value="#{appTs.employee}"/>
-        </f:facet>
-      </p:column>
-      <!-- Created Date -->
-      <p:column headerText="#{msgs.created}">
-        <f:facet name="output">
-          <h:outputText value="#{appTs.createdDate}"/>
-        </f:facet>
-      </p:column>
-      <!-- End Date -->
-      <p:column headerText="#{msgs.end}">
-        <f:facet name="output">
-          <h:outputText value="#{appTs.endDate}"/>
-        </f:facet>
-      </p:column>
-      <!-- Overtime Hours-->
-      <p:column headerText="#{msgs.overtime}">
-        <f:facet name="output">
-          <h:outputText value="#{appTs.overtimeHours}"/>
-        </f:facet>
-      </p:column>
-      <!-- Overtime Hours-->
-      <p:column headerText="#{msgs.flex}">
-        <f:facet name="output">
-          <h:outputText value="#{appTs.flextimeHours}"/>
-        </f:facet>
-      </p:column>
-      <!-- Total Hours -->
-      <p:column headerText="#{msgs.totalHours}">
-        <f:facet name="output">
-          <h:outputText value="#{appTs.totalHours}"/>
-        </f:facet>
-      </p:column>
-
-      <!-- Action -->
-      <p:column>
-        <p:commandButton icon="pi pi-search" action="#{Bean.onView}" update=":approvalTimesheet-form:messages"/>
-        <p:commandButton icon="pi pi-check" action="#{Bean.onApprove}" update=":approvalTimesheet-form:messages"/>
-        <p:commandButton icon="pi pi-times" action="#{Bean.onReject}" process="@this"
-                         update=":approvalTimesheet-form:messages"/>
-      </p:column>
-    </p:dataTable>
-  </h:form>
+        <p:growl id="msgs" showdetail="true"/>
+        <h2>#{msgs.approvalTs}</h2>
+        <p:dataTable id="approvalTimesheet" var="appTs"
+                     value="placeholder"
+                     styleClass="column-bordered"
+                     showGridlines="true" border="1">
+            <!-- Employee -->
+            <p:column headerText="#{msgs.empName}" styleClass="column-bordered">
+                <h:outputText value="placeholder"/>
+            </p:column>
+            <!-- Created Date -->
+            <p:column headerText="#{msgs.created}" styleClass="column-bordered" >
+                <h:outputText value="placeholder"/>
+            </p:column>
+            <!-- End Date -->
+            <p:column headerText="#{msgs.end}" styleClass="column-bordered" >
+                <h:outputText value="placeholder"/>
+            </p:column>
+            <!-- Overtime Hours-->
+            <p:column headerText="#{msgs.overtime}" styleClass="column-bordered" >
+                <h:outputText value="placeholder"/>
+            </p:column>
+            <!-- Overtime Hours-->
+            <p:column headerText="#{msgs.flex}" styleClass="column-bordered" >
+                <h:outputText value="placeholder"/>
+            </p:column>
+            <!-- Total Hours -->
+            <p:column headerText="#{msgs.totalHours}" styleClass="column-bordered" >
+                <h:outputText value="placeholder"/>
+            </p:column>
+            <!-- View Approve Timesheet -->
+            <p:column width="20">
+                <util:primeFacesIcon icon="file"/>
+            </p:column>
+            <!-- Approve Timesheet-->
+            <p:column width="20">
+                <util:primeFacesIcon icon="check"/>
+            </p:column>
+            <!-- Reject Timesheet-->
+            <p:column width="20">
+                <util:primeFacesIcon icon="times"/>
+            </p:column>
+        </p:dataTable>
+    </h:form>
   </ui:composition>
 </h:body>
 </html>
