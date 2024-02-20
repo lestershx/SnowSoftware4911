@@ -9,7 +9,8 @@
   <h:outputStylesheet library="css" name="timesheet.css"/>
 </h:head>
 <h:body>
-  <h:form id="approvalTimesheet-form">
+  <ui:composition>
+    <h:form id="approvalTimesheet-form">
     <p:growl id="msgs" showdetail="true"/>
     <h2>#{msgs.approvalTs}</h2>
     <p:dataTable id="approvalTimesheet" var="appTs" value="#{Bean.approvalTimesheet}" styleClass="column-bordered"
@@ -60,5 +61,6 @@
       </p:column>
     </p:dataTable>
   </h:form>
+  </ui:composition>
 </h:body>
 </html>
