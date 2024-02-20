@@ -17,28 +17,28 @@
                    paginator="true" rows="10"
                    rowsPerPageTemplate="5,10,20" paginatorTemplate="{FirstPageLink} {PreviousPageLink}
                  {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
-        <f:facet name="header">#{msgs.projectIDText.toUpperCase()}#{msgs.tab}</f:facet>
+        <f:facet name="header">#{msgs.projectID.toUpperCase()}#{msgs.tab}</f:facet>
         <!--        <p:ajax event="rowEdit" listener="#{dtAddRowView.onRowEdit}" update=":form:msgs"/>-->
         <!--        <p:ajax event="rowEditCancel" listener="#{dtAddRowView.onRowCancel}" update=":form:msgs"/>-->
         <!-- WP ID -->
-        <p:column headerText="#{msgs.wpIDText}" styleClass="column-bordered" width="100">
+        <p:column headerText="#{msgs.wpID}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
               <h:outputText value="placeholder"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="" width="100" label="#{msgs.wpIDText}"/>
+              <p:inputText value="" width="100" label="#{msgs.wpID}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
         <!-- Budget ID -->
-        <p:column headerText="#{msgs.budgetIDText}" styleClass="column-bordered" width="100">
+        <p:column headerText="#{msgs.budgetID}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
               <h:outputText value="placeholder"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.budgetIDText}"/>
+              <p:inputText value="placeholder" width="100" label="#{msgs.budgetID}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
@@ -54,18 +54,18 @@
           </p:cellEditor>
         </p:column>
         <!-- Date Created -->
-        <p:column headerText="#{msgs.dateCreatedText}" styleClass="column-bordered" width="100">
+        <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
               <h:outputText value="placeholder"/>
             </f:facet>
             <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.dateCreatedText}"/>
+              <p:inputText value="placeholder" width="100" label="#{msgs.dateCreated}"/>
             </f:facet>
           </p:cellEditor>
         </p:column>
         <!-- Engineer -->
-        <p:column headerText="#{msgs.engineerText}" styleClass="column-bordered" width="100">
+        <p:column headerText="#{msgs.engineer}" styleClass="column-bordered" width="100">
           <p:cellEditor>
             <f:facet name="output">
               <h:outputText value="placeholder"/>

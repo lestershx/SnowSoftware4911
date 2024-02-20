@@ -20,10 +20,10 @@
             <h:outputText value="#{msgs.workPackageFormTitle}" styleClass="card-title" />
             <p:panelGrid columns="2">
                 <h:panelGroup>
-                    <p:outputLabel for="projectId" value="#{msgs.projectIDText}" styleClass="block" />
+                    <p:outputLabel for="projectId" value="#{msgs.projectID}" styleClass="block" />
                     <p:inputText id="projectId" styleClass="block" value="#{workPackageForm.projectId}"/>
 
-                    <p:outputLabel for="engineerSelect" value="#{msgs.engineerText}" styleClass="block" />
+                    <p:outputLabel for="engineerSelect" value="#{msgs.engineer}" styleClass="block" />
                     <p:selectOneMenu id="engineerSelect" styleClass="block" value="#{workPackageForm.selectedEngineer}">
                         <f:selectItems value="#{workPackageForm.engineers}" var="engineer" itemValue="#{engineer}" itemLabel="#{engineer}" />
 <!--                        <p:ajax event="change" update="selectedEngineerIndex" />-->
@@ -38,8 +38,8 @@
                 <!-- buttons -->
                 <f:facet name="footer">
                     <div style="float: right;">
-                    <p:commandButton value="#{msgs.createText}" update="@form" action="#{workPackageForm.submit}"/>
-                    <p:commandButton value="#{msgs.cancelText}" />
+                    <p:commandButton value="#{msgs.create}" update="@form" action="#{workPackageForm.submit}"/>
+                    <p:commandButton value="#{msgs.cancel}" />
                     </div>
                 </f:facet>
             </p:panelGrid>

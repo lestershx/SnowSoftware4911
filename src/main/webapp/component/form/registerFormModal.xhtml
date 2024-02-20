@@ -10,8 +10,8 @@
 </h:head>
 <h:body>
     <ui:composition>
-        <p:commandButton value="#{msgs.createEmployeeText}" type="button" onclick="PF('dlg1').show();" />
-        <p:dialog header="#{msgs.newEmployeeModalText}" widgetVar="dlg1" modal="true" minHeight="100" width="650">
+        <p:commandButton value="#{msgs.createEmployee}" type="button" onclick="PF('dlg1').show();" />
+        <p:dialog header="#{msgs.newEmployeeModal}" widgetVar="dlg1" modal="true" minHeight="100" width="650">
         <!--register form-->
             <h:form id="registerForm" class="w-full p-5">
                 <div class="flex flex-wrap registerFormInputContainer">
@@ -21,7 +21,7 @@
                         <span class="ui-float-label">
                             <p:inputText id="firstNameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.firstName}"
                                          required="true" size="23"/>
-                            <p:outputLabel for="@previous" value="#{msgs.firstNameText}"/>
+                            <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
                         </span>
                     </div>
 
@@ -30,7 +30,7 @@
                         <span class="ui-float-label">
                             <p:inputText id="lastNameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.lastName}"
                                 required="true" size="23"/>
-                            <p:outputLabel for="@previous" value="#{msgs.lastNameText}"/>
+                            <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
                         </span>
                     </div>
 
@@ -39,7 +39,7 @@
                         <span class="ui-float-label">
                             <p:inputText id="usernameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.username}"
                                 required="true" size="23"/>
-                            <p:outputLabel for="@previous" value="#{msgs.usernameText}"/>
+                            <p:outputLabel for="@previous" value="#{msgs.username}"/>
                             <p:message for="usernameRegisterInputField" />
                         </span>
                     </div>
@@ -49,7 +49,7 @@
                         <span class="ui-float-label">
                             <p:password id="passwordRegisterInputField" class="h-3rem"
                                         value="#{RegisterEmployee.password}" required="true" toggleMask="true" redisplay="true"/>
-                            <p:outputLabel for="@previous" value="#{msgs.passwordText}"/>
+                            <p:outputLabel for="@previous" value="#{msgs.password}"/>
                         </span>
                     </div>
 
@@ -57,7 +57,7 @@
                     <div id="labourGradeDiv" class="field col-12 md:col-4 registerDropDownDiv">
                         <span class="ui-float-label">
                         <p:selectOneMenu id="labourGradeDropDownField" required="true" value="#{RegisterEmployee.labourGrade}" class="h-3rem" dynamic="true">
-<!--                            <f:selectItem itemLabel="#{msgs.selectLabourGradeText}" itemValue="Employee." />-->
+<!--                            <f:selectItem itemLabel="#{msgs.selectLabourGrade}" itemValue="Employee." />-->
                             <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
                         </p:selectOneMenu>
                         </span>
@@ -77,7 +77,7 @@
 
                 <div class="flex flex-row-reverse">
                     <!--Add employee button-->
-                    <p:commandButton style="margin-right: 10px" value="#{msgs.createText}"
+                    <p:commandButton style="margin-right: 10px" value="#{msgs.create}"
                                      action="#{RegisterEmployee.addEmployee()}"
                                      onclick="PF('dlg1').hide();"/>
 <!--                    TODO: add a message dialog for success/unsuccessful creation of employee-->

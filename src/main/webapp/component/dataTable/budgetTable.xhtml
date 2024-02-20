@@ -14,11 +14,11 @@
             <!-- TODO: currently not triggering update -->
             <p:ajax event="cellEdit" listener="#{budgetTable.onCellEdit}" update=":workPackageForm:budgetTable @this totalFooter" />
             <!-- Column: LabourGrade -->
-            <p:column headerText="#{msgs.labourGradeText}">
+            <p:column headerText="#{msgs.labourGrade}">
                 <h:outputText value="#{row.labourGrade}" />
             </p:column>
             <!-- Column 2: Labour Rate ($/day) -->
-            <p:column headerText="#{msgs.labourRateText}">
+            <p:column headerText="#{msgs.labourRate}">
                 <p:cellEditor>
                     <f:facet name="output">
                         <h:outputText value="#{row.labourRate}" />
@@ -30,7 +30,7 @@
                 </p:cellEditor>
             </p:column>
             <!-- Column: Person-Days -->
-            <p:column headerText="#{msgs.personDaysText}">
+            <p:column headerText="#{msgs.personDays}">
                 <p:cellEditor>
                     <f:facet name="output">
                         <h:outputText value="#{row.personDays}" />
@@ -41,7 +41,7 @@
                 </p:cellEditor>
             </p:column>
             <!-- Column: Cost ($) -->
-            <p:column headerText="#{msgs.costText}">
+            <p:column headerText="#{msgs.cost}">
                 <p:cellEditor>
                     <f:facet name="output">
                         <h:outputText value="#{row.cost}" />
@@ -54,7 +54,7 @@
             <!-- Footer with totals -->
             <p:columnGroup type="footer" id="totalFooter">
                 <p:row>
-                    <p:column colspan="2" style="text-align:right" footerText="#{msgs.totalsFooterText}"/>
+                    <p:column colspan="2" style="text-align:right" footerText="#{msgs.totalsFooter}"/>
                     <p:column>
                         <f:facet name="footer">
                             <h:outputText id="totalPersonDays" value="#{budgetTable.totalPersonDays}">

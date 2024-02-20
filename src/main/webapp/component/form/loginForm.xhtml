@@ -12,13 +12,13 @@
     <!--login form-->
     <p:card class="w-30rem">
       <h:form id="loginForm" class="w-full p-5">
-        <h1 class="heading-form">#{msgs.loginText.toUpperCase()}</h1>
+        <h1 class="heading-form">#{msgs.login.toUpperCase()}</h1>
         <!--username input field-->
         <div class="field w-full p-2">
             <span class="ui-float-label">
               <p:inputText id="usernameLoginInputField" class="w-full h-3rem" value="#{Login.username}"
                            required="true" requiredMessage="#{msgs.fieldRequired}"/>
-              <p:outputLabel for="@previous" value="#{msgs.usernameText}"/>
+              <p:outputLabel for="@previous" value="#{msgs.username}"/>
             </span>
             <h:message for="usernameLoginInputField" styleClass="message"/>
         </div>
@@ -28,14 +28,14 @@
               <p:password id="passwordLoginInputField" class="h-3rem"
                           value="#{Login.password}" required="true" toggleMask="true"
                           redisplay="true" requiredMessage="#{msgs.fieldRequired}"/>
-              <p:outputLabel for="@previous" value="#{msgs.passwordText}"/>
+              <p:outputLabel for="@previous" value="#{msgs.password}"/>
             </span>
             <h:message for="passwordLoginInputField" styleClass="message"/>
         </div>
         <p:message for="loginForm"/>
         <!--login button-->
         <div class="flex justify-content-end">
-          <p:commandButton class="ui-button primary-color" value="#{msgs.loginText}" action="#{Login.login()}" ajax="false"/>
+          <p:commandButton class="ui-button primary-color" value="#{msgs.login}" action="#{Login.login()}" ajax="false"/>
         </div>
       </h:form>
     </p:card>

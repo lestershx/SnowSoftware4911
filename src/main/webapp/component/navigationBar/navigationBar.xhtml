@@ -18,54 +18,54 @@
       <div class="h-screen max-w-min color">
           <h:form>
     <p:tabView orientation="left" styleClass="h-full bg-primary-reverse flex" widgetVar="tabViewWidget">
-      <p:tab id="timesheetTab" title="#{msgs.timesheetText}" styleClass="border-0">
+      <p:tab id="timesheetTab" title="#{msgs.timesheet}" styleClass="border-0">
         <f:facet name="title" styleClass="p-0">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
             <i class="pi pi-file mx-auto" style="font-size: 1.5rem"/>
           </div>
         </f:facet>
       </p:tab>
-      <p:tab title="#{msgs.listsText}" rendered="#{NavigationBar.listVisible}">
+      <p:tab title="#{msgs.lists}" rendered="#{NavigationBar.listVisible}">
         <f:facet name="title">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
             <i class="pi pi-list my-0 mx-auto" style="font-size: 1.5rem"/>
           </div>
         </f:facet>
-        <h:outputText value="#{msgs.listsText}"/>
+        <h:outputText value="#{msgs.lists}"/>
         <div class="ui-menu mt-5 max-w-full p-0 border-noround border-0 bg-primary-reverse">
           <ul class="ui-menu-list ui-helper-reset">
               <li class="ui-menuitem ui-widget ui-corner-all ">
-                  <h:commandLink value="#{msgs.employeesText}" rendered="#{NavigationBar.isEmployeeListVisible()}" action="#{NavigationBar.employeeListAction()}" styleClass="ui-menuitem-link"/>
+                  <h:commandLink value="#{msgs.employees}" rendered="#{NavigationBar.isEmployeeListVisible()}" action="#{NavigationBar.employeeListAction()}" styleClass="ui-menuitem-link"/>
               </li>
               <li class="ui-menuitem ui-widget ui-corner-all ">
-                  <h:commandLink value="#{msgs.projectsText}" rendered="#{NavigationBar.isProjectListVisible()}" action="#{NavigationBar.projectListAction()}" styleClass="ui-menuitem-link"/>
+                  <h:commandLink value="#{msgs.projects}" rendered="#{NavigationBar.isProjectListVisible()}" action="#{NavigationBar.projectListAction()}" styleClass="ui-menuitem-link"/>
               </li>
               <li class="ui-menuitem ui-widget ui-corner-all ">
-                  <h:commandLink value="#{msgs.workPackagesText}" rendered="#{NavigationBar.isWorkPackageListVisible()}" action="#{NavigationBar.workPackageListAction()}" styleClass="ui-menuitem-link"/>
+                  <h:commandLink value="#{msgs.workPackages}" rendered="#{NavigationBar.isWorkPackageListVisible()}" action="#{NavigationBar.workPackageListAction()}" styleClass="ui-menuitem-link"/>
               </li>
               <li class="ui-menuitem ui-widget ui-corner-all ">
-                  <h:commandLink value="#{msgs.approveTimesheetsText}" rendered="#{NavigationBar.workPackageListVisible}" action="#{NavigationBar.workPackageListAction()}" styleClass="ui-menuitem-link"/>
+                  <h:commandLink value="#{msgs.approveTimesheets}" rendered="#{NavigationBar.workPackageListVisible}" action="#{NavigationBar.workPackageListAction()}" styleClass="ui-menuitem-link"/>
               </li>
           </ul>
         </div>
       </p:tab>
-      <p:tab title="#{msgs.reportsText}" titleStyleClass="" rendered="#{nav.reportVisible}">
+      <p:tab title="#{msgs.reports}" titleStyleClass="" rendered="#{nav.reportVisible}">
         <f:facet name="title" styleClass="">
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
             <i class="pi pi-chart-line my-0 mx-auto" style="font-size: 1.5rem;"/>
           </div>
         </f:facet>
-        <h:outputText value="#{msgs.reportsText}"/>
+        <h:outputText value="#{msgs.reports}"/>
           <div class="ui-menu mt-5 max-w-full p-0 border-noround border-0 bg-primary-reverse">
           <ul class="ui-menu-list ui-helper-reset">
               <li class="ui-menuitem ui-widget ui-corner-all ">
-                  <h:commandLink value="#{msgs.weeklyReportsText}" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}" styleClass="ui-menuitem-link"/>
+                  <h:commandLink value="#{msgs.weeklyReports}" rendered="#{nav.isWeeklyReportVisible()}" action="#{nav.weeklyReportAction()}" styleClass="ui-menuitem-link"/>
                 </li>
               <li class="ui-menuitem ui-widget ui-corner-all ">
-                  <h:commandLink value="#{msgs.monthlyReportsText}" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}" styleClass="ui-menuitem-link"/>
+                  <h:commandLink value="#{msgs.monthlyReports}" rendered="#{nav.isMonthlyReportVisible()}" action="#{nav.monthlyReportAction()}" styleClass="ui-menuitem-link"/>
               </li>
               <li class="ui-menuitem ui-widget ui-corner-all ">
-                  <h:commandLink value="#{msgs.workPackageStatusReportsText}" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" styleClass="ui-menuitem-link"/>
+                  <h:commandLink value="#{msgs.workPackageStatusReports}" rendered="#{nav.isStatusReportVisible()}" action="#{nav.statusReportAction()}" styleClass="ui-menuitem-link"/>
               </li>
           </ul>
           </div>
