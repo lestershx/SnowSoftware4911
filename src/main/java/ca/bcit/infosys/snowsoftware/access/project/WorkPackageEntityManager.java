@@ -6,6 +6,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
+
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 
 /**
@@ -67,4 +69,16 @@ public class WorkPackageEntityManager implements Serializable {
         entityManager.remove(wp);
     }
 
+    /**
+     * Gets all the work packages belonging to the specified
+     * project identified by project ID.
+     *
+     * @param pid the project ID
+     * @return a list of work packages belonging to the project
+     */
+    public List<WorkPackage> getWorkPackagesInProject(String pid) {
+        return entityManager.createQuery(
+            "SELECT w FROM WorkPackage w WHERE w.projectId = :projectId",
+            WorkPackage.class).setParameter("projectId", pid).getResultList();
+    }
 }

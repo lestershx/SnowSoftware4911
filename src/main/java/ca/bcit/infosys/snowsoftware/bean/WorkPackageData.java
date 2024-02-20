@@ -1,14 +1,18 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -55,6 +59,15 @@ public class WorkPackageData implements Serializable {
      * the work packages associated with a project.
      */
     private List<WorkPackage> workPackageList;
+
+    /**
+     * Post construct initialization method that instantiates
+     * lists.
+     */
+    @PostConstruct
+    public void init() {
+        workPackageList = new ArrayList<>();
+    }
 
     /**
      * The newWorkPackage variable represents a new work package that is being
@@ -164,11 +177,14 @@ public class WorkPackageData implements Serializable {
     }
 
     /**
-     * Retrieves the list of work packages stored in the workPackageList.
+     * Retrieves the list of work packages that belong to the
+     * specified project identified by project ID.
      *
-     * @return The list of work packages.
+     * @return The list of work packages in the project.
      */
-    public List<WorkPackage> getWorkPackageList() {
+    public List<WorkPackage> getWorkPackageList(String pid) {
+        workPackageList.clear();
+        workPackageList = workPackageEntityManager.getWorkPackagesInProject(pid);
         return workPackageList;
     }
 
@@ -203,4 +219,6 @@ public class WorkPackageData implements Serializable {
     public void setNewWorkPackage(WorkPackage newWorkPackage) {
         this.newWorkPackage = newWorkPackage;
     }
+
+
 }

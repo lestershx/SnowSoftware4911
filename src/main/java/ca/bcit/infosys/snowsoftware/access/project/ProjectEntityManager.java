@@ -2,6 +2,7 @@ package ca.bcit.infosys.snowsoftware.access.project;
 
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
