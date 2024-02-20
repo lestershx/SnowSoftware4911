@@ -21,6 +21,7 @@
                             styleClass="table-bordered"
                             showGridlines="true"
                             paginator="true"
+                            rows="10"
                             paginatorPosition="bottom"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink}
                             {PreviousPageLink} {PageLinks} {NextPageLink}
@@ -29,7 +30,7 @@
                             rowsPerPageTemplate="5,10,{ShowAll|'All'}"
                             allowUnsorting="true"
                             sortMode="multiple"
-                    >
+                            >
                         <p:column style="display:none;" styleClass="column-bordered">
                             <f:facet name="header">
                                 <h:outputText value="#{msgs.select}"/>
@@ -39,7 +40,10 @@
                         </p:column>
 
                         <!-- Select Column -->
-                        <p:column headerText="#{msgs.select}" sortBy="#{tsl.selectSortingProperty}" styleClass="column-bordered">
+                        <p:column headerText="#{msgs.select}"
+                                  sortBy="#{tsl.selectSortingProperty}"
+                                  styleClass="column-bordered"
+                                  width="100">
                             <f:facet name="header">
                                 <h:outputText value="#{msgs.select}"/>
                             </f:facet>
