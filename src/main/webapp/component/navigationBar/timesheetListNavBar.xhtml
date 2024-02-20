@@ -19,7 +19,7 @@
                 </p:menuitem>
                 <p:menuitem value="#{msgs.tentative}"
                             update="timesheetActiveTab timesheetListForm:tsList"
-                            action="#{TimesheetData.filterByStatus('PENDING', 1)}"
+                            action="#{TimesheetData.filterByStatus('TENTATIVE', 1)}"
                             outcome="timesheetList">
                 </p:menuitem>
                 <p:menuitem value="#{msgs.approved}"
@@ -29,7 +29,7 @@
                 </p:menuitem>
                 <p:menuitem value="#{msgs.denied}"
                             update="timesheetActiveTab timesheetListForm:tsList"
-                            action="#{TimesheetData.filterByStatus('REJECTED', 3)}"
+                            action="#{TimesheetData.filterByStatus('DENIED', 3)}"
                             outcome="timesheetList">
                 </p:menuitem>
             </p:tabMenu>
