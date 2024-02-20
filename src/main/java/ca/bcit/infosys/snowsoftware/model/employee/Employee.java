@@ -349,4 +349,15 @@ public class Employee implements Serializable {
     public void setSystemAdmin(boolean systemAdmin) {
         isSystemAdmin = systemAdmin;
     }
+    
+    /**
+     * Returns the employee info as a string
+     * @return employee info as a string
+     */
+    public String toString() {
+    	return 
+        "ID: " + employeeId + 
+        "\nNAME: " + firstName + " " + lastName + 
+        "\nUSERNAME: " + username;
+    }
 }
