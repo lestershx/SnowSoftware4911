@@ -7,10 +7,11 @@
     <ui:insert name="windowTitle"/>
   </title>
   <h:outputStylesheet library="webjars" name="primeflex/3.0.1/primeflex.min.css"/>
-  <h:outputStylesheet library="primefaces-snow-theme" name="theme.css" />
+<!--  <h:outputStylesheet library="primefaces-snow-theme" name="theme.css" />-->
   <h:outputStylesheet library="css" name="styles.css"/>
   <h:outputStylesheet library="css" name="loginForm.css"/>
   <h:outputStylesheet library="css" name="registerFormModal.css"/>
+  <h:outputStylesheet library="css" name="navigationBar.css"/>
 </h:head>
 <h:body>
   <div id="navigation">
@@ -18,7 +19,7 @@
       <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
     </ui:insert>
   </div>
-  <div id="content" class="p-5">
+  <div id="content" class="pt-3 pb-3 pl-5 pr-5 h-full w-full flex justify-content-center">
     <ui:insert name="content"/>
   </div>
   <div id="footer">

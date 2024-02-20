@@ -1,0 +1,31 @@
+.ui-tabs-nav {
+    min-width: 4rem;
+    max-width: 4rem;
+}
+
+/* Ensure the panels are displayed next to the tabs */
+.ui-tabs-left .ui-tabs-panels {
+    margin-left: 4rem; /* Match the min-width of tabs */
+    max-width: 12rem;
+}
+
+/* Adjust the width of the panels if needed */
+.ui-tabs-left .ui-tabs-panel {
+    width: calc(100%);
+}
+
+.ui-tabs.ui-tabs-left > .ui-tabs-panels > :first-child {
+    display: none !important;
+}
+
+.ui-menuitem a {
+    color: var(--primary-color);
+}
+
+body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link {
+    padding: 0.75rem 0 !important;
+}
+
+body .ui-tabs .ui-tabs-panels .ui-tabs-panel {
+    color: var(--primary-color);
+}

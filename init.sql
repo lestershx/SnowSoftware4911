@@ -273,7 +273,7 @@ INSERT INTO TimesheetRow (timesheetRowId, timesheetId, projectId, workPackageId,
                           tueHours, wedHours, thuHours, friHours, satHours, sunHours, notes)
 VALUES
     -- Timesheet for employee 1
-    (1, 1, 'A', 'A1', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
+    (1, 1, 'A1', 'A1', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
     (2, 2, 'B', 'B8', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
 
     -- Timesheet for employee 2
@@ -288,29 +288,67 @@ VALUES
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
                      projectName, projectDescription, projectStatus, budget)
 VALUES
-    ('A', '2021-01-01', '2021-01-01', 'Betty', 'Betty', 'ProjectA', 'This is database requirement', 'open', 1000000),
-    ('B', '2021-01-01', '2021-01-01', 'Jake', 'Jake', 'ProjectB', 'React requirement', 'open', 200000000),
-    ('C', '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'ProjectC', 'JSF requirement', 'closed', 3000000),
-    ('D', '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'ProjectD', 'JSF requirement', 'closed', 300000000),
-    ('E', '2021-01-01', NULL, 'test', 'test', 'ProjectE', 'This is database requirement', 'open', 1000000),
-    ('F', '2021-01-01', NULL, 'test', 'test', 'ProjectF', 'React requirement', 'open', 200000000);
+    ('A1', '2021-01-01', '2021-01-01', 'Betty', 'Betty', 'ProjectA1', 'This is database requirement', 'OPEN', 1000000),
+    ('B', '2021-01-01', '2021-01-01', 'Jake', 'Jake', 'ProjectB', 'React requirement', 'OPEN', 200000000),
+    ('C', '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'ProjectC', 'JSF requirement', 'CLOSED', 3000000),
+    ('D', '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'ProjectD', 'JSF requirement', 'CLOSED', 300000000),
+    ('E', '2021-01-01', NULL, 'test', 'test', 'ProjectE', 'This is database requirement', 'CLOSED', 1000000),
+    ('F', '2021-01-01', NULL, 'test', 'test', 'ProjectF', 'React requirement', 'OPEN', 200000000),
+    ('A2', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA2', 'This is database requirement', 'OPEN', 20240000),
+    ('A3', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA3', 'This is database requirement', 'CLOSED', 3403000),
+    ('A4', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA4', 'This is database requirement', 'OPEN', 7000400),
+    ('A5', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA5', 'This is database requirement', 'OPEN', 20240000),
+    ('A6', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA6', 'This is database requirement', 'CLOSED', 3403000),
+    ('A7', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA7', 'This is database requirement', 'ARCHIVED', 7000400),
+    ('A8', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA8', 'This is database requirement', 'ARCHIVED', 20240000),
+    ('A9', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA9', 'This is database requirement', 'CLOSED', 3403000),
+    ('A10', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA10', 'This is database requirement', 'OPEN', 7000400),
+    ('A11', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA11', 'This is database requirement', 'ARCHIVED', 3403000),
+    ('A12', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA12', 'This is database requirement', 'CLOSED', 7000400),
+    ('A13', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA13', 'This is database requirement', 'CLOSED', 3403000),
+    ('A14', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA14', 'This is database requirement', 'OPEN', 7000400),
+    ('A15', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA15', 'This is database requirement', 'OPEN', 20240000),
+    ('A16', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA16', 'This is database requirement', 'CLOSED', 3403000),
+    ('A17', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA17', 'This is database requirement', 'ARCHIVED', 7000400),
+    ('A18', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA18', 'This is database requirement', 'ARCHIVED', 20240000),
+    ('A19', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA19', 'This is database requirement', 'CLOSED', 3403000),
+    ('A20', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400);
 
 
 -- Populating ProjectEmployee data
 INSERT INTO ProjectEmployee (projectId, employeeId, associatedType)
 VALUES
-    ('A', 1, 'CREATED'),
+    ('A1', 1, 'CREATED'),
     ('B', 2, 'CREATED'),
     ('C', 3, 'CREATED'),
     ('D', 8, 'CREATED'),
     ('E', 9, 'CREATED'),
     ('F', 9, 'CREATED'),
-    ('A', 2, 'ASSIGNED'),
+    ('A1', 2, 'ASSIGNED'),
     ('B', 3, 'ASSIGNED'),
     ('C', 2, 'ASSIGNED'),
     ('D', 3, 'ASSIGNED'),
     ('E', 2, 'ASSIGNED'),
-    ('F', 3, 'ASSIGNED');
+    ('F', 3, 'ASSIGNED'),
+    ('A2', 1, 'CREATED'),
+    ('A3', 1, 'CREATED'),
+    ('A4', 1, 'CREATED'),
+    ('A5', 1, 'CREATED'),
+    ('A6', 1, 'CREATED'),
+    ('A7', 1, 'CREATED'),
+    ('A8', 1, 'CREATED'),
+    ('A9', 1, 'CREATED'),
+    ('A10', 1, 'CREATED'),
+    ('A11', 1, 'CREATED'),
+    ('A12', 1, 'CREATED'),
+    ('A13', 1, 'CREATED'),
+    ('A14', 1, 'CREATED'),
+    ('A15', 1, 'CREATED'),
+    ('A16', 1, 'CREATED'),
+    ('A17', 1, 'CREATED'),
+    ('A18', 1, 'CREATED'),
+    ('A19', 1, 'CREATED'),
+    ('A20', 1, 'CREATED');
 
 -- Populating Budget data
 INSERT INTO Budget (budgetId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
@@ -345,13 +383,13 @@ VALUES
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
                          projectId, parentWorkPackageId)
 VALUES
-    ('A1', '2021-01-01', '2021-01-01', NULL, NULL, 'A', 'A1'),
+    ('A1', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
     ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
     ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
     ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
     ('E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
     ('F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
-    ('A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A', 'A2'),
+    ('A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
     ('B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
     ('C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
     ('D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),

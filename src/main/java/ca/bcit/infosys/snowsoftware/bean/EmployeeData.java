@@ -18,7 +18,7 @@ import java.util.List;
  * @author Amedeo Romano
  * @version 1.0
  */
-@Named("employeeData")
+@Named("EmployeeData")
 @SessionScoped
 public class EmployeeData implements Serializable {
 
