@@ -7,6 +7,7 @@ import jakarta.inject.Named;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Objects;
 
 
 /**
@@ -152,16 +153,6 @@ public class NavigationBar implements Serializable {
     }
 
     /**
-     * Represents the current employee.
-     * TODO: This is a placeholder, but need a way to get the current
-     * employee or role, and differentiate if user is a timesheet approver.
-     * Also injecting Employee leads to "Ambiguous dependency: there are
-     * multiple beans that match the injection point" warning.
-     */
-//    @Inject
-//    private Employee currentEmployee;
-
-    /**
      * Initializes the role to employee.
      */
     @PostConstruct
@@ -176,15 +167,18 @@ public class NavigationBar implements Serializable {
         this.isMonthlyReportVisible = false;
         this.isStatusReportVisible = false;
 
+        System.out.println("Current employee: " + employeeData.getCurrentEmployee());
+        System.out.println("Current employee is system admin: " + employeeData.getCurrentEmployee().isSystemAdmin());
+
         if (employeeData.getCurrentEmployee() != null) {
-            if(employeeData.getCurrentEmployee().isSystemAdmin()) {
+            if (employeeData.getCurrentEmployee().isSystemAdmin()) {
                 toggleAdminView();
             }
-            if(employeeData.getCurrentEmployee().isHumanResource()) {
+            if (employeeData.getCurrentEmployee().isHumanResource()) {
                 toggleHumanResourceView();
             }
         }
-
+        System.out.println(this);
         // TODO: remove below after testing
 //        toggleEmployeeManagerView();
 //        toggleProjectManagerView();
@@ -432,5 +426,35 @@ public class NavigationBar implements Serializable {
      */
     public String accessDeniedAction() {
         return ACCESS_DENIED_OUTCOME;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        NavigationBar that = (NavigationBar) o;
+        return isListVisible == that.isListVisible && isEmployeeListVisible == that.isEmployeeListVisible && isProjectListVisible == that.isProjectListVisible && isWorkPackageListVisible == that.isWorkPackageListVisible && isApproveTimesheetListVisible == that.isApproveTimesheetListVisible && isReportVisible == that.isReportVisible && isWeeklyReportVisible == that.isWeeklyReportVisible && isMonthlyReportVisible == that.isMonthlyReportVisible && isStatusReportVisible == that.isStatusReportVisible && Objects.equals(login, that.login) && Objects.equals(employeeData, that.employeeData);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(isListVisible, isEmployeeListVisible, isProjectListVisible, isWorkPackageListVisible, isApproveTimesheetListVisible, isReportVisible, isWeeklyReportVisible, isMonthlyReportVisible, isStatusReportVisible, login, employeeData);
+    }
+
+    @Override
+    public String toString() {
+        return "NavigationBar{" +
+                "isListVisible=" + isListVisible +
+                ", isEmployeeListVisible=" + isEmployeeListVisible +
+                ", isProjectListVisible=" + isProjectListVisible +
+                ", isWorkPackageListVisible=" + isWorkPackageListVisible +
+                ", isApproveTimesheetListVisible=" + isApproveTimesheetListVisible +
+                ", isReportVisible=" + isReportVisible +
+                ", isWeeklyReportVisible=" + isWeeklyReportVisible +
+                ", isMonthlyReportVisible=" + isMonthlyReportVisible +
+                ", isStatusReportVisible=" + isStatusReportVisible +
+                ", login=" + login +
+                ", employeeData=" + employeeData +
+                '}';
     }
 }
