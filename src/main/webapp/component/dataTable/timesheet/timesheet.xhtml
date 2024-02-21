@@ -188,7 +188,7 @@
 
         <!-- Delete TimesheetRow -->
         <p:column width="20">
-          <p:commandLink action="#{TimesheetData.currentTimesheet.deleteRow(tsl)}">
+          <p:commandLink action="#{TimesheetData.currentTimesheet.deleteRow(tsl)}" rendered="#{TimesheetData.editMode}">
             <i class="pi pi-trash"></i>
           </p:commandLink>
         </p:column>
@@ -259,7 +259,7 @@
       <!-- Overtime Hours -->
       <div>
         <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
-        <h:panelGroup rendered="#{Bean.isEditMode()}">
+        <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
           <h:inputText id="overtimeHours"
                        value="#{TimesheetData.currentTimesheet.overtime}">
             <f:ajax event="change"
@@ -268,23 +268,23 @@
                     render="@this"/>
           </h:inputText>
         </h:panelGroup>
-        <h:panelGroup rendered="#{not Bean.isEditMode()}">
+        <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
           <h:outputText value="#{TimesheetData.currentTimesheet.overtime}"/>
         </h:panelGroup>
       </div>
       <!-- Enter PIN to Sign -->
       <div>
         <h:outputLabel for="pin" value="#{msgs.enterPin}"/>
-        <h:panelGroup rendered="#{Bean.isEditMode()}">
+        <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
           <h:inputSecret id="pin" value="placeholder"
-                         disabled="#{not Bean.isEditMode()}">
+                         disabled="#{not TimesheetData.isEditMode()}">
             <f:ajax event="change"
                     listener="#{Bean.handlePinChange}"
                     execute="@this"
                     render="@this"/>
           </h:inputSecret>
         </h:panelGroup>
-        <h:panelGroup rendered="#{not Bean.isEditMode()}">
+        <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
           <h:outputText value="********"/>
         </h:panelGroup>
       </div>

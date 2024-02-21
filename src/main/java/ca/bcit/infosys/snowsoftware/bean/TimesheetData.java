@@ -181,14 +181,20 @@ public class TimesheetData implements Serializable {
                 return null;
             }
 
+
+
         }
 
         // Merges and refreshes the rows
         for (TimesheetRow row : temp) {
             timesheetRowEntityManager.merge(row);
         }
-
         refreshRows();
+        refreshList();
+
+        // After saving, switches back to not editable
+        toggleEditMode();
+
         return "saved";
     }
 
