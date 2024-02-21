@@ -23,8 +23,7 @@
                             <div class="flex w-4rem p-0 pr-2 align-items-center justify-content-center text-primary w-2rem">
                                 <h:commandLink
                                         action="#{NavigationBar.timesheetAction()}">
-                                    <i class="pi pi-file nav-icon"
-                                       />
+                                    <i class="pi pi-file nav-icon"/>
                                 </h:commandLink>
                             </div>
                         </f:facet>
@@ -32,8 +31,7 @@
                     <p:tab title="#{msgs.lists}"
                            rendered="#{NavigationBar.listVisible}">
                         <f:facet name="title">
-                            <div
-                                class="flex h-2rem p-0 align-items-center border-0 text-primary">
+                            <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
                                 <i class="pi pi-list my-0 mx-auto"
                                    style="font-size: 1.5rem"/>
                             </div>
@@ -62,7 +60,7 @@
                                 <li class="ui-menuitem ui-widget ui-corner-all ">
                                     <h:commandLink
                                             value="#{msgs.approveTimesheets}"
-                                            rendered="#{NavigationBar.workPackageListVisible}"
+                                            rendered="#{NavigationBar.isApproveTimesheetListVisible()}"
                                             action="#{NavigationBar.workPackageListAction()}"
                                             styleClass="ui-menuitem-link"/>
                                 </li>
