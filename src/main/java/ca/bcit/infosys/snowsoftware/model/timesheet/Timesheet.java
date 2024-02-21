@@ -25,7 +25,9 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjuster;
 import java.time.temporal.TemporalAdjusters;
+import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +43,10 @@ import java.util.List;
 @Table(name = "Timesheet")
 public class Timesheet implements Serializable {
 
+    /** Week fields of week ending on Friday. */
+    public static final WeekFields FRIDAY_END
+        = WeekFields.of(DayOfWeek.SATURDAY, 1);
+
     /**
      * Number of timesheet rows to initialize a sheet with.
      */
@@ -48,6 +54,8 @@ public class Timesheet implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
+
+
 
     /**
      * The id of the Timesheet.
@@ -215,6 +223,32 @@ public class Timesheet implements Serializable {
     public void init() {
         approvalStatus = ApprovalStatus.TENTATIVE;
     }
+
+
+    /**
+     * Calculate the week number of the timesheet.
+     * @return the calculated week number
+     */
+    public int getWeekNumber() {
+        return endDate.get(FRIDAY_END.weekOfWeekBasedYear());
+    }
+
+    /**
+     * Sets the end of week based on the week number.
+     *
+     * @param weekNo the week number of the timesheet week
+     * @param weekYear the year of the timesheet
+     */
+    public void setWeekNumber(final int weekNo, final int weekYear) {
+        final LocalDate weekByNumber =
+            LocalDate.of(weekYear, 1, 1).
+                with(FRIDAY_END.weekOfWeekBasedYear(), weekNo);
+
+        final TemporalAdjuster adjuster =
+            TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY);
+    }
+
+
 
     /**
      * Getter for the timesheetId.

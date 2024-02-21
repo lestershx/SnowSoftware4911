@@ -35,23 +35,23 @@
     <div class="employee-info">
       <div>
         <p class="label">#{msgs.weekNum}</p>
-        <p>#{msgs.placeholder}</p>
+        <p>#{TimesheetData.currentTimesheet.getWeekNumber()}</p>
       </div>
       <div>
         <p class="label">#{msgs.empName}</p>
-        <p>#{msgs.placeholder}</p>
+        <p>#{EmployeeData.currentEmployee.firstName} #{EmployeeData.currentEmployee.lastName}</p>
       </div>
       <div>
         <p class="label">#{msgs.version}</p>
-        <p>#{msgs.placeholder}</p>
+        <p>#{TimesheetData.currentTimesheet.versionId}</p>
       </div>
       <div>
         <p class="label">#{msgs.empNum}</p>
-        <p>#{msgs.placeholder}</p>
+        <p>#{EmployeeData.currentEmployee.employeeId}</p>
       </div>
       <div>
         <p class="label">#{msgs.weekEnd}</p>
-        <p>#{msgs.placeholder}</p>
+        <p>#{TimesheetData.currentTimesheet.endDate}</p>
       </div>
       <div class="timesheet-header-buttons" style="#{Bean.editMode ? '' : 'display: none;'}">
         <p:commandButton value="#{msgs.save}"
