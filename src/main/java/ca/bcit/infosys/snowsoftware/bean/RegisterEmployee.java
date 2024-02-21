@@ -315,8 +315,9 @@ public class RegisterEmployee implements Serializable {
         isHumanResource = false;
         isSystemAdmin = false;
 
+        employeeEntityManager.getAllEmployees();
 
-        return "success";
+        return "employeeList.xhtml";
     }
 
     /**

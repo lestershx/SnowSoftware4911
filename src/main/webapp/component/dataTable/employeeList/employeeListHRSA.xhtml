@@ -14,105 +14,359 @@
     <h:form id="employeeListHRSAForm">
       <p:growl id="employeeListHRSAForm-msgs" showDetail="true" />
 
-      <p:dataTable
-        id="empListHRSAtable"
-        widgetVar="empListHRSAtable"
-        var="employee"
-        value="placeholder"
-        editable="true"
-        styleClass="column-bordered"
-        showGridlines="true"
-        rows="10"
-        paginator="true"
-        paginatorPosition="bottom"
-        paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"
-        currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
-        rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"
-      >
-        <!-- Employee ID-->
-        <p:column
-          headerText="#{msgs.employeeListEmployeeID}"
-          styleClass="data-table-cell-text"
-          filterBy="#{employee.employeeID}"
-        >
-          <h:outputText value="placeholder" />
-        </p:column>
+        <!-- Page title -->
+        <h2>#{msgs.empListPageTitle}</h2>
 
-        <!-- First Name-->
-        <p:column
-          headerText="#{msgs.employeeListFirstName}"
-          styleClass="data-table-cell-text"
-          width="100"
-          filterBy="#{employee.firstName}"
-        >
-          <h:outputText value="placeholder" />
-        </p:column>
+      <div class="employeePageHeader">
 
-        <!-- Last Name -->
-        <p:column
-          headerText="#{msgs.employeeListLastName}"
-          styleClass="data-table-cell-text"
-          filterBy="#{employee.lastName}"
-        >
-          <h:outputText value="placeholder" />
-        </p:column>
+          <!-- Search bar -->
+          <div class="ui-inputgroup employeeListSearchBar">
+        <span class="ui-inputgroup-addon">
+          <util:primeFacesIcon icon="search" />
+        </span>
+              <p:inputText id="employeeListSearch" onkeyup="" placeholder="Search" size="30"/>
+          </div>
 
-        <!-- Labour Grade -->
-        <p:column
-          headerText="#{msgs.employeeListLabourGrade}"
-          styleClass="data-table-cell-text"
-          filterBy="#{employee.labourGrade}"
-        >
-          <h:outputText value="placeholder" />
-        </p:column>
-
-        <!-- EMP MANAGER -->
-        <p:column
-          headerText="#{msgs.employeeListEmpManager}"
-          styleClass="data-table-cell-text"
-          filterBy="#{employee.empManager}"
-        >
-          <h:outputText value="placeholder" />
-
-          <util:primeFacesIcon icon="user-plus" />
-        </p:column>
-
-        <!-- SUPERVISORS -->
-        <p:column
-          headerText="SUPERVISORS"
-          styleClass="data-table-cell-text"
-          filterBy="#{employee.supervisors}"
-        >
-          <h:outputText value="placeholder" />
-          <util:primeFacesIcon icon="user-plus" />
-        </p:column>
-
-        <!-- Edit Employee -->
-        <p:column>
-          <util:primeFacesIcon icon="pencil" />
-        </p:column>
-        <p:button
-          value="#{msgs.newEmployee}"
-          styleClass="ui-button-outlined"
-          icon="pi pi-plus"
-        />
-
-        <!-- Add new employee -->
-        <p:columnGroup type="footer">
-          <p:row>
-            <p:column colspan="5"> </p:column>
-            <p:column>
-              <f:facet name="footer">
-                <p:button
+          <!-- Register Employee Modal -->
+          <div id="registerFormDiv">
+              <p:commandButton
+                  icon="pi pi-plus-circle"
+                  styleClass="white-icon"
                   value="#{msgs.newEmployee}"
-                  styleClass="ui-button-outlined"
-                  icon="pi pi-plus"
-                />
-              </f:facet>
+                  type="button"
+                  onclick="PF('dlg1').show();"
+              />
+
+              <p:dialog header="#{msgs.newEmployeeModal}" widgetVar="dlg1" modal="true" minHeight="100" width="550">
+                  <!--register form-->
+                  <div class="flex flex-wrap registerFormInputContainer">
+
+                      <!--first name input field-->
+                      <div class="field p-2 registerFormLeftInputPadding">
+                        <span class="ui-float-label">
+                        <p:inputText id="firstNameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.firstName}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
+                        </span>
+                      </div>
+                      <!--last name input field-->
+                      <div class="field p-2">
+                        <span class="ui-float-label">
+                          <p:inputText id="lastNameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.lastName}"
+                                       required="true" size="23"/>
+                          <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
+                        </span>
+                      </div>
+
+                      <!--username input field-->
+                      <div class="field p-2">
+                        <span class="ui-float-label">
+                          <p:inputText id="usernameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.username}"
+                                       required="true" size="23"/>
+                          <p:outputLabel for="@previous" value="#{msgs.username}"/>
+                          <p:message for="usernameRegisterInputField" />
+                        </span>
+                      </div>
+
+                      <!--password input field-->
+                      <div class="field p-2">
+                        <span class="ui-float-label">
+                          <p:password id="passwordRegisterInputField" class="h-3rem"
+                                      value="#{RegisterEmployee.password}" required="true" toggleMask="true" redisplay="true"/>
+                          <p:outputLabel for="@previous" value="#{msgs.password}"/>
+                        </span>
+                      </div>
+
+                      <!--labour grade dropdown field-->
+                      <div class="field col-12 md:col-4 registerDropDownDiv labourGradeDiv">
+                        <span class="ui-float-label">
+                          <p:selectOneMenu id="labourGradeDropDownField" required="true" value="#{RegisterEmployee.labourGrade}" class="h-3rem" dynamic="true">
+<!--                        <f:selectItem itemLabel="#{msgs.selectLabourGrade}" itemValue="Employee." />-->
+                              <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
+                          </p:selectOneMenu>
+                        </span>
+                          <p:message for="labourGradeDropDownField" />
+                      </div>
+                      <!--role checkbox field-->
+                      <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">
+                          <p:selectOneRadio id="rolesRadio" styleClass="registerFormRadioButtons" value="#{RegisterEmployee.selectedRole}" unselectable="true">
+                              <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN" />
+                              <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES" />
+                          </p:selectOneRadio>
+                      </div>
+
+                  </div>
+
+
+                  <div class="flex flex-row-reverse">
+                      <!--Add employee button-->
+                      <p:commandButton style="margin-right: 10px" value="#{msgs.create}"
+                                       action="#{RegisterEmployee.addEmployee()}"
+                                       onclick="PF('dlg1').hide();"/>
+                      <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
+                  </div>
+
+              </p:dialog>
+          </div>
+
+      </div>
+
+<!-- TODO: ......... this is where the datatable is!!! ................... -->
+
+<!--      <p:dataTable-->
+<!--        id="empListHRSAtable"-->
+<!--        widgetVar="empListHRSAtable"-->
+<!--        var="employee"-->
+<!--        value="#{EmployeeData.allEmployees}"-->
+<!--        editable="true"-->
+<!--        styleClass="column-bordered"-->
+<!--        showGridlines="true"-->
+<!--        rows="10"-->
+<!--        paginator="true"-->
+<!--        paginatorPosition="bottom"-->
+<!--        paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"-->
+<!--        currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"-->
+<!--        rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"-->
+<!--      >-->
+<!--        &lt;!&ndash; Employee ID&ndash;&gt;-->
+<!--        <p:column-->
+<!--          headerText="#{msgs.employeeListEmployeeID}"-->
+<!--          styleClass="data-table-cell-text"-->
+<!--        >-->
+<!--&lt;!&ndash;          filterBy="#{employee.employeeID}"&ndash;&gt;-->
+<!--          <h:outputText value="#{employee.employeeId}" />-->
+<!--        </p:column>-->
+
+<!--        &lt;!&ndash; First Name&ndash;&gt;-->
+<!--        <p:column-->
+<!--          headerText="#{msgs.employeeListFirstName}"-->
+<!--          styleClass="data-table-cell-text"-->
+<!--          width="100"-->
+<!--          filterBy="#{employee.firstName}"-->
+<!--        >-->
+<!--          <h:outputText value="#{employee.firstName}" />-->
+<!--        </p:column>-->
+
+<!--        &lt;!&ndash; Last Name &ndash;&gt;-->
+<!--        <p:column-->
+<!--          headerText="#{msgs.employeeListLastName}"-->
+<!--          styleClass="data-table-cell-text"-->
+<!--          filterBy="#{employee.lastName}"-->
+<!--        >-->
+<!--          <h:outputText value="#{employee.lastName}" />-->
+<!--        </p:column>-->
+
+<!--        &lt;!&ndash; Labour Grade &ndash;&gt;-->
+<!--        <p:column-->
+<!--          headerText="#{msgs.employeeListLabourGrade}"-->
+<!--          styleClass="data-table-cell-text"-->
+
+<!--        >-->
+<!--&lt;!&ndash;          filterBy="#{employee.labourGrade}"&ndash;&gt;-->
+<!--          <h:outputText value="#{employee.labourGradeId}" />-->
+<!--        </p:column>-->
+
+<!--        &lt;!&ndash; SUPERVISORS &ndash;&gt;-->
+<!--        <p:column-->
+<!--          headerText="SUPERVISORS"-->
+<!--          styleClass="data-table-cell-text"-->
+<!--        >-->
+<!--&lt;!&ndash;          filterBy="#{employee.supervisors}"&ndash;&gt;-->
+<!--          <h:outputText value="placeholder" />-->
+<!--          <util:primeFacesIcon icon="user-plus" />-->
+<!--        </p:column>-->
+
+<!--        &lt;!&ndash; Edit Employee &ndash;&gt;-->
+<!--        <p:column>-->
+<!--&lt;!&ndash;          <util:primeFacesIcon icon="pencil" onCompleteMethod="PF('dlg2').show();"/>&ndash;&gt;-->
+<!--            <p:commandButton value="edit" onclick="PF('dlg2').show();"/>-->
+<!--            <p:dialog header="#{msgs.editEmployeeModal}" widgetVar="dlg2" modal="true" minHeight="100" width="550">-->
+<!--                &lt;!&ndash;register form&ndash;&gt;-->
+<!--                <div class="flex flex-wrap registerFormInputContainer">-->
+
+<!--                    &lt;!&ndash;first name input field&ndash;&gt;-->
+<!--                    <div class="field p-2 registerFormLeftInputPadding">-->
+<!--                        <span class="ui-float-label">-->
+<!--                        <p:inputText class="h-3rem" value="#{employee.firstName}"-->
+<!--                                     required="true" size="23"/>-->
+<!--&lt;!&ndash;                        <p:outputLabel for="@previous" value="#{msgs.firstName}"/>&ndash;&gt;-->
+<!--                        </span>-->
+<!--                    </div>-->
+<!--&lt;!&ndash;                    &lt;!&ndash;last name input field&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="field p-2">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <span class="ui-float-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:inputText id="lastNameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.lastName}"&ndash;&gt;-->
+<!--&lt;!&ndash;                                       required="true" size="23"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:outputLabel for="@previous" value="#{msgs.lastName}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </span>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;                    &lt;!&ndash;username input field&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="field p-2">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <span class="ui-float-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:inputText id="usernameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.username}"&ndash;&gt;-->
+<!--&lt;!&ndash;                                       required="true" size="23"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:outputLabel for="@previous" value="#{msgs.username}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:message for="usernameRegisterInputField" />&ndash;&gt;-->
+<!--&lt;!&ndash;                        </span>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;                    &lt;!&ndash;password input field&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="field p-2">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <span class="ui-float-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:password id="passwordRegisterInputField" class="h-3rem"&ndash;&gt;-->
+<!--&lt;!&ndash;                                      value="#{RegisterEmployee.password}" required="true" toggleMask="true" redisplay="true"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:outputLabel for="@previous" value="#{msgs.password}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </span>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;                    &lt;!&ndash;labour grade dropdown field&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div id="labourGradeDiv" class="field col-12 md:col-4 registerDropDownDiv">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <span class="ui-float-label">&ndash;&gt;-->
+<!--&lt;!&ndash;                          <p:selectOneMenu id="labourGradeDropDownField" required="true" value="#{RegisterEmployee.labourGrade}" class="h-3rem" dynamic="true">&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;                        <f:selectItem itemLabel="#{msgs.selectLabourGrade}" itemValue="Employee." />&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                              <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                          </p:selectOneMenu>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </span>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <p:message for="labourGradeDropDownField" />&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    &lt;!&ndash;role checkbox field&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <p:selectOneRadio id="rolesRadio" styleClass="registerFormRadioButtons" value="#{RegisterEmployee.selectedRole}" unselectable="true">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN" />&ndash;&gt;-->
+<!--&lt;!&ndash;                            <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES" />&ndash;&gt;-->
+<!--&lt;!&ndash;                        </p:selectOneRadio>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--                </div>-->
+
+<!--&lt;!&ndash;TODO: button for completing edit employee here&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="flex flex-row-reverse">&ndash;&gt;-->
+<!--&lt;!&ndash;                    &lt;!&ndash;Add employee button&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                    <p:commandButton style="margin-right: 10px" value="#{msgs.create}"&ndash;&gt;-->
+<!--&lt;!&ndash;                                     action="#{RegisterEmployee.addEmployee()}"&ndash;&gt;-->
+<!--&lt;!&ndash;                                     onclick="PF('dlg1').hide();"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    &lt;!&ndash;  TODO: add a message dialog for success/unsuccessful creation of employee&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+
+<!--            </p:dialog>-->
+
+<!--        </p:column>-->
+<!--        <p:button-->
+<!--          value="#{msgs.newEmployee}"-->
+<!--          styleClass="ui-button-outlined"-->
+<!--          icon="pi pi-plus"-->
+<!--        />-->
+
+<!--&lt;!&ndash;        &lt;!&ndash; Add new employee &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        <p:columnGroup type="footer">&ndash;&gt;-->
+<!--&lt;!&ndash;          <p:row>&ndash;&gt;-->
+<!--&lt;!&ndash;            <p:column colspan="5"> </p:column>&ndash;&gt;-->
+<!--&lt;!&ndash;            <p:column>&ndash;&gt;-->
+<!--&lt;!&ndash;              <f:facet name="footer">&ndash;&gt;-->
+
+<!--&lt;!&ndash;              </f:facet>&ndash;&gt;-->
+<!--&lt;!&ndash;            </p:column>&ndash;&gt;-->
+<!--&lt;!&ndash;          </p:row>&ndash;&gt;-->
+<!--&lt;!&ndash;        </p:columnGroup>&ndash;&gt;-->
+<!--      </p:dataTable>-->
+
+
+        <p:dataTable id="dt-products" widgetVar="dtProducts" var="product" value="#{EmployeeData.allEmployees}"
+                     reflow="true" styleClass="products-table"
+                     paginator="true" rows="10" rowSelectMode="add" paginatorPosition="bottom">
+            <f:facet name="header">
+                <div class="products-table-header">
+                    <span style="font-weight: bold">PRODUCTS</span>
+                </div>
+            </f:facet>
+            <p:column headerText="Name">
+                <h:outputText value="#{product.firstName}" />
             </p:column>
-          </p:row>
-        </p:columnGroup>
-      </p:dataTable>
+            <p:column exportable="false">
+                <p:commandButton icon="pi pi-pencil" update=":dialogs:manage-product-content"
+                                 oncomplete="PF('dlg2').show()"
+                                 styleClass="edit-button rounded-button ui-button-success" process="@this">
+                    <f:setPropertyActionListener value="#{product}" target="#{EmployeeData.employeeToEdit}" />
+                    <p:resetInput target=":dialogs:manage-product-content" />
+                </p:commandButton>
+            </p:column>
+
+        </p:dataTable>
+    </h:form>
+
+      <h:form id="dialogs">
+          <p:dialog responsive="true"
+                    header="#{msgs.newEmployeeModal}" widgetVar="dlg2" modal="true" minHeight="100" width="550">
+
+              <p:outputPanel id="manage-product-content" class="ui-fluid">
+
+
+                  <div class="field p-2 registerFormLeftInputPadding">
+                        <span class="ui-float-label">
+                        <p:inputText id="firstNameEditInputField" class="h-3rem" value="#{EmployeeData.employeeToEdit.firstName}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
+                        </span>
+                  </div>
+
+                  <!--last name input field-->
+                  <div class="field p-2">
+                        <span class="ui-float-label">
+                          <p:inputText id="lastNameEditInputField" class="h-3rem" value="#{EmployeeData.employeeToEdit.lastName}"
+                                       required="true" size="23"/>
+                          <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
+                        </span>
+                  </div>
+
+
+                  <!--username input field-->
+                  <div class="field p-2">
+                        <span class="ui-float-label">
+                          <p:inputText id="usernameEditInputField" class="h-3rem" value="#{EmployeeData.employeeToEdit.username}"
+                                       required="true" size="23"/>
+                          <p:outputLabel for="@previous" value="#{msgs.username}"/>
+                        </span>
+                  </div>
+
+                  <!--password input field-->
+                  <div class="field p-2">
+                        <span class="ui-float-label">
+                          <p:password id="passwordEditInputField" class="h-3rem"
+                                      value="#{EmployeeData.employeeToEdit.password}" required="true" toggleMask="true" redisplay="true"/>
+                          <p:outputLabel for="@previous" value="#{msgs.password}"/>
+                        </span>
+                  </div>
+
+<!--                  &lt;!&ndash;labour grade dropdown field&ndash;&gt;-->
+<!--                  <div class="field col-12 md:col-4 registerDropDownDiv labourGradeDiv">-->
+<!--                        <span class="ui-float-label">-->
+<!--                          <p:selectOneMenu id="labourGradeDropDownEditField" required="true" value="#{EmployeeData.employeeToEdit.labourGrade}" class="h-3rem" dynamic="true">-->
+<!--&lt;!&ndash;                        <f:selectItem itemLabel="#{msgs.selectLabourGrade}" itemValue="Employee." />&ndash;&gt;-->
+<!--                              <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>-->
+<!--                          </p:selectOneMenu>-->
+<!--                        </span>-->
+<!--                      <p:message for="labourGradeDropDownField" />-->
+<!--                  </div>-->
+<!--                  &lt;!&ndash;role checkbox field&ndash;&gt;-->
+<!--                  <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">-->
+<!--                      <p:selectOneRadio id="editRolesRadio" styleClass="registerFormRadioButtons" value="#{EmployeeData.employeeToEdit.selectedRole}" unselectable="true">-->
+<!--                          <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN" />-->
+<!--                          <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES" />-->
+<!--                      </p:selectOneRadio>-->
+<!--                  </div>-->
+
+
+              <div class="flex flex-row-reverse">
+                  <!--Add employee button-->
+                  <p:commandButton style="margin-right: 10px" value="#{msgs.create}"
+                                   action="#{EmployeeData.editEmployee()}"
+                                   onclick="PF('dlg2').hide();"/>
+                  <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
+              </div>
+
+              </p:outputPanel>
+          </p:dialog>
     </h:form>
   </h:body>
 </html>

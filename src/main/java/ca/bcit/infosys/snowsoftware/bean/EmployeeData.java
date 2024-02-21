@@ -35,6 +35,17 @@ public class EmployeeData implements Serializable {
      */
     private Employee currentEmployee;
 
+    public Employee getEmployeeToEdit() {
+        return employeeToEdit;
+    }
+
+    public void setEmployeeToEdit(
+        Employee employeeToEdit) {
+        this.employeeToEdit = employeeToEdit;
+    }
+
+    private Employee employeeToEdit;
+
     /**
      * Represents a list of employees visible for certain roles and pages, such
      * as Employee Manager, Human Resources, etc.
@@ -65,8 +76,23 @@ public class EmployeeData implements Serializable {
     /**
      * Returns all employees required in view based on role.
      */
+    public List<Employee> getAllEmployees() {
+        this.employeeList = employeeEntityManager.getAllEmployees();
+        return employeeList;
+    }
+
+    public String editEmployee() {
+        employeeEntityManager.merge(employeeToEdit);
+        employeeEntityManager.getAllEmployees();
+        return "employeeList.xhtml";
+    }
+
+
+    /**
+     * Returns all employees required in view based on role.
+     */
     public void refreshList() {
-//        employeeEntityManager.getAll();
+        employeeEntityManager.getAllEmployees();
     }
 
     /**
