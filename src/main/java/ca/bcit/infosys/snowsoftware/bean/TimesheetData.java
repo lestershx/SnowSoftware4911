@@ -69,13 +69,30 @@ public class TimesheetData implements Serializable {
      */
     private List<EditableTimesheetRow> editableTimesheetRows;
 
-    private boolean editMode = true;
+    /**
+     * Determines whether the currentTimesheet can be edited. Default to false.
+     */
+    private boolean editMode;
 
+    /**
+     * Switches the edit mode for the currentTimesheet.
+     */
+    public void toggleEditMode() {
+        editMode = !editMode;
+    }
 
+    /**
+     * Getter for the editMode.
+     * @return editMode
+     */
     public boolean isEditMode() {
         return editMode;
     }
 
+    /**
+     * Setter for the editMode.
+     * @param editMode to set
+     */
     public void setEditMode(boolean editMode) {
         this.editMode = editMode;
     }

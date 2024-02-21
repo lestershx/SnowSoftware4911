@@ -17,7 +17,7 @@
           #{msgs.timesheetPageTitle}
           <p:commandLink styleClass="edit-icon"
                          title="#{msgs.editTable}"
-                         action="#{Bean.toggleEditMode}"
+                         action="#{TimesheetData.toggleEditMode()}"
                          immediate="true">
             <i class="pi pi-pencil custom-icon"></i>
             <p:ajax update="timesheetForm"/>
@@ -48,11 +48,11 @@
         <p class="label">#{msgs.weekEnd}</p>
         <p>#{TimesheetData.currentTimesheet.endDate}</p>
       </div>
-      <div class="timesheet-header-buttons" style="#{Bean.editMode ? '' : 'display: none;'}">
+      <div class="timesheet-header-buttons" style="#{TimesheetData.editMode ? '' : 'display: none;'}">
         <p:commandButton value="#{msgs.save}"
                          process="@this"
                          update="timesheetForm"
-                         action="#{Bean.saveEdits}"
+                         action="#{TimesheetData.save(TimesheetData.currentTimesheet)}"
                          styleClass="save-button"/>
         <p:commandButton value="#{msgs.cancel}"
                          process="@this"
@@ -73,7 +73,7 @@
         <p:column headerText="#{msgs.project}">
           <h:inputText value="#{editableRow.timesheetRow.projectId}"
                        rendered="#{TimesheetData.editMode}"/>
-          <h:outputText value="{editableRow.timesheetRow.projectId}"
+          <h:outputText value="#{editableRow.timesheetRow.projectId}"
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
 
