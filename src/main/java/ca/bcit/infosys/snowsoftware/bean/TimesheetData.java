@@ -338,21 +338,6 @@ public class TimesheetData implements Serializable {
 
     }
 
-
-    // TODO: REMOVE AFTER TESTING
-    public void test() {
-        currentTimesheet = timesheetEntityManager.find(2);
-
-        TimesheetRow[] timesheetRows = timesheetRowEntityManager.findById(2);
-
-        editableTimesheetRows = new ArrayList<>();
-
-        for (TimesheetRow tr : timesheetRows) {
-            editableTimesheetRows.add(new EditableTimesheetRow(tr));
-        }
-
-    }
-
     /**
      * Deletes a Timesheet.
      * @param timesheet to delete
