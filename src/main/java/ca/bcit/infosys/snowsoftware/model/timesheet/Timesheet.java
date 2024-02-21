@@ -248,8 +248,6 @@ public class Timesheet implements Serializable {
             TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY);
     }
 
-
-
     /**
      * Getter for the timesheetId.
      *
