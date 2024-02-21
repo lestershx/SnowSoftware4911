@@ -217,6 +217,7 @@ public class TimesheetData implements Serializable {
 //            }
 //        }
 
+        currentTimesheet.setTotalHours(currentTimesheet.calculateTotalHours());
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
