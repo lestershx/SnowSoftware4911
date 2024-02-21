@@ -217,8 +217,13 @@ public class TimesheetData implements Serializable {
 //                return null;
 //            }
 //        }
+        float newSum = 0;
+        for (EditableTimesheetRow eRow : editableTimesheetRows) {
+            newSum += eRow.getTimesheetRow().calculateRowTotalHours();
+        }
 
-        currentTimesheet.setTotalHours(currentTimesheet.calculateTotalHours());
+        currentTimesheet.setTotalHours(newSum);
+   
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
@@ -226,10 +231,11 @@ public class TimesheetData implements Serializable {
             timesheetRowEntityManager.merge(row);
         }
 
+        timesheetEntityManager.getEntityManager().flush();
 
-
-        refreshRows();
         refreshList();
+        refreshRows();
+//        refreshList();
 
         // After saving, switches back to not editable
         editMode = false;

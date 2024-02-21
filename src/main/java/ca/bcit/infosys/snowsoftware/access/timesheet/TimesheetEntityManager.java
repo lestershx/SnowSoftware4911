@@ -121,4 +121,12 @@ public class TimesheetEntityManager implements Serializable {
                 setParameter("employeeId", employeeId).getResultList();
         }
     }
+
+    /**
+     * Getter for the entityManager.
+     * @return entityManager
+     */
+    public EntityManager getEntityManager() {
+        return entityManager;
+    }
 }
