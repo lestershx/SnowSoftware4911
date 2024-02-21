@@ -15,13 +15,18 @@
 </h:head>
 <h:body>
   <ui:composition>
-      <div class="h-screen max-w-min color">
+      <div class="h-screen max-w-min">
           <h:form>
     <p:tabView orientation="left" styleClass="h-full bg-primary-reverse flex" widgetVar="tabViewWidget">
       <p:tab id="timesheetTab" title="#{msgs.timesheet}" styleClass="border-0">
         <f:facet name="title" styleClass="p-0">
+<!--            <h:commandLink action="#{NavigationBar.timesheetAction()}" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">-->
+<!--                <i class="pi pi-file w-4rem h-4rem" style="font-size: 1.5rem;"/>-->
+<!--            </h:commandLink>-->
           <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
-            <i class="pi pi-file mx-auto" style="font-size: 1.5rem"/>
+              <h:commandLink action="#{NavigationBar.timesheetAction()}">
+            <i class="pi pi-file my-0 mx-auto" style="font-size: 1.5rem"/>
+              </h:commandLink>
           </div>
         </f:facet>
       </p:tab>
@@ -75,10 +80,10 @@
     <div class="bottomContainer flex-column w-4rem">
       <div class="absolute bottom-0">
           <h:form>
-          <h:commandLink action="#{nav.logoutAction()}" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
+          <h:commandLink action="#{NavigationBar.settingsAction()}" styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
               <i class="pi pi-user w-4rem h-4rem" style="font-size: 1.5rem;"/>
           </h:commandLink>
-          <h:commandLink action="#{nav.logoutAction()}" styleClass="h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
+          <h:commandLink action="#{NavigationBar.logoutAction()}" styleClass="h-4rem w-4rem border-0 border-noround bg-white text-primary" style="text-align: center; line-height: 4rem;">
               <i class="pi pi-power-off w-4rem h-4rem" style="font-size: 1.5rem;"/>
           </h:commandLink>
           </h:form>

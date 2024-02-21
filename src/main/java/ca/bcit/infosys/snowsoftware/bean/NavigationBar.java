@@ -142,6 +142,9 @@ public class NavigationBar implements Serializable {
     @Inject
     private Login login;
 
+    @Inject
+    private EmployeeData employeeData;
+
     /**
      * Constructs a new NavigationBar object.
      */
@@ -163,23 +166,6 @@ public class NavigationBar implements Serializable {
      */
     @PostConstruct
     public void init() {
-//        if (currentEmployee != null) {
-//            if(currentEmployee instanceof SystemAdministrator) {
-//                toggleAdminView();
-//            } else if(currentEmployee instanceof ProjectManager) {
-//                toggleProjectManagerView();
-//            } else if (currentEmployee instanceof ResponsibleEngineer){
-//                toggleResponsibleEngineerView();
-//            } else if (currentEmployee instanceof HumanResource) {
-//                toggleHumanResourceView();
-//            } else if (currentEmployee instanceof TimesheetApprover) {
-//                toggleTimesheetApproverView();
-//            } else if (currentEmployee instanceof EmployeeManager) {
-//                toggleEmployeeManagerView();
-//            } else {
-//                return;
-//            }
-//        }
         this.isListVisible = false;
         this.isEmployeeListVisible = false;
         this.isProjectListVisible = false;
@@ -189,6 +175,15 @@ public class NavigationBar implements Serializable {
         this.isWeeklyReportVisible = false;
         this.isMonthlyReportVisible = false;
         this.isStatusReportVisible = false;
+
+        if (employeeData.getCurrentEmployee() != null) {
+            if(employeeData.getCurrentEmployee().isSystemAdmin()) {
+                toggleAdminView();
+            }
+            if(employeeData.getCurrentEmployee().isHumanResource()) {
+                toggleHumanResourceView();
+            }
+        }
 
         // TODO: remove below after testing
 //        toggleEmployeeManagerView();
