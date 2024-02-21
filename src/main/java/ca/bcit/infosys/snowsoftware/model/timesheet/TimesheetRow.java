@@ -28,7 +28,8 @@ public class TimesheetRow implements Serializable {
      * Timesheet that the row belongs to.
      */
     @ManyToOne
-    @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
+    @JoinColumn(name = "timesheetId",
+        referencedColumnName = "timesheetId")
     private Timesheet timesheet;
 
     /**
@@ -38,6 +39,7 @@ public class TimesheetRow implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "timesheetRowId")
     private int timesheetRowId;
+
 
     /** The projectId. */
     @Column(name = "projectId")

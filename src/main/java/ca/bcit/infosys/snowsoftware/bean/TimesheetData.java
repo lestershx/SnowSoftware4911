@@ -471,6 +471,7 @@ public class TimesheetData implements Serializable {
      * while in edit mode.
      */
     public void addNewRow() {
-        editableTimesheetRows.add(new EditableTimesheetRow(new TimesheetRow()));
+        editableTimesheetRows.add(new EditableTimesheetRow(
+            new TimesheetRow(currentTimesheet)));
     }
 }

@@ -120,7 +120,7 @@ public class Timesheet implements Serializable {
      * The List of all TimesheetRows that the Timesheet contains.
      */
     @OneToMany(
-            cascade = CascadeType.MERGE,
+            cascade = CascadeType.ALL,
             mappedBy = "timesheet",
             fetch = FetchType.EAGER)
     private List<TimesheetRow> timesheetRows;
