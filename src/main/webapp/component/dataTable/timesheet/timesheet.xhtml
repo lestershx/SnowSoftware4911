@@ -46,16 +46,18 @@
       </div>
       <div>
         <p class="label">#{msgs.weekEnd}</p>
-        <p>#{TimesheetData.currentTimesheet.endDate}</p>
+        <h:outputText rendered="#{not TimesheetData.editMode}" disabled="#{TimesheetData.editMode}" value="#{TimesheetData.currentTimesheet.endDate}"></h:outputText>
+        <p:calendar value="#{TimesheetData.currentTimesheet.endDate}" rendered="#{TimesheetData.editMode}"
+                    showOn="button" pattern="yyyy-MM-dd" disabled="#{not TimesheetData.editMode}"/>
       </div>
       <div class="timesheet-header-buttons" style="#{TimesheetData.editMode ? '' : 'display: none;'}">
         <p:commandButton value="#{msgs.save}"
-                         process="@this"
+                         process="@form"
                          update="timesheetForm"
                          action="#{TimesheetData.save(TimesheetData.currentTimesheet)}"
                          styleClass="save-button"/>
         <p:commandButton value="#{msgs.cancel}"
-                         process="@this"
+                         process="@form"
                          update="timesheetForm"
                          action="#{Bean.cancelEdits}"
                          styleClass="cancel-button"/>

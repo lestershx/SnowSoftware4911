@@ -20,6 +20,11 @@
       <to-view-id>/timesheet.xhtml</to-view-id>
 	  <redirect/>
     </navigation-case>
+	<navigation-case>
+      <from-outcome>saved</from-outcome>
+      <to-view-id>/timesheetList.xhtml</to-view-id>
+	  <redirect/>
+    </navigation-case>
 
     <navigation-case>
       <from-outcome>employeeList</from-outcome>

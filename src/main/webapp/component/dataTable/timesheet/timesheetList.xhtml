@@ -20,7 +20,7 @@
           <p:commandButton value="#{msgs.newTimesheet}"
                            icon="pi pi-plus-circle"
                            styleClass="white-icon"
-                           action="#{TimesheetData.addTimesheet()}"/>
+                           action="#{TimesheetData.addTimesheet(EmployeeData.currentEmployee)}"/>
         </div>
       </div>
       <div class="card">

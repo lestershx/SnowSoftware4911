@@ -2,6 +2,7 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
@@ -137,8 +138,9 @@ public class TimesheetData implements Serializable {
      *
      * @return A string to navigate to the createTimesheet.xhtml page
      */
-    public String addTimesheet() {
+    public String addTimesheet(Employee employee) {
         currentTimesheet = new Timesheet();
+        currentTimesheet.setEmployee(employee);
 
         editableTimesheetRows = new ArrayList<>();
 
@@ -192,41 +194,41 @@ public class TimesheetData implements Serializable {
         }
 
         // EM retrieves all Timesheets belonging to this employee
-        Timesheet[] timesheets = timesheetEntityManager.getAll(
-            currentTimesheet.getEmployeeId()
-        );
+//        Timesheet[] timesheets = timesheetEntityManager.getAll(
+//            currentTimesheet.getEmployeeId()
+//        );
 
         /*
         Check to ensure that the edits to the Timesheet do not introduce a
         duplicate end date compared to all other Timesheets owned by this
         employee.
          */
-        for (Timesheet t : timesheets) {
-            if (t.getEndDate().
-                equals(this.currentTimesheet.getEndDate())
-            ) {
-                FacesContext context = FacesContext.getCurrentInstance();
-                context.addMessage("date", new FacesMessage(
-                    FacesMessage.SEVERITY_ERROR,
-                    "Timesheet with end date already exists",
-                    null)
-                );
-                return null;
-            }
-
-
-
-        }
+//        for (Timesheet t : timesheets) {
+//            if (t.getEndDate().
+//                equals(this.currentTimesheet.getEndDate())
+//            ) {
+//                FacesContext context = FacesContext.getCurrentInstance();
+//                context.addMessage("date", new FacesMessage(
+//                    FacesMessage.SEVERITY_ERROR,
+//                    "Timesheet with end date already exists",
+//                    null)
+//                );
+//                return null;
+//            }
+//        }
 
         // Merges and refreshes the rows
         for (TimesheetRow row : temp) {
             timesheetRowEntityManager.merge(row);
         }
+
+        timesheetEntityManager.merge(currentTimesheet);
+
         refreshRows();
         refreshList();
 
         // After saving, switches back to not editable
-        toggleEditMode();
+        editMode = false;
 
         return "saved";
     }
