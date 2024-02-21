@@ -94,7 +94,7 @@
 
         <!-- Total -->
         <p:column headerText="#{msgs.total}">
-          <h:outputText value="#{editableRow.timesheetRow.calculateTotalHours()}"/>
+          <h:outputText value="#{editableRow.timesheetRow.calculateRowTotalHours()}"/>
         </p:column>
 
         <!-- Saturday -->
@@ -196,43 +196,43 @@
             <p:column colspan="2" footerText="Totals:"/>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalH}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTotalHours()}"></h:outputText>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalSatHours}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSatHours()}"></h:outputText>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalSunHours}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSunHours()}"></h:outputText>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalMonHours}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateMonHours()}"></h:outputText>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalTuesHours}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTueHours()}"></h:outputText>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalWedHours}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateWedHours()}"></h:outputText>
               </f:facet>
             </p:column>
 
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalThurHours}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateThuHours()}"></h:outputText>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{msgs.totalFriHours}"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateFriHours()}"></h:outputText>
               </f:facet>
             </p:column>
           </p:row>

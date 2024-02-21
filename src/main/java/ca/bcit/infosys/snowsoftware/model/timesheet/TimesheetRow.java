@@ -304,7 +304,7 @@ public class TimesheetRow implements Serializable {
      * Calculates the total number of hours in this row.
      * @return total hours worked as a float
      */
-    public float calculateTotalHours() {
+    public float calculateRowTotalHours() {
         return (monHours + tueHours + wedHours + thuHours + friHours + satHours
             + sunHours);
     }

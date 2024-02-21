@@ -492,4 +492,108 @@ public class Timesheet implements Serializable {
 
         timesheetRows.add(row);
     }
+
+    /**
+     * Calculates the total hours worked in this Timesheet.
+     * @return tatal worked hours as a float
+     */
+    public float calculateTotalHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.calculateRowTotalHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Monday in this Timesheet.
+     * @return total hours worked on Monday as a float
+     */
+    public float calculateMonHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getMonHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Tuesday in this Timesheet.
+     * @return total hours worked on Tuesday as a float
+     */
+    public float calculateTueHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getTueHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Wednesday in this Timesheet.
+     * @return total hours worked on Wednesday as a float
+     */
+    public float calculateWedHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getWedHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Thursday in this Timesheet.
+     * @return total hours worked on Thursday as a float
+     */
+    public float calculateThuHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getThuHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Friday in this Timesheet.
+     * @return total hours worked on Friday as a float
+     */
+    public float calculateFriHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getFriHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Saturday in this Timesheet.
+     * @return total hours worked on Saturday as a float
+     */
+    public float calculateSatHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getSatHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Sunday in this Timesheet.
+     * @return total hours worked on Sunday as a float
+     */
+    public float calculateSunHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getSunHours();
+        }
+        return sum;
+    }
 }
