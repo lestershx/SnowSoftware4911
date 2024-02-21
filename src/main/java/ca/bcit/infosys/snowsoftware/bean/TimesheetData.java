@@ -217,12 +217,14 @@ public class TimesheetData implements Serializable {
 //            }
 //        }
 
+
+        timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
         for (TimesheetRow row : temp) {
             timesheetRowEntityManager.merge(row);
         }
 
-        timesheetEntityManager.merge(currentTimesheet);
+
 
         refreshRows();
         refreshList();

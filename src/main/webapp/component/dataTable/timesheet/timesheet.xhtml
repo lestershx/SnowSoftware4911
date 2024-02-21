@@ -245,14 +245,15 @@
       </p:dataTable>
     </div>
     <br/>
-    <div id="parentContainer" class="grid mt-3" style="#{not Bean.editMode ? 'display: none;' : ''}">
+    <div id="parentContainer" class="grid mt-3" style="#{not TimesheetData.editMode ? 'display: none;' : ''}">
       <div class="col-12">
         <p:commandButton value="#{msgs.newRow}"
-                         process="@this"
-                         update=":timesheetForm:timesheetForm-msgs timesheet :parentContainer"
-                         action="#{Bean.onAddNew()}"
-                         oncomplete="PF('timesheet').addRow()"
-                         rendered="#{Bean.editMode}"/>
+                         process="@form"
+                         update=":timesheetForm:timesheetForm-msgs timesheet"
+                         action="#{TimesheetData.currentTimesheet.addRow()}"
+
+                         rendered="#{TimesheetData.editMode}"
+                          immediate="true"/>
       </div>
     </div>
 
