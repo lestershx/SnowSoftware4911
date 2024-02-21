@@ -93,14 +93,9 @@
         </p:column>
 
         <!-- Total -->
-<!--        <p:column headerText="#{msgs.total}">-->
-<!--          <h:inputText value="#{editableRow.timesheetRow.totalHours}"-->
-<!--                       rendered="#{TimesheetData.editMode}"-->
-<!--                       disabled="#{not TimesheetData.editMode}"/>-->
-<!--          <h:outputText value="editableRow.timesheetRow.totalHours"-->
-<!--                        rendered="#{not TimesheetData.editMode}"-->
-<!--                        disabled="#{not TimesheetData.editMode}"/>-->
-<!--        </p:column>-->
+        <p:column headerText="#{msgs.total}">
+          <h:outputText value="#{editableRow.timesheetRow.calculateTotalHours()}"/>
+        </p:column>
 
         <!-- Saturday -->
         <p:column headerText="#{msgs.saturday}">
@@ -263,7 +258,7 @@
         <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
         <h:panelGroup rendered="#{Bean.isEditMode()}">
           <h:inputText id="overtimeHours"
-                       value="placeholder">
+                       value="#{TimesheetData.currentTimesheet.overtime}">
             <f:ajax event="change"
                     listener="#{Bean.handleOvertimeChange}"
                     execute="@this"
@@ -271,7 +266,7 @@
           </h:inputText>
         </h:panelGroup>
         <h:panelGroup rendered="#{not Bean.isEditMode()}">
-          <h:outputText value="placeholder"/>
+          <h:outputText value="#{TimesheetData.currentTimesheet.overtime}"/>
         </h:panelGroup>
       </div>
       <!-- Enter PIN to Sign -->
@@ -293,12 +288,12 @@
       <!-- Flextime Hours -->
       <div>
         <h:outputLabel value="#{msgs.flex}"/>
-        <h:outputText value="#{Bean.currentTimesheet.flexHours}"/>
+        <h:outputText value="#{TimesheetData.currentTimesheet.flextime}"/>
       </div>
       <!-- Approval Status -->
       <div>
         <h:outputLabel value="#{msgs.appStatus}"/>
-        <h:outputText value="#{Bean.currentTimesheet.approvalStatus}"/>
+        <h:outputText value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
       </div>
     </div>
   </h:form>

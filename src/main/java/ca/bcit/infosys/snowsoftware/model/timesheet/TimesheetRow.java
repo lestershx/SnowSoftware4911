@@ -11,6 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.io.Serializable;
 
+
 /**
  * A class representing a single row of a Timesheet.
  *
@@ -297,5 +298,14 @@ public class TimesheetRow implements Serializable {
      */
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    /**
+     * Calculates the total number of hours in this row.
+     * @return total hours worked as a float
+     */
+    public float calculateTotalHours() {
+        return (monHours + tueHours + wedHours + thuHours + friHours + satHours
+            + sunHours);
     }
 }
