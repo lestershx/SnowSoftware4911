@@ -2,9 +2,11 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
+import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -13,9 +15,7 @@ import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -32,6 +32,18 @@ public class TimesheetData implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
+
+    /**
+     * A map to hold the status labels for a timesheet.
+     */
+    private static Map<String, Timesheet.ApprovalStatus> statusItems;
+
+    static {
+        statusItems = new LinkedHashMap<>();
+        statusItems.put("Tentative",Timesheet.ApprovalStatus.TENTATIVE);
+        statusItems.put("Approved", Timesheet.ApprovalStatus.APPROVED);
+        statusItems.put("Denied", Timesheet.ApprovalStatus.DENIED);
+    }
 
     /** Represents the number of hours in a day. */
     private static final float HOURS_IN_DAY = 24.00f;
@@ -51,6 +63,12 @@ public class TimesheetData implements Serializable {
      */
     @Inject
     private TimesheetRowEntityManager timesheetRowEntityManager;
+
+    /**
+     * EmployeeData used to get the current employee
+     * who is logged into the system.
+     */
+    @Inject private EmployeeData employeeData;
 
     /**
      * The timesheetList variable holds instances of the Timesheet class.
@@ -73,6 +91,21 @@ public class TimesheetData implements Serializable {
      * Determines whether the currentTimesheet can be edited. Default to false.
      */
     private boolean editMode;
+
+    /**
+     * The current active filter tab for filtering time sheets.
+     */
+    private int activeIndex = 0;
+
+    /**
+     * The selected filter tab for filtering time sheets by status.
+     */
+    private String selectedTabOutcome = "ALL";
+
+    /**
+     * The default timesheet status for a new timesheet.
+     */
+    private Timesheet.ApprovalStatus status = Timesheet.ApprovalStatus.TENTATIVE;
 
     /**
      * Switches the edit mode for the currentTimesheet.
@@ -394,5 +427,36 @@ public class TimesheetData implements Serializable {
         refreshRows();
 
         return "deleted";
+    }
+
+    /**
+     * Gets the list of all time sheets by filter of status
+     * in the database that belong to the Employee who is logged in.
+     * @param selectedTab the selected filter tab
+     * @param i the current active index
+     */
+    public void filterTimesheetList(String selectedTab, int i) {
+        setActiveIndex(i);
+        this.selectedTabOutcome = selectedTab;
+        timesheetList.clear();
+        timesheetList = timesheetEntityManager.
+            getTimesheetsByStatus(selectedTabOutcome,
+                employeeData.getCurrentEmployee().getEmployeeId());
+    }
+
+    /**
+     * Gets the current active filter tab index.
+     * @return the active filter tab index
+     */
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    /**
+     * Sets the current active filter tab index.
+     * @param activeIndex to set
+     */
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
     }
 }

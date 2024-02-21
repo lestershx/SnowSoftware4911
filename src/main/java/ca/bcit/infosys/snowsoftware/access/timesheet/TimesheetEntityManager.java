@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.access.timesheet;
 
+import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
@@ -9,6 +10,7 @@ import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.sql.Time;
 import java.util.List;
 
 /**
@@ -86,5 +88,37 @@ public class TimesheetEntityManager implements Serializable {
             timesheetArray[i] = timesheets.get(i);
         }
         return timesheetArray;
+    }
+
+    /**
+     * Get all Timesheet records from the database
+     * that belong to the Employee who is logged in.
+     *
+     * @param status the status of the timesheet
+     * @param employeeId the id of the current employee
+     * @return a list of all Timesheets that belong to the Employee
+     */
+    public List<Timesheet> getTimesheetsByStatus(String status, int employeeId) {
+        String queryTimesheet = "SELECT t FROM Timesheet t WHERE t.employeeId = :employeeId";
+        String queryStatus;
+        if (!status.equals("ALL")) {
+            queryStatus = " AND t.approvalStatus = :status";
+            TypedQuery<Timesheet> query = entityManager.createQuery(
+                    queryTimesheet + queryStatus, Timesheet.class).
+            setParameter("employeeId", employeeId);
+            if (status.equals("TENTATIVE")) {
+                return query.setParameter("status",
+                    Timesheet.ApprovalStatus.TENTATIVE).getResultList();
+            } else if (status.equals("APPROVED")) {
+                return query.setParameter("status",
+                    Timesheet.ApprovalStatus.APPROVED).getResultList();
+            } else {
+                return query.setParameter("status",
+                    Timesheet.ApprovalStatus.DENIED).getResultList();
+            }
+        } else {
+            return entityManager.createQuery(queryTimesheet, Timesheet.class).
+                setParameter("employeeId", employeeId).getResultList();
+        }
     }
 }

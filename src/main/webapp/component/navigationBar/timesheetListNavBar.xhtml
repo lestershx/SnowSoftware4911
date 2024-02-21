@@ -12,24 +12,24 @@
   <ui:composition>
     <div class="mt-3">
       <p:tabMenu id="timesheetActiveTab" activeIndex="#{TimesheetData.activeIndex}">
-        <p:menuitem value="#{msgs.allTimesheet}"
+        <p:menuitem value="#{msgs.all}"
                     update="timesheetActiveTab timesheetListForm:tsList"
-                    action="#{TimesheetData.filterByStatus('ALL', 0)}"
+                    action="#{TimesheetData.filterTimesheetList('ALL', 0)}"
                     outcome="timesheetList">
         </p:menuitem>
         <p:menuitem value="#{msgs.tentative}"
                     update="timesheetActiveTab timesheetListForm:tsList"
-                    action="#{TimesheetData.filterByStatus('TENTATIVE', 1)}"
+                    action="#{TimesheetData.filterTimesheetList('TENTATIVE', 1)}"
                     outcome="timesheetList">
         </p:menuitem>
         <p:menuitem value="#{msgs.approved}"
                     update="timesheetActiveTab timesheetListForm:tsList"
-                    action="#{TimesheetData.filterByStatus('APPROVED', 2)}"
+                    action="#{TimesheetData.filterTimesheetList('APPROVED', 2)}"
                     outcome="timesheetList">
         </p:menuitem>
         <p:menuitem value="#{msgs.denied}"
                     update="timesheetActiveTab timesheetListForm:tsList"
-                    action="#{TimesheetData.filterByStatus('DENIED', 3)}"
+                    action="#{TimesheetData.filterTimesheetList('DENIED', 3)}"
                     outcome="timesheetList">
         </p:menuitem>
       </p:tabMenu>
