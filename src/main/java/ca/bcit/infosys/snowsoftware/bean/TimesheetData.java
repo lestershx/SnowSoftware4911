@@ -105,6 +105,8 @@ public class TimesheetData implements Serializable {
     @Transactional
     public String editTimesheet(Timesheet timesheet) {
 
+        currentTimesheet = timesheet;
+
         TimesheetRow[] rows = timesheetRowEntityManager.
             findById(timesheet.getTimesheetId());
 
@@ -115,7 +117,7 @@ public class TimesheetData implements Serializable {
             editableTimesheetRows.add(new EditableTimesheetRow(row));
         }
 
-        return "edit";
+        return "timesheet";
     }
 
     /**

@@ -96,11 +96,17 @@
                     styleClass="column-bordered">
             <h:outputText value="#{tsl.approvalStatus}"/>
           </p:column>
-          
+
           <!-- Edit Projects -->
+<!--          <p:column width="20">-->
+<!--            <util:primeFacesIcon icon="file-o"/>-->
+<!--          </p:column>-->
           <p:column width="20">
-            <util:primeFacesIcon icon="file-o"/>
+            <p:commandLink action="#{TimesheetData.editTimesheet(tsl)}">
+              <i class="pi pi-file-o"></i>
+            </p:commandLink>
           </p:column>
+
           <!-- Archive Projects -->
           <p:column width="20">
             <util:primeFacesIcon icon="inbox"/>
