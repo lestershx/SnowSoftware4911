@@ -464,4 +464,12 @@ public class TimesheetData implements Serializable {
     public void setActiveIndex(int activeIndex) {
         this.activeIndex = activeIndex;
     }
+
+    /**
+     * Adds a new editable timesheet row to the timesheet data table
+     * while in edit mode.
+     */
+    public void addNewRow() {
+        editableTimesheetRows.add(new EditableTimesheetRow(new TimesheetRow()));
+    }
 }

@@ -227,15 +227,6 @@ public class Timesheet implements Serializable {
     }
 
     /**
-     * The default approvalStatus for a newly created Timesheet is TENTATIVE.
-     */
-    @PostConstruct
-    public void init() {
-        approvalStatus = ApprovalStatus.TENTATIVE;
-    }
-
-
-    /**
      * Calculate the week number of the timesheet.
      * @return the calculated week number
      */
