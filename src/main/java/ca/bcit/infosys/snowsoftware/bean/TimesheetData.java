@@ -127,8 +127,9 @@ public class TimesheetData implements Serializable {
      * Setter for the editMode.
      * @param editMode to set
      */
-    public void setEditMode(boolean editMode) {
+    public String setEditMode(boolean editMode) {
         this.editMode = editMode;
+        return "timesheet?faces-redirect=true";
     }
 
     /**

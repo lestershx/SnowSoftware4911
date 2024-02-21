@@ -49,20 +49,6 @@ body {
   text-align: center;
 }
 
-.employee-info {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 20px;
-
-}
-.employee-info > div {
-  display: grid;
-  grid-template-columns: 150px 150px;
-  gap: 10px;
-  align-items: center;
-}
-
 .label {
   font-weight: bold;
   color: #333;

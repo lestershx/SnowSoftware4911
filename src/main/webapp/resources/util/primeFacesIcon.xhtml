@@ -13,11 +13,11 @@
 
 <composite:implementation>
     <h:form>
-        <p:commandLink action="#{cc.attrs.actionMethod}">
+        <h:commandLink action="#{cc.attrs.actionMethod}" ajax="false">
             <p:spacer width="1" height="1" />
             <p:graphicImage
                     styleClass="pi pi-#{cc.attrs.icon} icon"/>
-        </p:commandLink>
+        </h:commandLink>
     </h:form>
 </composite:implementation>
 

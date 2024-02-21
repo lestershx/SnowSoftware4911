@@ -27,7 +27,8 @@ body > * {
 }
 
 .icon {
-  font-size: 25px !important; color: black !important;
+  font-size: 25px !important;
+  color: #73afe6 !important;
 }
 
 .white-icon .ui-icon {

@@ -3,6 +3,7 @@
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
+      xmlns:util="jakarta.faces.composite/util"
 >
 
 <h:head>
@@ -10,80 +11,71 @@
   <h:outputStylesheet library="css" name="timesheet.css"/>
 </h:head>
 <h:body>
-  <h:form id="timesheetForm">
-    <div class="ui-g">
-      <div class="ui-g-4">
-        <h2>
-          #{msgs.timesheetPageTitle}
-          <p:commandLink styleClass="edit-icon"
-                         title="#{msgs.editTable}"
-                         action="#{TimesheetData.toggleEditMode()}"
-                         ajax="false"
-                         rendered="#{not TimesheetData.editMode}">
-            <i class="pi pi-pencil custom-icon" />
-          </p:commandLink>
-        </h2>
-      </div>
+  <div class="flex justify-content-start w-full flex-column gap-3">
+    <!-- Header Section -->
+    <div class="flex flex-row align-items-center w-full gap-3">
+      <h1>#{msgs.timesheetPageTitle}</h1>
+      <!-- Edit Button -->
+      <util:primeFacesIcon icon="pencil" actionMethod="#{TimesheetData.toggleEditMode()}"
+                           rendered="#{not TimesheetData.editMode}"/>
+      <!-- Save Edit Button -->
+      <p:commandButton value="#{msgs.save}"
+                       action="#{TimesheetData.save(TimesheetData.currentTimesheet)}"
+                       rendered="#{TimesheetData.editMode}"
+                       process="@this" update="timesheetForm"
+                       ajax="true"
+                       class="ml-4"/>
+      <!-- Cancel Edit Button -->
+      <p:commandButton value="#{msgs.cancel}"
+                       action="#{TimesheetData.setEditMode(false)}"
+                       rendered="#{TimesheetData.editMode}"
+                       style="background-color: var(--text-color-secondary);
+                       border-color: var(--text-color-secondary);"
+                       process="@this" update="timesheetForm"
+                       ajax="true"/>
     </div>
-
-    <p:growl id="timesheetForm-msgs" showDetail="true"/>
-    <div class="employee-info">
-      <div>
-        <p class="label">#{msgs.weekNum}</p>
-        <p>#{TimesheetData.currentTimesheet.getWeekNumber()}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.empName}</p>
-        <p>#{EmployeeData.currentEmployee.firstName} #{EmployeeData.currentEmployee.lastName}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.version}</p>
-        <p>#{TimesheetData.currentTimesheet.versionId}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.empNum}</p>
-        <p>#{EmployeeData.currentEmployee.employeeId}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.weekEnd}</p>
-        <h:outputText rendered="#{not TimesheetData.editMode}" disabled="#{TimesheetData.editMode}" value="#{TimesheetData.currentTimesheet.endDate}"></h:outputText>
-        <p:calendar value="#{TimesheetData.currentTimesheet.endDate}" rendered="#{TimesheetData.editMode}"
-                    showOn="button" pattern="yyyy-MM-dd" disabled="#{not TimesheetData.editMode}"/>
-      </div>
-      <div class="timesheet-header-buttons" style="#{TimesheetData.editMode ? '' : 'display: none;'}">
-        <p:commandButton value="#{msgs.save}"
-                         update="timesheetForm"
-                         action="#{TimesheetData.save(TimesheetData.currentTimesheet)}"
-                         styleClass="save-button"
-                         ajax="false" />
-        <p:commandButton value="#{msgs.cancel}"
-                         update="timesheetForm"
-                         action="#{TimesheetData.setEditMode(false)}"
-                         styleClass="cancel-button"
-                         ajax="false" />
-      </div>
-    </div>
-
-    <!--Datatable for Timesheet-->
-    <div>
+    <h:panelGrid columns="6" class="w-8">
+      <!-- Employee Name -->
+      <p:outputLabel value="#{msgs.empName}"/>
+      <h:outputText value="#{EmployeeData.currentEmployee.firstName} #{EmployeeData.currentEmployee.lastName}"/>
+      <!-- Employee Number -->
+      <p:outputLabel value="#{msgs.empNum}"/>
+      <h:outputText value="#{EmployeeData.currentEmployee.employeeId}"/>
+      <!-- Version Number -->
+      <p:outputLabel value="#{msgs.version}"/>
+      <h:outputText value="#{TimesheetData.currentTimesheet.versionId}"/>
+      <!-- Week Number -->
+      <p:outputLabel value="#{msgs.weekNum}"/>
+      <h:outputText value="#{TimesheetData.currentTimesheet.getWeekNumber()}"/>
+      <!-- Week Ending -->
+      <p:outputLabel value="#{msgs.weekEnd}"/>
+      <h:outputText rendered="#{not TimesheetData.editMode}" disabled="#{TimesheetData.editMode}"
+                    value="#{TimesheetData.currentTimesheet.endDate}"/>
+      <p:calendar value="#{TimesheetData.currentTimesheet.endDate}" rendered="#{TimesheetData.editMode}"
+                  showOn="button" pattern="yyyy-MM-dd" disabled="#{not TimesheetData.editMode}"/>
+    </h:panelGrid>
+    <h:form id="timesheetForm">
+      <!-- Timesheet Datatable -->
       <p:dataTable id="timesheet" var="editableRow"
                    value="#{TimesheetData.editableTimesheetRows}"
                    editable="#{TimesheetData.editMode}"
                    showGridlines="true"
                    styleClass="table-bordered">
 
-        <p:column headerText="#{msgs.project}">
+        <!-- Project ID -->
+        <p:column headerText="#{msgs.pID}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.projectId}"
                        rendered="#{TimesheetData.editMode}"/>
           <h:outputText value="#{editableRow.timesheetRow.projectId}"
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
 
-        <!-- WorkPackages -->
-        <p:column headerText="#{msgs.workPackage}">
+        <!-- Work Package ID -->
+        <p:column headerText="#{msgs.wpID}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.workPackageId}"
                        rendered="#{TimesheetData.editMode}"
-                       disabled="#{not TimesheetData.editMode}"/>
+                       disabled="#{not TimesheetData.editMode}"
+                       width="100"/>
           <h:outputText value="#{editableRow.timesheetRow.workPackageId}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -95,19 +87,20 @@
         </p:column>
 
         <!-- Saturday -->
-        <p:column headerText="#{msgs.saturday}">
+        <p:column headerText="#{msgs.saturday}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.satHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"/>
+                       maxValue="24.0"
+                       width="100"/>
           <h:outputText value="#{editableRow.timesheetRow.satHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Sunday -->
-        <p:column headerText="#{msgs.sunday}">
+        <p:column headerText="#{msgs.sunday}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.sunHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -119,7 +112,7 @@
         </p:column>
 
         <!-- Monday -->
-        <p:column headerText="#{msgs.monday}">
+        <p:column headerText="#{msgs.monday}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.monHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -131,19 +124,17 @@
         </p:column>
 
         <!-- Tuesday -->
-        <p:column headerText="#{msgs.tuesday}">
+        <p:column headerText="#{msgs.tuesday}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.tueHours}"
                        rendered="#{TimesheetData.editMode}"
-                       disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0"/>
           <h:outputText value="#{editableRow.timesheetRow.tueHours}"
-                        rendered="#{not TimesheetData.editMode}"
-                        disabled="#{TimesheetData.editMode}"/>
+                        rendered="#{not TimesheetData.editMode}"/>
         </p:column>
 
         <!-- Wednesday -->
-        <p:column headerText="#{msgs.wednesday}">
+        <p:column headerText="#{msgs.wednesday}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.wedHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -155,7 +146,7 @@
         </p:column>
 
         <!-- Thursday -->
-        <p:column headerText="#{msgs.thursday}">
+        <p:column headerText="#{msgs.thursday}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.thuHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -167,7 +158,7 @@
         </p:column>
 
         <!-- Friday -->
-        <p:column headerText="#{msgs.friday}">
+        <p:column headerText="#{msgs.friday}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.friHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -179,7 +170,7 @@
         </p:column>
 
         <!-- Notes -->
-        <p:column headerText="#{msgs.notes}">
+        <p:column headerText="#{msgs.notes}" width="100">
           <h:inputText value="#{editableRow.timesheetRow.notes}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"/>
@@ -201,61 +192,54 @@
             <p:column colspan="2" footerText="Totals:"/>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTotalHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTotalHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSatHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSatHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSunHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSunHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateMonHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateMonHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTueHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTueHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateWedHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateWedHours()}"/>
               </f:facet>
             </p:column>
 
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateThuHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateThuHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="#{TimesheetData.currentTimesheet.calculateFriHours()}" />
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateFriHours()}"/>
               </f:facet>
             </p:column>
           </p:row>
         </p:columnGroup>
       </p:dataTable>
-    </div>
-    <br/>
-    <div id="parentContainer" class="grid mt-3" style="#{not TimesheetData.editMode ? 'display: none;' : ''}">
-      <div class="col-12">
-        <p:commandButton value="#{msgs.newRow}"
-                         process="@form"
-                         update=":timesheetForm:timesheetForm-msgs timesheet"
-                         action="#{TimesheetData.currentTimesheet.addRow()}"
+    </h:form>
 
-                         rendered="#{TimesheetData.editMode}"
-                          immediate="true"/>
-      </div>
-    </div>
+    <p:commandButton value="#{msgs.newRow}"
+                     update="timesheetForm"
+                     action="#{TimesheetData.addNewRow()}"
+                     rendered="#{TimesheetData.editMode}"/>
 
     <!-- Overtime, flex, Pin and Approval Status -->
     <div class="timesheet-footer-container">
@@ -302,6 +286,9 @@
         <h:outputText value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
       </div>
     </div>
-  </h:form>
+
+
+
+  </div>
 </h:body>
 </html>
