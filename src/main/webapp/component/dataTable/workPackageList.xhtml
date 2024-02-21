@@ -11,73 +11,33 @@
 <h:body>
   <ui:composition>
     <div>
-      <!--      append project id to this facet tag-->
-      <p:dataTable id="workPackages" widgetVar="workPackages" var="wp" value="placeholder"
+      <p:dataTable id="workPackageList" value="#{WorkPackageData.workPackageList}"
+                   widgetVar="wp" var="wp"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
-                   rowsPerPageTemplate="5,10,20" paginatorTemplate="{FirstPageLink} {PreviousPageLink}
-                 {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
-        <f:facet name="header">#{msgs.projectID.toUpperCase()}#{msgs.tab}</f:facet>
-        <!--        <p:ajax event="rowEdit" listener="#{dtAddRowView.onRowEdit}" update=":form:msgs"/>-->
-        <!--        <p:ajax event="rowEditCancel" listener="#{dtAddRowView.onRowCancel}" update=":form:msgs"/>-->
+                   rowsPerPageTemplate="10,15,20"
+                   paginatorTemplate="{FirstPageLink} {PreviousPageLink}
+                   {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                   paginatorPosition="bottom" lazy="false">
         <!-- WP ID -->
         <p:column headerText="#{msgs.wpID}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="" width="100" label="#{msgs.wpID}"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="#{wp.workPackageId}"/>
         </p:column>
         <!-- Budget ID -->
         <p:column headerText="#{msgs.budgetID}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.budgetID}"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="#{WorkPackageData.getWorkPackageBudgetId(wp.workPackageId)}"/>
         </p:column>
         <!-- Estimated Budget ID -->
         <p:column headerText="#{msgs.estimatedBudgetID}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.estimatedBudgetID}"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="#{WorkPackageData.getWorkPackageEstimatedBudgetId(wp.workPackageId)}"/>
         </p:column>
-        <!-- Date Created -->
+        <!-- Date Created-->
         <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:inputText value="placeholder" width="100" label="#{msgs.dateCreated}"/>
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="#{wp.createdDate}"/>
         </p:column>
         <!-- Engineer -->
         <p:column headerText="#{msgs.engineer}" styleClass="column-bordered" width="100">
-          <p:cellEditor>
-            <f:facet name="output">
-              <h:outputText value="placeholder"/>
-            </f:facet>
-            <f:facet name="input">
-              <p:selectOneMenu value="placeholder" width="100">
-                <f:selectItem itemLabel="Select Engineer" itemValue=""/>
-                <f:selectItem itemLabel="Engineer 1" itemValue="Engineer 1"/>
-                <f:selectItem itemLabel="Engineer 2" itemValue="Engineer 2"/>
-              </p:selectOneMenu>
-            </f:facet>
-          </p:cellEditor>
+          <h:outputText value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
         </p:column>
         <!-- edit -->
         <p:column width="20">
