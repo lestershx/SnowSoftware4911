@@ -18,9 +18,9 @@
           <p:commandLink styleClass="edit-icon"
                          title="#{msgs.editTable}"
                          action="#{TimesheetData.toggleEditMode()}"
-                         immediate="true">
-            <i class="pi pi-pencil custom-icon"></i>
-            <p:ajax update="timesheetForm"/>
+                         ajax="false"
+                         rendered="#{not TimesheetData.editMode}">
+            <i class="pi pi-pencil custom-icon" />
           </p:commandLink>
         </h2>
       </div>
@@ -52,15 +52,15 @@
       </div>
       <div class="timesheet-header-buttons" style="#{TimesheetData.editMode ? '' : 'display: none;'}">
         <p:commandButton value="#{msgs.save}"
-                         process="@form"
                          update="timesheetForm"
                          action="#{TimesheetData.save(TimesheetData.currentTimesheet)}"
-                         styleClass="save-button"/>
+                         styleClass="save-button"
+                         ajax="false" />
         <p:commandButton value="#{msgs.cancel}"
-                         process="@form"
                          update="timesheetForm"
-                         action="#{Bean.cancelEdits}"
-                         styleClass="cancel-button"/>
+                         action="#{TimesheetData.setEditMode(false)}"
+                         styleClass="cancel-button"
+                         ajax="false" />
       </div>
     </div>
 
