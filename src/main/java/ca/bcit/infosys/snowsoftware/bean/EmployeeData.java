@@ -6,6 +6,7 @@ import jakarta.inject.Named;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
+import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
 import java.util.List;
@@ -84,7 +85,8 @@ public class EmployeeData implements Serializable {
     public String editEmployee() {
         employeeEntityManager.merge(employeeToEdit);
         employeeEntityManager.getAllEmployees();
-        return "employeeList.xhtml";
+        PrimeFaces.current().executeScript("PF('manageProductDialog').hide()");
+        return "success";
     }
 
 
