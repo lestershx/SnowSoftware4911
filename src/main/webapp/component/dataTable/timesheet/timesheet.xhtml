@@ -181,7 +181,8 @@
 
         <!-- Delete TimesheetRow -->
         <p:column width="20">
-          <p:commandLink action="#{TimesheetData.currentTimesheet.deleteRow(tsl)}" rendered="#{TimesheetData.editMode}">
+          <p:commandLink action="#{TimesheetData.deleteEditableRow(editableRow)}" rendered="#{TimesheetData.editMode}"
+                         update="timesheetForm" ajax="false">
             <i class="pi pi-trash"></i>
           </p:commandLink>
         </p:column>
@@ -238,6 +239,7 @@
 
     <p:commandButton value="#{msgs.newRow}"
                      update="timesheetForm"
+                     form="timesheetForm"
                      action="#{TimesheetData.addNewRow()}"
                      rendered="#{TimesheetData.editMode}"/>
 

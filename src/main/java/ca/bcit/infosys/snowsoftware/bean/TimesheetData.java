@@ -223,7 +223,7 @@ public class TimesheetData implements Serializable {
         }
 
         currentTimesheet.setTotalHours(newSum);
-   
+
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
@@ -432,13 +432,18 @@ public class TimesheetData implements Serializable {
      * @param row to delete
      * @return navigation string
      */
+    @Transactional
     public String deleteEditableRow(EditableTimesheetRow row) {
 
+        //currentTimesheet.getTimesheetRows().re
+        TimesheetRow t = timesheetRowEntityManager.find(row.getTimesheetRow().getTimesheetRowId());
+        timesheetRowEntityManager.remove(t);
+
+        //timesheetRowEntityManager.remove(row.getTimesheetRow());
         editableTimesheetRows.remove(row);
-        timesheetRowEntityManager.remove(row.getTimesheetRow());
         refreshRows();
 
-        return "deleted";
+        return "";
     }
 
     /**
