@@ -18,7 +18,9 @@
     <navigation-case>
       <from-outcome>timesheet</from-outcome>
       <to-view-id>/timesheet.xhtml</to-view-id>
+	  <redirect/>
     </navigation-case>
+
     <navigation-case>
       <from-outcome>employeeList</from-outcome>
       <to-view-id>/employeeList.xhtml</to-view-id>

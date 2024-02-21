@@ -107,7 +107,13 @@ public class TimesheetData implements Serializable {
     public String addTimesheet() {
         currentTimesheet = new Timesheet();
 
-        return "newTimesheet";
+        editableTimesheetRows = new ArrayList<>();
+
+        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
+            editableTimesheetRows.add(new EditableTimesheetRow(row));
+        }
+
+        return "timesheet";
     }
 
     /**

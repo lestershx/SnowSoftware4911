@@ -173,6 +173,10 @@ public class Timesheet implements Serializable {
         for (int i = 0; i < INITIAL_ROWS; i++) {
             addRow();
         }
+
+        approvalStatus = ApprovalStatus.TENTATIVE;
+        versionId = 1;
+
     }
 
     /**
@@ -191,6 +195,9 @@ public class Timesheet implements Serializable {
         for (int i = 0; i < INITIAL_ROWS; i++) {
             addRow();
         }
+
+        approvalStatus = ApprovalStatus.TENTATIVE;
+        versionId = 1;
     }
 
     /**
@@ -214,6 +221,9 @@ public class Timesheet implements Serializable {
         for (int i = 0; i < INITIAL_ROWS; i++) {
             addRow();
         }
+
+        approvalStatus = ApprovalStatus.TENTATIVE;
+        versionId = 1;
     }
 
     /**
