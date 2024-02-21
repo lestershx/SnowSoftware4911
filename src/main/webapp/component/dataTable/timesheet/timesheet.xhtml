@@ -185,6 +185,14 @@
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
+
+        <!-- Delete TimesheetRow -->
+        <p:column width="20">
+          <p:commandLink action="#{TimesheetData.currentTimesheet.deleteRow(tsl)}">
+            <i class="pi pi-trash"></i>
+          </p:commandLink>
+        </p:column>
+
         <!-- Total for each day -->
         <p:columnGroup type="footer" styleClass="timesheet-footer">
           <p:row>

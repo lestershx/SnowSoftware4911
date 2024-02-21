@@ -98,9 +98,6 @@
           </p:column>
 
           <!-- Edit Projects -->
-<!--          <p:column width="20">-->
-<!--            <util:primeFacesIcon icon="file-o"/>-->
-<!--          </p:column>-->
           <p:column width="20">
             <p:commandLink action="#{TimesheetData.editTimesheet(tsl)}">
               <i class="pi pi-file-o"></i>
@@ -109,7 +106,9 @@
 
           <!-- Archive Projects -->
           <p:column width="20">
-            <util:primeFacesIcon icon="inbox"/>
+            <p:commandLink action="#{TimesheetData.deleteTimesheet(tsl)}">
+              <i class="pi pi-trash"></i>
+            </p:commandLink>
           </p:column>
         </p:dataTable>
       </div>
