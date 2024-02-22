@@ -14,20 +14,19 @@
       <h:form id="monthlyReportMenuForm">
         <h3>#{msgs.reportMenuTitle}</h3>
         <h:panelGrid columns="3">
-          <h:outputText value="#{msgs.projectID}:"></h:outputText>
-          <h:outputText value="#{msgs.reportPeriod}:"></h:outputText>
+          <h:outputText value="#{msgs.projectID}"></h:outputText>
+          <h:outputText value="#{msgs.reportPeriod}"></h:outputText>
           <h:outputText value=""></h:outputText>
 
           <p:selectOneMenu id="monthlyReportProjectID" value="test">
-            <f:selectItem itemLabel="Project 1" itemValue="Project 1" />
-            <f:selectItem itemLabel="Project 2" itemValue="Project 2" />
-            <f:selectItem itemLabel="Project 3" itemValue="Project 3" />
+            <f:selectItem itemLabel="Select" itemValue="Select" />
+            <f:selectItems value="#{bean.projectIdList}" />
           </p:selectOneMenu>
-          <p:selectOneMenu id="monthlyReportReportPeriod" value="test">
-            <f:selectItem itemLabel="Project 1" itemValue="Project 1" />
-            <f:selectItem itemLabel="Project 2" itemValue="Project 2" />
-            <f:selectItem itemLabel="Project 3" itemValue="Project 3" />
-          </p:selectOneMenu>
+          <p:calendar
+            id="monthlyReportReportPeriod"
+            value="bean.currentDate"
+            showOn="button"
+          />
           <p:commandButton value="#{msgs.submit}" />
 
           <p:message for="monthlyReportProjectID" />
