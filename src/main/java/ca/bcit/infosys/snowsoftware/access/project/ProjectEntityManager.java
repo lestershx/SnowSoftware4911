@@ -107,8 +107,7 @@ public class ProjectEntityManager implements Serializable {
                 setParameter("employeeId", employeeId).getResultList();
         }
     }
-    
-   
+
     /**
      * Retrieve all employees associated to a project.
      * @param projectId the id of the project

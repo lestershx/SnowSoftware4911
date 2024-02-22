@@ -18,16 +18,11 @@
       </ui:define>
       <ui:define name="content">
         <div>
-          <!-- Header -->
-          <ui:include
-            src="/component/dataTable/employeeList/employeeListCommon.xhtml"
-          />
 
           <!-- Employee Data Table -->
           <h:panelGroup rendered="true">
-            <!-- replace rendered with logic checking if current user is HRSA -->
             <ui:include
-              src="/component/dataTable/employeeList/employeeListHRSA.xhtml"
+              src="/component/dataTable/employeeList/employeeList.xhtml"
             />
           </h:panelGroup>
         </div>

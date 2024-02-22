@@ -29,3 +29,12 @@ body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link {
 body .ui-tabs .ui-tabs-panels .ui-tabs-panel {
     color: var(--primary-color);
 }
+
+.ui-tabs.ui-tabs-left>.ui-tabs-nav li a {
+    width: 100%;
+}
+
+.nav-icon {
+    font-size: 1.5rem !important;
+    color: var(--primary-color) !important;
+}

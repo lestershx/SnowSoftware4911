@@ -25,7 +25,9 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjuster;
 import java.time.temporal.TemporalAdjusters;
+import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,13 +43,14 @@ import java.util.List;
 @Table(name = "Timesheet")
 public class Timesheet implements Serializable {
 
-    /**
-     * Number of timesheet rows to initialize a sheet with.
-     */
-    private static final int INITIAL_ROWS = 5;
+    /** Week fields of week ending on Friday. */
+    public static final WeekFields FRIDAY_END
+        = WeekFields.of(DayOfWeek.SATURDAY, 1);
 
     @Serial
     private static final long serialVersionUID = 1L;
+
+
 
     /**
      * The id of the Timesheet.
@@ -112,7 +115,7 @@ public class Timesheet implements Serializable {
      * The List of all TimesheetRows that the Timesheet contains.
      */
     @OneToMany(
-            cascade = CascadeType.MERGE,
+            cascade = CascadeType.ALL,
             mappedBy = "timesheet",
             fetch = FetchType.EAGER)
     private List<TimesheetRow> timesheetRows;
@@ -162,9 +165,14 @@ public class Timesheet implements Serializable {
         endDate = LocalDate.now().
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
 
-        for (int i = 0; i < INITIAL_ROWS; i++) {
-            addRow();
-        }
+//        for (int i = 0; i < INITIAL_ROWS; i++) {
+//            addRow();
+//        }
+
+        approvalStatus = ApprovalStatus.TENTATIVE;
+        versionId = 1;
+        createdDate = LocalDate.now();
+
     }
 
     /**
@@ -180,9 +188,10 @@ public class Timesheet implements Serializable {
         this.endDate = endDate.
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
 
-        for (int i = 0; i < INITIAL_ROWS; i++) {
-            addRow();
-        }
+
+        approvalStatus = ApprovalStatus.TENTATIVE;
+        versionId = 1;
+        createdDate = LocalDate.now();
     }
 
     /**
@@ -203,17 +212,33 @@ public class Timesheet implements Serializable {
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
         this.timesheetRows = details;
 
-        for (int i = 0; i < INITIAL_ROWS; i++) {
-            addRow();
-        }
+
+        approvalStatus = ApprovalStatus.TENTATIVE;
+        versionId = 1;
+        createdDate = LocalDate.now();
     }
 
     /**
-     * The default approvalStatus for a newly created Timesheet is TENTATIVE.
+     * Calculate the week number of the timesheet.
+     * @return the calculated week number
      */
-    @PostConstruct
-    public void init() {
-        approvalStatus = ApprovalStatus.TENTATIVE;
+    public int getWeekNumber() {
+        return endDate.get(FRIDAY_END.weekOfWeekBasedYear());
+    }
+
+    /**
+     * Sets the end of week based on the week number.
+     *
+     * @param weekNo the week number of the timesheet week
+     * @param weekYear the year of the timesheet
+     */
+    public void setWeekNumber(final int weekNo, final int weekYear) {
+        final LocalDate weekByNumber =
+            LocalDate.of(weekYear, 1, 1).
+                with(FRIDAY_END.weekOfWeekBasedYear(), weekNo);
+
+        final TemporalAdjuster adjuster =
+            TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY);
     }
 
     /**
@@ -457,7 +482,112 @@ public class Timesheet implements Serializable {
      */
     public void addRow() {
         TimesheetRow row = new TimesheetRow(this);
+        //row.setTimesheetId(timesheetId);
 
         timesheetRows.add(row);
+    }
+
+    /**
+     * Calculates the total hours worked in this Timesheet.
+     * @return tatal worked hours as a float
+     */
+    public float calculateTotalHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.calculateRowTotalHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Monday in this Timesheet.
+     * @return total hours worked on Monday as a float
+     */
+    public float calculateMonHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getMonHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Tuesday in this Timesheet.
+     * @return total hours worked on Tuesday as a float
+     */
+    public float calculateTueHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getTueHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Wednesday in this Timesheet.
+     * @return total hours worked on Wednesday as a float
+     */
+    public float calculateWedHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getWedHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Thursday in this Timesheet.
+     * @return total hours worked on Thursday as a float
+     */
+    public float calculateThuHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getThuHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Friday in this Timesheet.
+     * @return total hours worked on Friday as a float
+     */
+    public float calculateFriHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getFriHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Saturday in this Timesheet.
+     * @return total hours worked on Saturday as a float
+     */
+    public float calculateSatHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getSatHours();
+        }
+        return sum;
+    }
+
+    /**
+     * Calculates the total hours worked on Sunday in this Timesheet.
+     * @return total hours worked on Sunday as a float
+     */
+    public float calculateSunHours() {
+        float sum = 0;
+
+        for (TimesheetRow row : timesheetRows) {
+            sum += row.getSunHours();
+        }
+        return sum;
     }
 }
