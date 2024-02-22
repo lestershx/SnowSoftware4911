@@ -76,17 +76,49 @@ public class EmployeeData implements Serializable {
 
     /**
      * Returns all employees required in view based on role.
+     * @return List of Employees
      */
     public List<Employee> getAllEmployees() {
         this.employeeList = employeeEntityManager.getAllEmployees();
         return employeeList;
     }
 
+    /**
+     * Edits an Employee
+     * @return a string for navigation
+     */
     public String editEmployee() {
-        employeeEntityManager.merge(employeeToEdit);
-        employeeEntityManager.getAllEmployees();
-        PrimeFaces.current().executeScript("PF('manageProductDialog').hide()");
-        return "success";
+        if (employeeToEdit != null) {
+            employeeEntityManager.merge(employeeToEdit);
+            employeeEntityManager.getAllEmployees();
+            PrimeFaces.current().executeScript("PF('manageProductDialog').hide()");
+            return "success";
+        } else {
+            return null;
+        }
+    }
+
+    /**
+     * Deletes an employee
+     * @return a string for navigation
+     */
+    public String deleteEmployee() {
+        if (employeeToEdit != null) {
+            // Retrieve the managed entity or reattach it if detached
+            Employee managedEmployee = employeeEntityManager.find(employeeToEdit.getEmployeeId());
+            // Remove the entity
+            employeeEntityManager.remove(managedEmployee);
+            // Clear the reference to avoid accidental use
+            employeeToEdit = null;
+            // Refresh or update any necessary data
+            employeeEntityManager.getAllEmployees();
+
+            return "success";
+        } else {
+            return null;
+        }
+
+
     }
 
 
