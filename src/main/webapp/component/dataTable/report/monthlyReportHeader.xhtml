@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <!-- Header of monthlyReportTable -->
+      <div id="monthlyReportTableHeader">
+        <h3>#{msgs.monthlyReportTableTitle}</h3>
+        <h:panelGrid columns="4">
+          <h:outputText value="#{msgs.date}:"></h:outputText>
+          <h:outputText value="placeholder"></h:outputText>
+          <h:outputText value="#{msgs.projectTitle}:"></h:outputText>
+          <h:outputText value="placeholder"></h:outputText>
+
+          <h:outputText value="#{msgs.reportPeriod}:"></h:outputText>
+          <h:outputText value="placeholder"></h:outputText>
+          <h:outputText value="#{msgs.projectIDText}:"></h:outputText>
+          <h:outputText value="placeholder"></h:outputText>
+        </h:panelGrid>
+      </div>
+    </ui:composition>
+  </h:body>
+</html>
