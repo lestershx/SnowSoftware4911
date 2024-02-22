@@ -69,11 +69,6 @@ public class NavigationBar implements Serializable {
     public static final String SETTINGS_OUTCOME = "settings";
 
     /**
-     * Represents the outcome for the logout page.
-     */
-    public static final String LOGOUT_OUTCOME = "logout";
-
-    /**
      * Represents the outcome for the error page.
      */
     public static final String ERROR_OUTCOME = "failure";
@@ -404,15 +399,6 @@ public class NavigationBar implements Serializable {
      */
     public String settingsAction() {
         return SETTINGS_OUTCOME;
-    }
-
-    /**
-     * Logs out the user.
-     *
-     * @return String outcome
-     */
-    public String logoutAction() {
-        return LOGOUT_OUTCOME;
     }
 
     /**

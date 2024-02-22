@@ -33,8 +33,6 @@ class NavigationBarTest {
         assertEquals("monthlyReport", NavigationBar.MONTHLY_REPORT_OUTCOME);
         assertEquals("statusReport", NavigationBar.STATUS_REPORT_OUTCOME);
         assertEquals("settings", NavigationBar.SETTINGS_OUTCOME);
-        assertEquals("logout", NavigationBar.LOGOUT_OUTCOME);
         assertEquals("accessDenied", NavigationBar.ACCESS_DENIED_OUTCOME);
     }
 }
-
