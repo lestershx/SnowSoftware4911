@@ -4,7 +4,8 @@
 }
 
 .table-container:first-child {
-  width: 60%;margin-right: 2%;
+  width: 60%;
+  margin-right: 2%;
 }
 
 .table-container:last-child {
@@ -23,4 +24,8 @@
 
 #workPackages {
   height: 100%;
+}
+
+#monthlyReportTitleForm {
+  margin-top: 200px;
 }
