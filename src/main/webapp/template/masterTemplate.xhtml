@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html
   xmlns="http://www.w3.org/1999/xhtml"
   xmlns:ui="jakarta.faces.facelets"
@@ -8,25 +9,29 @@
     <title><ui:insert name="windowTitle"/></title>
     <h:outputStylesheet
       library="webjars"
-      name="primeflex/3.0.1/primeflex.min.css"
+      name="primeflex/3.3.1/primeflex.min.css"
     />
-    <h:outputStylesheet library="primefaces-snow-theme" name="theme.css" />
     <h:outputStylesheet library="css" name="styles.css" />
     <h:outputStylesheet library="css" name="loginForm.css" />
-    <h:outputStylesheet library="css" name="registerForm.css" />
+    <h:outputStylesheet library="css" name="registerFormModal.css" />
+    <h:outputStylesheet library="css" name="navigationBar.css" />
     <h:outputStylesheet library="css" name="dataTable.css" />
   </h:head>
   <h:body>
-    <div id="navigation">
-      <ui:insert name="navigation">
-        <ui:include src="/component/navigationBar/navigationBar.xhtml" />
-      </ui:insert>
-    </div>
-    <div id="content" class="p-5">
-      <ui:insert name="content" />
-    </div>
-    <div id="footer">
-      <ui:include src="/component/footer/footer.xhtml" />
+    <div id="bodyContainer" class="flex h-screen">
+      <div id="navigation">
+        <ui:insert name="navigation">
+          <ui:include src="/component/navigationBar/navigationBar.xhtml" />
+        </ui:insert>
+      </div>
+      <div id="contentContainer" class="py-3 px-5 w-full h-full">
+        <div id="content" class="flex w-full justify-content-center">
+          <ui:insert name="content" />
+        </div>
+        <div id="footer" class="relative w-full py-4 my-4">
+          <ui:insert name="footer" />
+        </div>
+      </div>
     </div>
     <ui:debug />
   </h:body>

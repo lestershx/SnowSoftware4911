@@ -15,6 +15,7 @@ import java.util.List;
  * be used in the frontend.
  *
  * @author Brandon Chan
+ * @author Amedeo Romano
  * @version 1.0
  */
 @Named("EmployeeData")
@@ -70,9 +71,16 @@ public class EmployeeData implements Serializable {
 
     /**
      * Changes the current employee's password.
-     * @return string for navigation
+     * @param newPassword the employee's new password.
+     * @return string for navigation.
+     *
      */
-    public String changePassword() {
-        return null;
+    public boolean changePassword(String newPassword) {
+        if (currentEmployee != null) {
+            currentEmployee.setPassword(newPassword);
+            employeeEntityManager.merge(currentEmployee);
+            return true;
+        }
+        return false;
     }
 }

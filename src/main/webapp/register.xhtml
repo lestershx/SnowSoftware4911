@@ -7,19 +7,17 @@
   <title>IGNORED</title>
 </h:head>
 <h:body>
-  <ui:composition template="/template/masterTemplate.xhtml">
-    <ui:define name="windowTitle">
-      #{msgs.loginPageTitle}
-    </ui:define>
-    <ui:define name="navigation">
-      <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
-    </ui:define>
-    <ui:define name="content">
-      <ui:include src="/component/form/registerForm.xhtml"/>
-    </ui:define>
-    <ui:define name="footer">
-      <ui:include src="/component/footer/footer.xhtml"/>
-    </ui:define>
-  </ui:composition>
+    <ui:composition template="/template/masterTemplate.xhtml">
+        <ui:define name="windowTitle">
+            #{msgs.loginPageTitle}
+        </ui:define>
+        <ui:define name="navigation">
+            <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
+        </ui:define>
+        <ui:define name="content">
+            <ui:include src="/component/form/registerFormModal.xhtml"/>
+        </ui:define>
+        
+    </ui:composition>
 </h:body>
 </html>

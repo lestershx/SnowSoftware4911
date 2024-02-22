@@ -1,56 +1,59 @@
-:root {
-  --grey: #537a83;
-  --heading_size: 23px;
-}
-
-html {
+html,
+body {
   font-family: Osaka;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  height: 100vh;
-  width: 100vw;
+  width: 100%;
+  max-width: 100%;
 }
 
-#content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 100%;
+body > * {
+  max-width: 100%;
 }
 
 .heading-form {
-  font-size: var(--heading_size);
-  margin: 0 0 0 8px;
+  margin: -10px 0 0 10px;
   padding-bottom: calc(8px + 16px);
-  color: darkslategray;
-}
-
-.icon {
-  font-size: 25px !important; color: black !important;
 }
 
 .message {
   color: red;
 }
 
-#login-page {
-  align-items: center
+.icon {
+  font-size: 25px !important;
+  color: black !important;
 }
 
 .white-icon .ui-icon {
   color: white;
 }
 
-.ui-datatable-tablewrapper {
-  height: 60vh !important;
+/* Override cell padding for PrimeFaces DataTable */
+.ui-datatable .ui-datatable-data > tr > td {
+  padding: 10px !important;
 }
 
-/* Hide top pagination */
-.ui-paginator-top {
-  display: none !important;
+/* Override text alignment for PrimeFaces DataTable */
+.ui-datatable.ui-datatable-gridlines .ui-datatable-data > tr > td {
+  text-align: center !important;
+}
+
+.ui-datatable .ui-datatable-tablewrapper {
+  max-height: calc(100vh - 200px);
+}
+
+.footer {
+  text-align: center;
+}
+
+#monthlyReportTitleForm {
+  margin-top: 200px;
 }
