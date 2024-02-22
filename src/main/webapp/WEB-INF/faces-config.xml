@@ -13,6 +13,15 @@
 	  <redirect/>
     </navigation-case>
   </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>*</from-view-id>
+    <navigation-case>
+      <from-outcome>deleted</from-outcome>
+      <to-view-id>/timesheet.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
   <!-- Rule for log out -->
   <navigation-rule>
     <from-view-id>*</from-view-id>
@@ -50,7 +59,7 @@
     </navigation-case>
 	<navigation-case>
       <from-outcome>saved</from-outcome>
-      <to-view-id>/timesheet.xhtml</to-view-id>
+      <to-view-id>/timesheetList.xhtml</to-view-id>
 	  <redirect/>
     </navigation-case>
     <navigation-case>

@@ -72,15 +72,24 @@ public class TimesheetRowEntityManager implements Serializable {
         persistence context (db). If the timesheetRow is currently detached,
         attach it and then remove it from the persistence context.
          */
+        entityManager.remove(entityManager.
+            contains(timesheetRow) ? timesheetRow : entityManager.
+            merge(timesheetRow));
+
+
 //        entityManager.remove(entityManager.contains(timesheetRow)
 //            ? timesheetRow : entityManager.merge(timesheetRow));
 
-        TimesheetRow merged = merge(timesheetRow);
-        entityManager.remove(merged);
+//        TimesheetRow row = entityManager.find(TimesheetRow.class, timesheetRow.getTimesheetRowId());
+//        System.out.println("hello" + row.getTimesheetRowId());
+//        entityManager.flush();
+//        entityManager.remove(row);
+
+//        TimesheetRow merged = merge(timesheetRow);
+//        entityManager.remove(merged);
 
         //entityManager.remove(timesheetRow);
 
-        //entityManager.flush();
     }
 
     /**
