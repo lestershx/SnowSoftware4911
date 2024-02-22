@@ -29,7 +29,7 @@ public class TimesheetRow implements Serializable {
      * Timesheet that the row belongs to.
      */
     @ManyToOne
-    @JoinColumn(name = "timesheetId",
+    @JoinColumn(name = "timesheetId", insertable = false, updatable = false,
         referencedColumnName = "timesheetId")
     private Timesheet timesheet;
 
@@ -330,4 +330,11 @@ public class TimesheetRow implements Serializable {
         return Objects.equals(this.timesheetRowId, other.getTimesheetRowId());
     }
 
+//    public int getTimesheetId() {
+//        return timesheetId;
+//    }
+//
+//    public void setTimesheetId(int timesheetId) {
+//        this.timesheetId = timesheetId;
+//    }
 }

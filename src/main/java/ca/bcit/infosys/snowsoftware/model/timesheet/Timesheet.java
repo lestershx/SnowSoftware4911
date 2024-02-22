@@ -47,11 +47,6 @@ public class Timesheet implements Serializable {
     public static final WeekFields FRIDAY_END
         = WeekFields.of(DayOfWeek.SATURDAY, 1);
 
-    /**
-     * Number of timesheet rows to initialize a sheet with.
-     */
-    private static final int INITIAL_ROWS = 5;
-
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -170,12 +165,13 @@ public class Timesheet implements Serializable {
         endDate = LocalDate.now().
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
 
-        for (int i = 0; i < INITIAL_ROWS; i++) {
-            addRow();
-        }
+//        for (int i = 0; i < INITIAL_ROWS; i++) {
+//            addRow();
+//        }
 
         approvalStatus = ApprovalStatus.TENTATIVE;
         versionId = 1;
+        createdDate = LocalDate.now();
 
     }
 
@@ -192,12 +188,10 @@ public class Timesheet implements Serializable {
         this.endDate = endDate.
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
 
-        for (int i = 0; i < INITIAL_ROWS; i++) {
-            addRow();
-        }
 
         approvalStatus = ApprovalStatus.TENTATIVE;
         versionId = 1;
+        createdDate = LocalDate.now();
     }
 
     /**
@@ -218,12 +212,10 @@ public class Timesheet implements Serializable {
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
         this.timesheetRows = details;
 
-        for (int i = 0; i < INITIAL_ROWS; i++) {
-            addRow();
-        }
 
         approvalStatus = ApprovalStatus.TENTATIVE;
         versionId = 1;
+        createdDate = LocalDate.now();
     }
 
     /**
@@ -490,6 +482,7 @@ public class Timesheet implements Serializable {
      */
     public void addRow() {
         TimesheetRow row = new TimesheetRow(this);
+        //row.setTimesheetId(timesheetId);
 
         timesheetRows.add(row);
     }

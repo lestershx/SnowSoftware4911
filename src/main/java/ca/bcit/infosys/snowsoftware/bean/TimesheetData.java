@@ -13,6 +13,7 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.EntityTransaction;
 import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
@@ -104,6 +105,11 @@ public class TimesheetData implements Serializable {
     private String selectedTabOutcome = "ALL";
 
     /**
+     * Number of rows to initialize to a Timesheet.
+     */
+    private final int initialRows = 5;
+
+    /**
      * The default timesheet status for a new timesheet.
      */
     private Timesheet.ApprovalStatus status = Timesheet.ApprovalStatus.TENTATIVE;
@@ -143,10 +149,13 @@ public class TimesheetData implements Serializable {
         currentTimesheet = new Timesheet();
         currentTimesheet.setEmployee(employee);
 
+        // persist to db
+        timesheetEntityManager.persist(currentTimesheet);
+
         editableTimesheetRows = new ArrayList<>();
 
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
-            editableTimesheetRows.add(new EditableTimesheetRow(row));
+        for (int i = 0; i < initialRows; i++) {
+            addNewRow();
         }
 
         return "timesheet";
@@ -223,7 +232,7 @@ public class TimesheetData implements Serializable {
         }
 
         currentTimesheet.setTotalHours(newSum);
-
+        currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
@@ -432,16 +441,21 @@ public class TimesheetData implements Serializable {
      * @param row to delete
      * @return navigation string
      */
-    @Transactional
+    //@Transactional
     public String deleteEditableRow(EditableTimesheetRow row) {
 
         System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
 
-//        TimesheetRow t = timesheetRowEntityManager.find(row.getTimesheetRow().getTimesheetRowId());
-//        timesheetRowEntityManager.remove(t);
+        //EntityTransaction transaction = timesheetRowEntityManager.getEntityManager().getTransaction();
+
+
         TimesheetRow merged = timesheetRowEntityManager.merge(row.getTimesheetRow());
         timesheetRowEntityManager.remove(merged);
 
+
+        System.out.println(row.getTimesheetRow().equals(merged));
+
+        currentTimesheet.getTimesheetRows().remove(merged);
         //timesheetRowEntityManager.remove(row.getTimesheetRow());
         editableTimesheetRows.remove(row);
         refreshRows();
@@ -485,7 +499,10 @@ public class TimesheetData implements Serializable {
      * while in edit mode.
      */
     public void addNewRow() {
-        editableTimesheetRows.add(new EditableTimesheetRow(
-            new TimesheetRow(currentTimesheet)));
+        TimesheetRow row = new TimesheetRow(currentTimesheet);
+
+        editableTimesheetRows.add(new EditableTimesheetRow(row));
+//        editableTimesheetRows.add(new EditableTimesheetRow(
+//            new TimesheetRow(currentTimesheet)));
     }
 }
