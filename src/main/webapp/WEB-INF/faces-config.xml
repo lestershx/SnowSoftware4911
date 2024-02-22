@@ -10,6 +10,44 @@
     <navigation-case>
       <from-outcome>success</from-outcome>
       <to-view-id>/timesheetList.xhtml</to-view-id>
+	  <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>*</from-view-id>
+    <navigation-case>
+      <from-outcome>deleted</from-outcome>
+      <to-view-id>/timesheet.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
+  <!-- Rule for log out -->
+  <navigation-rule>
+    <from-view-id>*</from-view-id>
+    <navigation-case>
+      <from-outcome>login</from-outcome>
+      <to-view-id>/login.xhtml</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+<!--  TODO: remove once figured put how to properly do navigation for employeeList page-->
+  <navigation-rule>
+    <from-view-id>/employeeList.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>success</from-outcome>
+      <to-view-id>/employeeList.xhtml</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/projectList.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>projectDetails</from-outcome>
+      <to-view-id>/workPackageList.xhtml</to-view-id>
+      <redirect/>
     </navigation-case>
   </navigation-rule>
   <navigation-rule>
@@ -17,6 +55,12 @@
     <navigation-case>
       <from-outcome>timesheet</from-outcome>
       <to-view-id>/timesheet.xhtml</to-view-id>
+	  <redirect/>
+    </navigation-case>
+	<navigation-case>
+      <from-outcome>saved</from-outcome>
+      <to-view-id>/timesheetList.xhtml</to-view-id>
+	  <redirect/>
     </navigation-case>
     <navigation-case>
       <from-outcome>employeeList</from-outcome>

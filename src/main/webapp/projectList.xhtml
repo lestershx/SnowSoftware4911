@@ -4,7 +4,8 @@
       xmlns:ui="jakarta.faces.facelets"
       xmlns:f="jakarta.faces.core"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:util="jakarta.faces.composite/util">
 <h:head>
   <title>IGNORED</title>
 </h:head>
@@ -18,7 +19,7 @@
     </ui:define>
     <ui:define name="content">
       <div id="table-content">
-        <h:form id="projectListPage">
+        <h:form id="projectListForm" class="h-full">
           <div class="flex flex-row w-full justify-content-between">
             <h1>#{msgs.projects}</h1>
             <ui:include src="/component/navigationBar/projectFilterBar.xhtml"/>
@@ -31,7 +32,53 @@
               </p:dialog>
             </div>
           </div>
-          <ui:include src="/component/dataTable/projectList/projectList.xhtml"/>
+          <p:growl id="projectListFormMsgs" showDetail="true"/>
+          <p:dataTable id="projectList" value="#{ProjectData.projectList}"
+                       widgetVar="project" var="project"
+                       editable="true" showGridlines="true"
+                       paginator="true" rows="10"
+                       rowsPerPageTemplate="10,15,20"
+                       paginatorTemplate="{FirstPageLink} {PreviousPageLink}
+                   {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                       paginatorPosition="bottom">
+            <!-- Project ID -->
+            <p:column headerText="#{msgs.projectID}" styleClass="column-bordered" width="100">
+              <p:commandLink value="#{project.projectId}"
+                             action="#{ProjectData.getCurrentProjectById(project.projectId)}"/>
+            </p:column>
+            <!-- Project Name -->
+            <p:column headerText="#{msgs.projectName}" styleClass="column-bordered" width="100">
+              <h:outputText value="#{project.projectName}"/>
+            </p:column>
+            <!-- Description -->
+            <p:column headerText="#{msgs.projectDesc}" styleClass="column-bordered" width="200">
+              <h:outputText value="#{project.projectDescription}"/>
+            </p:column>
+            <!-- Date Created -->
+            <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
+              <h:outputText value="#{project.createdDate}"/>
+            </p:column>
+            <!-- Budget Cost -->
+            <p:column headerText="#{msgs.budgetCost}" styleClass="column-bordered" width="100">
+              <h:outputText value="#{ProjectData.formatBudget(project.budget)}"/>
+            </p:column>
+            <!-- Status -->
+            <p:column headerText="#{msgs.status}" styleClass="column-bordered" width="100">
+              <h:outputText value="#{project.projectStatus}"/>
+            </p:column>
+            <!-- Add Employees -->
+            <p:column width="20">
+              <util:primeFacesIcon icon="user-plus"/>
+            </p:column>
+            <!-- Edit Projects -->
+            <p:column width="20">
+              <util:primeFacesIcon icon="pencil"/>
+            </p:column>
+            <!-- Archive Projects -->
+            <p:column width="20">
+              <util:primeFacesIcon icon="inbox"/>
+            </p:column>
+          </p:dataTable>
         </h:form>
       </div>
     </ui:define>

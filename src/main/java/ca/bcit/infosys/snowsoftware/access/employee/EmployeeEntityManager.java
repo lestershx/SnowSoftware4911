@@ -10,6 +10,7 @@ import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * Handles CRUD operations for the Employee class.
@@ -65,7 +66,13 @@ public class EmployeeEntityManager implements Serializable {
      * @param employee the record to be removed.
      */
     public void remove(Employee employee) {
-        entityManager.remove(employee);
+        // Check if the entity is managed
+        if (entityManager.contains(employee)) {
+            entityManager.remove(employee);
+        } else {
+            Employee mergedEmployee = entityManager.merge(employee);
+            entityManager.remove(mergedEmployee);
+        }
     }
 
     /**
@@ -80,6 +87,38 @@ public class EmployeeEntityManager implements Serializable {
                     + "ESCAPE '!'", Employee.class);
             query.setParameter("username", "%" + username + "%");
             return query.getSingleResult();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
+    }
+
+    /**
+     * Get all Employee records from the database.
+     *
+     * @return a list of all Employee Records.
+     */
+    public List<Employee> getAllEmployees() {
+        try {
+            TypedQuery<Employee> query = entityManager.createQuery(
+                "SELECT e from Employee e", Employee.class);
+            return query.getResultList();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
+    }
+    
+    /**
+     * Get all non-HR Employee records from the database.
+     *
+     * @return a list of all non-HR Employee Records.
+     */
+    public List<Employee> getNonHREmployees() {
+        try {
+            TypedQuery<Employee> query = entityManager.createQuery(
+                "SELECT e from Employee e WHERE e.isHumanResource = 0", Employee.class);
+            return query.getResultList();
         } catch (NoResultException e) {
             // returns null if nothing is found
             return null;

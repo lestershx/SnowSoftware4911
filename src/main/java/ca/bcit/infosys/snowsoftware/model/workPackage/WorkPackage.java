@@ -65,7 +65,7 @@ public class WorkPackage implements Serializable{
     */
     @Column(name = "parentWorkPackageId")
     private String parentWorkPackageId;
-
+    
     /**
      * Constructor for the WorkPackage class.
     */
@@ -168,5 +168,16 @@ public class WorkPackage implements Serializable{
     */
     public void setParentWorkPackageId(String parentWorkPackageId) {
         this.parentWorkPackageId = parentWorkPackageId;
+    }
+    
+    /**
+     * Returns the work package info as a string
+     * @return work package info as a string
+     */
+    public String toString() {
+    	return 
+        "ID: " + workPackageId + 
+        "\nPROJECT_ID: " + projectId + 
+        "\nPARENT_WP_ID: " + parentWorkPackageId;
     }
 }

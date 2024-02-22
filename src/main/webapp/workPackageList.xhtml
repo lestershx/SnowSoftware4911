@@ -17,27 +17,26 @@
     </ui:define>
     <ui:define name="content">
       <div id="table-content">
-        <h:form>
-          <div class="flex flex-row w-full justify-content-between">
-            <div class="card pb-3">
-              <h:form>
-                <p:breadCrumb>
-                  <p:menuitem value=""/>
-                  <p:menuitem value="#{msgs.project}"/>
-                  <p:menuitem value="#{msgs.WPs}"/>
-                </p:breadCrumb>
-              </h:form>
+        <div class="card pb-3">
+          <h:form>
+            <p:breadCrumb>
+              <!-- need to decide where home will take the user-->
+              <p:menuitem value=""/>
+              <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
+              <p:menuitem value="#{ProjectData.currentProject.projectId}"/>
+            </p:breadCrumb>
+            <div class="flex flex-row w-full justify-content-between">
+              <h1>#{ProjectData.currentProject.projectName}</h1>
+              <div class="flex align-items-center">
+                <!-- add action to button-->
+                <p:commandButton value="#{msgs.addNewWP}" icon="pi pi-plus-circle" styleClass="white-icon"/>
+              </div>
             </div>
-            <div class="flex align-items-center">
-              <!-- add action to button-->
-              <p:commandButton value="#{msgs.addNewWP}" icon="pi pi-plus-circle" styleClass="white-icon"/>
-            </div>
-          </div>
-          <ui:include src="/component/dataTable/workPackageList.xhtml"/>
-        </h:form>
+          </h:form>
+        </div>
+        <ui:include src="/component/dataTable/workPackageList.xhtml"/>
       </div>
     </ui:define>
-    
   </ui:composition>
 </h:body>
 </html>

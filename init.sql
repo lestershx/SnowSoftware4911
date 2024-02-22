@@ -190,7 +190,7 @@ ALTER TABLE Timesheet
 
 ALTER TABLE TimesheetRow
     ADD CONSTRAINT fk_timesheetRow_timesheet
-        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE;
+        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ProjectEmployee
     ADD CONSTRAINT fk_projectEmployee_employee
@@ -248,7 +248,8 @@ VALUES
     ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false),
     ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false),
     ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false),
-    ('test', 'test', 'test', 'password', 1, 1, 5.3, 11.1, false, true);
+    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true),
+    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false);
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
@@ -265,7 +266,10 @@ VALUES
    (2, 2, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 7, 0, 40, 1),
    (3, 3, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 10, 3, 40, 1),
    (4, 4, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 1, 4, 55, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 2, 6, 65, 1);
+   (5, 5, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 2, 6, 65, 1),
+   (6, 1, '2024-02-08', NULL, '2024-02-15', 'TENTATIVE', 2, 6, 65, 1),
+   (7, 1, '2024-02-22', NULL, '2024-02-29', 'DENIED', 5, 2, 40, 1),
+   (8, 1, '2024-03-01', NULL, '2024-03-07', 'TENTATIVE', 5, 2, 40, 1);
 
 
 -- Populating TimesheetRow data
@@ -383,7 +387,7 @@ VALUES
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
                          projectId, parentWorkPackageId)
 VALUES
-    ('A1', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
+    ('A1', '2021-01-01', '2021-01-01', 'Betty', NULL, 'A1', 'A1'),
     ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
     ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
     ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),

@@ -8,8 +8,11 @@ import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -59,7 +62,14 @@ public class ProjectEmployee implements Serializable {
     @ManyToOne
     @JoinColumn(name = "employeeId", insertable = false, updatable = false)
     private Employee employee;
-
+    
+    /**
+     * A list of work packages that are in this project associated with this 
+     * employee. This is a transient field and is not stored in the database.
+     */
+    @Transient
+    private List<String> associatedWorkPackageIds = new ArrayList<String>();
+    
     /**
      * Retrieves the project ID.
      *
@@ -148,6 +158,26 @@ public class ProjectEmployee implements Serializable {
      */
     public void setEmployee(Employee employee) {
         this.employee = employee;
+    }
+    
+    /**
+     * Returns the list of work packages in this project associated with this 
+     * employee.
+     * @return a list of all the work package ids associated with this employee
+     */
+    public List<String> getAssociatedWorkPackageIds() {
+        return associatedWorkPackageIds;
+    }
+
+    /**
+     * Sets the list of work packages in this project associated with this 
+     * employee.
+     * @param associatedWorkPackageIds a list of all the work package ids 
+     *     associated with this employee
+     */
+    public void setAssociatedWorkPackageIds(List<String> 
+        associatedWorkPackageIds) {
+        this.associatedWorkPackageIds = associatedWorkPackageIds;
     }
 }
 

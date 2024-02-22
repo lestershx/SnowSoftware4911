@@ -10,6 +10,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.io.Serializable;
+import java.util.Objects;
+
 
 /**
  * A class representing a single row of a Timesheet.
@@ -27,8 +29,14 @@ public class TimesheetRow implements Serializable {
      * Timesheet that the row belongs to.
      */
     @ManyToOne
-    @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
+    @JoinColumn(name = "timesheetId", insertable = false, updatable = false)
     private Timesheet timesheet;
+
+    /**
+     * The Id of the Timesheet that owns this TimesheetRow.
+     */
+    @Column
+    private int timesheetId;
 
     /**
      * The Id of the TimesheetRow.
@@ -37,6 +45,7 @@ public class TimesheetRow implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "timesheetRowId")
     private int timesheetRowId;
+
 
     /** The projectId. */
     @Column(name = "projectId")
@@ -105,6 +114,8 @@ public class TimesheetRow implements Serializable {
      */
     public TimesheetRow(Timesheet timesheet) {
         this.timesheet = timesheet;
+
+        timesheetId = timesheet.getTimesheetId();
     }
 
     /**
@@ -298,4 +309,48 @@ public class TimesheetRow implements Serializable {
     public void setNotes(String notes) {
         this.notes = notes;
     }
+
+    /**
+     * Getter for timesheetId.
+     * @return timesheetId
+     */
+    public int getTimesheetId() {
+        return timesheetId;
+    }
+
+    /**
+     * Setter for timesheetId.
+     * @param timesheetId to set
+     */
+    public void setTimesheetId(int timesheetId) {
+        this.timesheetId = timesheetId;
+    }
+
+    /**
+     * Calculates the total number of hours in this row.
+     * @return total hours worked as a float
+     */
+    public float calculateRowTotalHours() {
+        return (monHours + tueHours + wedHours + thuHours + friHours + satHours
+            + sunHours);
+    }
+
+
+    /**
+     * Override equality comparison.
+     * @param obj to compare
+     * @return true if timesheetRowId are equal
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        TimesheetRow other = (TimesheetRow) obj;
+        return Objects.equals(this.timesheetRowId, other.getTimesheetRowId());
+    }
+
 }

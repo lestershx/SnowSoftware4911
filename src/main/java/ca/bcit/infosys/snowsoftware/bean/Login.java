@@ -4,8 +4,10 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -124,9 +126,13 @@ public class Login implements Serializable {
     public String logout() {
         employeeData.setCurrentEmployee(null);
         loggedIn = false;
-        //TODO: possibly destroy session bean instance here
+        HttpSession session = (HttpSession) FacesContext.
+            getCurrentInstance().
+            getExternalContext().
+            getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
         return "login";
     }
-
-    //TODO: add methods to check Employee roles to view certain frontend pages.
 }
