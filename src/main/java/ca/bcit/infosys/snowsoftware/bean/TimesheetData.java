@@ -242,8 +242,10 @@ public class TimesheetData implements Serializable {
 
         timesheetEntityManager.getEntityManager().flush();
 
+        initializeList(currentTimesheet.getEmployeeId());
         refreshList();
         refreshRows();
+
 
         // After saving, switches back to not editable
         editMode = false;
@@ -258,6 +260,12 @@ public class TimesheetData implements Serializable {
      */
     @Transactional
     public String submit() {
+
+        /*
+        TODO: DELETE LATER, this function will not be used in our implementation
+        * of saving timesheets, although the logic will be useful for validating
+        *  user input hours.
+         */
 
         /*
         For each day in every TimesheetRow of currentTimesheet, check to make
@@ -499,11 +507,8 @@ public class TimesheetData implements Serializable {
      */
     public void addNewRow() {
         TimesheetRow row = new TimesheetRow(currentTimesheet);
-        //currentTimesheet.getTimesheetRows().add(row);
-        //timesheetRowEntityManager.persist(row);
+
         editableTimesheetRows.add(new EditableTimesheetRow(row));
 
-//        editableTimesheetRows.add(new EditableTimesheetRow(
-//            new TimesheetRow(currentTimesheet)));
     }
 }
