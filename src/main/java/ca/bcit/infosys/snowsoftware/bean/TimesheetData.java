@@ -253,7 +253,7 @@ public class TimesheetData implements Serializable {
         // After saving, switches back to not editable
         editMode = false;
 
-        return "saved";
+        return "timesheetList?faces-redirect=true";
     }
 
     /**
@@ -452,11 +452,11 @@ public class TimesheetData implements Serializable {
         System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
 
         editableTimesheetRows.remove(row);
-        timesheetRowEntityManager.remove(row.getTimesheetRow());
         currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
+        timesheetRowEntityManager.remove(row.getTimesheetRow());
 
-        refreshRows();
-        refreshList();
+//        refreshRows();
+//        refreshList();
 
         return null;
     }
