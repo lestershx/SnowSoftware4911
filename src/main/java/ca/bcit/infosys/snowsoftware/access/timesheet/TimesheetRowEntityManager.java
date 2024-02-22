@@ -54,8 +54,8 @@ public class TimesheetRowEntityManager implements Serializable {
      * Merge TimesheetRow record fields into existing database record.
      * @param timesheetRow the record to be merged.
      */
-    public void merge(TimesheetRow timesheetRow) {
-        entityManager.merge(timesheetRow);
+    public TimesheetRow merge(TimesheetRow timesheetRow) {
+        return entityManager.merge(timesheetRow);
     }
 
     /**

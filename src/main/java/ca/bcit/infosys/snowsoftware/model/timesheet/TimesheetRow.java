@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.io.Serializable;
+import java.util.Objects;
 
 
 /**
@@ -310,4 +311,23 @@ public class TimesheetRow implements Serializable {
         return (monHours + tueHours + wedHours + thuHours + friHours + satHours
             + sunHours);
     }
+
+
+    /**
+     * Override equality comparison.
+     * @param obj to compare
+     * @return true if timesheetRowId are equal
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        TimesheetRow other = (TimesheetRow) obj;
+        return Objects.equals(this.timesheetRowId, other.getTimesheetRowId());
+    }
+
 }

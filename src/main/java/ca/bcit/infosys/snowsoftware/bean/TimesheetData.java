@@ -435,9 +435,12 @@ public class TimesheetData implements Serializable {
     @Transactional
     public String deleteEditableRow(EditableTimesheetRow row) {
 
-        //currentTimesheet.getTimesheetRows().re
-        TimesheetRow t = timesheetRowEntityManager.find(row.getTimesheetRow().getTimesheetRowId());
-        timesheetRowEntityManager.remove(t);
+        System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
+
+//        TimesheetRow t = timesheetRowEntityManager.find(row.getTimesheetRow().getTimesheetRowId());
+//        timesheetRowEntityManager.remove(t);
+        TimesheetRow merged = timesheetRowEntityManager.merge(row.getTimesheetRow());
+        timesheetRowEntityManager.remove(merged);
 
         //timesheetRowEntityManager.remove(row.getTimesheetRow());
         editableTimesheetRows.remove(row);
