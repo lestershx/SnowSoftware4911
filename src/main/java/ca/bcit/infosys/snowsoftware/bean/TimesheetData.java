@@ -244,7 +244,6 @@ public class TimesheetData implements Serializable {
 
         refreshList();
         refreshRows();
-//        refreshList();
 
         // After saving, switches back to not editable
         editMode = false;
@@ -500,8 +499,10 @@ public class TimesheetData implements Serializable {
      */
     public void addNewRow() {
         TimesheetRow row = new TimesheetRow(currentTimesheet);
-
+        //currentTimesheet.getTimesheetRows().add(row);
+        //timesheetRowEntityManager.persist(row);
         editableTimesheetRows.add(new EditableTimesheetRow(row));
+
 //        editableTimesheetRows.add(new EditableTimesheetRow(
 //            new TimesheetRow(currentTimesheet)));
     }
