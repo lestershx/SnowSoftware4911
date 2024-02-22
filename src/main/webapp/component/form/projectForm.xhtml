@@ -15,11 +15,9 @@
         </h:head>
 
         <!--register form-->
-        <p:card class="w-6">
-            <h1 class="formHeader">#{msgs.addNewProject}</h1>
-            <h:form id="projectForm" class="w-full p-5">
-                <div id="formInputs" class="flex flex-wrap">
-
+        <h:form id="projectForm" class="w-full p-5">
+            <div id="projectInfo">
+                <div id="formInputs">
                     <div id="projectIdNameDescDiv">
                         <!--Project Id input field-->
                         <div class="field p-2">
@@ -53,7 +51,7 @@
                         <!-- Project Manager Display field-->
                         <div class="field p-2">
                             <span class="output-label-above">
-                                <p:outputLabel for="projectManager" value="#{msgs.manager.toUpperCase()}" />
+                                <p:outputLabel for="projectManager" value="#{msgs.employeeListRole2.toUpperCase()}" />
                                 <p:inputText id="projectManager" value="#{ProjectBean.projectManager.firstName} #{ProjectBean.projectManager.lastName}"
                                              readonly="true"/>
                             </span>
@@ -71,24 +69,46 @@
                         <div id="projectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
                             <span class="output-label-above">
                                 <p:outputLabel for="@next" value="#{msgs.status.toUpperCase()}"/>
-                                <p:selectOneMenu id="projectStatusDropDownField" required="true" value="#{ProjectBean.projectStatus}" class="h-3rem" dynamic="true">
+                                <p:selectOneMenu id="projectStatusDropDownField" required="true" value="#{ProjectBean.projectStatus}" class="h-3rem" dynamic="true" disabled="true">
                                     <f:selectItems value="#{ProjectBean.projectStatusItems}"/>
                                 </p:selectOneMenu>
                             </span>
                         </div>
                     </div>
                 </div>
-
-
                 <div class="flex flex-row-reverse">
-                    <!--Cancel button TODO: add functionality to this when we create dialogs (pop ups)-->
-                    <p:commandButton style="margin-right: 30px" value="#{msgs.cancelText}" action="register.xhtml"/>
-                    <!--Add employee button-->
-                    <p:commandButton style="margin-right: 10px" value="#{msgs.add}" action="#{ProjectBean.addProject()}"/>
+                    <p:commandButton style="margin-right: 10px" type="button" value="#{msgs.add}" onclick="hideFormInputs()"/>
                 </div>
+            </div>
 
-            </h:form>
-        </p:card>
+            <div id="employeeSelector" style="display: none">
+<!--                <div class="card">-->
+<!--                    <h5 style="margin-top: 0">Instant Checkbox PickList</h5>-->
+<!--                    <p:pickList id="instantPickList" value="#{pickListView.cities}" var="cities" itemLabel="#{cities}" itemValue="#{cities}" transferOnCheckboxClick="true"-->
+<!--                                showCheckbox="true" showSourceControls="false" showTargetControls="false" />-->
+<!--                </div>-->
+
+                <p:commandButton style="margin-right: 10px" type="button" value="Back" onclick="showFormInputs()"/>
+            </div>
+
+            <div class="flex flex-row-reverse">
+                <!--Cancel button TODO: add functionality to this when we create dialogs (pop ups)-->
+<!--                <p:commandButton value="#{msgs.cancel}" onclick="PF('newProjectDialog').hide()"/>-->
+                <!--Add employee button-->
+            </div>
+        </h:form>
+
+        <script>
+            function hideFormInputs() {
+                document.getElementById("projectInfo").style.display = "none";
+                document.getElementById("employeeSelector").style.display = "block";
+            }
+
+            function showFormInputs() {
+                document.getElementById("projectInfo").style.display = "block";
+                document.getElementById("employeeSelector").style.display = "none";
+            }
+        </script>
     </ui:composition>
 </h:body>
 </html>

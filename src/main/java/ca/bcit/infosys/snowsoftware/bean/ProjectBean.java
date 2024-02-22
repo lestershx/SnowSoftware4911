@@ -6,6 +6,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -49,8 +50,12 @@ public class ProjectBean implements Serializable {
     /** The project's status enumeration mapped to simple Strings as a Map. */
     private static final Map<String, Project.ProjectStatus> projectStatusItems;
 
+    /** The project manager of the current project as an Employee.*/
     private Employee projectManager;
 
+    private DualListModel<Employee> employees;
+
+    /** Injected EmployeeData to get the currentUser. */
     @Inject
     private EmployeeData employeeData;
 
@@ -58,29 +63,61 @@ public class ProjectBean implements Serializable {
         projectStatusItems = new LinkedHashMap<String, Project.ProjectStatus>();
         projectStatusItems.put("Open", Project.ProjectStatus.OPEN);
         projectStatusItems.put("Closed", Project.ProjectStatus.CLOSED);
+        projectStatusItems.put("Archive", Project.ProjectStatus.CLOSED);
     }
 
+    /**
+     * Initializing function to retrieve the current employee and assign
+     * it as a project manager.
+     */
     @PostConstruct
     public void init() {
         projectManager = employeeData.getCurrentEmployee();
+
+
     }
 
+    /**
+     * Getter for the project Id.
+     *
+     * @return projectId - the project id as a String.
+     */
     public String getProjectId() {
         return projectId;
     }
 
+    /**
+     * Setter for the project Id.
+     *
+     * @param projectId the project's new Id as a String.
+     */
     public void setProjectId(String projectId) {
         this.projectId = projectId;
     }
 
+    /**
+     * Getter for the project name.
+     *
+     * @return projectName - the project's name as a String
+     */
     public String getProjectName() {
         return projectName;
     }
 
+    /**
+     * Setter for the project name.
+     *
+     * @param projectName the project's new name as a String
+     */
     public void setProjectName(String projectName) {
         this.projectName = projectName;
     }
 
+    /**
+     * Getter for the project description.
+     *
+     * @return description - the project's description as a String
+     */
     public String getDescription() {
         return description;
     }
