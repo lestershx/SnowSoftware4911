@@ -19,19 +19,19 @@
       <div id="table-content">
         <div class="card pb-3">
           <h:form>
+            <p:breadCrumb>
+              <!-- need to decide where home will take the user-->
+              <p:menuitem value=""/>
+              <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
+              <p:menuitem value="#{ProjectData.currentProject.projectId}"/>
+            </p:breadCrumb>
             <div class="flex flex-row w-full justify-content-between">
-              <p:breadCrumb>
-                <!-- need to decide where home will take the user-->
-                <p:menuitem value=""/>
-                <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
-                <p:menuitem value="#{ProjectData.currentProject.projectId}"/>
-              </p:breadCrumb>
+              <h1>#{ProjectData.currentProject.projectName}</h1>
               <div class="flex align-items-center">
                 <!-- add action to button-->
                 <p:commandButton value="#{msgs.addNewWP}" icon="pi pi-plus-circle" styleClass="white-icon"/>
               </div>
             </div>
-            <h1>#{ProjectData.currentProject.projectName}</h1>
           </h:form>
         </div>
         <ui:include src="/component/dataTable/workPackageList.xhtml"/>
