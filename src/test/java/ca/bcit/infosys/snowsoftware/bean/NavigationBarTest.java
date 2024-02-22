@@ -37,3 +37,4 @@ class NavigationBarTest {
         assertEquals("accessDenied", NavigationBar.ACCESS_DENIED_OUTCOME);
     }
 }
+

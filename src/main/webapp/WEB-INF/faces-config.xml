@@ -10,7 +10,8 @@
     <navigation-case>
       <from-outcome>success</from-outcome>
       <to-view-id>/timesheetList.xhtml</to-view-id>
-      <redirect/>
+	  <redirect/>
+
     </navigation-case>
   </navigation-rule>
   <navigation-rule>
@@ -26,6 +27,12 @@
     <navigation-case>
       <from-outcome>timesheet</from-outcome>
       <to-view-id>/timesheet.xhtml</to-view-id>
+	  <redirect/>
+    </navigation-case>
+	<navigation-case>
+      <from-outcome>saved</from-outcome>
+      <to-view-id>/timesheet.xhtml</to-view-id>
+	  <redirect/>
     </navigation-case>
     <navigation-case>
       <from-outcome>employeeList</from-outcome>

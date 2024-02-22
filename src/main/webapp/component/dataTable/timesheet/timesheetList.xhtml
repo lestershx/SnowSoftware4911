@@ -7,6 +7,7 @@
       xmlns:util="jakarta.faces.composite/util">
 <h:head>
   <title>IGNORED</title>
+<!--  <h:outputStylesheet library="css" name="timesheet.css"/>-->
 </h:head>
 <h:body>
   <ui:composition>
@@ -18,7 +19,8 @@
           <!-- add action to button-->
           <p:commandButton value="#{msgs.newTimesheet}"
                            icon="pi pi-plus-circle"
-                           styleClass="white-icon"/>
+                           styleClass="white-icon"
+                           action="#{TimesheetData.addTimesheet(EmployeeData.currentEmployee)}"/>
         </div>
       </div>
       <div class="card">
@@ -26,7 +28,7 @@
             id="tsList"
             widgetVar="tsList"
             var="tsl"
-            value="placeholder"
+            value="#{TimesheetData.timesheetList}"
             styleClass="table-bordered"
             showGridlines="true"
             paginator="true"
@@ -48,23 +50,13 @@
             <!--  <h:outputText value="#{tsl.selectSortingProperty ? 1 : 0}"/>-->
           </p:column>
 
-          <!-- Select Column -->
-          <p:column headerText="#{msgs.select}"
-                    sortBy="#{tsl.selectSortingProperty}"
-                    styleClass="column-bordered"
-                    width="100">
-            <f:facet name="header">
-              <h:outputText value="#{msgs.select}"/>
-            </f:facet>
-            <p:selectBooleanButton value="#{DtAddRowViewBean.selectedTimesheet[tsl]}"/>
-          </p:column>
 
           <!-- Timesheet Column -->
           <p:column headerText="#{msgs.ts}"
-                    sortBy="#{tsl.timesheet}"
-                    filterBy="#{tsl.timesheet}"
+                    sortBy="#{tsl.timesheetId}"
+                    filterBy="#{tsl.timesheetId}"
                     styleClass="column-bordered">
-            <h:outputText value="placeholder"/>
+            <h:outputText value="#{tsl.timesheetId}"/>
           </p:column>
 
           <!-- Version ID Column -->
@@ -72,14 +64,14 @@
                     sortBy="#{tsl.versionId}"
                     filterBy="#{tsl.versionId}"
                     styleClass="column-bordered">
-            <h:outputText value="placeholder"/>
+            <h:outputText value="#{tsl.versionId}"/>
           </p:column>
 
           <!-- Created Date Column -->
           <p:column headerText="#{msgs.created}"
                     sortBy="#{tsl.createdDate}"
                     filterBy="#{tsl.createdDate}">
-            <h:outputText value="placeholder"/>
+            <h:outputText value="#{tsl.createdDate}"/>
           </p:column>
 
           <!-- End Date Column -->
@@ -87,7 +79,7 @@
                     sortBy="#{tsl.endDate}"
                     filterBy="#{tsl.endDate}"
                     styleClass="column-bordered">
-            <h:outputText value="placeholder"/>
+            <h:outputText value="#{tsl.endDate}"/>
           </p:column>
 
           <!-- Total Hours Column -->
@@ -95,7 +87,7 @@
                     sortBy="#{tsl.totalHours}"
                     filterBy="#{tsl.totalHours}"
                     styleClass="column-bordered">
-            <h:outputText value="placeholder"/>
+            <h:outputText value="#{tsl.totalHours}"/>
           </p:column>
 
           <!-- Approval Status Column -->
@@ -103,23 +95,21 @@
                     sortBy="#{tsl.approvalStatus}"
                     filterBy="#{tsl.approvalStatus}"
                     styleClass="column-bordered">
-            <h:outputText value="placeholder"/>
+            <h:outputText value="#{tsl.approvalStatus}"/>
           </p:column>
 
-          <!-- Project Column -->
-          <p:column headerText="#{msgs.project}"
-                    sortBy="#{tsl.project}"
-                    filterBy="#{tsl.project}"
-                    styleClass="column-bordered">
-            <h:outputText value="placeholder"/>
-          </p:column>
           <!-- Edit Projects -->
           <p:column width="20">
-            <util:primeFacesIcon icon="file-o"/>
+            <p:commandLink action="#{TimesheetData.editTimesheet(tsl)}">
+              <i class="pi pi-file-o"></i>
+            </p:commandLink>
           </p:column>
+
           <!-- Archive Projects -->
           <p:column width="20">
-            <util:primeFacesIcon icon="inbox"/>
+            <p:commandLink action="#{TimesheetData.deleteTimesheet(tsl)}">
+              <i class="pi pi-trash"></i>
+            </p:commandLink>
           </p:column>
         </p:dataTable>
       </div>
