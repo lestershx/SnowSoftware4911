@@ -14,6 +14,17 @@
 
     </navigation-case>
   </navigation-rule>
+
+<!--  TODO: remove once figured put how to properly do navigation for employeeList page-->
+  <navigation-rule>
+    <from-view-id>/employeeList.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>success</from-outcome>
+      <to-view-id>/employeeList.xhtml</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
   <navigation-rule>
     <from-view-id>/projectList.xhtml</from-view-id>
     <navigation-case>
