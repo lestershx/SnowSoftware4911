@@ -8,7 +8,6 @@ import jakarta.inject.Named;
 import java.io.Serial;
 import java.io.Serializable;
 
-
 /**
  * Handles the navigation process.
  *
@@ -143,43 +142,22 @@ public class NavigationBar implements Serializable {
     private Login login;
 
     /**
+     * Represents the employee data. Used to get the current employee.
+     */
+    @Inject
+    private EmployeeData employeeData;
+
+    /**
      * Constructs a new NavigationBar object.
      */
     public NavigationBar() {
     }
 
     /**
-     * Represents the current employee.
-     * TODO: This is a placeholder, but need a way to get the current
-     * employee or role, and differentiate if user is a timesheet approver.
-     * Also injecting Employee leads to "Ambiguous dependency: there are
-     * multiple beans that match the injection point" warning.
-     */
-//    @Inject
-//    private Employee currentEmployee;
-
-    /**
      * Initializes the role to employee.
      */
     @PostConstruct
     public void init() {
-//        if (currentEmployee != null) {
-//            if(currentEmployee instanceof SystemAdministrator) {
-//                toggleAdminView();
-//            } else if(currentEmployee instanceof ProjectManager) {
-//                toggleProjectManagerView();
-//            } else if (currentEmployee instanceof ResponsibleEngineer){
-//                toggleResponsibleEngineerView();
-//            } else if (currentEmployee instanceof HumanResource) {
-//                toggleHumanResourceView();
-//            } else if (currentEmployee instanceof TimesheetApprover) {
-//                toggleTimesheetApproverView();
-//            } else if (currentEmployee instanceof EmployeeManager) {
-//                toggleEmployeeManagerView();
-//            } else {
-//                return;
-//            }
-//        }
         this.isListVisible = false;
         this.isEmployeeListVisible = false;
         this.isProjectListVisible = false;
@@ -190,27 +168,16 @@ public class NavigationBar implements Serializable {
         this.isMonthlyReportVisible = false;
         this.isStatusReportVisible = false;
 
-        // TODO: remove below after testing
-//        toggleEmployeeManagerView();
-//        toggleProjectManagerView();
-//        toggleAdminView();
-//        toggleHumanResourceView();
-//        toggleResponsibleEngineerView();
-//        toggleTimesheetApproverView();
+        if (employeeData.getCurrentEmployee() != null) {
+            if (employeeData.getCurrentEmployee().isSystemAdmin()) {
+                toggleAdminView();
+            }
+            if (employeeData.getCurrentEmployee().isHumanResource()) {
+                toggleHumanResourceView();
+            }
+        }
 
-        toggleAll();
-    }
-
-    private void toggleAll() {
-        this.isListVisible = true;
-        this.isEmployeeListVisible = true;
-        this.isProjectListVisible = true;
-        this.isWorkPackageListVisible = true;
-        this.isApproveTimesheetListVisible = true;
-        this.isReportVisible = true;
-        this.isWeeklyReportVisible = true;
-        this.isMonthlyReportVisible = true;
-        this.isStatusReportVisible = true;
+        System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " + isProjectListVisible + " " + isWorkPackageListVisible + " " + isApproveTimesheetListVisible + " " + isReportVisible + " " + isWeeklyReportVisible + " " + isMonthlyReportVisible + " " + isStatusReportVisible);
     }
 
     /**
@@ -239,9 +206,14 @@ public class NavigationBar implements Serializable {
      */
     private void toggleAdminView() {
         this.isListVisible = true;
-        this.isApproveTimesheetListVisible = true;
         this.isEmployeeListVisible = true;
         this.isProjectListVisible = true;
+        this.isWorkPackageListVisible = true;
+        this.isApproveTimesheetListVisible = true;
+        this.isReportVisible = true;
+        this.isWeeklyReportVisible = true;
+        this.isMonthlyReportVisible = true;
+        this.isStatusReportVisible = true;
     }
 
     /**
@@ -249,7 +221,8 @@ public class NavigationBar implements Serializable {
      */
     private void toggleHumanResourceView() {
         this.isListVisible = true;
-        this.isProjectListVisible = true;
+        this.isEmployeeListVisible = true;
+        this.isWorkPackageListVisible = true;
     }
 
     /**
@@ -273,6 +246,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the list tab.
+     *
      * @return boolean
      */
     public boolean isListVisible() {
@@ -281,6 +255,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the report tab.
+     *
      * @return boolean
      */
     public boolean isReportVisible() {
@@ -289,6 +264,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the employee list tab.
+     *
      * @return boolean
      */
     public boolean isEmployeeListVisible() {
@@ -297,6 +273,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the project list tab.
+     *
      * @return boolean
      */
     public boolean isProjectListVisible() {
@@ -305,6 +282,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the work package list tab.
+     *
      * @return boolean
      */
     public boolean isWorkPackageListVisible() {
@@ -313,6 +291,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the approve timesheet list tab.
+     *
      * @return boolean
      */
     public boolean isApproveTimesheetListVisible() {
@@ -321,6 +300,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the weekly report tab.
+     *
      * @return boolean
      */
     public boolean isWeeklyReportVisible() {
@@ -329,6 +309,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the monthly report tab.
+     *
      * @return boolean
      */
     public boolean isMonthlyReportVisible() {
@@ -337,6 +318,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Returns the visibility of the status report tab.
+     *
      * @return boolean
      */
     public boolean isStatusReportVisible() {
@@ -345,6 +327,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the timesheet page. All users can access this page.
+     *
      * @return String outcome
      */
     public String timesheetAction() {
@@ -353,6 +336,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the employees list page.
+     *
      * @return String outcome
      */
     public String employeeListAction() {
@@ -361,6 +345,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigate to the projects page.
+     *
      * @return String outcome
      */
     public String projectListAction() {
@@ -369,6 +354,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigate to the work package list page.
+     *
      * @return String outcome
      */
     public String workPackageListAction() {
@@ -377,6 +363,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the timesheet approval page.
+     *
      * @return String outcome
      */
     public String approveTimesheetListAction() {
@@ -385,6 +372,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the weekly reports page.
+     *
      * @return String outcome
      */
     public String weeklyReportAction() {
@@ -393,6 +381,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the monthly reports page.
+     *
      * @return String outcome
      */
     public String monthlyReportAction() {
@@ -401,6 +390,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the WP Status Reports page.
+     *
      * @return String outcome
      */
     public String statusReportAction() {
@@ -409,14 +399,16 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the user settings page.
+     *
      * @return String outcome
      */
     public String settingsAction() {
-        return "settings";
+        return SETTINGS_OUTCOME;
     }
 
     /**
      * Logs out the user.
+     *
      * @return String outcome
      */
     public String logoutAction() {
@@ -425,6 +417,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the error page.
+     *
      * @return String outcome
      */
     public String errorAction() {
@@ -433,6 +426,7 @@ public class NavigationBar implements Serializable {
 
     /**
      * Navigates to the access denied page.
+     *
      * @return String outcome
      */
     public String accessDeniedAction() {
