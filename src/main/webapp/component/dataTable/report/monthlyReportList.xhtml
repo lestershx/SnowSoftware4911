@@ -1,88 +1,125 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
-<h:head>
-  <title>IGNORED</title>
-</h:head>
-<h:body>
-  <ui:composition>
-    <p:dataTable id="monthlyReportCostPerformanceList" widgetvar="monthlyReportCostPerformance"
-                 var="report" value="placeholder" styleClass="column-bordered"
-                 showGridlines="true" border="1"
-                 paginator="true" rows="10"
-                 rowsPerPageTemplate="5,10,20"
-                 paginatorTemplate="{PageLinks} {RowsPerPageDropdown} {FirstPageLink}
-                 {PreviousPageLink} {NextPageLink} {LastPageLink}">
-      <!-- Work Package ID -->
-      <p:column headerText="#{msgs.wpID}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Budget (PD) -->
-      <p:column headerText="#{msgs.budgetPD}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Budget ($) -->
-      <p:column headerText="#{msgs.budget}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Planned Effort (PD) -->
-      <p:column headerText="#{msgs.plannedEffortPD}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Planned Effort ($) -->
-      <p:column headerText="#{msgs.plannedEffort}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Actual Effort to Date (PD) -->
-      <p:column headerText="#{msgs.actualEffortPD}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Actual Effort to Date ($) -->
-      <p:column headerText="#{msgs.actualEffort}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Estimated at Completion (PD) -->
-      <p:column headerText="#{msgs.completionEstimatePD}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Estimated at Completion ($) -->
-      <p:column headerText="#{msgs.completionEstimate}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Variance (%) -->
-      <p:column headerText="#{msgs.variance}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-      <!-- Completion (%) -->
-      <p:column headerText="#{msgs.completion}" styleClass="data-table-cell-text">
-        <f:facet name="output">
-          <h:outputText value="placeholder"/>
-        </f:facet>
-      </p:column>
-    </p:dataTable>
-  </ui:composition>
-</h:body>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <p:dataTable
+        id="monthlyReportCostPerformanceList"
+        widgetvar="monthlyReportCostPerformance"
+        var="report"
+        value="placeholder"
+        styleClass="column-bordered"
+        showGridlines="true"
+        border="1"
+        paginator="true"
+        rows="10"
+        rowsPerPageTemplate="5,10,20"
+        paginatorTemplate="{PageLinks} {RowsPerPageDropdown} {FirstPageLink}
+                 {PreviousPageLink} {NextPageLink} {LastPageLink}"
+        paginatorPosition="bottom"
+      >
+        <!-- Work Package ID -->
+        <p:column headerText="#{msgs.wpID}" styleClass="data-table-cell-text">
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Budget (PD) -->
+        <p:column
+          headerText="#{msgs.budgetPD}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Budget ($) -->
+        <p:column headerText="#{msgs.budget}" styleClass="data-table-cell-text">
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Planned Effort (PD) -->
+        <p:column
+          headerText="#{msgs.plannedEffortPD}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Planned Effort ($) -->
+        <p:column
+          headerText="#{msgs.plannedEffort}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Actual Effort to Date (PD) -->
+        <p:column
+          headerText="#{msgs.actualEffortPD}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Actual Effort to Date ($) -->
+        <p:column
+          headerText="#{msgs.actualEffort}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Estimated at Completion (PD) -->
+        <p:column
+          headerText="#{msgs.completionEstimatePD}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Estimated at Completion ($) -->
+        <p:column
+          headerText="#{msgs.completionEstimate}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Variance (%) -->
+        <p:column
+          headerText="#{msgs.variance}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+        <!-- Completion (%) -->
+        <p:column
+          headerText="#{msgs.completion}"
+          styleClass="data-table-cell-text"
+        >
+          <f:facet name="output">
+            <h:outputText value="placeholder" />
+          </f:facet>
+        </p:column>
+      </p:dataTable>
+    </ui:composition>
+  </h:body>
 </html>
