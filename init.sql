@@ -387,7 +387,7 @@ VALUES
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
                          projectId, parentWorkPackageId)
 VALUES
-    ('A1', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
+    ('A1', '2021-01-01', '2021-01-01', 'Betty', NULL, 'A1', 'A1'),
     ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
     ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
     ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),

@@ -64,7 +64,7 @@ public class ProjectData implements Serializable {
      * The currentProject variable represents the currently active project.
      * It holds an instance of the Project class.
      */
-    private Project currentProject;
+    private Project currentProject = new Project();
 
     /**
      * The projectList variable represents a list of projects.
@@ -233,5 +233,32 @@ public class ProjectData implements Serializable {
      */
     public void setActiveIndex(int activeIndex) {
         this.activeIndex = activeIndex;
+    }
+
+    /**
+     * The project selected.
+     * @return the current project to display the view
+     */
+    public Project getCurrentProject() {
+        return currentProject;
+    }
+
+    /**
+     * Sets the selected project.
+     * @param currentProject to set
+     */
+    public void setCurrentProject(Project currentProject) {
+        this.currentProject = currentProject;
+    }
+
+    /**
+     * Gets the current project selected by id.
+     *
+     * @param pid the project id.
+     * @return redirection to the selected project details page.
+     */
+    public String getCurrentProjectById(String pid) {
+        setCurrentProject(projectEntityManager.find(pid));
+        return "projectDetails";
     }
 }

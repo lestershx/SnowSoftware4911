@@ -127,6 +127,4 @@ public class Login implements Serializable {
         //TODO: possibly destroy session bean instance here
         return "login";
     }
-
-    //TODO: add methods to check Employee roles to view certain frontend pages.
 }
