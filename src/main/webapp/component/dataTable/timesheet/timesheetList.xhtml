@@ -13,7 +13,7 @@
   <ui:composition>
     <h:form id="timesheetListForm">
       <div class="flex flex-row w-full justify-content-between">
-        <h1>#{msgs.tsl}</h1>
+        <h1>#{msgs.timesheetsPageTitle}</h1>
         <ui:include src="/component/navigationBar/timesheetListNavBar.xhtml"/>
         <div class="flex align-items-center">
           <!-- add action to button-->
@@ -52,7 +52,7 @@
 
 
           <!-- Timesheet Column -->
-          <p:column headerText="#{msgs.ts}"
+          <p:column headerText="#{msgs.timesheet}"
                     sortBy="#{tsl.timesheetId}"
                     filterBy="#{tsl.timesheetId}"
                     styleClass="column-bordered">
