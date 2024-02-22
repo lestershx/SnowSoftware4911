@@ -52,18 +52,19 @@
                    showGridlines="true"
                    styleClass="table-bordered">
         <!-- Project ID -->
-        <p:column headerText="#{msgs.pID}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.projectId}"
-                       rendered="#{TimesheetData.editMode}"/>
+        <p:column headerText="#{msgs.pID}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.projectId}"
+                       rendered="#{TimesheetData.editMode}"
+                       class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.projectId}"
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
         <!-- Work Package ID -->
-        <p:column headerText="#{msgs.wpID}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.workPackageId}"
+        <p:column headerText="#{msgs.wpID}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.workPackageId}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       width="50"/>
+                       class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.workPackageId}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -73,97 +74,105 @@
           <h:outputText value="#{editableRow.timesheetRow.calculateRowTotalHours()}"/>
         </p:column>
         <!-- Saturday -->
-        <p:column headerText="#{msgs.saturday}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.satHours}"
+        <p:column headerText="#{msgs.saturday}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.satHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"
-                       width="50"/>
+                       maxValue="24.0" class="w-full"
+                       width="100"/>
           <h:outputText value="#{editableRow.timesheetRow.satHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Sunday -->
-        <p:column headerText="#{msgs.sunday}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.sunHours}"
+        <p:column headerText="#{msgs.sunday}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.sunHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"/>
+                       maxValue="24.0" class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.sunHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Monday -->
-        <p:column headerText="#{msgs.monday}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.monHours}"
+        <p:column headerText="#{msgs.monday}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.monHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"/>
+                       maxValue="24.0" class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.monHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Tuesday -->
-        <p:column headerText="#{msgs.tuesday}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.tueHours}"
+        <p:column headerText="#{msgs.tuesday}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.tueHours}"
                        rendered="#{TimesheetData.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0"/>
+                       minValue="0.0" maxValue="24.0" class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.tueHours}"
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
         <!-- Wednesday -->
-        <p:column headerText="#{msgs.wednesday}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.wedHours}"
+        <p:column headerText="#{msgs.wednesday}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.wedHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"/>
+                       maxValue="24.0" class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.wedHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Thursday -->
-        <p:column headerText="#{msgs.thursday}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.thuHours}"
+        <p:column headerText="#{msgs.thursday}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.thuHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"/>
+                       maxValue="24.0" class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.thuHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Friday -->
-        <p:column headerText="#{msgs.friday}" width="50">
-          <h:inputText value="#{editableRow.timesheetRow.friHours}"
+        <p:column headerText="#{msgs.friday}" width="100">
+          <p:inputText value="#{editableRow.timesheetRow.friHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"/>
+                       maxValue="24.0" class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.friHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Notes -->
         <p:column headerText="#{msgs.notes}" width="200">
-          <h:inputText value="#{editableRow.timesheetRow.notes}"
+          <p:inputText value="#{editableRow.timesheetRow.notes}"
                        rendered="#{TimesheetData.editMode}"
-                       disabled="#{not TimesheetData.editMode}"/>
+                       disabled="#{not TimesheetData.editMode}"
+                       class="w-full"/>
           <h:outputText value="#{editableRow.timesheetRow.notes}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Delete TimesheetRow -->
-        <p:column width="20">
+        <p:column width="100">
           <p:commandLink action="#{TimesheetData.deleteEditableRow(editableRow)}" rendered="#{TimesheetData.editMode}"
-                         update="timesheetForm" ajax="false" immediate="true">
-            <i class="pi pi-trash"></i>
+                         ajax="false" update="timesheetForm">
+            <i class="pi pi-trash"/>
           </p:commandLink>
-
+        </p:column>
+        <p:column width="100">
+          <p:commandButton value="#{msgs.save}"
+                           update="timesheetForm"
+                           form="timesheetForm"
+                           action="#{TimesheetData.deleteEditableRow(editableRow)}"
+                           rendered="#{TimesheetData.editMode}"
+                           ajax="false"
+                           class="w-full"/>
         </p:column>
         <!-- Total for each day -->
         <p:columnGroup type="footer" styleClass="timesheet-footer">
