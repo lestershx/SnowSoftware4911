@@ -4,6 +4,7 @@ import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -260,5 +261,20 @@ public class ProjectData implements Serializable {
     public String getCurrentProjectById(String pid) {
         setCurrentProject(projectEntityManager.find(pid));
         return "projectDetails";
+    }
+    
+    /**
+     * Gets a list of employees that is working on a project.
+     * @param pid the project id.
+     * @return a list of employee objects
+     */
+    public List<Employee> getEmployeesByProjectId(String pid) {
+        List<ProjectEmployee> result = projectEntityManager.
+                getEmployeesByProject(pid);
+        List<Employee> empList = new ArrayList<Employee>();
+        for (ProjectEmployee pe : result) {
+            empList.add(pe.getEmployee());
+        }
+        return empList;
     }
 }

@@ -11,6 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployeeId;
+
 import jakarta.persistence.TypedQuery;
 
 /**
@@ -161,5 +164,61 @@ public class WorkPackageEntityManager implements Serializable {
             // Indicate no managed employee found
             return -1;
         }
+    }
+
+    /**
+     * Assigns an Employee to a WorkPackage who
+     * manages the specified work package.
+     *
+     * @param wpid the work package id.
+     * @param eid the employee id.
+     */
+    public void assignEmployee(String wpid, int eid) {
+        WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
+        compositeId.setEmployeeId(eid);
+        compositeId.setWorkPackageId(wpid);
+    	
+        WorkPackageEmployee we = new WorkPackageEmployee(compositeId);
+        we.setEmployeeId(eid);
+        we.setWorkPackageId(wpid);
+        we.setAssociatedType("ASSIGNED");
+        
+        entityManager.merge(we);
+    }
+
+    /**
+     * Assigns an Employee to a WorkPackage who
+     * manages the specified work package.
+     *
+     * @param wpid the work package id.
+     * @param eid the employee id.
+     */
+    public void assignResponsibleEngineer(String wpid, int eid) {
+        //sets all the all the employees in this work package to ASSIGNED
+        String query1 = "UPDATE WorkPackageEmployee w SET w.associatedType = " 
+        		+ "'ASSIGNED' WHERE w.workPackageId = :wpid";
+            
+        entityManager.createNativeQuery(query1).
+            setParameter("wpid", wpid).
+            executeUpdate();
+
+        WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
+        compositeId.setEmployeeId(eid);
+        compositeId.setWorkPackageId(wpid);
+    	
+        WorkPackageEmployee we = new WorkPackageEmployee(compositeId);
+        we.setEmployeeId(eid);
+        we.setWorkPackageId(wpid);
+        we.setAssociatedType("MANAGED");
+        
+        entityManager.merge(we);
+    }
+    
+    public void testWPE() {
+        WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
+        compositeId.setEmployeeId(2);
+        compositeId.setWorkPackageId("A1");
+        WorkPackageEmployee result = entityManager.find(WorkPackageEmployee.class, compositeId);
+        System.out.println(result.getEmployee().toString());
     }
 }
