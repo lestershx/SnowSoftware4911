@@ -3,195 +3,174 @@
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
->
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
 <h:head>
   <title>IGNORED</title>
   <h:outputStylesheet library="css" name="timesheet.css"/>
 </h:head>
 <h:body>
-  <h:form id="timesheetForm">
-    <div class="ui-g">
-      <div class="ui-g-4">
-        <h2>
-          #{msgs.timesheetPageTitle}
-          <p:commandLink styleClass="edit-icon"
-                         title="#{msgs.editTable}"
-                         action="#{Bean.toggleEditMode}"
-                         immediate="true">
-            <i class="pi pi-pencil custom-icon"></i>
-            <p:ajax update="timesheetForm"/>
-          </p:commandLink>
-        </h2>
-      </div>
-    </div>
-
-    <p:growl id="timesheetForm-msgs" showDetail="true"/>
-    <div class="employee-info">
-      <div>
-        <p class="label">#{msgs.weekNum}</p>
-        <p>#{msgs.placeholder}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.empName}</p>
-        <p>#{msgs.placeholder}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.version}</p>
-        <p>#{msgs.placeholder}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.empNum}</p>
-        <p>#{msgs.placeholder}</p>
-      </div>
-      <div>
-        <p class="label">#{msgs.weekEnd}</p>
-        <p>#{msgs.placeholder}</p>
-      </div>
-      <div class="timesheet-header-buttons" style="#{Bean.editMode ? '' : 'display: none;'}">
+  <div class="flex justify-content-start w-full flex-column gap-3">
+    <p:breadCrumb>
+      <!-- need to decide where home will take the user-->
+      <p:menuitem value=""/>
+      <p:menuitem value="#{msgs.timesheetsPageTitle}" url="/4911snowsoftware/timesheetList.xhtml"/>
+      <p:menuitem value="#{TimesheetData.currentTimesheet.timesheetId}"/>
+    </p:breadCrumb>
+    <h:form id="timesheetForm">
+      <div class="flex flex-row align-items-center w-full gap-3">
+        <h1>#{msgs.timesheetPageTitle} #{TimesheetData.currentTimesheet.timesheetId}</h1>
+        <!-- Edit Button -->
+        <p:commandButton value="#{msgs.action}"
+                         icon="pi pi-pencil"
+                         styleClass="white-icon"
+                         action="#{TimesheetData.toggleEditMode()}"
+                         ajax="false"
+                         rendered="#{not TimesheetData.editMode}"
+                         update="timesheetForm"
+                         process="timesheetForm"/>
+        <!-- Save/Cancel Edit Buttons -->
         <p:commandButton value="#{msgs.save}"
-                         process="@this"
                          update="timesheetForm"
-                         action="#{Bean.saveEdits}"
-                         styleClass="save-button"/>
+                         form="timesheetForm"
+                         action="#{TimesheetData.save(TimesheetData.currentTimesheet)}"
+                         rendered="#{TimesheetData.editMode}"
+                         ajax="false"/>
         <p:commandButton value="#{msgs.cancel}"
-                         process="@this"
                          update="timesheetForm"
-                         action="#{Bean.cancelEdits}"
-                         styleClass="cancel-button"/>
+                         form="timesheetForm"
+                         action="#{TimesheetData.setEditMode(false)}"
+                         styleClass="cancel-button"
+                         rendered="#{TimesheetData.editMode}"
+                         ajax="false"/>
       </div>
-    </div>
-
-    <!--Datatable for Timesheet-->
-    <div>
-      <p:dataTable id="timesheet" var="timesheetRow"
-                   value="placeholder"
-                   editable="#{Bean.editMode}"
+      <!-- Header Section -->
+      <ui:include src="timesheetHeader.xhtml"/>
+      <!-- Timesheet Datatable -->
+      <p:dataTable id="timesheet" var="editableRow"
+                   value="#{TimesheetData.editableTimesheetRows}"
+                   editable="#{TimesheetData.editMode}"
                    showGridlines="true"
                    styleClass="table-bordered">
-
-        <p:column headerText="#{msgs.project}">
-          <h:inputText value=""
-                       rendered="#{Bean.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"/>
+        <!-- Project ID -->
+        <p:column headerText="#{msgs.pID}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.projectId}"
+                       rendered="#{TimesheetData.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.projectId}"
+                        rendered="#{not TimesheetData.editMode}"/>
         </p:column>
-
-        <!-- WorkPackages -->
-        <p:column headerText="#{msgs.workPackage}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+        <!-- Work Package ID -->
+        <p:column headerText="#{msgs.wpID}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.workPackageId}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
+                       width="50"/>
+          <h:outputText value="#{editableRow.timesheetRow.workPackageId}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Total -->
         <p:column headerText="#{msgs.total}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{not Bean.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.calculateRowTotalHours()}"/>
         </p:column>
-
         <!-- Saturday -->
-        <p:column headerText="#{msgs.saturday}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
+        <p:column headerText="#{msgs.saturday}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.satHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
-                       maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+                       maxValue="24.0"
+                       width="50"/>
+          <h:outputText value="#{editableRow.timesheetRow.satHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Sunday -->
-        <p:column headerText="#{msgs.sunday}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
+        <p:column headerText="#{msgs.sunday}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.sunHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.sunHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Monday -->
-        <p:column headerText="#{msgs.monday}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
+        <p:column headerText="#{msgs.monday}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.monHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.monHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Tuesday -->
-        <p:column headerText="#{msgs.tuesday}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
+        <p:column headerText="#{msgs.tuesday}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.tueHours}"
+                       rendered="#{TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.tueHours}"
+                        rendered="#{not TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Wednesday -->
-        <p:column headerText="#{msgs.wednesday}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
+        <p:column headerText="#{msgs.wednesday}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.wedHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.wedHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Thursday -->
-        <p:column headerText="#{msgs.thursday}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
+        <p:column headerText="#{msgs.thursday}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.thuHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.thuHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Friday -->
-        <p:column headerText="#{msgs.friday}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"
+        <p:column headerText="#{msgs.friday}" width="50">
+          <h:inputText value="#{editableRow.timesheetRow.friHours}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.friHours}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
         </p:column>
-
         <!-- Notes -->
-        <p:column headerText="#{msgs.notes}">
-          <h:inputText value="placeholder"
-                       rendered="#{Bean.editMode}"
-                       disabled="#{not Bean.editMode}"/>
-          <h:outputText value="placeholder"
-                        rendered="#{not Bean.editMode}"
-                        disabled="#{Bean.editMode}"/>
+        <p:column headerText="#{msgs.notes}" width="200">
+          <h:inputText value="#{editableRow.timesheetRow.notes}"
+                       rendered="#{TimesheetData.editMode}"
+                       disabled="#{not TimesheetData.editMode}"/>
+          <h:outputText value="#{editableRow.timesheetRow.notes}"
+                        rendered="#{not TimesheetData.editMode}"
+                        disabled="#{TimesheetData.editMode}"/>
+        </p:column>
+        <!-- Delete TimesheetRow -->
+        <p:column width="20">
+          <p:commandLink action="#{TimesheetData.deleteEditableRow(editableRow)}" rendered="#{TimesheetData.editMode}"
+                         update="timesheetForm" ajax="false">
+            <i class="pi pi-trash"></i>
+          </p:commandLink>
+
+          <p:commandButton value="#{msgs.save}"
+                           update="timesheetForm"
+                           form="timesheetForm"
+                           action="#{TimesheetData.deleteEditableRow(editableRow)}"
+                           rendered="#{TimesheetData.editMode}"
+                           ajax="false"/>
+
         </p:column>
         <!-- Total for each day -->
         <p:columnGroup type="footer" styleClass="timesheet-footer">
@@ -199,107 +178,50 @@
             <p:column colspan="2" footerText="Totals:"/>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTotalHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSatHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateSunHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateMonHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateTueHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
-              </f:facet>
-            </p:column>
-
-            <p:column>
-              <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateWedHours()}"/>
               </f:facet>
             </p:column>
             <p:column>
               <f:facet name="footer">
-                <h:outputText value="placeholder"></h:outputText>
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateThuHours()}"/>
+              </f:facet>
+            </p:column>
+            <p:column>
+              <f:facet name="footer">
+                <h:outputText value="#{TimesheetData.currentTimesheet.calculateFriHours()}"/>
               </f:facet>
             </p:column>
           </p:row>
         </p:columnGroup>
       </p:dataTable>
-    </div>
-    <br/>
-    <div id="parentContainer" class="grid mt-3" style="#{not Bean.editMode ? 'display: none;' : ''}">
-      <div class="col-12">
-        <p:commandButton value="#{msgs.newRow}"
-                         process="@this"
-                         update=":timesheetForm:timesheetForm-msgs timesheet :parentContainer"
-                         action="#{Bean.onAddNew()}"
-                         oncomplete="PF('timesheet').addRow()"
-                         rendered="#{Bean.editMode}"/>
-      </div>
-    </div>
-
-    <!-- Overtime, flex, Pin and Approval Status -->
-    <div class="timesheet-footer-container">
-      <!-- Overtime Hours -->
-      <div>
-        <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
-        <h:panelGroup rendered="#{Bean.isEditMode()}">
-          <h:inputText id="overtimeHours"
-                       value="placeholder">
-            <f:ajax event="change"
-                    listener="#{Bean.handleOvertimeChange}"
-                    execute="@this"
-                    render="@this"/>
-          </h:inputText>
-        </h:panelGroup>
-        <h:panelGroup rendered="#{not Bean.isEditMode()}">
-          <h:outputText value="placeholder"/>
-        </h:panelGroup>
-      </div>
-      <!-- Enter PIN to Sign -->
-      <div>
-        <h:outputLabel for="pin" value="#{msgs.enterPin}"/>
-        <h:panelGroup rendered="#{Bean.isEditMode()}">
-          <h:inputSecret id="pin" value="placeholder"
-                         disabled="#{not Bean.isEditMode()}">
-            <f:ajax event="change"
-                    listener="#{Bean.handlePinChange}"
-                    execute="@this"
-                    render="@this"/>
-          </h:inputSecret>
-        </h:panelGroup>
-        <h:panelGroup rendered="#{not Bean.isEditMode()}">
-          <h:outputText value="********"/>
-        </h:panelGroup>
-      </div>
-      <!-- Flextime Hours -->
-      <div>
-        <h:outputLabel value="#{msgs.flex}"/>
-        <h:outputText value="placeholder"/>
-      </div>
-      <!-- Approval Status -->
-      <div>
-        <h:outputLabel value="#{msgs.appStatus}"/>
-        <h:outputText value="placeholder"/>
-      </div>
-    </div>
-
-  </h:form>
+    </h:form>
+    <!-- Footer section -->
+    <ui:include src="timesheetFooter.xhtml"/>
+  </div>
 </h:body>
 </html>

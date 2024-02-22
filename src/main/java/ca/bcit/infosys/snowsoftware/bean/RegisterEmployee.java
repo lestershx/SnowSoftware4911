@@ -96,6 +96,10 @@ public class RegisterEmployee implements Serializable {
     @NotNull
     private boolean isSystemAdmin;
 
+    /**
+     * Represents an employee's selected role.
+     * They can be HR or SA or none
+     */
     private String selectedRole;
 
     /**
@@ -235,11 +239,18 @@ public class RegisterEmployee implements Serializable {
         isSystemAdmin = systemAdmin;
     }
 
-    // Getter and setter for selectedRole
+    /**
+     * Getter for selectedRole.
+     * @return selectedRole
+     */
     public String getSelectedRole() {
         return selectedRole;
     }
 
+    /**
+     * Setter for selectedRole.
+     * @param selectedRole as a string
+     */
     public void setSelectedRole(String selectedRole) {
         this.selectedRole = selectedRole;
     }
@@ -315,8 +326,9 @@ public class RegisterEmployee implements Serializable {
         isHumanResource = false;
         isSystemAdmin = false;
 
+        employeeEntityManager.getAllEmployees();
 
-        return "success";
+        return "employeeList.xhtml";
     }
 
     /**
