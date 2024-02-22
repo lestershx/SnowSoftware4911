@@ -75,8 +75,13 @@ public class TimesheetRowEntityManager implements Serializable {
 //        entityManager.remove(entityManager.contains(timesheetRow)
 //            ? timesheetRow : entityManager.merge(timesheetRow));
 
-        TimesheetRow merged = merge(timesheetRow);
-        entityManager.remove(merged);
+        TimesheetRow row = entityManager.find(TimesheetRow.class, timesheetRow.getTimesheetRowId());
+        System.out.println("hello" + row.getTimesheetRowId());
+        entityManager.flush();
+        entityManager.remove(row);
+
+//        TimesheetRow merged = merge(timesheetRow);
+//        entityManager.remove(merged);
 
         //entityManager.remove(timesheetRow);
 

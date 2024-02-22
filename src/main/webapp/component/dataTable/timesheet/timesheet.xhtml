@@ -154,7 +154,7 @@
         <!-- Delete TimesheetRow -->
         <p:column width="20">
           <p:commandLink action="#{TimesheetData.deleteEditableRow(editableRow)}" rendered="#{TimesheetData.editMode}"
-                         update="timesheetForm" ajax="false">
+                         update="timesheetForm" ajax="false" immediate="true">
             <i class="pi pi-trash"></i>
           </p:commandLink>
 

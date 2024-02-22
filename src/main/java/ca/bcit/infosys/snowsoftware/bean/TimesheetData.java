@@ -42,7 +42,7 @@ public class TimesheetData implements Serializable {
 
     static {
         statusItems = new LinkedHashMap<>();
-        statusItems.put("Tentative",Timesheet.ApprovalStatus.TENTATIVE);
+        statusItems.put("Tentative", Timesheet.ApprovalStatus.TENTATIVE);
         statusItems.put("Approved", Timesheet.ApprovalStatus.APPROVED);
         statusItems.put("Denied", Timesheet.ApprovalStatus.DENIED);
     }
@@ -112,7 +112,8 @@ public class TimesheetData implements Serializable {
     /**
      * The default timesheet status for a new timesheet.
      */
-    private Timesheet.ApprovalStatus status = Timesheet.ApprovalStatus.TENTATIVE;
+    private Timesheet.ApprovalStatus status =
+        Timesheet.ApprovalStatus.TENTATIVE;
 
     /**
      * Switches the edit mode for the currentTimesheet.
@@ -132,6 +133,7 @@ public class TimesheetData implements Serializable {
     /**
      * Setter for the editMode.
      * @param editMode to set
+     * @return string for navigation
      */
     public String setEditMode(boolean editMode) {
         this.editMode = editMode;
@@ -142,6 +144,7 @@ public class TimesheetData implements Serializable {
      * Creates a new instance of currentTimesheet and returns a navigation
      * string. This method is called when an employee clicks "Create Timesheet".
      * Functionality for persisting the currentTimesheet is in submit().
+     * @param employee that owns the Timesheet
      *
      * @return A string to navigate to the createTimesheet.xhtml page
      */
@@ -261,11 +264,9 @@ public class TimesheetData implements Serializable {
     @Transactional
     public String submit() {
 
-        /*
-        TODO: DELETE LATER, this function will not be used in our implementation
-        * of saving timesheets, although the logic will be useful for validating
-        *  user input hours.
-         */
+
+        //TODO: will not be used in implementation but logic may be useful
+
 
         /*
         For each day in every TimesheetRow of currentTimesheet, check to make
@@ -433,14 +434,12 @@ public class TimesheetData implements Serializable {
      * @param timesheet to delete
      * @return navigation string
      */
-    @Transactional
     public String deleteTimesheet(Timesheet timesheet) {
 
         timesheetList.remove(timesheet);
-        //TODO: DELETE ALL ROWS, FLUSH, DELETE TIMESHEET
+        timesheetEntityManager.remove(timesheet);
 
-
-        return "success";
+        return "saved";
     }
 
     /**
@@ -448,26 +447,34 @@ public class TimesheetData implements Serializable {
      * @param row to delete
      * @return navigation string
      */
-    //@Transactional
+    @Transactional
     public String deleteEditableRow(EditableTimesheetRow row) {
 
         System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
 
-        //EntityTransaction transaction = timesheetRowEntityManager.getEntityManager().getTransaction();
+
+//        TimesheetRow merged = timesheetRowEntityManager.
+//            merge(row.getTimesheetRow());
+//        timesheetRowEntityManager.remove(merged);
 
 
-        TimesheetRow merged = timesheetRowEntityManager.merge(row.getTimesheetRow());
-        timesheetRowEntityManager.remove(merged);
+//        System.out.println(row.getTimesheetRow().equals(merged));
 
-
-        System.out.println(row.getTimesheetRow().equals(merged));
-
-        currentTimesheet.getTimesheetRows().remove(merged);
+        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
         //timesheetRowEntityManager.remove(row.getTimesheetRow());
-        editableTimesheetRows.remove(row);
-        refreshRows();
 
-        return "";
+        System.out.println("Before: " + editableTimesheetRows.size());
+        editableTimesheetRows.remove(row);
+
+        timesheetRowEntityManager.remove(row.getTimesheetRow());
+        timesheetRowEntityManager.getEntityManager().flush();
+
+        System.out.println("After: " + editableTimesheetRows.size());
+        //refreshRows();
+        //refreshList();
+
+        return "deleted";
+        //return "timesheet";
     }
 
     /**

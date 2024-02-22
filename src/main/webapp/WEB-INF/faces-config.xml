@@ -11,9 +11,17 @@
       <from-outcome>success</from-outcome>
       <to-view-id>/timesheetList.xhtml</to-view-id>
 	  <redirect/>
-
     </navigation-case>
   </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>*</from-view-id>
+    <navigation-case>
+      <from-outcome>deleted</from-outcome>
+      <to-view-id>/timesheet.xhtml</to-view-id>
+    </navigation-case>
+  </navigation-rule>
+
   <navigation-rule>
     <from-view-id>/projectList.xhtml</from-view-id>
     <navigation-case>

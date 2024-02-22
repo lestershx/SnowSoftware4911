@@ -190,7 +190,7 @@ ALTER TABLE Timesheet
 
 ALTER TABLE TimesheetRow
     ADD CONSTRAINT fk_timesheetRow_timesheet
-        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE;
+        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ProjectEmployee
     ADD CONSTRAINT fk_projectEmployee_employee
