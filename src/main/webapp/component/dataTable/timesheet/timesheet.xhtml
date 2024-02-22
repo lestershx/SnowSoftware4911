@@ -158,13 +158,6 @@
             <i class="pi pi-trash"></i>
           </p:commandLink>
 
-          <p:commandButton value="#{msgs.save}"
-                           update="timesheetForm"
-                           form="timesheetForm"
-                           action="#{TimesheetData.deleteEditableRow(editableRow)}"
-                           rendered="#{TimesheetData.editMode}"
-                           ajax="false"/>
-
         </p:column>
         <!-- Total for each day -->
         <p:columnGroup type="footer" styleClass="timesheet-footer">

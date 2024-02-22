@@ -447,34 +447,19 @@ public class TimesheetData implements Serializable {
      * @param row to delete
      * @return navigation string
      */
-    @Transactional
     public String deleteEditableRow(EditableTimesheetRow row) {
 
         System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
 
-
-//        TimesheetRow merged = timesheetRowEntityManager.
-//            merge(row.getTimesheetRow());
-//        timesheetRowEntityManager.remove(merged);
-
-
-//        System.out.println(row.getTimesheetRow().equals(merged));
-
-        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
-        //timesheetRowEntityManager.remove(row.getTimesheetRow());
-
-        System.out.println("Before: " + editableTimesheetRows.size());
         editableTimesheetRows.remove(row);
+        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
 
         timesheetRowEntityManager.remove(row.getTimesheetRow());
-        timesheetRowEntityManager.getEntityManager().flush();
 
-        System.out.println("After: " + editableTimesheetRows.size());
         //refreshRows();
         //refreshList();
 
         return "deleted";
-        //return "timesheet";
     }
 
     /**
