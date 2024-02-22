@@ -333,7 +333,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     }
 
     /**
-     * Assigns an employee to the a work package
+     * Assigns an employee to the a work package.
      *
      * @param wpid the work package id
      * @param eid the employee id
@@ -351,5 +351,15 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public void assignResponsibleEngineer(String wpid, int eid) {
         workPackageEntityManager.assignResponsibleEngineer(wpid, eid);
+    }
+    
+    /**
+     * Unassigns an employee from a work package.
+     *
+     * @param wpid the work package id
+     * @param eid the employee id
+     */
+    public void unassign(String wpid, int eid) {
+        workPackageEntityManager.unassign(wpid, eid);
     }
 }

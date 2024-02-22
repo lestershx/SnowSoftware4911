@@ -214,11 +214,18 @@ public class WorkPackageEntityManager implements Serializable {
         entityManager.merge(we);
     }
     
-    public void testWPE() {
+    /**
+     * Unassigns an Employee from a workpackage.
+     * 
+     * @param wpid the work package id.
+     * @param eid the employee id.
+     */
+    public void unassign(String wpid, int eid) {
         WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
-        compositeId.setEmployeeId(2);
-        compositeId.setWorkPackageId("A1");
-        WorkPackageEmployee result = entityManager.find(WorkPackageEmployee.class, compositeId);
-        System.out.println(result.getEmployee().toString());
+        compositeId.setEmployeeId(eid);
+        compositeId.setWorkPackageId(wpid);
+        WorkPackageEmployee result = entityManager.find(
+        		WorkPackageEmployee.class, compositeId);
+        entityManager.remove(result);
     }
 }
