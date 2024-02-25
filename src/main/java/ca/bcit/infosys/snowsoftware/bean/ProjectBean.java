@@ -35,10 +35,6 @@ public class ProjectBean implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    /** The project's status enumeration mapped to simple Strings as a Map. */
-    private static final
-        Map<String, Project.ProjectStatus> PROJECT_STATUS_ITEMS;
-
     /** The project's ID as a String. */
     private String projectId;
 
@@ -67,14 +63,6 @@ public class ProjectBean implements Serializable {
     /** Injected ProjectData to CRUD Project information.*/
     @Inject
     private ProjectData projectData;
-
-    static {
-        PROJECT_STATUS_ITEMS =
-            new LinkedHashMap<String, Project.ProjectStatus>();
-        PROJECT_STATUS_ITEMS.put("Open", Project.ProjectStatus.OPEN);
-        PROJECT_STATUS_ITEMS.put("Closed", Project.ProjectStatus.CLOSED);
-        PROJECT_STATUS_ITEMS.put("Archive", Project.ProjectStatus.CLOSED);
-    }
 
     /**
      * Initializing function to retrieve the current employee and assign
@@ -168,32 +156,6 @@ public class ProjectBean implements Serializable {
      */
     public void setProjectBudget(BigDecimal projectBudget) {
         this.projectBudget = projectBudget;
-    }
-
-    /**
-     * Getter for the project's status.
-     * @return the project's status as a ProjectStatus enumerated type.
-     */
-    public Project.ProjectStatus getProjectStatus() {
-        return projectStatus;
-    }
-
-    /**
-     * Setter for the project's status.
-     * @param projectStatus - the project's status as a ProjectStatus
-     *                        enumerated type.
-     */
-    public void setProjectStatus(Project.ProjectStatus projectStatus) {
-        this.projectStatus = projectStatus;
-    }
-
-    /**
-     * Getter for the project's status, string mapping.
-     * @return PROJECT_STATUS_ITEMS a map of String keys with ProjectStatus
-     *         enumerated type as a value.
-     */
-    public Map<String, Project.ProjectStatus> getProjectStatusItems() {
-        return PROJECT_STATUS_ITEMS;
     }
 
     /**
