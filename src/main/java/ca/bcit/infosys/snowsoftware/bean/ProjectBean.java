@@ -6,7 +6,8 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import org.primefaces.model.DualListModel;
+import jakarta.transaction.Transactional;
+import org.primefaces.PrimeFaces;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -29,7 +30,11 @@ public class ProjectBean implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    /** The project's ID as an int. */
+    /** The project's status enumeration mapped to simple Strings as a Map. */
+    private static final
+        Map<String, Project.ProjectStatus> PROJECT_STATUS_ITEMS;
+
+    /** The project's ID as a String. */
     private String projectId;
 
     /** The project's name as a String. */
@@ -47,23 +52,23 @@ public class ProjectBean implements Serializable {
     /** The project's status as an ProjectStatus enumerated type. */
     private Project.ProjectStatus projectStatus;
 
-    /** The project's status enumeration mapped to simple Strings as a Map. */
-    private static final Map<String, Project.ProjectStatus> projectStatusItems;
-
     /** The project manager of the current project as an Employee.*/
     private Employee projectManager;
-
-    private DualListModel<Employee> employees;
 
     /** Injected EmployeeData to get the currentUser. */
     @Inject
     private EmployeeData employeeData;
 
+    /** Injected ProjectData to CRUD Project information.*/
+    @Inject
+    private ProjectData projectData;
+
     static {
-        projectStatusItems = new LinkedHashMap<String, Project.ProjectStatus>();
-        projectStatusItems.put("Open", Project.ProjectStatus.OPEN);
-        projectStatusItems.put("Closed", Project.ProjectStatus.CLOSED);
-        projectStatusItems.put("Archive", Project.ProjectStatus.CLOSED);
+        PROJECT_STATUS_ITEMS =
+            new LinkedHashMap<String, Project.ProjectStatus>();
+        PROJECT_STATUS_ITEMS.put("Open", Project.ProjectStatus.OPEN);
+        PROJECT_STATUS_ITEMS.put("Closed", Project.ProjectStatus.CLOSED);
+        PROJECT_STATUS_ITEMS.put("Archive", Project.ProjectStatus.CLOSED);
     }
 
     /**
@@ -73,8 +78,6 @@ public class ProjectBean implements Serializable {
     @PostConstruct
     public void init() {
         projectManager = employeeData.getCurrentEmployee();
-
-
     }
 
     /**
@@ -122,43 +125,110 @@ public class ProjectBean implements Serializable {
         return description;
     }
 
+    /**
+     * Setter for the project description.
+     * @param description the project's description as a String
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
+    /**
+     * Getter for the project's creation date.
+     * @return createdDate - the project's creation date as a LocalDate.
+     */
     public LocalDate getCreatedDate() {
         return createdDate;
     }
 
+    /**
+     * Setter for the project's creation date.
+     * @param date - the project's creation date as a LocalDate.
+     */
     public void setCreatedDate(LocalDate date) {
         this.createdDate = date;
     }
 
+    /**
+     * Getter for the project's budget.
+     * @return projectBudget as a BigDecimal.
+     */
     public BigDecimal getProjectBudget() {
         return projectBudget;
     }
 
+    /**
+     * Setter for the project's budget.
+     * @param projectBudget - the project's budget as a BigDecimal
+     */
     public void setProjectBudget(BigDecimal projectBudget) {
         this.projectBudget = projectBudget;
     }
 
+    /**
+     * Getter for the project's status.
+     * @return the project's status as a ProjectStatus enumerated type.
+     */
     public Project.ProjectStatus getProjectStatus() {
         return projectStatus;
     }
 
+    /**
+     * Setter for the project's status.
+     * @param projectStatus - the project's status as a ProjectStatus
+     *                        enumerated type.
+     */
     public void setProjectStatus(Project.ProjectStatus projectStatus) {
         this.projectStatus = projectStatus;
     }
 
+    /**
+     * Getter for the project's status, string mapping.
+     * @return PROJECT_STATUS_ITEMS a map of String keys with ProjectStatus
+     *         enumerated type as a value.
+     */
     public Map<String, Project.ProjectStatus> getProjectStatusItems() {
-        return projectStatusItems;
+        return PROJECT_STATUS_ITEMS;
     }
 
+    /**
+     * Getter for the project's manager.
+     * @return projectManager - the project's manager as an Employee type.
+     */
     public Employee getProjectManager() {
         return projectManager;
     }
 
+    /**
+     * Adds a new Project into the database.
+     */
+    @Transactional
     public void addProject() {
+        Project newProject = new Project();
+        newProject.setProjectId(projectId);
+        newProject.setCreatedDate(LocalDate.now());
+        newProject.setModifiedDate(LocalDate.now());
+        newProject.setCreatedBy(projectManager.getFirstName());
+        newProject.setModifiedBy(projectManager.getFirstName());
+        newProject.setProjectName(projectName);
+        newProject.setProjectDescription(description);
+        newProject.setProjectStatus(Project.ProjectStatus.OPEN);
+        newProject.setBudget(projectBudget);
 
+        String result = projectData.addProject(newProject);
+        if (result.equals("success")) {
+            clearFields();
+            PrimeFaces.current().executeScript("PF('newProjectDialog').hide()");
+        }
+    }
+
+    /**
+     * Clear the fields after project is successfully added.
+     */
+    public void clearFields() {
+        projectId = "";
+        projectName = "";
+        description = "";
+        projectBudget = null;
     }
 }

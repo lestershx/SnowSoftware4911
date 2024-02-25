@@ -8,6 +8,8 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.PersistenceException;
+import jakarta.transaction.Transactional;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -134,8 +136,14 @@ public class ProjectData implements Serializable {
      * @param project The project object representing the project to be added.
      * @return A string indicating the success or failure of the operation.
      */
+    @Transactional
     public String addProject(Project project) {
-        return null;
+        try {
+            projectEntityManager.persist(project);
+            return "success";
+        } catch (PersistenceException p) {
+            return "failure";
+        }
     }
 
     /**
