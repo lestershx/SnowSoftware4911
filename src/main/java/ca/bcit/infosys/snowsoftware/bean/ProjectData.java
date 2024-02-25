@@ -24,7 +24,7 @@ import java.util.Map;
  * It provides methods to manage project data, such as adding,
  * editing, and deleting projects.
  *
- * @author Amedeo Romano, Buck Sin, Betty Nguyen
+ * @author Amedeo Romano, Buck Sin, Betty Nguyen, Lester Shun
  * @version 1.0
  */
 @Named("ProjectData")
@@ -268,5 +268,15 @@ public class ProjectData implements Serializable {
     public String getCurrentProjectById(String pid) {
         setCurrentProject(projectEntityManager.find(pid));
         return "projectDetails";
+    }
+
+    /**
+     * Checks to see if a project exists with the current project id.
+     * @param pid the project id as a string.
+     * @return true if pid is taken, false otherwise.
+     */
+    public boolean doesProjectExist(String pid) {
+        Project result = projectEntityManager.find(pid);
+        return !(result == null);
     }
 }

@@ -14,12 +14,10 @@
     flex-direction: row;
 }
 
-#projectIdNameDescDiv {
-}
-
-#projectManagerBudgetStatusDiv {
-}
-
 .employeeSelector {
     display: none;
+}
+
+.field {
+    margin: 1rem;
 }

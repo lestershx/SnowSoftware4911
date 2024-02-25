@@ -2,8 +2,13 @@ package ca.bcit.infosys.snowsoftware.bean;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.validator.ValidatorException;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
@@ -230,5 +235,26 @@ public class ProjectBean implements Serializable {
         projectName = "";
         description = "";
         projectBudget = null;
+    }
+
+    /**
+     * Checks to see if the project id is unique.
+     *
+     * @param context   The FacesContext instance for the current request.
+     * @param component The UIComponent being validated.
+     * @param value     The value of the component being validated.
+     * @throws ValidatorException If the project ID is not unique,
+     *      a ValidatorException is thrown containing an error message.
+     */
+    public void validateProjectIdUnique(FacesContext context,
+                                        UIComponent component, Object value) {
+        String id = (String) value;
+
+        if (projectData.doesProjectExist(id)) {
+            FacesMessage message = Message.getMessage(
+                "messages", "projectIdUnique", null);
+            message.setSeverity(FacesMessage.SEVERITY_ERROR);
+            throw new ValidatorException(message);
+        }
     }
 }
