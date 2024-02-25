@@ -194,7 +194,7 @@
 
         <!-- Edit Employee Dialog -->
         <p:dialog responsive="true"
-                  header="#{msgs.newEmployeeModal}"
+                  header="#{msgs.editEmployeeModal}"
                   widgetVar="dlg2"
                   modal="true"
                   minHeight="100"
@@ -263,7 +263,7 @@
 
                 <div class="flex flex-row-reverse">
                     <!--Add employee button-->
-                    <p:commandButton style="margin-right: 10px" value="#{msgs.create}"
+                    <p:commandButton style="margin-right: 10px" value="#{msgs.submit}"
                                      action="#{EmployeeData.editEmployee()}"
                                      onclick="PF('dlg2').hide();"/>
                     <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->

@@ -10,15 +10,7 @@
     <navigation-case>
       <from-outcome>success</from-outcome>
       <to-view-id>/timesheetList.xhtml</to-view-id>
-	  <redirect/>
-    </navigation-case>
-  </navigation-rule>
-
-  <navigation-rule>
-    <from-view-id>*</from-view-id>
-    <navigation-case>
-      <from-outcome>deleted</from-outcome>
-      <to-view-id>/timesheet.xhtml</to-view-id>
+      <redirect/>
     </navigation-case>
   </navigation-rule>
 
@@ -32,7 +24,7 @@
     </navigation-case>
   </navigation-rule>
 
-<!--  TODO: remove once figured put how to properly do navigation for employeeList page-->
+  <!--  TODO: remove once figured put how to properly do navigation for employeeList page-->
   <navigation-rule>
     <from-view-id>/employeeList.xhtml</from-view-id>
     <navigation-case>
@@ -50,51 +42,7 @@
       <redirect/>
     </navigation-case>
   </navigation-rule>
-  <navigation-rule>
-    <from-view-id>*</from-view-id>
-    <navigation-case>
-      <from-outcome>timesheet</from-outcome>
-      <to-view-id>/timesheet.xhtml</to-view-id>
-	  <redirect/>
-    </navigation-case>
-	<navigation-case>
-      <from-outcome>saved</from-outcome>
-      <to-view-id>/timesheetList.xhtml</to-view-id>
-	  <redirect/>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>employeeList</from-outcome>
-      <to-view-id>/employeeList.xhtml</to-view-id>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>projectList</from-outcome>
-      <to-view-id>/projectList.xhtml</to-view-id>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>workPackageList</from-outcome>
-      <to-view-id>/workPackageList.xhtml</to-view-id>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>approveTimesheetList</from-outcome>
-      <to-view-id>/approveTimesheetList.xhtml</to-view-id>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>settings</from-outcome>
-      <to-view-id>/settings.xhtml</to-view-id>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>weeklyReport</from-outcome>
-      <to-view-id>/weeklyReport.xhtml</to-view-id>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>monthlyReport</from-outcome>
-      <to-view-id>/monthlyReport.xhtml</to-view-id>
-    </navigation-case>
-    <navigation-case>
-      <from-outcome>statusReport</from-outcome>
-      <to-view-id>/statusReport.xhtml</to-view-id>
-    </navigation-case>
-  </navigation-rule>
+
   <application>
     <locale-config>
       <default-locale>en</default-locale>

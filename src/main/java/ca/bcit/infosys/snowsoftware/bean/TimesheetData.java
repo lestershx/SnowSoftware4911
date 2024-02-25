@@ -161,7 +161,7 @@ public class TimesheetData implements Serializable {
             addNewRow();
         }
 
-        return "timesheet";
+        return "timesheet?faces-redirect=true";
     }
 
     /**
@@ -188,7 +188,7 @@ public class TimesheetData implements Serializable {
             editableTimesheetRows.add(new EditableTimesheetRow(row));
         }
 
-        return "timesheet";
+        return "timesheet?faces-redirect=true";
     }
 
     /**
@@ -253,7 +253,7 @@ public class TimesheetData implements Serializable {
         // After saving, switches back to not editable
         editMode = false;
 
-        return "saved";
+        return "timesheetList?faces-redirect=true";
     }
 
     /**
@@ -439,7 +439,7 @@ public class TimesheetData implements Serializable {
         timesheetList.remove(timesheet);
         timesheetEntityManager.remove(timesheet);
 
-        return "saved";
+        return "timesheetList?faces-redirect=true";
     }
 
     /**
@@ -453,13 +453,12 @@ public class TimesheetData implements Serializable {
 
         editableTimesheetRows.remove(row);
         currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
-
         timesheetRowEntityManager.remove(row.getTimesheetRow());
 
-        //refreshRows();
-        //refreshList();
+//        refreshRows();
+//        refreshList();
 
-        return "deleted";
+        return null;
     }
 
     /**

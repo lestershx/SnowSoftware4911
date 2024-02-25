@@ -223,4 +223,8 @@ public class EmployeeData implements Serializable {
         }
         return false;
     }
+
+    public void clearEmployeeList() {
+        employeeList.clear();
+    }
 }

@@ -125,6 +125,7 @@ public class Login implements Serializable {
      */
     public String logout() {
         employeeData.setCurrentEmployee(null);
+        employeeData.clearEmployeeList();
         loggedIn = false;
         HttpSession session = (HttpSession) FacesContext.
             getCurrentInstance().
