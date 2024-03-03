@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.model.workPackage;
 
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -19,7 +18,7 @@ import java.io.Serializable;
  */
 @Entity
 @Table(name = "WorkPackageEstimate")
-public class WorkPackageEstimate implements Serializable {
+public class WorkPackageEstimatedBudget implements Serializable {
 
     /**
      * The workPackageId variable represents the identifier of a work package.

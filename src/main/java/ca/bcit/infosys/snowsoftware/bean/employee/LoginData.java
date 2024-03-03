@@ -1,7 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
-import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
@@ -22,7 +21,7 @@ import java.io.Serializable;
  */
 @Named("Login")
 @SessionScoped
-public class Login implements Serializable {
+public class LoginData implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;

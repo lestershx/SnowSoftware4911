@@ -1,6 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.model.budget.BudgetRow;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.util.Message;
@@ -34,15 +35,15 @@ import java.util.List;
  * @author Greg Song
  * @version 1.0
  */
-@Named
+@Named("budgetTable")
 @SessionScoped
-public class BudgetTable implements Serializable {
+public class BudgetData implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
      * The rows variable represents a list of budget table rows.
      */
-    private List<BudgetTableRow> rows;
+    private List<BudgetRow> rows;
 
     /**
      * Represents a total amount of person days for all labour grades.
@@ -58,7 +59,7 @@ public class BudgetTable implements Serializable {
     /**
      * The BudgetTable constructor initializes the budget table data.
      */
-    public BudgetTable() {
+    public BudgetData() {
 
     }
 
@@ -72,7 +73,7 @@ public class BudgetTable implements Serializable {
         // Initialize items with default values
         for (String labourGrade : Arrays.asList("JS", "DS", "P1", "P2", "P3",
                 "P4", "P5", "P6")) {
-            rows.add(new BudgetTableRow(labourGrade, 0.0f, 0.0f));
+            rows.add(new BudgetRow(labourGrade, 0.0f, 0.0f));
         }
         calculateTotals();
     }
@@ -81,7 +82,7 @@ public class BudgetTable implements Serializable {
      * Gets the rows of the budget table.
      * @return a list of budget table rows
      */
-    public List<BudgetTableRow> getRows() {
+    public List<BudgetRow> getRows() {
         return rows;
     }
 
@@ -89,7 +90,7 @@ public class BudgetTable implements Serializable {
      * Sets the rows of the budget table.
      * @param rows a list of budget table rows.
      */
-    public void setRows(List<BudgetTableRow> rows) {
+    public void setRows(List<BudgetRow> rows) {
         this.rows = rows;
     }
 
@@ -146,7 +147,7 @@ public class BudgetTable implements Serializable {
      */
     public void onCellEdit(CellEditEvent event) {
         DataTable dataTable = (DataTable) event.getSource();
-        BudgetTableRow editedRow = (BudgetTableRow) dataTable.getRowData();
+        BudgetRow editedRow = (BudgetRow) dataTable.getRowData();
         // Recalculate the cost
         editedRow.calculateCost();
         // Update the edited row in the browser
@@ -165,7 +166,7 @@ public class BudgetTable implements Serializable {
     private void calculateTotals() {
         this.totalPersonDays = 0.0f;
         this.totalCosts = 0.0f;
-        for (BudgetTableRow row : rows) {
+        for (BudgetRow row : rows) {
             this.totalPersonDays += row.getPersonDays();
             this.totalCosts += row.getCost();
         }

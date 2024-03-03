@@ -25,7 +25,7 @@ import java.util.ResourceBundle;
  */
 @Named("RegisterEmployee")
 @SessionScoped
-public class RegisterEmployee implements Serializable {
+public class NewEmployeeData implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;

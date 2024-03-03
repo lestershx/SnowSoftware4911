@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.bean.project;
+package ca.bcit.infosys.snowsoftware.model.budget;
 
 import java.io.Serializable;
 import java.util.Objects;
@@ -9,7 +9,7 @@ import java.util.Objects;
  * @author Greg Song
  * @version 1.0
  */
-public class BudgetTableRow implements Serializable {
+public class BudgetRow implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
@@ -36,7 +36,7 @@ public class BudgetTableRow implements Serializable {
     /**
      * The BudgetTableRow constructor initializes the budget table data.
      */
-    public BudgetTableRow() {
+    public BudgetRow() {
 
     }
 
@@ -49,8 +49,8 @@ public class BudgetTableRow implements Serializable {
      * @param labourRate the labour rate of the labour grade.
      * @param personDays the amount of person days for the labour grade.
      */
-    public BudgetTableRow(String labourGrade, float labourRate,
-                          float personDays) {
+    public BudgetRow(String labourGrade, float labourRate,
+                     float personDays) {
         this.labourGrade = labourGrade;
         this.labourRate = labourRate;
         this.personDays = personDays;
@@ -151,7 +151,7 @@ public class BudgetTableRow implements Serializable {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        BudgetTableRow that = (BudgetTableRow) o;
+        BudgetRow that = (BudgetRow) o;
         return Float.compare(labourRate, that.labourRate) == 0
                 && Float.compare(personDays, that.personDays) == 0
                 && Float.compare(cost, that.cost) == 0
