@@ -29,13 +29,13 @@ public class TimesheetRow implements Serializable {
      * Timesheet that the row belongs to.
      */
     @ManyToOne
-    @JoinColumn(name = "timesheetId", insertable = false, updatable = false)
+    @JoinColumn(name = "timesheetId")
     private Timesheet timesheet;
 
     /**
      * The Id of the Timesheet that owns this TimesheetRow.
      */
-    @Column
+    @Column(name = "timesheetId", insertable = false, updatable = false)
     private int timesheetId;
 
     /**
