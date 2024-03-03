@@ -14,8 +14,9 @@ import java.io.Serializable;
 /**
  * This class represents an Employee in the Snow Software Solutions
  * enterprise system.
- * It has the following children classes: EmployeeManager,ProjectManager,
- * SystemAdmin, HumanResource, ResponsibleEngineer to indicate a role hierarchy.
+ * It has the following permissions to represent the roles of a Project Manager,
+ * Supervisor, Timesheet Approver, System Administrator, Human Resource, and
+ * Responsible Engineer.
  *
  * @author Brandon Chan, Betty Nguyen
  * @version 1.0
