@@ -1,5 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.bean.employee.Login;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;

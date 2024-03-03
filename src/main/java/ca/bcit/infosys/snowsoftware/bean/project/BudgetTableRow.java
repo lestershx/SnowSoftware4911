@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.bean.project;
 
 import java.io.Serializable;
 import java.util.Objects;

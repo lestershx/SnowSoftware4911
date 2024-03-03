@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
