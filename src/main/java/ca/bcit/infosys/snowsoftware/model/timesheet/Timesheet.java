@@ -118,7 +118,8 @@ public class Timesheet implements Serializable {
     @OneToMany(
             cascade = CascadeType.ALL,
             mappedBy = "timesheet",
-            fetch = FetchType.EAGER)
+            fetch = FetchType.EAGER,
+            orphanRemoval = true)
     private List<TimesheetRow> timesheetRows;
 
     /**

@@ -22,8 +22,7 @@ import java.util.*;
  * It provides methods to manage timesheet data, such as adding, editing,
  * and saving Timesheets.
  *
- * @author Amedeo Romano
- * @author Stanley Chow
+ * @author Amedeo Romano, Stanley Chow, Betty Nguyen
  * @version 2.0
  */
 @Named("TimesheetData")
@@ -38,6 +37,9 @@ public class TimesheetData implements Serializable {
      */
     private static Map<String, Timesheet.ApprovalStatus> statusItems;
 
+    /**
+     * Adds the timesheet statuses to a map.
+     */
     static {
         statusItems = new LinkedHashMap<>();
         statusItems.put("Tentative", Timesheet.ApprovalStatus.TENTATIVE);
@@ -251,7 +253,7 @@ public class TimesheetData implements Serializable {
         // After saving, switches back to not editable
         editMode = false;
 
-        return "timesheetList?faces-redirect=true";
+        return "timesheet?faces-redirect=true";
     }
 
     /**
@@ -322,7 +324,6 @@ public class TimesheetData implements Serializable {
      */
     public void refreshList() {
         int id = currentTimesheet.getEmployee().getEmployeeId();
-
 
         Timesheet[] timesheets = timesheetEntityManager.getAll(id);
         timesheetList = new ArrayList<>();
@@ -417,14 +418,21 @@ public class TimesheetData implements Serializable {
      *
      */
     public void initializeList(int id) {
-
         Timesheet[] timesheets = timesheetEntityManager.getAll(id);
         timesheetList = new ArrayList<>();
 
         for (Timesheet timesheet : timesheets) {
             timesheetList.add(timesheet);
         }
+    }
 
+    /**
+     * Adds a new editable timesheet row to the timesheet data table
+     * while in edit mode.
+     */
+    public void addNewRow() {
+        TimesheetRow row = new TimesheetRow(currentTimesheet);
+        editableTimesheetRows.add(new EditableTimesheetRow(row));
     }
 
     /**
@@ -433,7 +441,6 @@ public class TimesheetData implements Serializable {
      * @return navigation string
      */
     public String deleteTimesheet(Timesheet timesheet) {
-
         timesheetList.remove(timesheet);
         timesheetEntityManager.remove(timesheet);
 
@@ -446,17 +453,10 @@ public class TimesheetData implements Serializable {
      * @return navigation string
      */
     public String deleteEditableRow(EditableTimesheetRow row) {
-
-        System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
-
-        editableTimesheetRows.remove(row);
-        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
         timesheetRowEntityManager.remove(row.getTimesheetRow());
-
-//        refreshRows();
-//        refreshList();
-
-        return null;
+        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
+        editableTimesheetRows.remove(row);
+        return "timesheet?faces-redirect=true";
     }
 
     /**
@@ -488,16 +488,5 @@ public class TimesheetData implements Serializable {
      */
     public void setActiveIndex(int activeIndex) {
         this.activeIndex = activeIndex;
-    }
-
-    /**
-     * Adds a new editable timesheet row to the timesheet data table
-     * while in edit mode.
-     */
-    public void addNewRow() {
-        TimesheetRow row = new TimesheetRow(currentTimesheet);
-
-        editableTimesheetRows.add(new EditableTimesheetRow(row));
-
     }
 }
