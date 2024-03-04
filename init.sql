@@ -245,7 +245,7 @@ VALUES
     ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, 1, 1),
     ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, 2, 2),
     ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, 3, 3),
-    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false 4, 4),
+    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, 4, 4),
     ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, 5, 5),
     ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, 6, 6),
     ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, 7, 7),
