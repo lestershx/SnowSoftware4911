@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.access.timesheet;
 
-import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import java.io.Serial;
 import java.io.Serializable;

@@ -12,9 +12,14 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
+
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.*;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -36,9 +41,6 @@ public class TimesheetData implements Serializable {
      */
     private static Map<String, Timesheet.ApprovalStatus> statusItems;
 
-    /**
-     * Adds the timesheet statuses to a map.
-     */
     static {
         statusItems = new LinkedHashMap<>();
         statusItems.put("Tentative", Timesheet.ApprovalStatus.TENTATIVE);
@@ -46,7 +48,9 @@ public class TimesheetData implements Serializable {
         statusItems.put("Denied", Timesheet.ApprovalStatus.DENIED);
     }
 
-    /** Represents the number of hours in a day. */
+    /**
+     * Represents the number of hours in a day.
+     */
     private static final float HOURS_IN_DAY = 24.00f;
 
     /**
@@ -69,7 +73,8 @@ public class TimesheetData implements Serializable {
      * EmployeeData used to get the current employee
      * who is logged into the system.
      */
-    @Inject private EmployeeData employeeData;
+    @Inject
+    private EmployeeData employeeData;
 
     /**
      * The timesheetList variable holds instances of the Timesheet class.
@@ -96,7 +101,7 @@ public class TimesheetData implements Serializable {
     /**
      * The current active filter tab for filtering time sheets.
      */
-    private int activeIndex = 0;
+    private int activeIndex;
 
     /**
      * The selected filter tab for filtering time sheets by status.
@@ -123,6 +128,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Getter for the editMode.
+     *
      * @return editMode
      */
     public boolean isEditMode() {
@@ -131,11 +137,12 @@ public class TimesheetData implements Serializable {
 
     /**
      * Setter for the editMode.
-     * @param editMode to set
+     *
+     * @param mode to set
      * @return string for navigation
      */
-    public String setEditMode(boolean editMode) {
-        this.editMode = editMode;
+    public String setEditMode(boolean mode) {
+        this.editMode = mode;
         return "timesheet?faces-redirect=true";
     }
 
@@ -143,8 +150,8 @@ public class TimesheetData implements Serializable {
      * Creates a new instance of currentTimesheet and returns a navigation
      * string. This method is called when an employee clicks "Create Timesheet".
      * Functionality for persisting the currentTimesheet is in submit().
-     * @param employee that owns the Timesheet
      *
+     * @param employee that owns the Timesheet
      * @return A string to navigate to the createTimesheet.xhtml page
      */
     public String addTimesheet(Employee employee) {
@@ -169,7 +176,6 @@ public class TimesheetData implements Serializable {
      * Functionality for persisting the edited Timesheet is in save().
      *
      * @param timesheet to edit
-     *
      * @return A string to navigate to the editTimesheet.xhtml page
      */
     @Transactional
@@ -315,7 +321,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Refreshes the list of Timesheets.
-     *
+     * <p>
      * The refreshList method updates the timesheetList field by retrieving
      * the latest Timesheets from the TimesheetEntityManager. It is called when
      * the list of Timesheets needs to be refreshed, such as after adding or
@@ -332,7 +338,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Refreshes the list of EditableTimesheetRows.
-     *
+     * <p>
      * The refreshRows method updates the editableTimesheetRows field by
      * retrieving the latest TimesheetsRows from the TimesheetRowEntityManager.
      * It is called when prior to rendering the edit Timesheet view, and
@@ -382,7 +388,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Set the current timesheet.
-     *
+     * <p>
      * This method sets the currently selected timesheet to the provided
      * Timesheet.
      *
@@ -413,8 +419,8 @@ public class TimesheetData implements Serializable {
 
     /**
      * Initializes list of Timesheets belonging to an employee.
-     * @param id of the employee
      *
+     * @param id of the employee
      */
     public void initializeList(int id) {
         Timesheet[] timesheets = timesheetEntityManager.getAll(id);
@@ -436,6 +442,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Deletes a Timesheet.
+     *
      * @param timesheet to delete
      * @return navigation string
      */
@@ -448,6 +455,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Deletes a row in the process of editing a timesheet.
+     *
      * @param row to delete
      * @return navigation string
      */
@@ -461,8 +469,9 @@ public class TimesheetData implements Serializable {
     /**
      * Gets the list of all time sheets by filter of status
      * in the database that belong to the Employee who is logged in.
+     *
      * @param selectedTab the selected filter tab
-     * @param i the current active index
+     * @param i           the current active index
      */
     public void filterTimesheetList(String selectedTab, int i) {
         setActiveIndex(i);
@@ -475,6 +484,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Gets the current active filter tab index.
+     *
      * @return the active filter tab index
      */
     public int getActiveIndex() {
@@ -483,6 +493,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Sets the current active filter tab index.
+     *
      * @param activeIndex to set
      */
     public void setActiveIndex(int activeIndex) {
