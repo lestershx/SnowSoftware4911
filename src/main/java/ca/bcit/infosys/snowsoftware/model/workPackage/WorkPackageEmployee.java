@@ -169,7 +169,7 @@ public class WorkPackageEmployee implements Serializable {
     public void setEmployee(Employee employee) {
         this.employee = employee;
     }
-}
+
 
 
     /**
@@ -181,46 +181,6 @@ public class WorkPackageEmployee implements Serializable {
      * The employeeId variable represents the identifier of an employee.
      */
     private int employeeId;
-
-    /**
-     * Retrieves the work package ID associated with this
-     * WorkPackageEmployeeId instance.
-     *
-     * @return a String representing the work package ID
-     */
-    public String getWorkPackageId() {
-        return workPackageId;
-    }
-
-    /**
-     * Sets the work package ID for this instance of the
-     * WorkPackageEmployeeId class.
-     *
-     * @param workPackageId a String representing the new work package ID to set
-     */
-    public void setWorkPackageId(String workPackageId) {
-        this.workPackageId = workPackageId;
-    }
-
-    /**
-     * Retrieves the employee ID associated with this WorkPackageEmployeeId
-     * instance.
-     *
-     * @return an int representing the employee ID
-     */
-    public int getEmployeeId() {
-        return employeeId;
-    }
-
-    /**
-     * Sets the employee ID for this instance of the WorkPackageEmployeeId
-     * class.
-     *
-     * @param employeeId the new employee ID to set
-     */
-    public void setEmployeeId(int employeeId) {
-        this.employeeId = employeeId;
-    }
 
     /**
      * Compares this WorkPackageEmployeeId instance with the specified object
