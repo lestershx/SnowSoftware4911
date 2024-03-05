@@ -20,7 +20,7 @@
                     <p:tab id="timesheetTab" title="#{msgs.timesheet}"
                            styleClass="border-0">
                         <f:facet name="title">
-                            <div class="flex w-4rem p-0 pr-2 align-items-center justify-content-center text-primary w-2rem">
+                            <div class="flex w-4rem p-0 pr-2 align-items-center justify-content-center w-2rem">
                                 <h:commandLink
                                         action="#{NavigationBar.timesheetAction()}">
                                     <i class="pi pi-file nav-icon"/>
@@ -31,7 +31,7 @@
                     <p:tab title="#{msgs.lists}"
                            rendered="#{NavigationBar.listVisible}">
                         <f:facet name="title">
-                            <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+                            <div class="flex h-2rem p-0 align-items-center border-0">
                                 <i class="pi pi-list my-0 mx-auto"
                                    style="font-size: 1.5rem"/>
                             </div>
@@ -70,7 +70,7 @@
                     <p:tab title="#{msgs.reports}" titleStyleClass=""
                            rendered="#{NavigationBar.isReportVisible()}">
                         <f:facet name="title" styleClass="">
-                            <div class="flex h-2rem p-0 align-items-center border-0 text-primary">
+                            <div class="flex h-2rem p-0 align-items-center border-0">
                                 <i class="pi pi-chart-line my-0 mx-auto"
                                    style="font-size: 1.5rem;"/>
                             </div>
@@ -108,13 +108,13 @@
                     <h:form>
                         <h:commandLink
                                 action="#{NavigationBar.settingsAction()}"
-                                styleClass="block h-4rem w-4rem border-0 border-noround bg-white text-primary"
+                                styleClass="block h-4rem w-4rem border-0 border-noround"
                                 style="text-align: center; line-height: 4rem;">
                             <i class="pi pi-user w-4rem h-4rem"
                                style="font-size: 1.5rem;"/>
                         </h:commandLink>
                         <h:commandLink action="#{Login.logout()}"
-                                       styleClass="h-4rem w-4rem border-0 border-noround bg-white text-primary"
+                                       styleClass="h-4rem w-4rem border-0 border-noround"
                                        style="text-align: center; line-height: 4rem;">
                             <i class="pi pi-power-off w-4rem h-4rem"
                                style="font-size: 1.5rem;"/>
