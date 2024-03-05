@@ -4,12 +4,9 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-
 
 import java.io.Serializable;
 import java.util.Objects;
@@ -28,7 +25,7 @@ public class WorkPackageEmployee implements Serializable {
 
     /**
      * This compositeId is its own class and contains the employeeId and
-     * the workpackage id.
+     * the work package id.
      */
     @EmbeddedId
     private WorkPackageEmployeeId compositeId;
@@ -59,15 +56,15 @@ public class WorkPackageEmployee implements Serializable {
     @JoinColumn(name = "employeeId", insertable = false, updatable = false)
     private Employee employee;
     
-    
-    
     /**
      * Default no arg constructor.
      */
     public WorkPackageEmployee() {
     }
+
     /**
      * Single arg constructor.
+     *
      * @param compKey a composite key with the employeeId and workpackageId
      */
     public WorkPackageEmployee(WorkPackageEmployeeId compKey) {
@@ -83,7 +80,6 @@ public class WorkPackageEmployee implements Serializable {
     public String getWorkPackageId() {
         return compositeId.getWorkPackageId();
     }
-
 
     /**
      * Sets the work package ID for the WorkPackageEmployee instance.
@@ -170,8 +166,6 @@ public class WorkPackageEmployee implements Serializable {
         this.employee = employee;
     }
 
-
-
     /**
      * The workPackageId variable represents the identifier of a work package.
      */
@@ -188,7 +182,7 @@ public class WorkPackageEmployee implements Serializable {
      *
      * @param o the object to compare with
      * @return true if the specified object is equal to this
-     *      WorkPackageEmployeeId instance, false otherwise
+     *         WorkPackageEmployeeId instance, false otherwise
      */
     @Override
     public boolean equals(Object o) {
