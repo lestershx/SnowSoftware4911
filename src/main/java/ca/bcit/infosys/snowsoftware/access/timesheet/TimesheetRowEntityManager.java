@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.access.timesheet;
 
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import java.io.Serial;
 import java.io.Serializable;
@@ -8,6 +9,7 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import jakarta.transaction.Transactional;
 
 /**
  * Handles CRUD operations for the TimesheetRow class.
@@ -53,15 +55,17 @@ public class TimesheetRowEntityManager implements Serializable {
     /**
      * Merge TimesheetRow record fields into existing database record.
      * @param timesheetRow the record to be merged.
+     * @return the managed instance
      */
-    public void merge(TimesheetRow timesheetRow) {
-        entityManager.merge(timesheetRow);
+    public TimesheetRow merge(TimesheetRow timesheetRow) {
+        return entityManager.merge(timesheetRow);
     }
 
     /**
      * Remove TimesheetRow record from the database.
      * @param timesheetRow the record to be removed.
      */
+    @Transactional
     public void remove(TimesheetRow timesheetRow) {
 
         /*
@@ -69,8 +73,28 @@ public class TimesheetRowEntityManager implements Serializable {
         persistence context (db). If the timesheetRow is currently detached,
         attach it and then remove it from the persistence context.
          */
-        entityManager.remove(entityManager.contains(timesheetRow)
-            ? timesheetRow : entityManager.merge(timesheetRow));
+        TimesheetRow row = find(timesheetRow.getTimesheetRowId());
+        entityManager.remove(row);
+        entityManager.flush();
+
+//        entityManager.remove(entityManager.
+//            contains(timesheetRow) ? timesheetRow : entityManager.
+//            merge(timesheetRow));
+
+
+//        entityManager.remove(entityManager.contains(timesheetRow)
+//            ? timesheetRow : entityManager.merge(timesheetRow));
+
+//        TimesheetRow row = entityManager.find(TimesheetRow.class, timesheetRow.getTimesheetRowId());
+//        System.out.println("hello" + row.getTimesheetRowId());
+//        entityManager.flush();
+//        entityManager.remove(row);
+
+//        TimesheetRow merged = merge(timesheetRow);
+//        entityManager.remove(merged);
+
+        //entityManager.remove(timesheetRow);
+
     }
 
     /**

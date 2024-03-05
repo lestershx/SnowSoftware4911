@@ -29,7 +29,7 @@ body > * {
 
 .icon {
   font-size: 25px !important;
-  color: black !important;
+  color: #73afe6 !important;
 }
 
 .white-icon .ui-icon {
@@ -39,6 +39,7 @@ body > * {
 /* Override cell padding for PrimeFaces DataTable */
 .ui-datatable .ui-datatable-data > tr > td {
   padding: 10px !important;
+  text-align: center !important;
 }
 
 /* Override text alignment for PrimeFaces DataTable */

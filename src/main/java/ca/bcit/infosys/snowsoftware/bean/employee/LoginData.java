@@ -1,11 +1,13 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -19,7 +21,7 @@ import java.io.Serializable;
  */
 @Named("Login")
 @SessionScoped
-public class Login implements Serializable {
+public class LoginData implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -123,8 +125,15 @@ public class Login implements Serializable {
      */
     public String logout() {
         employeeData.setCurrentEmployee(null);
+        employeeData.clearEmployeeList();
         loggedIn = false;
-        //TODO: possibly destroy session bean instance here
+        HttpSession session = (HttpSession) FacesContext.
+            getCurrentInstance().
+            getExternalContext().
+            getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
         return "login";
     }
 }

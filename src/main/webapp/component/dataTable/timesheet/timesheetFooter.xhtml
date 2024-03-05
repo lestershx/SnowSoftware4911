@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="styles.css"/>
+    <h:outputStylesheet library="css" name="navigationBar.css"/>
+</h:head>
+<h:body>
+  <ui:composition>
+    <!-- Overtime, flex, Pin and Approval Status -->
+    <div class="timesheet-footer-container">
+      <!-- Overtime Hours -->
+      <div>
+        <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
+        <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
+          <h:inputText id="overtimeHours"
+                       value="#{TimesheetData.currentTimesheet.overtime}">
+            <f:ajax event="change"
+                    listener="#{Bean.handleOvertimeChange}"
+                    execute="@this"
+                    render="@this"/>
+          </h:inputText>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
+          <h:outputText value="#{TimesheetData.currentTimesheet.overtime}"/>
+        </h:panelGroup>
+      </div>
+      <!-- Enter PIN to Sign -->
+      <div>
+        <h:outputLabel for="pin" value="#{msgs.enterPin}"/>
+        <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
+          <h:inputSecret id="pin" value="placeholder"
+                         disabled="#{not TimesheetData.isEditMode()}">
+            <f:ajax event="change"
+                    listener="#{Bean.handlePinChange}"
+                    execute="@this"
+                    render="@this"/>
+          </h:inputSecret>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
+          <h:outputText value="********"/>
+        </h:panelGroup>
+      </div>
+      <!-- Flextime Hours -->
+      <div>
+        <h:outputLabel value="#{msgs.flex}"/>
+        <h:outputText value="#{TimesheetData.currentTimesheet.flextime}"/>
+      </div>
+      <!-- Approval Status -->
+      <div>
+        <h:outputLabel value="#{msgs.appStatus}"/>
+        <h:outputText value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
+      </div>
+    </div>
+  </ui:composition>
+</h:body>
+</html>

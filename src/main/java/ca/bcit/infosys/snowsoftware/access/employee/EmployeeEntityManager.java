@@ -66,7 +66,13 @@ public class EmployeeEntityManager implements Serializable {
      * @param employee the record to be removed.
      */
     public void remove(Employee employee) {
-        entityManager.remove(employee);
+        // Check if the entity is managed
+        if (entityManager.contains(employee)) {
+            entityManager.remove(employee);
+        } else {
+            Employee mergedEmployee = entityManager.merge(employee);
+            entityManager.remove(mergedEmployee);
+        }
     }
 
     /**

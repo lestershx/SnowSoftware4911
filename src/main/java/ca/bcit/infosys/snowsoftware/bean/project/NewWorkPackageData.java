@@ -1,5 +1,6 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.bean.project;
 
+import ca.bcit.infosys.snowsoftware.model.budget.BudgetRow;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -15,9 +16,9 @@ import java.io.Serializable;
  * @author Greg Song
  * @version 1.0
  */
-@Named
+@Named("workPackageForm")
 @SessionScoped
-public class WorkPackageForm implements Serializable {
+public class NewWorkPackageData implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
@@ -43,7 +44,7 @@ public class WorkPackageForm implements Serializable {
      * The budgetTable variable represents a budget table.
      */
     @Inject
-    private BudgetTable budgetTable;
+    private BudgetData budgetData;
 
     /**
      * Initializes the form data.
@@ -128,16 +129,16 @@ public class WorkPackageForm implements Serializable {
      * Gets the budget table.
      * @return the budget table
      */
-    public BudgetTable getBudgetTable() {
-        return budgetTable;
+    public BudgetData getBudgetTable() {
+        return budgetData;
     }
 
     /**
      * Sets the budget table.
-     * @param budgetTable the budget table
+     * @param budgetData the budget table
      */
-    public void setBudgetTable(BudgetTable budgetTable) {
-        this.budgetTable = budgetTable;
+    public void setBudgetTable(BudgetData budgetData) {
+        this.budgetData = budgetData;
     }
 
     /**
@@ -150,7 +151,7 @@ public class WorkPackageForm implements Serializable {
         for (String engineer : engineers) {
             System.out.println(engineer);
         }
-        for (BudgetTableRow row : budgetTable.getRows()) {
+        for (BudgetRow row : budgetData.getRows()) {
             System.out.println(row);
         }
         return "";

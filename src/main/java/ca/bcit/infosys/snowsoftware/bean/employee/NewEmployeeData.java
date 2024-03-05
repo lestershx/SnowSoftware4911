@@ -1,4 +1,4 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
@@ -25,7 +25,7 @@ import java.util.ResourceBundle;
  */
 @Named("RegisterEmployee")
 @SessionScoped
-public class RegisterEmployee implements Serializable {
+public class NewEmployeeData implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -96,6 +96,10 @@ public class RegisterEmployee implements Serializable {
     @NotNull
     private boolean isSystemAdmin;
 
+    /**
+     * Represents an employee's selected role.
+     * They can be HR or SA or none
+     */
     private String selectedRole;
 
     /**
@@ -235,11 +239,18 @@ public class RegisterEmployee implements Serializable {
         isSystemAdmin = systemAdmin;
     }
 
-    // Getter and setter for selectedRole
+    /**
+     * Getter for selectedRole.
+     * @return selectedRole
+     */
     public String getSelectedRole() {
         return selectedRole;
     }
 
+    /**
+     * Setter for selectedRole.
+     * @param selectedRole as a string
+     */
     public void setSelectedRole(String selectedRole) {
         this.selectedRole = selectedRole;
     }
@@ -315,8 +326,9 @@ public class RegisterEmployee implements Serializable {
         isHumanResource = false;
         isSystemAdmin = false;
 
+        employeeEntityManager.getAllEmployees();
 
-        return "success";
+        return "employeeList.xhtml";
     }
 
     /**
