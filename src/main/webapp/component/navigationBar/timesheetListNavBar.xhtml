@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body>
+  <ui:composition>
+    <div class="mt-3">
+      <p:tabMenu id="timesheetActiveTab" activeIndex="#{TimesheetData.activeIndex}">
+        <p:menuitem value="#{msgs.all}"
+                    update="timesheetActiveTab timesheetListForm:tsList"
+                    action="#{TimesheetData.filterTimesheetList('ALL', 0)}"
+                    outcome="timesheetList">
+        </p:menuitem>
+        <p:menuitem value="#{msgs.tentative}"
+                    update="timesheetActiveTab timesheetListForm:tsList"
+                    action="#{TimesheetData.filterTimesheetList('TENTATIVE', 1)}"
+                    outcome="timesheetList">
+        </p:menuitem>
+        <p:menuitem value="#{msgs.approved}"
+                    update="timesheetActiveTab timesheetListForm:tsList"
+                    action="#{TimesheetData.filterTimesheetList('APPROVED', 2)}"
+                    outcome="timesheetList">
+        </p:menuitem>
+        <p:menuitem value="#{msgs.denied}"
+                    update="timesheetActiveTab timesheetListForm:tsList"
+                    action="#{TimesheetData.filterTimesheetList('DENIED', 3)}"
+                    outcome="timesheetList">
+        </p:menuitem>
+      </p:tabMenu>
+    </div>
+  </ui:composition>
+</h:body>
+</html>

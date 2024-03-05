@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <h:form id="monthlyReportMenuForm">
+        <h3>#{msgs.reportMenuTitle}</h3>
+        <h:panelGrid columns="3">
+          <h:outputText value="#{msgs.projectID}"></h:outputText>
+          <h:outputText value="#{msgs.reportPeriod}"></h:outputText>
+          <h:outputText value=""></h:outputText>
+
+          <p:selectOneMenu id="monthlyReportProjectID" value="test">
+            <f:selectItem itemLabel="Select" itemValue="Select" />
+            <f:selectItems value="#{bean.projectIdList}" />
+          </p:selectOneMenu>
+          <p:calendar
+            id="monthlyReportReportPeriod"
+            value="bean.currentDate"
+            showOn="button"
+          />
+          <p:commandButton value="#{msgs.submit}" />
+
+          <p:message for="monthlyReportProjectID" />
+          <p:message for="monthlyReportReportPeriod" />
+        </h:panelGrid>
+      </h:form>
+    </ui:composition>
+  </h:body>
+</html>

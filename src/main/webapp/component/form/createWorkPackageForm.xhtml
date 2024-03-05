@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>
+        <ui:insert name="windowTitle"/>
+    </title>
+    <h:outputStylesheet library="webjars" name="primeflex/3.0.1/primeflex.min.css"/>
+    <h:outputStylesheet library="primefaces-snow-theme" name="theme.css" />
+    <h:outputStylesheet library="css" name="styles.css"/>
+</h:head>
+<h:body>
+<!--    <ui:composition>-->
+    <h:form id="workPackageForm">
+        <div class="card p-5">
+            <h:outputText value="#{msgs.workPackageFormTitle}" styleClass="card-title" />
+            <p:panelGrid columns="2">
+                <h:panelGroup>
+                    <p:outputLabel for="projectId" value="#{msgs.projectID}" styleClass="block" />
+                    <p:inputText id="projectId" styleClass="block" value="#{workPackageForm.projectId}"/>
+
+                    <p:outputLabel for="engineerSelect" value="#{msgs.engineer}" styleClass="block" />
+                    <p:selectOneMenu id="engineerSelect" styleClass="block" value="#{workPackageForm.selectedEngineer}">
+                        <f:selectItems value="#{workPackageForm.engineers}" var="engineer" itemValue="#{engineer}" itemLabel="#{engineer}" />
+<!--                        <p:ajax event="change" update="selectedEngineerIndex" />-->
+                    </p:selectOneMenu>
+
+                </h:panelGroup>
+                <h:panelGroup>
+                    <!-- BudgetTable -->
+                    <ui:include src="/component/dataTable/budgetData.xhtml"/>
+
+                </h:panelGroup>
+                <!-- buttons -->
+                <f:facet name="footer">
+                    <div style="float: right;">
+                    <p:commandButton value="#{msgs.create}" update="@form" action="#{workPackageForm.submit}"/>
+                    <p:commandButton value="#{msgs.cancel}" />
+                    </div>
+                </f:facet>
+            </p:panelGrid>
+        </div>
+    </h:form>
+<!--    </ui:composition>-->
+</h:body>
+</html>

@@ -1,8 +1,5 @@
 package ca.bcit.infosys.snowsoftware.model.timesheet;
 
-
-//import ca.bcit.infosys.snowsoftware.timesheet.Timesheet;
-
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -13,6 +10,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.io.Serializable;
+import java.util.Objects;
+
 
 /**
  * A class representing a single row of a Timesheet.
@@ -30,9 +29,14 @@ public class TimesheetRow implements Serializable {
      * Timesheet that the row belongs to.
      */
     @ManyToOne
-    @JoinColumn(name = "timesheetId", updatable = false, insertable = false)
+    @JoinColumn(name = "timesheetId", insertable = false, updatable = false)
     private Timesheet timesheet;
 
+    /**
+     * The Id of the Timesheet that owns this TimesheetRow.
+     */
+    @Column
+    private int timesheetId;
 
     /**
      * The Id of the TimesheetRow.
@@ -42,13 +46,14 @@ public class TimesheetRow implements Serializable {
     @Column(name = "timesheetRowId")
     private int timesheetRowId;
 
+
     /** The projectId. */
     @Column(name = "projectId")
-    private int projectId;
+    private String projectId;
 
     /** The WorkPackageId. Must be a unique for a given projectId. */
     @Column(name = "workPackageId")
-    private int workPackageId;
+    private String workPackageId;
 
     /**
      * Hours worked on Monday.
@@ -109,6 +114,8 @@ public class TimesheetRow implements Serializable {
      */
     public TimesheetRow(Timesheet timesheet) {
         this.timesheet = timesheet;
+
+        timesheetId = timesheet.getTimesheetId();
     }
 
     /**
@@ -147,7 +154,7 @@ public class TimesheetRow implements Serializable {
      * Getter for projectId.
      * @return projectId
      */
-    public int getProjectId() {
+    public String getProjectId() {
         return projectId;
     }
 
@@ -155,7 +162,7 @@ public class TimesheetRow implements Serializable {
      * Setter for projectId.
      * @param projectId to set
      */
-    public void setProjectId(int projectId) {
+    public void setProjectId(String projectId) {
         this.projectId = projectId;
     }
 
@@ -163,7 +170,7 @@ public class TimesheetRow implements Serializable {
      * Getter for workPackageId.
      * @return workPackageId
      */
-    public int getWorkPackageId() {
+    public String getWorkPackageId() {
         return workPackageId;
     }
 
@@ -171,7 +178,7 @@ public class TimesheetRow implements Serializable {
      * Setter for workPackageId.
      * @param workPackageId to set
      */
-    public void setWorkPackageId(int workPackageId) {
+    public void setWorkPackageId(String workPackageId) {
         this.workPackageId = workPackageId;
     }
 
@@ -303,5 +310,47 @@ public class TimesheetRow implements Serializable {
         this.notes = notes;
     }
 
+    /**
+     * Getter for timesheetId.
+     * @return timesheetId
+     */
+    public int getTimesheetId() {
+        return timesheetId;
+    }
+
+    /**
+     * Setter for timesheetId.
+     * @param timesheetId to set
+     */
+    public void setTimesheetId(int timesheetId) {
+        this.timesheetId = timesheetId;
+    }
+
+    /**
+     * Calculates the total number of hours in this row.
+     * @return total hours worked as a float
+     */
+    public float calculateRowTotalHours() {
+        return (monHours + tueHours + wedHours + thuHours + friHours + satHours
+            + sunHours);
+    }
+
+
+    /**
+     * Override equality comparison.
+     * @param obj to compare
+     * @return true if timesheetRowId are equal
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        TimesheetRow other = (TimesheetRow) obj;
+        return Objects.equals(this.timesheetRowId, other.getTimesheetRowId());
+    }
 
 }

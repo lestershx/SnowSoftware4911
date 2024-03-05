@@ -1,13 +1,46 @@
+
+.employeePageHeader {
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: row;
+    margin-bottom: 20px;
+}
+
+.employeeListSearchBar {
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* For add employee Modal*/
 .select-menu {
     width: 100px;
 }
 
-.formHeader{
-    padding-left: 30px;
+body .ui-dialog .ui-dialog-titlebar .ui-dialog-title {
+    margin-left: 10px !important;
+    float: none !important;
+    font-size: 25px !important;
+}
+
+body .ui-dialog .ui-dialog-titlebar {
+    padding-bottom: 10px !important;
+    padding-top: 25px !important;
 }
 
 .registerDropDownDiv{
-    width: 238px; !important;
+    width: 238px !important;
+}
+
+.ui-datatable tfoot td .registerDropDownDiv {
+    font-weight: normal !important;
+}
+
+.registerFormLeftInputPadding {
+    padding-right: 32px !important;
+}
+
+.registerFormRightInputPadding {
+    padding-left: 32px !important;
 }
 
 .ui-selectonemenu{
@@ -15,4 +48,18 @@
 }
 .ui-selectonemenu-label{
     width: 100% !important;
+}
+
+#registerFormDiv {
+    padding-top: 10px !important;
+    padding-bottom: 5px !important;
+}
+
+.registerFormInputContainer {
+    padding-bottom: 9px;
+}
+
+.registerFormRadioButtons {
+    display: flex;
+    flex-direction: column;
 }

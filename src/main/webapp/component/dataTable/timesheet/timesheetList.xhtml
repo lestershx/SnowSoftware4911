@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:util="jakarta.faces.composite/util">
+<h:head>
+  <title>IGNORED</title>
+<!--  <h:outputStylesheet library="css" name="timesheet.css"/>-->
+</h:head>
+<h:body>
+  <ui:composition>
+    <h:form id="timesheetListForm">
+      <div class="flex flex-row w-full justify-content-between">
+        <h1>#{msgs.timesheetsPageTitle}</h1>
+        <ui:include src="/component/navigationBar/timesheetListNavBar.xhtml"/>
+        <div class="flex align-items-center">
+          <!-- add action to button-->
+          <p:commandButton value="#{msgs.newTimesheet}"
+                           icon="pi pi-plus-circle"
+                           styleClass="white-icon"
+                           action="#{TimesheetData.addTimesheet(EmployeeData.currentEmployee)}"/>
+        </div>
+      </div>
+      <div class="card">
+        <p:dataTable
+            id="tsList"
+            widgetVar="tsList"
+            var="tsl"
+            value="#{TimesheetData.timesheetList}"
+            styleClass="table-bordered"
+            showGridlines="true"
+            paginator="true"
+            rows="10"
+            paginatorPosition="bottom"
+            paginatorTemplate="{CurrentPageReport} {FirstPageLink}
+                        {PreviousPageLink} {PageLinks} {NextPageLink}
+                        {LastPageLink} {RowsPerPageDropdown}"
+            currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} records"
+            rowsPerPageTemplate="5,10,{ShowAll|'All'}"
+            allowUnsorting="true"
+            sortMode="multiple"
+        >
+          <p:column style="display:none;" styleClass="column-bordered">
+            <f:facet name="header">
+              <h:outputText value="#{msgs.select}"/>
+            </f:facet>
+            <!--  Uncomment if we have this function in backend to select each row -->
+            <!--  <h:outputText value="#{tsl.selectSortingProperty ? 1 : 0}"/>-->
+          </p:column>
+
+
+          <!-- Timesheet Column -->
+          <p:column headerText="#{msgs.timesheet}"
+                    sortBy="#{tsl.timesheetId}"
+                    filterBy="#{tsl.timesheetId}"
+                    styleClass="column-bordered">
+            <h:outputText value="#{tsl.timesheetId}"/>
+          </p:column>
+
+          <!-- Version ID Column -->
+          <p:column headerText="#{msgs.versionId}"
+                    sortBy="#{tsl.versionId}"
+                    filterBy="#{tsl.versionId}"
+                    styleClass="column-bordered">
+            <h:outputText value="#{tsl.versionId}"/>
+          </p:column>
+
+          <!-- Created Date Column -->
+          <p:column headerText="#{msgs.created}"
+                    sortBy="#{tsl.createdDate}"
+                    filterBy="#{tsl.createdDate}">
+            <h:outputText value="#{tsl.createdDate}"/>
+          </p:column>
+
+          <!-- End Date Column -->
+          <p:column headerText="#{msgs.end}"
+                    sortBy="#{tsl.endDate}"
+                    filterBy="#{tsl.endDate}"
+                    styleClass="column-bordered">
+            <h:outputText value="#{tsl.endDate}"/>
+          </p:column>
+
+          <!-- Total Hours Column -->
+          <p:column headerText="#{msgs.totalHours}"
+                    sortBy="#{tsl.totalHours}"
+                    filterBy="#{tsl.totalHours}"
+                    styleClass="column-bordered">
+            <h:outputText value="#{tsl.totalHours}"/>
+          </p:column>
+
+          <!-- Approval Status Column -->
+          <p:column headerText="#{msgs.appStatus}"
+                    sortBy="#{tsl.approvalStatus}"
+                    filterBy="#{tsl.approvalStatus}"
+                    styleClass="column-bordered">
+            <h:outputText value="#{tsl.approvalStatus}"/>
+          </p:column>
+
+          <!-- Edit Projects -->
+          <p:column width="20">
+            <p:commandLink action="#{TimesheetData.editTimesheet(tsl)}">
+              <i class="pi pi-file-o"/>
+            </p:commandLink>
+          </p:column>
+
+          <!-- Archive Projects -->
+          <p:column width="20">
+            <p:commandLink action="#{TimesheetData.deleteTimesheet(tsl)}">
+              <i class="pi pi-trash"/>
+            </p:commandLink>
+          </p:column>
+        </p:dataTable>
+      </div>
+    </h:form>
+  </ui:composition>
+</h:body>
+</html>

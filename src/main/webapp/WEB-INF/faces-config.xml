@@ -1,17 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <faces-config
-      xmlns="https://jakarta.ee/xml/ns/jakartaee"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+    xmlns="https://jakarta.ee/xml/ns/jakartaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
                           https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd"
-      version="4.0">
-   <application>
-      <locale-config>
-         <default-locale>en</default-locale>
-      </locale-config>
-      <resource-bundle>
-         <base-name>messages</base-name>
-         <var>msgs</var>
-      </resource-bundle>
-   </application>
+    version="4.0">
+  <navigation-rule>
+    <from-view-id>/login.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>success</from-outcome>
+      <to-view-id>/timesheetList.xhtml</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <!-- Rule for log out -->
+  <navigation-rule>
+    <from-view-id>*</from-view-id>
+    <navigation-case>
+      <from-outcome>login</from-outcome>
+      <to-view-id>/login.xhtml</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <!--  TODO: remove once figured put how to properly do navigation for employeeList page-->
+  <navigation-rule>
+    <from-view-id>/employeeList.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>success</from-outcome>
+      <to-view-id>/employeeList.xhtml</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <navigation-rule>
+    <from-view-id>/projectList.xhtml</from-view-id>
+    <navigation-case>
+      <from-outcome>projectDetails</from-outcome>
+      <to-view-id>/workPackageList.xhtml</to-view-id>
+      <redirect/>
+    </navigation-case>
+  </navigation-rule>
+
+  <application>
+    <locale-config>
+      <default-locale>en</default-locale>
+    </locale-config>
+    <resource-bundle>
+      <base-name>messages</base-name>
+      <var>msgs</var>
+    </resource-bundle>
+  </application>
 </faces-config>
