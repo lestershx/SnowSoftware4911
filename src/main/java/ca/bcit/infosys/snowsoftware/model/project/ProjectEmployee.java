@@ -271,4 +271,15 @@ class ProjectEmployeeId implements Serializable {
     public int hashCode() {
         return Objects.hash(projectId, employeeId);
     }
+
+    /**
+     * Outputs ProjectEmployee info as a string.
+     * @return ProjectEmployee string
+     */
+    @Override
+    public String toString() {
+        return "ProjectEmployeeId{"
+                + "projectId='" + projectId + '\''
+                + ", employeeId=" + employeeId + '}';
+    }
 }

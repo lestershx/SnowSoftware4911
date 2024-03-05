@@ -5,14 +5,13 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.io.Serial;
 import java.time.LocalDate;
 import java.math.BigDecimal;
+import java.util.Objects;
 
 /**
  * This class represents a Project in the Snow Software Solutions
@@ -34,7 +33,7 @@ public class Project {
      * The id of the Employee.
      */
     @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "projectId")
     private String projectId;
 
@@ -257,14 +256,42 @@ public class Project {
     public void setBudget(BigDecimal budget) {
         this.budget = budget;
     }
-    
+
     /**
-     * Outputs the project info as a string
+     * Compares other objects to this Project object.
+     * @param o other object
+     * @return true if the objects are the same, vice versa
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Project project = (Project) o;
+        return Objects.equals(projectId, project.projectId)
+                && Objects.equals(createdDate, project.createdDate);
+    }
+
+    /**
+     * Returns hashcode of this project object.
+     * @return hashcode of this project object.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(projectId, createdDate);
+    }
+
+    /**
+     * Outputs the project info as a string.
      * @return project info as a string
      */
+    @Override
     public String toString() {
-    	return "ID: " + projectId + 
-        "\nNAME: " + projectName + 
-        "\nPROJECT_DESC: " + projectDescription;
+        return "ID: " + projectId
+                + "\nNAME: " + projectName
+                + "\nPROJECT_DESC: " + projectDescription;
     }
 }

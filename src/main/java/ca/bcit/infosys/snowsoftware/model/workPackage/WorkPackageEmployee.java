@@ -247,7 +247,6 @@ class WorkPackageEmployeeId implements Serializable {
 
     /**
      * Generates a hash code value for the WorkPackageEmployeeId instance.
-     *
      * The hash code is computed by combining the hash codes of the
      * workPackageId and employeeId
      * fields using the Objects.hash() method.
@@ -257,5 +256,12 @@ class WorkPackageEmployeeId implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(workPackageId, employeeId);
+    }
+
+    @Override
+    public String toString() {
+        return "WorkPackageEmployeeId{"
+                + "workPackageId='" + workPackageId + '\''
+                + ", employeeId=" + employeeId + '}';
     }
 }
