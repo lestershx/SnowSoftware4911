@@ -7,6 +7,7 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import jakarta.transaction.Transactional;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -66,8 +67,11 @@ public class TimesheetEntityManager implements Serializable {
      *
      * @param timesheet the record to be removed.
      */
+    @Transactional
     public void remove(Timesheet timesheet) {
-        entityManager.remove(timesheet);
+
+        entityManager.remove(entityManager.
+            contains(timesheet) ? timesheet : entityManager.merge(timesheet));
     }
 
     /**

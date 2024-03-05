@@ -1,5 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.bean.employee.LoginData;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -16,7 +18,7 @@ import java.io.Serializable;
  */
 @Named("NavigationBar")
 @SessionScoped
-public class NavigationBar implements Serializable {
+public class NavigationData implements Serializable {
     /**
      * Represents the outcome for the login page.
      */
@@ -134,7 +136,7 @@ public class NavigationBar implements Serializable {
      * Represents the status of the user, logged in or not.
      */
     @Inject
-    private Login login;
+    private LoginData login;
 
     /**
      * Represents the employee data. Used to get the current employee.
@@ -145,7 +147,7 @@ public class NavigationBar implements Serializable {
     /**
      * Constructs a new NavigationBar object.
      */
-    public NavigationBar() {
+    public NavigationData() {
     }
 
     /**

@@ -1,14 +1,16 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
+import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
-import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.PersistenceException;
+import jakarta.transaction.Transactional;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -23,7 +25,7 @@ import java.util.Map;
  * It provides methods to manage project data, such as adding,
  * editing, and deleting projects.
  *
- * @author Amedeo Romano, Buck Sin, Betty Nguyen
+ * @author Amedeo Romano, Buck Sin, Betty Nguyen, Lester Shun
  * @version 1.0
  */
 @Named("ProjectData")
@@ -135,8 +137,14 @@ public class ProjectData implements Serializable {
      * @param project The project object representing the project to be added.
      * @return A string indicating the success or failure of the operation.
      */
+    @Transactional
     public String addProject(Project project) {
-        return null;
+        try {
+            projectEntityManager.persist(project);
+            return "success";
+        } catch (PersistenceException p) {
+            return "failure";
+        }
     }
 
     /**
@@ -262,19 +270,14 @@ public class ProjectData implements Serializable {
         setCurrentProject(projectEntityManager.find(pid));
         return "projectDetails";
     }
-    
+
     /**
-     * Gets a list of employees that is working on a project.
-     * @param pid the project id.
-     * @return a list of employee objects
+     * Checks to see if a project exists with the current project id.
+     * @param pid the project id as a string.
+     * @return true if pid is taken, false otherwise.
      */
-    public List<Employee> getEmployeesByProjectId(String pid) {
-        List<ProjectEmployee> result = projectEntityManager.
-                getEmployeesByProject(pid);
-        List<Employee> empList = new ArrayList<Employee>();
-        for (ProjectEmployee pe : result) {
-            empList.add(pe.getEmployee());
-        }
-        return empList;
+    public boolean doesProjectExist(String pid) {
+        Project result = projectEntityManager.find(pid);
+        return !(result == null);
     }
 }

@@ -1,19 +1,17 @@
-package ca.bcit.infosys.snowsoftware.bean;
+package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
+import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import jakarta.persistence.EntityTransaction;
 import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
@@ -42,7 +40,7 @@ public class TimesheetData implements Serializable {
 
     static {
         statusItems = new LinkedHashMap<>();
-        statusItems.put("Tentative",Timesheet.ApprovalStatus.TENTATIVE);
+        statusItems.put("Tentative", Timesheet.ApprovalStatus.TENTATIVE);
         statusItems.put("Approved", Timesheet.ApprovalStatus.APPROVED);
         statusItems.put("Denied", Timesheet.ApprovalStatus.DENIED);
     }
@@ -112,7 +110,8 @@ public class TimesheetData implements Serializable {
     /**
      * The default timesheet status for a new timesheet.
      */
-    private Timesheet.ApprovalStatus status = Timesheet.ApprovalStatus.TENTATIVE;
+    private Timesheet.ApprovalStatus status =
+        Timesheet.ApprovalStatus.TENTATIVE;
 
     /**
      * Switches the edit mode for the currentTimesheet.
@@ -132,6 +131,7 @@ public class TimesheetData implements Serializable {
     /**
      * Setter for the editMode.
      * @param editMode to set
+     * @return string for navigation
      */
     public String setEditMode(boolean editMode) {
         this.editMode = editMode;
@@ -142,6 +142,7 @@ public class TimesheetData implements Serializable {
      * Creates a new instance of currentTimesheet and returns a navigation
      * string. This method is called when an employee clicks "Create Timesheet".
      * Functionality for persisting the currentTimesheet is in submit().
+     * @param employee that owns the Timesheet
      *
      * @return A string to navigate to the createTimesheet.xhtml page
      */
@@ -158,7 +159,7 @@ public class TimesheetData implements Serializable {
             addNewRow();
         }
 
-        return "timesheet";
+        return "timesheet?faces-redirect=true";
     }
 
     /**
@@ -185,7 +186,7 @@ public class TimesheetData implements Serializable {
             editableTimesheetRows.add(new EditableTimesheetRow(row));
         }
 
-        return "timesheet";
+        return "timesheet?faces-redirect=true";
     }
 
     /**
@@ -242,14 +243,15 @@ public class TimesheetData implements Serializable {
 
         timesheetEntityManager.getEntityManager().flush();
 
+        initializeList(currentTimesheet.getEmployeeId());
         refreshList();
         refreshRows();
-//        refreshList();
+
 
         // After saving, switches back to not editable
         editMode = false;
 
-        return "saved";
+        return "timesheetList?faces-redirect=true";
     }
 
     /**
@@ -259,6 +261,10 @@ public class TimesheetData implements Serializable {
      */
     @Transactional
     public String submit() {
+
+
+        //TODO: will not be used in implementation but logic may be useful
+
 
         /*
         For each day in every TimesheetRow of currentTimesheet, check to make
@@ -426,14 +432,12 @@ public class TimesheetData implements Serializable {
      * @param timesheet to delete
      * @return navigation string
      */
-    @Transactional
     public String deleteTimesheet(Timesheet timesheet) {
 
         timesheetList.remove(timesheet);
-        //TODO: DELETE ALL ROWS, FLUSH, DELETE TIMESHEET
+        timesheetEntityManager.remove(timesheet);
 
-
-        return "success";
+        return "timesheetList?faces-redirect=true";
     }
 
     /**
@@ -441,26 +445,18 @@ public class TimesheetData implements Serializable {
      * @param row to delete
      * @return navigation string
      */
-    //@Transactional
     public String deleteEditableRow(EditableTimesheetRow row) {
 
         System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
 
-        //EntityTransaction transaction = timesheetRowEntityManager.getEntityManager().getTransaction();
-
-
-        TimesheetRow merged = timesheetRowEntityManager.merge(row.getTimesheetRow());
-        timesheetRowEntityManager.remove(merged);
-
-
-        System.out.println(row.getTimesheetRow().equals(merged));
-
-        currentTimesheet.getTimesheetRows().remove(merged);
-        //timesheetRowEntityManager.remove(row.getTimesheetRow());
         editableTimesheetRows.remove(row);
-        refreshRows();
+        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
+        timesheetRowEntityManager.remove(row.getTimesheetRow());
 
-        return "";
+//        refreshRows();
+//        refreshList();
+
+        return null;
     }
 
     /**
@@ -502,7 +498,6 @@ public class TimesheetData implements Serializable {
         TimesheetRow row = new TimesheetRow(currentTimesheet);
 
         editableTimesheetRows.add(new EditableTimesheetRow(row));
-//        editableTimesheetRows.add(new EditableTimesheetRow(
-//            new TimesheetRow(currentTimesheet)));
+
     }
 }

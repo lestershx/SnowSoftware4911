@@ -1,4 +1,5 @@
-html, body {
+html,
+body {
   font-family: Osaka;
   display: flex;
   flex-direction: column;
@@ -36,13 +37,13 @@ body > * {
 }
 
 /* Override cell padding for PrimeFaces DataTable */
-.ui-datatable .ui-datatable-data>tr>td {
+.ui-datatable .ui-datatable-data > tr > td {
   padding: 10px !important;
   text-align: center !important;
 }
 
 /* Override text alignment for PrimeFaces DataTable */
-.ui-datatable.ui-datatable-gridlines .ui-datatable-data>tr>td {
+.ui-datatable.ui-datatable-gridlines .ui-datatable-data > tr > td {
   text-align: center !important;
 }
 

@@ -29,9 +29,14 @@ public class TimesheetRow implements Serializable {
      * Timesheet that the row belongs to.
      */
     @ManyToOne
-    @JoinColumn(name = "timesheetId", insertable = false, updatable = false,
-        referencedColumnName = "timesheetId")
+    @JoinColumn(name = "timesheetId", insertable = false, updatable = false)
     private Timesheet timesheet;
+
+    /**
+     * The Id of the Timesheet that owns this TimesheetRow.
+     */
+    @Column
+    private int timesheetId;
 
     /**
      * The Id of the TimesheetRow.
@@ -109,6 +114,8 @@ public class TimesheetRow implements Serializable {
      */
     public TimesheetRow(Timesheet timesheet) {
         this.timesheet = timesheet;
+
+        timesheetId = timesheet.getTimesheetId();
     }
 
     /**
@@ -304,6 +311,22 @@ public class TimesheetRow implements Serializable {
     }
 
     /**
+     * Getter for timesheetId.
+     * @return timesheetId
+     */
+    public int getTimesheetId() {
+        return timesheetId;
+    }
+
+    /**
+     * Setter for timesheetId.
+     * @param timesheetId to set
+     */
+    public void setTimesheetId(int timesheetId) {
+        this.timesheetId = timesheetId;
+    }
+
+    /**
      * Calculates the total number of hours in this row.
      * @return total hours worked as a float
      */
@@ -330,11 +353,4 @@ public class TimesheetRow implements Serializable {
         return Objects.equals(this.timesheetRowId, other.getTimesheetRowId());
     }
 
-//    public int getTimesheetId() {
-//        return timesheetId;
-//    }
-//
-//    public void setTimesheetId(int timesheetId) {
-//        this.timesheetId = timesheetId;
-//    }
 }
