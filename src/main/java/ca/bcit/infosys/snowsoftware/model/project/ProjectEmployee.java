@@ -64,13 +64,6 @@ public class ProjectEmployee implements Serializable {
     private Employee employee;
     
     /**
-     * A list of work packages that are in this project associated with this 
-     * employee. This is a transient field and is not stored in the database.
-     */
-    @Transient
-    private List<String> associatedWorkPackageIds = new ArrayList<String>();
-    
-    /**
      * Retrieves the project ID.
      *
      * @return The project ID as a string.
@@ -159,26 +152,7 @@ public class ProjectEmployee implements Serializable {
     public void setEmployee(Employee employee) {
         this.employee = employee;
     }
-    
-    /**
-     * Returns the list of work packages in this project associated with this 
-     * employee.
-     * @return a list of all the work package ids associated with this employee
-     */
-    public List<String> getAssociatedWorkPackageIds() {
-        return associatedWorkPackageIds;
-    }
 
-    /**
-     * Sets the list of work packages in this project associated with this 
-     * employee.
-     * @param associatedWorkPackageIds a list of all the work package ids 
-     *     associated with this employee
-     */
-    public void setAssociatedWorkPackageIds(List<String> 
-        associatedWorkPackageIds) {
-        this.associatedWorkPackageIds = associatedWorkPackageIds;
-    }
 }
 
 /**
