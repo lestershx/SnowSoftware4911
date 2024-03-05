@@ -24,7 +24,6 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "WorkPackageEmployee")
-//@IdClass(WorkPackageEmployeeId.class)
 public class WorkPackageEmployee implements Serializable {
 
     /**
