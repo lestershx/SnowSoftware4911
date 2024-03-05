@@ -5,10 +5,15 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashSet;
+import java.util.Set;
 
 
 /**
@@ -150,6 +155,16 @@ public class Employee implements Serializable {
      */
     @Column(name = "isSystemAdmin")
     private boolean isSystemAdmin;
+
+    /**
+     * Set represents the supervisor of the employee.
+     * A set is used because another employee should only appear once.
+     */
+    @ManyToMany
+    @JoinTable(name = "SupervisorEmployee",
+        joinColumns = @JoinColumn(name = "supervisorId"),
+        inverseJoinColumns = @JoinColumn(name = "employeeId"))
+    private Set<Employee> supervisor = new HashSet<>();
 
     /**
      * The no argument constructor for an Employee.
@@ -349,15 +364,31 @@ public class Employee implements Serializable {
     public void setSystemAdmin(boolean systemAdmin) {
         isSystemAdmin = systemAdmin;
     }
-    
+
     /**
-     * Returns the employee info as a string
+     * Getter for supervisor.
+     * @return supervisor
+     */
+    public Set<Employee> getSupervisor() {
+        return supervisor;
+    }
+
+    /**
+     * Setter for supervisor.
+     * @param supervisor to be set.
+     */
+    public void setSupervisor(Set<Employee> supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    /**
+     * Returns the employee info as a string.
      * @return employee info as a string
      */
     public String toString() {
-    	return 
-        "ID: " + employeeId + 
-        "\nNAME: " + firstName + " " + lastName + 
-        "\nUSERNAME: " + username;
+        return
+            "ID: " + employeeId
+                + "\nNAME: " + firstName + " " + lastName
+                + "\nUSERNAME: " + username;
     }
 }

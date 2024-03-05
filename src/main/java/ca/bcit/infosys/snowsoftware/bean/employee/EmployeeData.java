@@ -1,20 +1,16 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.application.FacesMessage;
 import jakarta.inject.Named;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
-import jakarta.jms.MapMessage;
 import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
-
-import static org.primefaces.component.focus.FocusBase.PropertyKeys.context;
 
 /**
  * The EmployeeData class represents the data related to Employees that will

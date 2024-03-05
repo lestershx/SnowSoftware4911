@@ -27,6 +27,9 @@ import java.util.ResourceBundle;
 @SessionScoped
 public class NewEmployeeData implements Serializable {
 
+    @Inject
+    private EmployeeData ed;
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -326,8 +329,8 @@ public class NewEmployeeData implements Serializable {
         isHumanResource = false;
         isSystemAdmin = false;
 
-        employeeEntityManager.getAllEmployees();
 
+        ed.refreshList();
         return "employeeList.xhtml";
     }
 
