@@ -4,12 +4,9 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-
 
 import java.io.Serializable;
 import java.util.Objects;
@@ -28,13 +25,13 @@ public class WorkPackageEmployee implements Serializable {
 
     /**
      * This compositeId is its own class and contains the employeeId and
-     * the workpackage id.
+     * the work package id.
      */
     @EmbeddedId
     private WorkPackageEmployeeId compositeId;
-   
+
     /**
-     * This variable represents the associated type of a work package employee.
+     * This variable represents the associated type of work package employee.
      * It is used to store the type of association between a work package and
      * an employee.
      */
@@ -58,22 +55,22 @@ public class WorkPackageEmployee implements Serializable {
     @ManyToOne
     @JoinColumn(name = "employeeId", insertable = false, updatable = false)
     private Employee employee;
-    
-    
-    
+
     /**
      * Default no arg constructor.
      */
     public WorkPackageEmployee() {
     }
+
     /**
      * Single arg constructor.
+     *
      * @param compKey a composite key with the employeeId and workpackageId
      */
     public WorkPackageEmployee(WorkPackageEmployeeId compKey) {
         compositeId = compKey;
     }
-    
+
     /**
      * Retrieves the work package ID associated with this WorkPackageEmployee
      * instance.
@@ -83,7 +80,6 @@ public class WorkPackageEmployee implements Serializable {
     public String getWorkPackageId() {
         return compositeId.getWorkPackageId();
     }
-
 
     /**
      * Sets the work package ID for the WorkPackageEmployee instance.
@@ -170,25 +166,13 @@ public class WorkPackageEmployee implements Serializable {
         this.employee = employee;
     }
 
-
-
-    /**
-     * The workPackageId variable represents the identifier of a work package.
-     */
-    private String workPackageId;
-
-    /**
-     * The employeeId variable represents the identifier of an employee.
-     */
-    private int employeeId;
-
     /**
      * Compares this WorkPackageEmployeeId instance with the specified object
      * for equality.
      *
      * @param o the object to compare with
      * @return true if the specified object is equal to this
-     *      WorkPackageEmployeeId instance, false otherwise
+     *         WorkPackageEmployeeId instance, false otherwise
      */
     @Override
     public boolean equals(Object o) {
@@ -199,7 +183,7 @@ public class WorkPackageEmployee implements Serializable {
             return false;
         }
         WorkPackageEmployeeId that = (WorkPackageEmployeeId) o;
-        return employeeId == that.getEmployeeId() && Objects.equals(workPackageId,
+        return compositeId.getEmployeeId() == that.getEmployeeId() && Objects.equals(compositeId.getWorkPackageId(),
             that.getWorkPackageId());
     }
 
@@ -213,13 +197,13 @@ public class WorkPackageEmployee implements Serializable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(workPackageId, employeeId);
+        return Objects.hash(compositeId.getWorkPackageId(), compositeId.getEmployeeId());
     }
 
     @Override
     public String toString() {
         return "WorkPackageEmployeeId{"
-                + "workPackageId='" + workPackageId + '\''
-                + ", employeeId=" + employeeId + '}';
+            + "workPackageId='" + compositeId.getWorkPackageId() + '\''
+            + ", employeeId=" + compositeId.getEmployeeId() + '}';
     }
 }
