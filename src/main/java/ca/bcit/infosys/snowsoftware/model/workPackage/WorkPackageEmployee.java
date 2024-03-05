@@ -199,8 +199,8 @@ public class WorkPackageEmployee implements Serializable {
             return false;
         }
         WorkPackageEmployeeId that = (WorkPackageEmployeeId) o;
-        return employeeId == that.employeeId && Objects.equals(workPackageId,
-                that.workPackageId);
+        return employeeId == that.getEmployeeId() && Objects.equals(workPackageId,
+            that.getWorkPackageId());
     }
 
     /**
