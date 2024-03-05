@@ -36,7 +36,13 @@
                                    style="font-size: 1.5rem"/>
                             </div>
                         </f:facet>
-                        <h:outputText value="#{msgs.lists}"/>
+                        <!-- Expanded menu title and close button -->
+                        <div class="flex flex-row justify-content-between align-items-center">
+                            <h:outputText value="#{msgs.lists}"/>
+                            <p:button icon="pi pi-times" styleClass="ui-button-flat rounded-button"
+                                        rendered="#{NavigationBar.isEmployeeListVisible()}" />
+                        </div>
+                        <!-- Expanded menu items -->
                         <div class="ui-menu mt-5 max-w-full p-0 border-noround border-0 bg-primary-reverse">
                             <ul class="ui-menu-list ui-helper-reset">
                                 <li class="ui-menuitem ui-widget ui-corner-all ">
@@ -75,7 +81,13 @@
                                    style="font-size: 1.5rem;"/>
                             </div>
                         </f:facet>
-                        <h:outputText value="#{msgs.reports}"/>
+                        <!-- Expanded menu title and close button -->
+                        <div class="flex flex-row justify-content-between align-items-center">
+                            <h:outputText value="#{msgs.reports}"/>
+                            <p:button icon="pi pi-times" styleClass="ui-button-flat rounded-button"
+                                        rendered="#{NavigationBar.isReportVisible()}"/>
+                        </div>
+                        <!-- Expanded menu items -->
                         <div class="ui-menu mt-5 max-w-full p-0 border-noround border-0 bg-primary-reverse">
                             <ul class="ui-menu-list ui-helper-reset">
                                 <li class="ui-menuitem ui-widget ui-corner-all ">
