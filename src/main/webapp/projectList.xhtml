@@ -17,19 +17,22 @@
       <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
     </ui:define>
     <ui:define name="content">
-      <div id="table-content">
-        <ui:include src="/component/navigationBar/projectFilterBar.xhtml"/>
-        <h:form id="projectListPage">
-          <div class="flex flex-row w-full justify-content-between">
-            <h1>#{msgs.projects}</h1>
-            <div class="flex align-items-center">
-              <p:commandButton value="#{msgs.addNewProject}" onclick="PF('newProjectDialog').show()" icon="pi pi-plus-circle" styleClass="white-icon"/>
-              <p:dialog header="#{msgs.addNewProject}" widgetVar="newProjectDialog" modal="true">
-                <ui:include src="/component/form/projectForm.xhtml"/>
-              </p:dialog>
+      <div>
+        <div class="flex flex-row w-full justify-content-between">
+          <h1>#{msgs.projects}</h1>
+          <ui:include src="/component/navigationBar/projectFilterBar.xhtml"/>
+          <h:form id="projectListPage" class="flex">
+            <div class="flex flex-row w-full justify-content-between">
+              <div class="flex align-items-center">
+                <p:commandButton value="#{msgs.addNewProject}" onclick="PF('newProjectDialog').show()"
+                                 icon="pi pi-plus-circle" styleClass="white-icon"/>
+                <p:dialog header="#{msgs.addNewProject}" widgetVar="newProjectDialog" modal="true">
+                  <ui:include src="/component/form/projectForm.xhtml"/>
+                </p:dialog>
+              </div>
             </div>
-          </div>
-        </h:form>
+          </h:form>
+        </div>
         <h:panelGroup id="projectListContent">
           <ui:include src="/component/dataTable/projectList/projectList.xhtml"/>
         </h:panelGroup>
