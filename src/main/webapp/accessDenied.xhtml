@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<<<<<<< HEAD
-<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui" xmlns:f="http://java.sun.com/jsf/core"
 >
 <h:head>
     <title>IGNORED</title>
@@ -17,14 +16,14 @@
             <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
         </ui:define>
         <ui:define name="content">
-            <div class="w-full">
-                <div class="text-center">
+            <div class="w-full h-full flex align-items-center justify-content-center">
+                <p:card style="width: 25rem; margin-bottom: 2em">
+                <f:facet name="title">
                     <h:outputText value="#{msgs.accessDeniedTitle}"
                                   styleClass="text-3xl"/>
-                </div>
-                <div class="text-center">
-                    <h:outputText value="#{msgs.accessDeniedText}"/>
-                </div>
+                </f:facet>
+                <h:outputText value="#{msgs.accessDeniedText}"/>
+                </p:card>
             </div>
         </ui:define>
         <ui:define name="footer">
@@ -33,15 +32,3 @@
     </ui:composition>
 </h:body>
 </html>
-=======
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
-<f:view>
-    <h:outputLabel value="Hello, world"/>
-</f:view>
-</html>
->>>>>>> dev
