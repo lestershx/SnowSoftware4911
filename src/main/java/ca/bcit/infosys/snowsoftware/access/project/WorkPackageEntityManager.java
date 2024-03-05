@@ -129,7 +129,7 @@ public class WorkPackageEntityManager implements Serializable {
     public int getEstimatedBudgetIdByWorkPackage(String wpid) {
         return entityManager.createQuery(
                 "SELECT wb.budgetId FROM WorkPackage w "
-                    + "INNER JOIN WorkPackageEstimate wb ON"
+                    + "INNER JOIN WorkPackageEstimatedBudget wb ON"
                     + " w.workPackageId = wb.workPackageId "
                     + "WHERE w.workPackageId = :workPackageId",
                 Integer.class).
