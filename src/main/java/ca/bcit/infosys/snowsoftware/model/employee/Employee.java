@@ -158,13 +158,26 @@ public class Employee implements Serializable {
 
     /**
      * Set represents the supervisor of the employee.
-     * A set is used because another employee should only appear once.
+     * A set is used because an employee in the collection should only
+     * appear once.
      */
     @ManyToMany
     @JoinTable(name = "SupervisorEmployee",
         joinColumns = @JoinColumn(name = "supervisorId"),
         inverseJoinColumns = @JoinColumn(name = "employeeId"))
     private Set<Employee> supervisor = new HashSet<>();
+
+    /**
+     * Set represents the timesheet approver of the employee.
+     * A set is used because an employee in the collectoin should only
+     * appear once. By default, the timesheetApprover is the same as the
+     * supervisor until changed.
+     */
+    @ManyToMany
+    @JoinTable(name = "TimesheetApproverEmployee",
+        joinColumns = @JoinColumn(name = "timesheetApproverEmployeeId"),
+        inverseJoinColumns = @JoinColumn(name = "employeeId"))
+    private Set<Employee> timesheetApprover = new HashSet<>();
 
     /**
      * The no argument constructor for an Employee.
@@ -379,6 +392,22 @@ public class Employee implements Serializable {
      */
     public void setSupervisor(Set<Employee> supervisor) {
         this.supervisor = supervisor;
+    }
+
+    /**
+     * Getter for timesheetApprover.
+     * @return timesheetApprover
+     */
+    public Set<Employee> getTimesheetApprover() {
+        return timesheetApprover;
+    }
+
+    /**
+     * Setter for timesheetApprover.
+     * @param timesheetApprover to be set.
+     */
+    public void setTimesheetApprover(Set<Employee> timesheetApprover) {
+        this.timesheetApprover = timesheetApprover;
     }
 
     /**
