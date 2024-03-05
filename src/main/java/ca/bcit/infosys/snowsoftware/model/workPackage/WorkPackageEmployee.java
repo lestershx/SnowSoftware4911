@@ -29,9 +29,9 @@ public class WorkPackageEmployee implements Serializable {
      */
     @EmbeddedId
     private WorkPackageEmployeeId compositeId;
-   
+
     /**
-     * This variable represents the associated type of a work package employee.
+     * This variable represents the associated type of work package employee.
      * It is used to store the type of association between a work package and
      * an employee.
      */
@@ -55,7 +55,7 @@ public class WorkPackageEmployee implements Serializable {
     @ManyToOne
     @JoinColumn(name = "employeeId", insertable = false, updatable = false)
     private Employee employee;
-    
+
     /**
      * Default no arg constructor.
      */
@@ -70,7 +70,7 @@ public class WorkPackageEmployee implements Serializable {
     public WorkPackageEmployee(WorkPackageEmployeeId compKey) {
         compositeId = compKey;
     }
-    
+
     /**
      * Retrieves the work package ID associated with this WorkPackageEmployee
      * instance.
@@ -167,16 +167,6 @@ public class WorkPackageEmployee implements Serializable {
     }
 
     /**
-     * The workPackageId variable represents the identifier of a work package.
-     */
-    private String workPackageId;
-
-    /**
-     * The employeeId variable represents the identifier of an employee.
-     */
-    private int employeeId;
-
-    /**
      * Compares this WorkPackageEmployeeId instance with the specified object
      * for equality.
      *
@@ -193,7 +183,7 @@ public class WorkPackageEmployee implements Serializable {
             return false;
         }
         WorkPackageEmployeeId that = (WorkPackageEmployeeId) o;
-        return employeeId == that.getEmployeeId() && Objects.equals(workPackageId,
+        return compositeId.getEmployeeId() == that.getEmployeeId() && Objects.equals(compositeId.getWorkPackageId(),
             that.getWorkPackageId());
     }
 
@@ -207,13 +197,13 @@ public class WorkPackageEmployee implements Serializable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(workPackageId, employeeId);
+        return Objects.hash(compositeId.getWorkPackageId(), compositeId.getEmployeeId());
     }
 
     @Override
     public String toString() {
         return "WorkPackageEmployeeId{"
-                + "workPackageId='" + workPackageId + '\''
-                + ", employeeId=" + employeeId + '}';
+            + "workPackageId='" + compositeId.getWorkPackageId() + '\''
+            + ", employeeId=" + compositeId.getEmployeeId() + '}';
     }
 }
