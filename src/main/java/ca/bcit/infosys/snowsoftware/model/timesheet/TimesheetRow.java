@@ -353,4 +353,26 @@ public class TimesheetRow implements Serializable {
         return Objects.equals(this.timesheetRowId, other.getTimesheetRowId());
     }
 
+    /**
+     * Generates a hash code for this TimesheetRow object.
+     * The hash code is based on timesheetId, timesheetRowId,
+     * projectId, and workPackageId.
+     *
+     * @return a hash code value for this TimesheetRow object
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(timesheetId, timesheetRowId,
+                projectId, workPackageId);
+    }
+
+    @Override
+    public String toString() {
+        return "TimesheetRow{"
+                + "timesheet=" + timesheet
+                + ", timesheetId=" + timesheetId
+                + ", timesheetRowId=" + timesheetRowId
+                + ", projectId='" + projectId + '\''
+                + ", workPackageId='" + workPackageId + '\'' + '}';
+    }
 }
