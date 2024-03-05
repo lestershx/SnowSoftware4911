@@ -12,11 +12,12 @@
                        method-signature="java.lang.String action()"/>
   <composite:attribute name="formId" />
   <composite:attribute name="processMethod" />
+  <composite:attribute name="onClick" />
 </composite:interface>
 
 <composite:implementation>
   <h:form>
-    <h:commandLink action="#{cc.attrs.actionMethod}">
+    <h:commandLink action="#{cc.attrs.actionMethod}" onclick="#{cc.attrs.onClick}">
       <p:spacer width="1" height="1"/>
       <p:graphicImage
           styleClass="pi pi-#{cc.attrs.icon} icon"/>
