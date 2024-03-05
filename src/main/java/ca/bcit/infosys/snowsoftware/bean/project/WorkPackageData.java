@@ -6,6 +6,7 @@ import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -329,5 +330,36 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public Employee getResponsibleEngineer(int reid) {
         return employeeEntityManager.find(reid);
+    }
+
+    /**
+     * Assigns an employee to the a work package.
+     *
+     * @param wpid the work package id
+     * @param eid the employee id
+     */
+    public void assignEmployee(String wpid, int eid) {
+        workPackageEntityManager.assignEmployee(wpid, eid);
+    }
+
+    /**
+     * Assigns a responsible engineer to the a work package
+     * Replaces current responsible engineer if there is one.
+     *
+     * @param wpid the work package id
+     * @param eid the employee id
+     */
+    public void assignResponsibleEngineer(String wpid, int eid) {
+        workPackageEntityManager.assignResponsibleEngineer(wpid, eid);
+    }
+    
+    /**
+     * Unassigns an employee from a work package.
+     *
+     * @param wpid the work package id
+     * @param eid the employee id
+     */
+    public void unassign(String wpid, int eid) {
+        workPackageEntityManager.unassign(wpid, eid);
     }
 }
