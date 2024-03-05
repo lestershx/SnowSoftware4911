@@ -34,6 +34,14 @@ public class NewProjectData implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /** Injected EmployeeData to get the currentUser. */
+    @Inject
+    private EmployeeData employeeData;
+
+    /** Injected ProjectData to CRUD Project information.*/
+    @Inject
+    private ProjectData projectData;
+
     /** The project's ID as a String. */
     private String projectId;
 
@@ -55,13 +63,11 @@ public class NewProjectData implements Serializable {
     /** The project manager of the current project as an Employee.*/
     private Employee projectManager;
 
-    /** Injected EmployeeData to get the currentUser. */
-    @Inject
-    private EmployeeData employeeData;
-
-    /** Injected ProjectData to CRUD Project information.*/
-    @Inject
-    private ProjectData projectData;
+    /**
+     * Determines whether the project modal dialogue is for a new project
+     * or editing and existing project.
+     */
+    private boolean editMode;
 
     /**
      * Initializing function to retrieve the current employee and assign
@@ -166,10 +172,41 @@ public class NewProjectData implements Serializable {
     }
 
     /**
+     * Gets the mode of for the project modal dialogue.
+     *
+     * @return whether the add new project or edit project
+     *         button was clicked by the user
+     */
+    public boolean isEditMode() {
+        return editMode;
+    }
+
+    /**
+     * Sets the mode for the project modal dialogue.
+     *
+     * @param editMode the mode to be set
+     */
+    public void setEditMode(boolean editMode) {
+        this.editMode = editMode;
+    }
+
+    /**
+     * Edits a project in the system.
+     *
+     * @param project The project object representing the project to be edited.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String editProject(Project project) {
+        editMode = true;
+        return null;
+    }
+
+    /**
      * Adds a new Project into the database.
      */
     @Transactional
     public void addProject() {
+        editMode = false;
         Project newProject = new Project();
         newProject.setProjectId(projectId);
         newProject.setCreatedDate(LocalDate.now());

@@ -10,8 +10,6 @@
   <composite:attribute name="icon" required="true"/>
   <composite:attribute name="actionMethod"
                        method-signature="java.lang.String action()"/>
-  <composite:attribute name="formId" />
-  <composite:attribute name="processMethod" />
   <composite:attribute name="onClick" />
 </composite:interface>
 
@@ -21,7 +19,6 @@
       <p:spacer width="1" height="1"/>
       <p:graphicImage
           styleClass="pi pi-#{cc.attrs.icon} icon"/>
-      <f:ajax execute="@form" render="@form" listener="#{cc.attrs.processMethod}" />
     </h:commandLink>
   </h:form>
 </composite:implementation>
