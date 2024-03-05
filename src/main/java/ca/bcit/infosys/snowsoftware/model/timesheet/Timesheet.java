@@ -29,6 +29,7 @@ import java.time.temporal.TemporalAdjusters;
 import java.time.temporal.WeekFields;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * This class represents a Timesheet in the Snow Software Solutions
@@ -165,9 +166,9 @@ public class Timesheet implements Serializable {
         endDate = LocalDate.now().
                 with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
 
-//        for (int i = 0; i < INITIAL_ROWS; i++) {
-//            addRow();
-//        }
+        //for (int i = 0; i < INITIAL_ROWS; i++) {
+        //    addRow();
+        //}
 
         approvalStatus = ApprovalStatus.TENTATIVE;
         versionId = 1;
@@ -589,5 +590,63 @@ public class Timesheet implements Serializable {
             sum += row.getSunHours();
         }
         return sum;
+    }
+
+    /**
+     * Checks if this Timesheet object is equal to another object.
+     * Two Timesheet objects are considered equal
+     * if they have the same timesheetId, employeeId,
+     * employee, createdDate, and modifiedDate.
+     *
+     * @param o the object to compare with this Timesheet
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Timesheet timesheet = (Timesheet) o;
+        return timesheetId == timesheet.timesheetId
+                && employeeId == timesheet.employeeId
+                && Objects.equals(employee, timesheet.employee)
+                && Objects.equals(createdDate, timesheet.createdDate)
+                && Objects.equals(modifiedDate, timesheet.modifiedDate);
+    }
+
+    /**
+     * Generates a hash code for this Timesheet object.
+     * The hash code is based on timesheetId, employeeId,
+     * employee, createdDate, and modifiedDate.
+     *
+     * @return a hash code value for this Timesheet object
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(timesheetId, employeeId,
+                employee, createdDate, modifiedDate);
+    }
+
+
+    /**
+     * Returns a string representation of this Timesheet object.
+     * The string contains the values of timesheetId,
+     * versionId, employeeId, employee,
+     * endDate, createdDate, and modifiedDate.
+     *
+     * @return a string representation of this Timesheet object
+     */
+    @Override
+    public String toString() {
+        return "Timesheet{" + "timesheetId=" + timesheetId
+                + ", versionId=" + versionId
+                + ", employeeId=" + employeeId
+                + ", employee=" + employee
+                + ", endDate=" + endDate
+                + ", createdDate=" + createdDate
+                + ", modifiedDate=" + modifiedDate + '}';
     }
 }

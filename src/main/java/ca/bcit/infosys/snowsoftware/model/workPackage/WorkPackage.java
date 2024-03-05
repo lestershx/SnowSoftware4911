@@ -3,9 +3,16 @@ package ca.bcit.infosys.snowsoftware.model.workPackage;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.Objects;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.GenerationType;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 /**
  * This class represents a work package (WP) in the Snow Software Solutions
@@ -17,7 +24,7 @@ import jakarta.persistence.*;
 @Dependent
 @Entity
 @Table(name = "WorkPackage")
-public class WorkPackage implements Serializable{
+public class WorkPackage implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -74,6 +81,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Getter for the wp id.
+     * @return wp id
     */
     public String getWorkPackageId() {
         return workPackageId;
@@ -81,6 +89,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Setter for the wp id.
+     * @param workPackageId the wp id
     */
     public void setWorkPackageId(String workPackageId) {
         this.workPackageId = workPackageId;
@@ -88,6 +97,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Getter for the created date.
+     * @return created date
     */
     public LocalDate getCreatedDate() {
         return createdDate;
@@ -95,6 +105,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Setter for the created date.
+     * @param createdDate the created date
     */
     public void setCreatedDate(LocalDate createdDate) {
         this.createdDate = createdDate;
@@ -102,6 +113,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Getter for the modified date.
+     * @return modified date
     */
     public LocalDate getModifiedDate() {
         return modifiedDate;
@@ -109,6 +121,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Setter for the modified date.
+     * @param modifiedDate modified date
     */
     public void setModifiedDate(LocalDate modifiedDate) {
         this.modifiedDate = modifiedDate;
@@ -116,6 +129,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Getter for the modified by.
+     * @return modified person's name
     */
     public String getModifiedBy() {
         return modifiedBy;
@@ -123,6 +137,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Setter for the modified by.
+     * @param modifiedBy name of the person
     */
     public void setModifiedBy(String modifiedBy) {
         this.modifiedBy = modifiedBy;
@@ -130,6 +145,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Getter for the created by.
+     * @return created person's name
     */
     public String getCreatedBy() {
         return createdBy;
@@ -137,6 +153,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Setter for the created by.
+     * @param createdBy the person's name
     */
     public void setCreatedBy(String createdBy) {
         this.createdBy = createdBy;
@@ -144,6 +161,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Getter for the project id.
+     * @return project id
     */
     public String getProjectId() {
         return projectId;
@@ -151,6 +169,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Setter for the project id.
+     * @param projectId pid
     */
     public void setProjectId(String projectId) {
         this.projectId = projectId;
@@ -158,6 +177,7 @@ public class WorkPackage implements Serializable{
 
     /**
      * Getter for the parent work package id.
+     * @return parent wp id
     */
     public String getParentWorkPackageId() {
         return parentWorkPackageId;
@@ -165,19 +185,60 @@ public class WorkPackage implements Serializable{
 
     /**
      * Setter for the parent work package id.
+     * @param parentWorkPackageId parent wp id
     */
     public void setParentWorkPackageId(String parentWorkPackageId) {
         this.parentWorkPackageId = parentWorkPackageId;
     }
     
     /**
-     * Returns the work package info as a string
+     * Returns the work package info as a string.
      * @return work package info as a string
      */
+    @Override
     public String toString() {
-    	return 
-        "ID: " + workPackageId + 
-        "\nPROJECT_ID: " + projectId + 
-        "\nPARENT_WP_ID: " + parentWorkPackageId;
+        return
+            "ID: " + workPackageId
+                + "\nPROJECT_ID: " + projectId
+                + "\nPARENT_WP_ID: " + parentWorkPackageId;
+    }
+
+    /**
+     * Compares this WorkPackage object with another object for equality.
+     * Two WorkPackage objects are considered equal
+     * if they have the same workPackageId,
+     * createdDate, modifiedDate, projectId, and parentWorkPackageId.
+     *
+     * @param o the object to compare with this WorkPackage
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        WorkPackage that = (WorkPackage) o;
+        return Objects.equals(workPackageId, that.workPackageId)
+                && Objects.equals(createdDate, that.createdDate)
+                && Objects.equals(modifiedDate, that.modifiedDate)
+                && Objects.equals(projectId, that.projectId)
+                && Objects.equals(parentWorkPackageId,
+                that.parentWorkPackageId);
+    }
+
+    /**
+     * Generates a hash code for this WorkPackage object.
+     * The hash code is based on workPackageId, createdDate,
+     * modifiedDate, projectId, and parentWorkPackageId.
+     *
+     * @return a hash code value for this WorkPackage object
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(workPackageId, createdDate,
+                modifiedDate, projectId, parentWorkPackageId);
     }
 }
