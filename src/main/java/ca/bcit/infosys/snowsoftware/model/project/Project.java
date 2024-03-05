@@ -34,7 +34,7 @@ public class Project {
      * The id of the Employee.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "projectId")
     private String projectId;
 
