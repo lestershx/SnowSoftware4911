@@ -26,7 +26,9 @@
               <div class="flex align-items-center">
                 <p:commandButton value="#{msgs.addNewProject}" onclick="PF('newProjectDialog').show()"
                                  icon="pi pi-plus-circle" styleClass="white-icon"/>
-                <p:dialog header="#{msgs.addNewProject}" widgetVar="newProjectDialog" modal="true">
+                <p:dialog id="newProjectDialogue" widgetVar="newProjectDialog" modal="true">
+                  <h:outputText rendered="#{ProjectBean.editMode}" value="#{msgs.editProject}" />
+                  <h:outputText rendered="#{not ProjectBean.editMode}" value="#{msgs.addNewProject}" />
                   <ui:include src="/component/form/projectForm.xhtml"/>
                 </p:dialog>
               </div>

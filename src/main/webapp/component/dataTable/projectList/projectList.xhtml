@@ -22,7 +22,8 @@
         <!-- Project ID -->
         <p:column headerText="#{msgs.projectID}" styleClass="column-bordered" width="100">
 
-            <h:commandLink value="#{project.projectId}" action="#{ProjectData.getCurrentProjectById(project.projectId)}" />
+            <h:commandLink value="#{project.projectId}"
+                           action="#{ProjectData.getCurrentProjectById(project.projectId)}" />
 
         </p:column>
         <!-- Project Name -->
@@ -51,7 +52,10 @@
         </p:column>
         <!-- Edit Projects -->
         <p:column width="20">
-          <util:primeFacesIcon icon="pencil" actionMethod="#{ProjectData.editProject(project)}" onClick="PF('newProjectDialog').show(); return false;"/>
+          <util:primeFacesIcon icon="pencil"
+                               actionMethod="#{ProjectBean.editProject(project)}"
+                               onclick="PF('newProjectDialog').show(); return false;"
+                               update="newProjectDialog"/>
         </p:column>
         <!-- Archive Projects -->
         <p:column width="20">

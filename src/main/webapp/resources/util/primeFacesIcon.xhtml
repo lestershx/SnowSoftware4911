@@ -10,12 +10,13 @@
   <composite:attribute name="icon" required="true"/>
   <composite:attribute name="actionMethod"
                        method-signature="java.lang.String action()"/>
-  <composite:attribute name="onClick" />
+  <composite:attribute name="onclick" />
+  <composite:attribute name="update" />
 </composite:interface>
 
 <composite:implementation>
   <h:form>
-    <h:commandLink action="#{cc.attrs.actionMethod}" onclick="#{cc.attrs.onClick}">
+    <h:commandLink action="#{cc.attrs.actionMethod}" onclick="#{cc.attrs.onclick}" update="#{cc.attrs.update}">
       <p:spacer width="1" height="1"/>
       <p:graphicImage
           styleClass="pi pi-#{cc.attrs.icon} icon"/>
