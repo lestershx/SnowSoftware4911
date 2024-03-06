@@ -166,28 +166,6 @@ public class NewProjectData implements Serializable {
     }
 
     /**
-     * Edits a project in the system.
-     *
-     * @param project The project object representing the project to be edited.
-     * @return A string indicating the success or failure of the operation.
-     */
-    @Transactional
-    public void editProject(Project project) {
-        project.setModifiedDate(LocalDate.now());
-        project.setModifiedBy(projectManager.getFirstName());
-        project.setProjectName(projectName);
-        project.setProjectDescription(description);
-        project.setProjectStatus(Project.ProjectStatus.OPEN);
-        project.setBudget(projectBudget);
-
-        String result = projectData.editProject(project);
-        if (result.equals("success")) {
-            clearFields();
-            PrimeFaces.current().executeScript("PF('newProjectDialog').hide()");
-        }
-    }
-
-    /**
      * Adds a new Project into the database.
      */
     @Transactional

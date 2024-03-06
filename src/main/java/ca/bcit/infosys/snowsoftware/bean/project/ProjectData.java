@@ -16,6 +16,7 @@ import org.primefaces.PrimeFaces;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -156,8 +157,19 @@ public class ProjectData implements Serializable {
      * @param project The project object representing the project to be edited.
      * @return A string indicating the success or failure of the operation.
      */
-    public String editProject(Project project) {
-        return null;
+    @Transactional
+    public void editProject(Project project) {
+        project.setModifiedDate(LocalDate.now());
+        project.setModifiedBy(currentEmployee.getFirstName());
+        project.setProjectName(project.getProjectName());
+        project.setProjectDescription(project.getProjectDescription());
+        project.setProjectStatus(project.getProjectStatus());
+        project.setBudget(project.getBudget());
+        try {
+            projectEntityManager.merge(project);
+        } catch (PersistenceException p) {
+           System.out.println("Error in edit project.");
+        }
     }
 
     /**
