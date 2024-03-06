@@ -124,4 +124,8 @@ public class EmployeeEntityManager implements Serializable {
             return null;
         }
     }
+
+    // getHREmployee()
+
+    // getAllProjectManagers()
 }

@@ -169,7 +169,7 @@ public class Employee implements Serializable {
 
     /**
      * Set represents the timesheet approver of the employee.
-     * A set is used because an employee in the collectoin should only
+     * A set is used because an employee in the collection should only
      * appear once. By default, the timesheetApprover is the same as the
      * supervisor until changed.
      */

@@ -38,6 +38,15 @@ CREATE TABLE SupervisorEmployee
     PRIMARY KEY (supervisorId, employeeId)
 );
 
+-- CREATE TABLE TIMESHEET_APPROVER_EMPLOYEE
+DROP TABLE IF EXISTS TimesheetApproverEmployee;
+CREATE TABLE TimesheetApproverEmployee
+(
+    timesheetApproverEmployeeId INT NOT NULL,
+    employeeId INT NOT NULL,
+    PRIMARY KEY (timesheetApproverEmployeeId, employeeId)
+);
+
 -- CREATE TABLE TIMESHEET
 DROP TABLE IF EXISTS Timesheet;
 CREATE TABLE Timesheet
@@ -255,6 +264,13 @@ VALUES
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
+    (1, 9),(1, 8),(1, 7),(1, 6),(1, 5),(1, 4), (1, 3),
+    (2, 9),(2, 8),(2, 7),(2, 6),(2, 5),(2, 4),
+    (3, 9),(3, 8),(3, 7),(3, 6),(3, 5),
+    (4, 9),(4, 8),(4, 7),(4, 6);
+
+-- Populating timesheet approver data
+INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
     (1, 9),(1, 8),(1, 7),(1, 6),(1, 5),(1, 4), (1, 3),
     (2, 9),(2, 8),(2, 7),(2, 6),(2, 5),(2, 4),
     (3, 9),(3, 8),(3, 7),(3, 6),(3, 5),
