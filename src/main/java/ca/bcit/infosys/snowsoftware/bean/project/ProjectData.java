@@ -11,6 +11,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
 import jakarta.transaction.Transactional;
+import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -67,7 +68,7 @@ public class ProjectData implements Serializable {
      * The currentProject variable represents the currently active project.
      * It holds an instance of the Project class.
      */
-    private Project currentProject = new Project();
+    private Project currentProject;
 
     /**
      * The projectList variable represents a list of projects.
@@ -258,6 +259,12 @@ public class ProjectData implements Serializable {
      */
     public void setCurrentProject(Project currentProject) {
         this.currentProject = currentProject;
+    }
+
+    public void showEditProjectModalDialogue(Project p) {
+        PrimeFaces.current().executeScript("PF('editProjectDialog').show();");
+        // Trigger the action method
+        setCurrentProject(p);
     }
 
     /**
