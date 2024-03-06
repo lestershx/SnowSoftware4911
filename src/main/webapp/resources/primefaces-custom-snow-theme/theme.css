@@ -1303,7 +1303,7 @@ body .ui-datatable tfoot td {
     color: #000830;
     padding: 1rem 1rem;
     font-weight: 700;
-    text-align: left;
+    text-align: center;
     box-sizing: content-box;
 }
 body .ui-datatable>.ui-icon-arrowthick-1-s {
