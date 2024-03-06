@@ -251,23 +251,24 @@ VALUES
 INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
                       flexDays, vacationDays, isHumanResource, isSystemAdmin, supervisorId, timesheetApproverId)
 VALUES
-    ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, 1, 1),
-    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, 2, 2),
-    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, 3, 3),
-    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, 4, 4),
-    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, 5, 5),
-    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, 6, 6),
-    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, 7, 7),
-    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, 8, 8),
+    ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, 10, 10),
+    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, 10, 10),
+    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, 10, 10),
+    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, 10, 10),
+    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, 11, 11),
+    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, 11, 11),
+    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, 11, 11),
+    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, 11, 11),
     ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, 9, 9),
-    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, 10, 10);
+    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, 10, 10),
+    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, 11, 11);
+
+-- want to make HR 10 supervise employee 1,2,3,4 and HR2 supervise 5,6,7,8
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
-    (1, 9),(1, 8),(1, 7),(1, 6),(1, 5),(1, 4), (1, 3),
-    (2, 9),(2, 8),(2, 7),(2, 6),(2, 5),(2, 4),
-    (3, 9),(3, 8),(3, 7),(3, 6),(3, 5),
-    (4, 9),(4, 8),(4, 7),(4, 6);
+    (10, 1), (10, 2), (10, 3), (10, 4), (11, 5), (11, 6),
+    (11, 7), (11, 8), (11, 9);
 
 -- Populating timesheet approver data
 INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
