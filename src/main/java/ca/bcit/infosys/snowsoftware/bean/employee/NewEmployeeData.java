@@ -12,15 +12,15 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.ResourceBundle;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.NoSuchAlgorithmException;
+import java.util.*;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
  *
- * @author Izabelle Datayan
+ * @author Izabelle Datayan, Amedeo Romano
  * @version 1.0
  */
 @Named("RegisterEmployee")
@@ -37,7 +37,8 @@ public class NewEmployeeData implements Serializable {
 
     static {
         LABOUR_GRADE_ITEMS = new LinkedHashMap<>();
-        LABOUR_GRADE_ITEMS.put("Select Labour Grade", Employee.LabourGrade.NONE);
+        LABOUR_GRADE_ITEMS.put("Select Labour Grade",
+                Employee.LabourGrade.NONE);
         LABOUR_GRADE_ITEMS.put("JS", Employee.LabourGrade.JS);
         LABOUR_GRADE_ITEMS.put("DS", Employee.LabourGrade.DS);
         LABOUR_GRADE_ITEMS.put("P1", Employee.LabourGrade.P1);
@@ -194,7 +195,7 @@ public class NewEmployeeData implements Serializable {
      * @param labourGrade to be set
      */
     public void setLabourGrade(
-        Employee.LabourGrade labourGrade) {
+            Employee.LabourGrade labourGrade) {
         this.labourGrade = labourGrade;
     }
 
@@ -209,6 +210,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Getter for isHumanResource.
+     *
      * @return isHumanResource
      */
     public boolean isHumanResource() {
@@ -217,6 +219,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Setter for isHumanResource.
+     *
      * @param humanResource boolean
      */
     public void setHumanResource(boolean humanResource) {
@@ -225,6 +228,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Getter for isSystemAdmin.
+     *
      * @return isSystemAdmin
      */
     public boolean isSystemAdmin() {
@@ -233,6 +237,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Setter for isSystemAdmin.
+     *
      * @param systemAdmin boolean
      */
     public void setSystemAdmin(boolean systemAdmin) {
@@ -241,6 +246,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Getter for selectedRole.
+     *
      * @return selectedRole
      */
     public String getSelectedRole() {
@@ -249,6 +255,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Setter for selectedRole.
+     *
      * @param selectedRole as a string
      */
     public void setSelectedRole(String selectedRole) {
@@ -259,13 +266,14 @@ public class NewEmployeeData implements Serializable {
      * Adds a new employee to the system.
      *
      * @return A string indicating the outcome of the add operation. Possible
-     *      values are "success" if the employee was added
-     *      successfully, and "failure" if the employee's username already
-     *      exists in the database.
+     * values are "success" if the employee was added
+     * successfully, and "failure" if the employee's username already
+     * exists in the database.
      */
-    public String addEmployee() {
+    public String addEmployee() throws NoSuchAlgorithmException {
 
-        //TODO: fix the error messaging for employee username being used and employee labourgrade
+        //TODO: fix the error messaging for employee username being used and
+        // employee labourgrade
 
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
@@ -298,11 +306,11 @@ public class NewEmployeeData implements Serializable {
             case P6 -> labourGradeId = 8;
             case NONE -> {
                 FacesMessage
-                    message = new FacesMessage(bundle.getString(
-                    "noLabourGradeSelected"));
+                        message = new FacesMessage(bundle.getString(
+                        "noLabourGradeSelected"));
                 message.setSeverity(FacesMessage.SEVERITY_ERROR);
                 context.addMessage("registerForm:labourGradeDropDownField",
-                    message);
+                        message);
             }
             default -> System.out.println("No labour grade selected");
         }
@@ -316,6 +324,38 @@ public class NewEmployeeData implements Serializable {
         employee.setHumanResource(isHumanResource);
         employee.setSystemAdmin(isSystemAdmin);
 
+        // PUBLIC-PRIVATE KEY GENERATION
+
+        // Generate key pair
+        KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
+        keyGen.initialize(4096);
+        KeyPair keyPair = keyGen.generateKeyPair();
+
+        // Store public key in Employee object
+        String publicKeyString =
+                Base64.getEncoder().encodeToString(keyPair.getPublic().getEncoded());
+        employee.setPublicKey(publicKeyString);
+
+        // Convert private key to string
+        String privateKeyString =
+                Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded());
+
+        // TODO: Send privateKeyString to the employee securely
+        // The private key will need to be displayed as a message on the page
+        // that a new employee is created on. The user who creates the new
+        // employee will then need to securely send the private key to the
+        // new employee. The private key must not be stored in the database.
+
+        // Display a global message to the user who generated the
+        // public-private key pair.
+        // When the user closes the growl notification, the private key will
+        // no longer be retrievable.
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_INFO, "Info",
+                        "Private  key generated. Please send it to the "
+                                +
+                                "employee securely: " + privateKeyString));
+
         employeeEntityManager.persist(employee);
 
         firstName = "";
@@ -327,6 +367,7 @@ public class NewEmployeeData implements Serializable {
         isSystemAdmin = false;
 
         employeeEntityManager.getAllEmployees();
+
 
         return "employeeList.xhtml";
     }

@@ -18,7 +18,7 @@ import java.util.Objects;
  * It has the following children classes: EmployeeManager,ProjectManager,
  * SystemAdmin, HumanResource, ResponsibleEngineer to indicate a role hierarchy.
  *
- * @author Brandon Chan, Betty Nguyen
+ * @author Brandon Chan, Betty Nguyen, Amedeo Romano
  * @version 1.0
  */
 @Dependent
@@ -113,6 +113,13 @@ public class Employee implements Serializable {
          */
         NONE
     }
+
+    /**
+     * Represents the public key of an employee.
+     * The public key is used for encryption and decryption purposes.
+     */
+    @Column(name = "PublicKey")
+    private String publicKey;
 
     /**
      * The labour grade id of the Employee.
@@ -349,6 +356,24 @@ public class Employee implements Serializable {
      */
     public void setSystemAdmin(boolean systemAdmin) {
         isSystemAdmin = systemAdmin;
+    }
+
+    /**
+     * Retrieves the public key of the employee.
+     *
+     * @return The public key of the employee as a string.
+     */
+    public String getPublicKey() {
+        return publicKey;
+    }
+
+    /**
+     * Sets the public key of the employee.
+     *
+     * @param publicKey The public key to set.
+     */
+    public void setPublicKey(String publicKey) {
+        this.publicKey = publicKey;
     }
 
     /**
