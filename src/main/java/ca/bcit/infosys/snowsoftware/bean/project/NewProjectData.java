@@ -64,12 +64,6 @@ public class NewProjectData implements Serializable {
     private Employee projectManager;
 
     /**
-     * Determines whether the project modal dialogue is for a new project
-     * or editing and existing project.
-     */
-    private boolean editMode;
-
-    /**
      * Initializing function to retrieve the current employee and assign
      * it as a project manager.
      */
@@ -172,25 +166,6 @@ public class NewProjectData implements Serializable {
     }
 
     /**
-     * Gets the mode of for the project modal dialogue.
-     *
-     * @return whether the add new project or edit project
-     *         button was clicked by the user
-     */
-    public boolean isEditMode() {
-        return editMode;
-    }
-
-    /**
-     * Sets the mode for the project modal dialogue.
-     *
-     * @param editMode the mode to be set
-     */
-    public void setEditMode(boolean editMode) {
-        this.editMode = editMode;
-    }
-
-    /**
      * Edits a project in the system.
      *
      * @param project The project object representing the project to be edited.
@@ -198,8 +173,6 @@ public class NewProjectData implements Serializable {
      */
     @Transactional
     public void editProject(Project project) {
-        editMode = true;
-
         project.setModifiedDate(LocalDate.now());
         project.setModifiedBy(projectManager.getFirstName());
         project.setProjectName(projectName);
@@ -219,7 +192,6 @@ public class NewProjectData implements Serializable {
      */
     @Transactional
     public void addProject() {
-        editMode = false;
         Project newProject = new Project();
         newProject.setProjectId(projectId);
         newProject.setCreatedDate(LocalDate.now());
