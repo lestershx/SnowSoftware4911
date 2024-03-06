@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <p:card class="px-2 mt-3 mb-4 surface-50 border-200">
+        <h:form id="weeklyReportMenuForm">
+          <h3>#{msgs.reportMenuTitle}</h3>
+          <div class="formgrid grid">
+            <!-- Select project by ID -->
+            <div class="field col-3">
+              <p:outputLabel
+                for="weeklyReportProjectID"
+                value="#{msgs.projectID}"
+              />
+              <p:selectOneMenu id="weeklyReportProjectID" value="test">
+                <f:selectItem
+                  itemLabel="#{msgs.select}"
+                  itemValue="#{msgs.select}"
+                />
+                <f:selectItems value="#{bean.projectIdList}" />
+              </p:selectOneMenu>
+              <p:message for="weeklyReportProjectID" />
+            </div>
+            <!-- Select report period -->
+            <div class="field col-9">
+              <p:outputLabel
+                for="weeklyReportReportPeriod"
+                value="#{msgs.reportPeriod}"
+              />
+              <div>
+                <p:calendar
+                  id="weeklyReportReportPeriod"
+                  value="bean.currentDate"
+                  showOn="button"
+                />
+                <p:commandButton
+                  class="mx-2"
+                  value="#{msgs.submit}"
+                  action="#"
+                />
+              </div>
+              <p:message for="weeklyReportReportPeriod" />
+            </div>
+          </div>
+        </h:form>
+      </p:card>
+    </ui:composition>
+  </h:body>
+</html>
