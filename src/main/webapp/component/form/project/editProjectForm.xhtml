@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
       xmlns:ui="jakarta.faces.facelets">
 <h:head>
@@ -37,10 +38,10 @@
                 <!--Project Description input field-->
                 <div class="field">
                     <span class="output-label-above">
+                        <p:outputLabel for="@next" value="#{msgs.projectDesc.toUpperCase()}"/>
                         <p:inputTextarea id="editProjectDescriptionInputArea" rows="6" cols="25"
                                        value="#{ProjectData.currentProject.projectDescription}"
                                        styleClass="fixed-size-textarea" autoResize="false" maxlength="100"/>
-                        <p:outputLabel for="@previous" value="#{msgs.projectDesc.toUpperCase()}"/>
                   </span>
                 </div>
             </div>
@@ -59,17 +60,20 @@
                 <!--Project Status dropdown field-->
                 <div id="editProjectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
                     <span class="output-label-above">
-                        <p:inputText id="editProjectStatusDropDownField" value="#{ProjectData.statusItems.get('Open')}"
-                                 readonly="true" size="25"/>
-                        <p:outputLabel for="@previous" value="#{msgs.status.toUpperCase()}"/>
+                        <p:outputLabel for="@next" value="#{msgs.status.toUpperCase()}"/>
+                        <p:selectOneMenu id="editProjectStatusDropDownField"
+                                         value="#{ProjectData.currentProject.projectStatus}">
+                            <f:selectItems value="#{ProjectData.statusItems}" />
+                        </p:selectOneMenu>
                     </span>
                 </div>
+
 
                 <!-- Project Budget Input field-->
                 <div class="field">
                     <span class="output-label-above">
-                      <p:outputLabel for="editBudgetInput" value="#{msgs.budgetCost.toUpperCase()}"/>
-                      <p:inputNumber id="editBudgetInput" value="#{ProjectBean.projectBudget}" size="25"/>
+                        <p:outputLabel for="@next" value="#{msgs.budgetCost.toUpperCase()}"/>
+                        <p:inputNumber id="editBudgetInput" value="#{ProjectData.currentProject.budget}" size="25"/>
                     </span>
                 </div>
             </div>

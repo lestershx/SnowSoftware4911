@@ -98,10 +98,12 @@ public class ProjectData implements Serializable {
 
     /**
      * Constructor: initializes the project list and sets active
-     * filter tab to 'ALL' projects.
+     * filter tab to 'ALL' projects, sets current employee, and
+     * instantiates current project.
      */
     @PostConstruct
     public void init() {
+        currentProject = new Project();
         projectList = new ArrayList<>();
         selectedTabOutcome = "ALL";
         currentEmployee = employeeData.getCurrentEmployee();
