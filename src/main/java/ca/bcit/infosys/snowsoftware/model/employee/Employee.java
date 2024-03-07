@@ -6,13 +6,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 
@@ -157,15 +161,14 @@ public class Employee implements Serializable {
     private boolean isSystemAdmin;
 
     /**
-     * Set represents the supervisor of the employee.
-     * A set is used because an employee in the collection should only
-     * appear once.
+     * This employee's supervisor.
      */
-    @ManyToMany
-    @JoinTable(name = "SupervisorEmployee",
-        joinColumns = @JoinColumn(name = "supervisorId"),
-        inverseJoinColumns = @JoinColumn(name = "employeeId"))
-    private Set<Employee> supervisor = new HashSet<>();
+    @ManyToOne
+    @JoinColumn(name = "supervisorId")
+    private Employee supervisor;
+
+    @OneToMany(mappedBy = "supervisor")
+    private List<Employee> subordinates = new ArrayList<Employee>();
 
     /**
      * Set represents the timesheet approver of the employee.
@@ -378,20 +381,20 @@ public class Employee implements Serializable {
         isSystemAdmin = systemAdmin;
     }
 
-    /**
-     * Getter for supervisor.
-     * @return supervisor
-     */
-    public Set<Employee> getSupervisor() {
+    public Employee getSupervisor() {
         return supervisor;
     }
 
-    /**
-     * Setter for supervisor.
-     * @param supervisor to be set.
-     */
-    public void setSupervisor(Set<Employee> supervisor) {
+    public void setSupervisor(Employee supervisor) {
         this.supervisor = supervisor;
+    }
+
+    public List<Employee> getSubordinates() {
+        return subordinates;
+    }
+
+    public void setSubordinates(List<Employee> subordinates) {
+        this.subordinates = subordinates;
     }
 
     /**

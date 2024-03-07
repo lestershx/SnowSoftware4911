@@ -24,19 +24,20 @@ CREATE TABLE Employee
     vacationDays FLOAT,
     isHumanResource BOOLEAN,
     isSystemAdmin BOOLEAN,
-    supervisorId INT NOT NULL UNIQUE,
+    supervisorId INT,
     timesheetApproverId INT NOT NULL UNIQUE,
+    FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId),
     PRIMARY KEY(employeeId)
 );
 
 -- CREATE TABLE SUPERVISOR_EMPLOYEE
-DROP TABLE IF EXISTS SupervisorEmployee;
-CREATE TABLE SupervisorEmployee
-(
-    supervisorId INT NOT NULL,
-    employeeId INT NOT NULL,
-    PRIMARY KEY (supervisorId, employeeId)
-);
+# DROP TABLE IF EXISTS SupervisorEmployee;
+# CREATE TABLE SupervisorEmployee
+# (
+#     supervisorId INT NOT NULL,
+#     employeeId INT NOT NULL,
+#     PRIMARY KEY (supervisorId, employeeId)
+# );
 
 -- CREATE TABLE TIMESHEET_APPROVER_EMPLOYEE
 DROP TABLE IF EXISTS TimesheetApproverEmployee;
@@ -189,11 +190,11 @@ ALTER TABLE Employee
     ADD CONSTRAINT fk_employee_labourGradeRate
         FOREIGN KEY (labourGradeId) REFERENCES LabourGradeRate(labourGradeId) ON UPDATE CASCADE;
 
-ALTER TABLE SupervisorEmployee
-    ADD CONSTRAINT fk_supervisoremployee_employee1
-        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
-    ADD CONSTRAINT fk_supervisoremployee_employee2
-        FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
+# ALTER TABLE SupervisorEmployee
+#     ADD CONSTRAINT fk_supervisoremployee_employee1
+#         FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
+#     ADD CONSTRAINT fk_supervisoremployee_employee2
+#         FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
 
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
@@ -251,24 +252,29 @@ VALUES
 INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
                       flexDays, vacationDays, isHumanResource, isSystemAdmin, supervisorId, timesheetApproverId)
 VALUES
-    ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, 10, 10),
-    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, 10, 10),
-    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, 10, 10),
-    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, 10, 10),
-    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, 11, 11),
-    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, 11, 11),
-    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, 11, 11),
-    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, 11, 11),
-    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, 9, 9),
-    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, 10, 10),
-    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, 11, 11);
+    ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, NULL, 1),
+    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, NULL, 2),
+    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL, 3),
+    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL, 4),
+    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL, 5),
+    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL, 6),
+    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL, 7),
+    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL, 8),
+    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL, 9),
+    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, NULL, 10),
+    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL, 11);
 
--- want to make HR 10 supervise employee 1,2,3,4 and HR2 supervise 5,6,7,8
+UPDATE Employee
+SET supervisorId = 10;
 
--- Populating supervisor data
-INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
-    (10, 1), (10, 2), (10, 3), (10, 4), (11, 5), (11, 6),
-    (11, 7), (11, 8), (11, 9);
+UPDATE Employee
+SET supervisorId = 11
+WHERE employeeId < 5;
+
+# -- Populating supervisor data
+# INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
+#     (10, 1), (10, 2), (10, 3), (10, 4), (11, 5), (11, 6),
+#     (11, 7), (11, 8), (11, 9);
 
 -- Populating timesheet approver data
 INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
