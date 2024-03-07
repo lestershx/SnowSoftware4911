@@ -194,11 +194,11 @@ public class WorkPackageEntityManager implements Serializable {
      * @param eid the employee id.
      */
     public void assignResponsibleEngineer(String wpid, int eid) {
-        //sets all the all the employees in this work package to ASSIGNED
-        String query1 = "UPDATE WorkPackageEmployee w SET w.associatedType = " 
-        		+ "'ASSIGNED' WHERE w.workPackageId = :wpid";
+        //sets all the employees in this work package to ASSIGNED
+        String query1 = "UPDATE WorkPackageEmployee w SET w.associatedType = "
+        		+ "'ASSIGNED' WHERE w.compositeId.workPackageId = :wpid";
             
-        entityManager.createNativeQuery(query1).
+        entityManager.createQuery(query1).
             setParameter("wpid", wpid).
             executeUpdate();
 
