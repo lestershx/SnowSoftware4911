@@ -36,102 +36,20 @@
                             value="#{msgs.newEmployee}"
                             type="button"
                             onclick="PF('dlg1').show();"
-                            update=":dialogs:add-employee-content"
                     >
                         <p:resetInput target=":dialogs:add-employee-content" />
                     </p:commandButton>
                 </div>
 
-            </div>
-
-            <!--    Employee Datatable    -->
-            <!-- TODO: Need to add filter bars to datatable -->
-
-            <p:dataTable id="empListHRSAtable"
-                        widgetVar="empListHRSAtable"
-                        var="employee"
-                        value="#{EmployeeData.allEmployees}"
-                        styleClass="column-bordered"
-                        reflow="true"
-                        rows="10"
-                        paginator="true"
-                        paginatorPosition="bottom"
-                        rowSelectMode="add"
-                        paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"
-                        currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
-                        rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}">
-                <!-- Employee ID-->
-                <p:column headerText="#{msgs.employeeListEmployeeID}" styleClass="data-table-cell-text">
-                    <!-- filterBy="#{employee.employeeID}"-->
-                    <h:outputText value="#{employee.employeeId}" />
-                </p:column>
-
-                <!-- First Name-->
-                <p:column headerText="#{msgs.employeeListFirstName}"
-                        styleClass="data-table-cell-text">
-                    <!--                          width="100" -->
-                    <!--                          filterBy="#{employee.firstName}"-->
-                    <!--                  >-->
-                    <h:outputText value="#{employee.firstName}" />
-                </p:column>
-
-                <!-- Last Name -->
-                <p:column
-                        headerText="#{msgs.employeeListLastName}"
-                        styleClass="data-table-cell-text">
-                    <!--                          filterBy="#{employee.lastName}"-->
-                    <!--                    >-->
-                    <h:outputText value="#{employee.lastName}" />
-                </p:column>
-
-                <!-- Labour Grade -->
-                <p:column headerText="#{msgs.employeeListLabourGrade}"
-                        styleClass="data-table-cell-text">
-                    <!--          filterBy="#{employee.labourGrade}"-->
-                    <h:outputText value="#{employee.labourGradeId}" />
-                </p:column>
-
-                <!-- SUPERVISORS -->
-                <p:column
-                        headerText="SUPERVISORS"
-                        styleClass="data-table-cell-text">
-                    <!--          filterBy="#{employee.supervisors}"-->
-                    <util:primeFacesIcon icon="user-plus" />
-                </p:column>
-
-                <!-- Edit employee -->
-                <p:column exportable="false">
-                    <p:commandButton icon="pi pi-pencil" update=":dialogs:edit-employee-content"
-                                    oncomplete="PF('dlg2').show()"
-                                    styleClass="edit-button rounded-button ui-button-icon" process="@this">
-                        <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
-                        <p:resetInput target=":dialogs:edit-employee-content" />
-                    </p:commandButton>
-                </p:column>
-
-                <!-- Delete employee -->
-                <p:column>
-                    <p:commandButton styleClass="ui-button-outlined ui-state-hover rounded-button" icon="pi pi-trash"
-                                    process="@this" oncomplete="PF('deleteEmployeeDialog').show()">
-                        <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
-                    </p:commandButton>
-                </p:column>
-
-            </p:dataTable>
-        </h:form>
-
-        <h:form id="dialogs">
-
-            <!-- Add employee dialog -->
-            <p:dialog header="#{msgs.newEmployeeModal}" widgetVar="dlg1" modal="true" minHeight="100" width="550">
-                <!--register form-->
-                <p:outputPanel id="add-employee-content" class="ui-fluid">
+                <!-- Add employee dialog -->
+                <p:dialog header="#{msgs.newEmployeeModal}" widgetVar="dlg1" modal="true" minHeight="100" width="550">
+                    <!--register form-->
                     <div class="flex flex-wrap registerFormInputContainer">
                         <!--first name input field-->
                         <div class="field p-2 registerFormLeftInputPadding">
                             <span class="ui-float-label">
                                 <p:inputText id="firstNameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.firstName}"
-                                            required="true" size="23"/>
+                                             required="true" size="23"/>
                                 <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
                             </span>
                         </div>
@@ -139,7 +57,7 @@
                         <div class="field p-2">
                             <span class="ui-float-label">
                                 <p:inputText id="lastNameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.lastName}"
-                                            required="true" size="23"/>
+                                             required="true" size="23"/>
                                 <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
                             </span>
                         </div>
@@ -147,10 +65,10 @@
                         <div class="field p-2">
                             <span class="ui-float-label">
                                 <p:inputText id="usernameRegisterInputField" class="h-3rem" value="#{RegisterEmployee.username}"
-                                            required="true" size="23"/>
+                                             required="true" size="23"/>
                                 <p:outputLabel for="@previous" value="#{msgs.username}"/>
                                 <p:message for="usernameRegisterInputField" />
-                        </span>
+                            </span>
                         </div>
 
                         <!--password input field-->
@@ -183,10 +101,10 @@
                         <!--supervisor text search field-->
                         <div class="field col-12 md:col-4 supervisorTextSearchDropDownDiv">
                             <p:outputLabel value="${msgs.supervisor}" for="@next"/>
-                                <p:autoComplete id="supervisorTextSearchDropDown" dropdown="true"
-                                                value="#{RegisterEmployee.searchSupervisorText}"
-                                                completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
-                                                scrollHeight="250"/>
+                            <p:autoComplete id="supervisorTextSearchDropDown" dropdown="true"
+                                            value="#{RegisterEmployee.searchSupervisorText}"
+                                            completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
+                                            scrollHeight="250"/>
                         </div>
 
                     </div>
@@ -194,28 +112,107 @@
                     <div class="flex flex-row-reverse">
                         <!--Add employee button-->
                         <p:commandButton style="margin-right: 10px" value="#{msgs.create}"
-                                        action="#{RegisterEmployee.addEmployee()}"
-                                        onclick="PF('dlg1').hide();"/>
+                                         action="#{RegisterEmployee.addEmployee()}"
+                                         onclick="PF('dlg1').hide();"/>
                         <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
                     </div>
 
-                </p:outputPanel>
-            </p:dialog>
+                </p:dialog>
+
+            </div>
+
+            <!--    Employee Datatable    -->
+            <!-- TODO: Need to add filter bars to datatable -->
+
+            <p:dataTable id="empListHRSAtable"
+                         widgetVar="empListHRSAtable"
+                         var="employee"
+                         value="#{EmployeeData.allEmployees}"
+                         styleClass="column-bordered"
+                         reflow="true"
+                         rows="10"
+                         paginator="true"
+                         paginatorPosition="bottom"
+                         rowSelectMode="add"
+                         paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"
+                         currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
+                         rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}">
+                <!-- Employee ID-->
+                <p:column headerText="#{msgs.employeeListEmployeeID}" styleClass="data-table-cell-text">
+                    <!-- filterBy="#{employee.employeeID}"-->
+                    <h:outputText value="#{employee.employeeId}" />
+                </p:column>
+
+                <!-- First Name-->
+                <p:column headerText="#{msgs.employeeListFirstName}"
+                          styleClass="data-table-cell-text">
+                    <!--                          width="100" -->
+                    <!--                          filterBy="#{employee.firstName}"-->
+                    <!--                  >-->
+                    <h:outputText value="#{employee.firstName}" />
+                </p:column>
+
+                <!-- Last Name -->
+                <p:column
+                        headerText="#{msgs.employeeListLastName}"
+                        styleClass="data-table-cell-text">
+                    <!--                          filterBy="#{employee.lastName}"-->
+                    <!--                    >-->
+                    <h:outputText value="#{employee.lastName}" />
+                </p:column>
+
+                <!-- Labour Grade -->
+                <p:column headerText="#{msgs.employeeListLabourGrade}"
+                          styleClass="data-table-cell-text">
+                    <!--          filterBy="#{employee.labourGrade}"-->
+                    <h:outputText value="#{employee.labourGradeId}" />
+                </p:column>
+
+                <!-- SUPERVISORS -->
+                <p:column
+                        headerText="SUPERVISORS"
+                        styleClass="data-table-cell-text">
+                    <!--          filterBy="#{employee.supervisors}"-->
+                    <util:primeFacesIcon icon="user-plus" />
+                </p:column>
+
+                <!-- Edit employee -->
+                <p:column exportable="false">
+                    <p:commandButton icon="pi pi-pencil" update=":dialogs:edit-employee-content"
+                                     oncomplete="PF('dlg2').show()"
+                                     styleClass="edit-button rounded-button ui-button-icon" process="@this">
+                        <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
+                        <p:resetInput target=":dialogs:edit-employee-content" />
+                    </p:commandButton>
+                </p:column>
+
+                <!-- Delete employee -->
+                <p:column>
+                    <p:commandButton styleClass="ui-button-outlined ui-state-hover rounded-button" icon="pi pi-trash"
+                                     process="@this" oncomplete="PF('deleteEmployeeDialog').show()">
+                        <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
+                    </p:commandButton>
+                </p:column>
+
+            </p:dataTable>
+        </h:form>
+
+        <h:form id="dialogs">
 
             <!-- Edit Employee Dialog -->
             <p:dialog responsive="true"
-                    header="#{msgs.editEmployeeModal}"
-                    widgetVar="dlg2"
-                    modal="true"
-                    minHeight="100"
-                    width="550">
+                      header="#{msgs.editEmployeeModal}"
+                      widgetVar="dlg2"
+                      modal="true"
+                      minHeight="100"
+                      width="550">
                 <p:outputPanel id="edit-employee-content" class="ui-fluid">
 
                     <div class="field p-2 registerFormLeftInputPadding">
                         <span class="ui-float-label">
                             <p:inputText id="firstNameEditInputField" class="h-3rem"
-                                        value="#{EmployeeData.employeeToEdit.firstName}"
-                                        required="true" size="23"/>
+                                         value="#{EmployeeData.employeeToEdit.firstName}"
+                                         required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
                         </span>
                     </div>
@@ -224,8 +221,8 @@
                     <div class="field p-2">
                         <span class="ui-float-label">
                             <p:inputText id="lastNameEditInputField" class="h-3rem"
-                                        value="#{EmployeeData.employeeToEdit.lastName}"
-                                        required="true" size="23"/>
+                                         value="#{EmployeeData.employeeToEdit.lastName}"
+                                         required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
                         </span>
                     </div>
@@ -235,8 +232,8 @@
                     <div class="field p-2">
                         <span class="ui-float-label">
                             <p:inputText id="usernameEditInputField" class="h-3rem"
-                                        value="#{EmployeeData.employeeToEdit.username}"
-                                        required="true" size="23"/>
+                                         value="#{EmployeeData.employeeToEdit.username}"
+                                         required="true" size="23"/>
                             <p:outputLabel for="@previous" value="#{msgs.username}"/>
                         </span>
                     </div>
@@ -251,8 +248,6 @@
                         <p:outputLabel for="@previous" value="#{msgs.password}"/>
                     </span>
                     </div>
-
-                    <!-- TODO: fix labour grade and roles editing -->
 
                     <!--labour grade dropdown field-->
                     <div class="field col-12 md:col-4 registerDropDownDiv labourGradeDiv">
@@ -274,8 +269,8 @@
                     <div class="flex flex-row-reverse">
                         <!--Add employee button-->
                         <p:commandButton style="margin-right: 10px" value="#{msgs.submit}"
-                                        action="#{EmployeeData.editEmployee()}"
-                                        onclick="PF('dlg2').hide();"/>
+                                         action="#{EmployeeData.editEmployee()}"
+                                         onclick="PF('dlg2').hide();"/>
                         <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
                     </div>
 
@@ -284,12 +279,12 @@
 
             <!-- Delete Employee dialog -->
             <p:confirmDialog widgetVar="deleteEmployeeDialog" showEffect="fade" width="300"
-                            message="#{msgs.deleteEmployee}" header="Confirm" severity="warn">
+                             message="#{msgs.deleteEmployee}" header="Confirm" severity="warn">
                 <p:commandButton value="#{msgs.yes}" icon="pi pi-check" actionListener="#{EmployeeData.deleteEmployee()}"
-                                process="@this"
-                                oncomplete="PF('deleteEmployeeDialog').hide()" />
+                                 process="@this"
+                                 oncomplete="PF('deleteEmployeeDialog').hide()" />
                 <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary" icon="pi pi-times"
-                                onclick="PF('deleteEmployeeDialog').hide()" />
+                                 onclick="PF('deleteEmployeeDialog').hide()" />
             </p:confirmDialog>
         </h:form>
     </ui:composition>
