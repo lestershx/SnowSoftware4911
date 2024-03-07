@@ -2,6 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
       xmlns:ui="jakarta.faces.facelets">
 <h:head>
   <title>IGNORED</title>
@@ -11,18 +12,18 @@
 <h:body>
   <ui:composition>
     <!-- Overtime, flex, Pin and Approval Status -->
-    <div class="timesheet-footer-container">
+    <div class="timesheet-footer-container pt-4">
       <!-- Overtime Hours -->
       <div>
         <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
         <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
-          <h:inputText id="overtimeHours"
+          <p:inputText id="overtimeHours"
                        value="#{TimesheetData.currentTimesheet.overtime}">
             <f:ajax event="change"
                     listener="#{Bean.handleOvertimeChange}"
                     execute="@this"
                     render="@this"/>
-          </h:inputText>
+          </p:inputText>
         </h:panelGroup>
         <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
           <h:outputText value="#{TimesheetData.currentTimesheet.overtime}"/>
@@ -32,13 +33,13 @@
       <div>
         <h:outputLabel for="pin" value="#{msgs.enterPin}"/>
         <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
-          <h:inputSecret id="pin" value="placeholder"
+          <p:password id="pin" value="placeholder"
                          disabled="#{not TimesheetData.isEditMode()}">
             <f:ajax event="change"
                     listener="#{Bean.handlePinChange}"
                     execute="@this"
                     render="@this"/>
-          </h:inputSecret>
+          </p:password>
         </h:panelGroup>
         <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
           <h:outputText value="********"/>

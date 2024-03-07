@@ -259,7 +259,7 @@ public class TimesheetData implements Serializable {
         // After saving, switches back to not editable
         editMode = false;
 
-        return "timesheet?faces-redirect=true";
+        return "timesheetList?faces-redirect=true";
     }
 
     /**
@@ -461,9 +461,14 @@ public class TimesheetData implements Serializable {
      * @return navigation string
      */
     public String deleteEditableRow(EditableTimesheetRow row) {
-        timesheetRowEntityManager.remove(row.getTimesheetRow());
-        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
-        editableTimesheetRows.remove(row);
+        if (row.getTimesheetRow().getProjectId() == null ||
+            row.getTimesheetRow().getWorkPackageId() == null) {
+            editableTimesheetRows.remove(row);
+        } else {
+            timesheetRowEntityManager.remove(row.getTimesheetRow());
+            currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
+            editableTimesheetRows.remove(row);
+        }
         return "timesheet?faces-redirect=true";
     }
 
