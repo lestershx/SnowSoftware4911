@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:util="jakarta.faces.composite/util">
+<h:head>
+    <title>IGNORED</title>
+    <style>
+.flex-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+
+}
+
+.flex-item {
+    margin-right: 10px;
+}
+
+.input-text {
+    width: 200px;
+}
+
+
+
+
+    </style>
+</h:head>
+<h:body>
+    <h1>PROFILE</h1>
+    <h:form>
+        <h:form>
+            <div class="flex-container">
+                <div class="flex-item">
+                    <h:outputLabel for="userName" value="Username:" />
+                    <p:inputText id="userName" value="#{EmployeeData.currentEmployee.username}" readonly="#{not YourManagedBean.editableUserName}" styleClass="input-text" />
+                </div>
+                <div class="flex-item">
+                    <h:outputLabel for="password" value="Password:" />
+                    <p:inputText id="password" value="#{EmployeeData.currentEmployee.password}" readonly="#{not YourManagedBean.editablePassword}" styleClass="input-text" />
+                </div>
+            </div>
+
+
+<!--            <h:commandLink action="#{YourManagedBean.toggleEditable('userName')}">-->
+<!--                <util:primeFacesIcon icon="pencil" />-->
+<!--            </h:commandLink>-->
+
+<!--            <h:commandLink action="#{YourManagedBean.showChangePasswordDialog}">-->
+<!--                <util:primeFacesIcon icon="pencil" />-->
+<!--            </h:commandLink>-->
+        </h:form>
+
+        <!-- Dialog for changing password -->
+        <p:dialog header="Change Password" widgetVar="changePasswordDialog" modal="true" resizable="false">
+            <h:outputLabel for="newPassword" value="New Password:" />
+            <p:password id="newPassword" value="#{YourManagedBean.newPassword}" />
+
+            <h:outputLabel for="confirmPassword" value="Confirm Password:" />
+            <p:password id="confirmPassword" value="#{YourManagedBean.confirmPassword}" />
+
+            <p:commandButton value="Save" action="#{YourManagedBean.savePassword}" update="@form" oncomplete="PF('changePasswordDialog').hide()" />
+            <p:commandButton value="Cancel" onclick="PF('changePasswordDialog').hide()" />
+        </p:dialog>
+    </h:form>
+</h:body>
+</html>
