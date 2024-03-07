@@ -26,7 +26,7 @@ public class NewWorkPackageData implements Serializable {
     /**
      * The work package ID.
      */
-    private String workPackageId = "a";
+    private String workPackageId;
 
     /**
      * The projectId variable represents a project ID.
