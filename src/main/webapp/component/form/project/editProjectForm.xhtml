@@ -82,8 +82,8 @@
             <div class="flex flex-row-reverse">
                 <p:commandButton style="margin-right: 10px" value="#{msgs.submit}"
                                  action="#{ProjectData.editProject(ProjectData.currentProject)}"
-                                 update="editProjectNameInputField, editProjectStatusDropDownField,
-                             editProjectDescriptionInputArea, editBudgetInput"/>
+                                 update="@form"
+                                 ajax="false"/>
             </div>
         </h:form>
     </ui:composition>

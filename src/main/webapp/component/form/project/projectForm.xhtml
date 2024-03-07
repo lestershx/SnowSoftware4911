@@ -52,7 +52,7 @@
               <p:outputLabel for="projectManager" value="#{msgs.projectManager.toUpperCase()}"/>
               <p:inputText id="projectManager"
                            value="#{ProjectBean.projectManager.firstName} #{ProjectBean.projectManager.lastName}"
-                           readonly="true" size="25"/>
+                           disabled="true" size="25"/>
           </span>
         </div>
 
@@ -61,7 +61,7 @@
           <span class="output-label-above">
               <p:outputLabel for="@next" value="#{msgs.status.toUpperCase()}"/>
               <p:inputText id="projectStatusDropDownField" value="#{ProjectData.statusItems.get('Open')}"
-                           readonly="true" size="25"/>
+                           disabled="true" size="25"/>
           </span>
         </div>
 

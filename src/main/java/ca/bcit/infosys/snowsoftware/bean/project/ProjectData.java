@@ -121,6 +121,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Gets the selected project status.
+     *
      * @return the selected status.
      */
     public Project.ProjectStatus getStatus() {
@@ -129,6 +130,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Sets the selected project status.
+     *
      * @param status the selected status
      */
     public void setStatus(Project.ProjectStatus status) {
@@ -154,22 +156,22 @@ public class ProjectData implements Serializable {
     /**
      * Edits a project in the system.
      *
-     * @param project The project object representing the project to be edited.
      * @return A string indicating the success or failure of the operation.
      */
     @Transactional
-    public void editProject(Project project) {
-        project.setModifiedDate(LocalDate.now());
-        project.setModifiedBy(currentEmployee.getFirstName());
-        project.setProjectName(project.getProjectName());
-        project.setProjectDescription(project.getProjectDescription());
-        project.setProjectStatus(project.getProjectStatus());
-        project.setBudget(project.getBudget());
+    public String editProject(Project project) {
+        currentProject.setModifiedDate(LocalDate.now());
+        currentProject.setModifiedBy(currentEmployee.getFirstName() + " " + currentEmployee.getLastName());
+        currentProject.setProjectName(currentProject.getProjectName());
+        currentProject.setProjectDescription(currentProject.getProjectDescription());
+        currentProject.setProjectStatus(currentProject.getProjectStatus());
+        currentProject.setBudget(currentProject.getBudget());
         try {
-            projectEntityManager.merge(project);
+            projectEntityManager.merge(currentProject);
         } catch (PersistenceException p) {
-           System.out.println("Error in edit project.");
+            System.out.println("Error in edit project.");
         }
+        return null;
     }
 
     /**
@@ -218,7 +220,7 @@ public class ProjectData implements Serializable {
      * that are assigned to the specified Project Manager.
      *
      * @return the list of all projects under management of
-     *         the specified Project Manager
+     * the specified Project Manager
      */
     public List<Project> getProjectList() {
         projectList.clear();
@@ -231,8 +233,9 @@ public class ProjectData implements Serializable {
     /**
      * Gets the list of all projects by filter in the database
      * that are assigned to the specified Project Manager.
+     *
      * @param selectedTab the selected filter tab
-     * @param i the current active index
+     * @param i           the current active index
      */
     public void filterProjectList(String selectedTab, int i) {
         setActiveIndex(i);
@@ -245,6 +248,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Gets the current active filter tab index.
+     *
      * @return the active filter tab index
      */
     public int getActiveIndex() {
@@ -253,6 +257,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Sets the current active filter tab index.
+     *
      * @param activeIndex to set
      */
     public void setActiveIndex(int activeIndex) {
@@ -261,6 +266,7 @@ public class ProjectData implements Serializable {
 
     /**
      * The project selected.
+     *
      * @return the current project to display the view
      */
     public Project getCurrentProject() {
@@ -269,6 +275,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Sets the selected project.
+     *
      * @param currentProject to set
      */
     public void setCurrentProject(Project currentProject) {
@@ -294,6 +301,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Checks to see if a project exists with the current project id.
+     *
      * @param pid the project id as a string.
      * @return true if pid is taken, false otherwise.
      */
