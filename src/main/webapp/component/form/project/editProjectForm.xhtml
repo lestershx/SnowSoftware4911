@@ -49,14 +49,14 @@
 
                 <div id="editProjectManagerBudgetStatusDiv">
                     <!-- Project Manager Display field-->
-                    <!--        <div class="field">-->
-                    <!--          <span class="output-label-above">-->
-                    <!--              <p:outputLabel for="editProjectManager" value="#{msgs.projectManager.toUpperCase()}"/>-->
-                    <!--              <p:inputText id="editProjectManager"-->
-                    <!--                           value="#{ProjectData.currentProject.} #{ProjectBean.projectManager.lastName}"-->
-                    <!--                           readonly="true" size="25"/>-->
-                    <!--          </span>-->
-                    <!--        </div>-->
+                    <div class="field">
+                      <span class="output-label-above">
+                          <p:outputLabel for="@next" value="#{msgs.projectManager.toUpperCase()}"/>
+                          <p:inputText id="editProjectManager"
+                                       value="#{ProjectData.currentProject.createdBy}"
+                                       disabled="true" size="25"/>
+                      </span>
+                    </div>
 
                     <!--Project Status dropdown field-->
                     <div id="editProjectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
