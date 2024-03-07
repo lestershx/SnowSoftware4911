@@ -9,7 +9,7 @@
     flex-direction: column;
 }
 
-#formInputs {
+.formInputs {
     display: flex;
     flex-direction: row;
 }
