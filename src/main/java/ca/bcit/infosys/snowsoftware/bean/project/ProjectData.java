@@ -3,7 +3,6 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -47,6 +46,14 @@ public class ProjectData implements Serializable {
     }
 
     /**
+     * The projectEntityManager variable is an instance of
+     * the ProjectEntityManager class. It is used to manage
+     * project entities, such as adding, editing, and deleting projects.
+     */
+    @Inject
+    private ProjectEntityManager projectEntityManager;
+
+    /**
      * Used to get the current employee logged in.
      */
     @Inject
@@ -56,14 +63,6 @@ public class ProjectData implements Serializable {
      * The current employee logged in to the system.
      */
     private Employee currentEmployee;
-
-    /**
-     * The projectEntityManager variable is an instance of
-     * the ProjectEntityManager class. It is used to manage
-     * project entities, such as adding, editing, and deleting projects.
-     */
-    @Inject
-    private ProjectEntityManager projectEntityManager;
 
     /**
      * The currentProject variable represents the currently active project.
@@ -80,12 +79,6 @@ public class ProjectData implements Serializable {
      * The selected filter tab for filtering projects by status.
      */
     private String selectedTabOutcome;
-
-    /**
-     * The newProject variable represents a new project to be
-     * added to the system.
-     */
-    private Project newProject;
 
     /**
      * The current active filter tab for filtering projects.
@@ -121,6 +114,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Gets the selected project status.
+     *
      * @return the selected status.
      */
     public Project.ProjectStatus getStatus() {
@@ -129,10 +123,48 @@ public class ProjectData implements Serializable {
 
     /**
      * Sets the selected project status.
+     *
      * @param status the selected status
      */
     public void setStatus(Project.ProjectStatus status) {
         this.status = status;
+    }
+
+
+    /**
+     * Gets the current active filter tab index.
+     *
+     * @return the active filter tab index
+     */
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    /**
+     * Sets the current active filter tab index.
+     *
+     * @param activeIndex to set
+     */
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
+    }
+
+    /**
+     * The project selected.
+     *
+     * @return the current project to display the view
+     */
+    public Project getCurrentProject() {
+        return currentProject;
+    }
+
+    /**
+     * Sets the selected project.
+     *
+     * @param currentProject to set
+     */
+    public void setCurrentProject(Project currentProject) {
+        this.currentProject = currentProject;
     }
 
     /**
@@ -154,13 +186,14 @@ public class ProjectData implements Serializable {
     /**
      * Edits a project in the system.
      *
-     * @param project The project object representing the project to be edited.
+     * @param project the updated project
      * @return A string indicating the success or failure of the operation.
      */
     @Transactional
-    public void editProject(Project project) {
+    public String editProject(Project project) {
         project.setModifiedDate(LocalDate.now());
-        project.setModifiedBy(currentEmployee.getFirstName());
+        project.setModifiedBy(currentEmployee.getFirstName()
+            + " " + currentEmployee.getLastName());
         project.setProjectName(project.getProjectName());
         project.setProjectDescription(project.getProjectDescription());
         project.setProjectStatus(project.getProjectStatus());
@@ -168,8 +201,9 @@ public class ProjectData implements Serializable {
         try {
             projectEntityManager.merge(project);
         } catch (PersistenceException p) {
-           System.out.println("Error in edit project.");
+            System.out.println("Error in edit project.");
         }
+        return null;
     }
 
     /**
@@ -179,26 +213,6 @@ public class ProjectData implements Serializable {
      * @return A string indicating the success or failure of the operation.
      */
     public String deleteProject(String projectId) {
-        return null;
-    }
-
-    /**
-     * Saves the changes made to the current project.
-     *
-     * @return A string indicating the success or failure of the save operation.
-     */
-    public String save() {
-        return null;
-    }
-
-    /**
-     * Edits the budget of a project.
-     *
-     * @param budget The budget object representing the new budget
-     *               to be assigned to the project.
-     * @return A string indicating the success or failure of the operation.
-     */
-    public String editBudget(Budget budget) {
         return null;
     }
 
@@ -231,8 +245,9 @@ public class ProjectData implements Serializable {
     /**
      * Gets the list of all projects by filter in the database
      * that are assigned to the specified Project Manager.
+     *
      * @param selectedTab the selected filter tab
-     * @param i the current active index
+     * @param i           the current active index
      */
     public void filterProjectList(String selectedTab, int i) {
         setActiveIndex(i);
@@ -244,40 +259,13 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Gets the current active filter tab index.
-     * @return the active filter tab index
+     * Renders the edit project modal dialogue on click of
+     * the edit button for the specified project.
+     *
+     * @param p the selected project
      */
-    public int getActiveIndex() {
-        return activeIndex;
-    }
-
-    /**
-     * Sets the current active filter tab index.
-     * @param activeIndex to set
-     */
-    public void setActiveIndex(int activeIndex) {
-        this.activeIndex = activeIndex;
-    }
-
-    /**
-     * The project selected.
-     * @return the current project to display the view
-     */
-    public Project getCurrentProject() {
-        return currentProject;
-    }
-
-    /**
-     * Sets the selected project.
-     * @param currentProject to set
-     */
-    public void setCurrentProject(Project currentProject) {
-        this.currentProject = currentProject;
-    }
-
     public void showEditProjectModalDialogue(Project p) {
         PrimeFaces.current().executeScript("PF('editProjectDialog').show();");
-        // Trigger the action method
         setCurrentProject(p);
     }
 
@@ -300,6 +288,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Checks to see if a project exists with the current project id.
+     *
      * @param pid the project id as a string.
      * @return true if pid is taken, false otherwise.
      */

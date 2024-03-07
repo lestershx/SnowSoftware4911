@@ -29,7 +29,7 @@ body .ui-dialog .ui-dialog-titlebar {
 
 .registerDropDownDiv{
     width: 238px !important;
-    padding: 0 !important
+    margin-bottom: 0 !important;
 }
 
 .ui-datatable tfoot td .registerDropDownDiv {
@@ -63,4 +63,13 @@ body .ui-dialog .ui-dialog-titlebar {
 .registerFormRadioButtons {
     display: flex;
     flex-direction: column;
+}
+
+.labourGradeDiv {
+    padding-bottom: 0 !important;
+}
+
+.supervisorTextSearchDropDownDiv {
+    width: 48%;
+    padding-top: 0 !important;
 }
