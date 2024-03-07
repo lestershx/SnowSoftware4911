@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.model.workPackage;
 
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -9,6 +8,7 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * The WorkPackageBudget class represents the budget assigned to a specific
@@ -95,5 +95,54 @@ public class WorkPackageBudget implements Serializable {
      */
     public void setBudgetId(int budgetId) {
         this.budgetId = budgetId;
+    }
+
+    /**
+     * Compares this WorkPackageBudget object with another object for equality.
+     * Two WorkPackageBudget objects are considered equal
+     * if they have the same budgetId,
+     * workPackageId, and workPackage.
+     *
+     * @param o the object to compare with this WorkPackageBudget
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        WorkPackageBudget that = (WorkPackageBudget) o;
+        return budgetId == that.budgetId
+                && Objects.equals(workPackageId, that.workPackageId)
+                && Objects.equals(workPackage, that.workPackage);
+    }
+
+    /**
+     * Generates a hash code for this WorkPackageBudget object.
+     * The hash code is based on workPackageId, workPackage, and budgetId.
+     *
+     * @return a hash code value for this WorkPackageBudget object
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(workPackageId, workPackage, budgetId);
+    }
+
+    /**
+     * Returns a string representation of this WorkPackageBudget object.
+     * The string contains the values of workPackageId,
+     * workPackage, and budgetId.
+     *
+     * @return a string representation of this WorkPackageBudget object
+     */
+    @Override
+    public String toString() {
+        return "WorkPackageBudget{"
+                + "workPackageId='" + workPackageId + '\''
+                + ", workPackage=" + workPackage
+                + ", budgetId=" + budgetId + '}';
     }
 }

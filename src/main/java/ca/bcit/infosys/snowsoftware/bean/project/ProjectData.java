@@ -11,10 +11,12 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
 import jakarta.transaction.Transactional;
+import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -67,7 +69,7 @@ public class ProjectData implements Serializable {
      * The currentProject variable represents the currently active project.
      * It holds an instance of the Project class.
      */
-    private Project currentProject = new Project();
+    private Project currentProject;
 
     /**
      * The projectList variable represents a list of projects.
@@ -97,10 +99,12 @@ public class ProjectData implements Serializable {
 
     /**
      * Constructor: initializes the project list and sets active
-     * filter tab to 'ALL' projects.
+     * filter tab to 'ALL' projects, sets current employee, and
+     * instantiates current project.
      */
     @PostConstruct
     public void init() {
+        currentProject = new Project();
         projectList = new ArrayList<>();
         selectedTabOutcome = "ALL";
         currentEmployee = employeeData.getCurrentEmployee();
@@ -153,8 +157,19 @@ public class ProjectData implements Serializable {
      * @param project The project object representing the project to be edited.
      * @return A string indicating the success or failure of the operation.
      */
-    public String editProject(Project project) {
-        return null;
+    @Transactional
+    public void editProject(Project project) {
+        project.setModifiedDate(LocalDate.now());
+        project.setModifiedBy(currentEmployee.getFirstName());
+        project.setProjectName(project.getProjectName());
+        project.setProjectDescription(project.getProjectDescription());
+        project.setProjectStatus(project.getProjectStatus());
+        project.setBudget(project.getBudget());
+        try {
+            projectEntityManager.merge(project);
+        } catch (PersistenceException p) {
+           System.out.println("Error in edit project.");
+        }
     }
 
     /**
@@ -258,6 +273,12 @@ public class ProjectData implements Serializable {
      */
     public void setCurrentProject(Project currentProject) {
         this.currentProject = currentProject;
+    }
+
+    public void showEditProjectModalDialogue(Project p) {
+        PrimeFaces.current().executeScript("PF('editProjectDialog').show();");
+        // Trigger the action method
+        setCurrentProject(p);
     }
 
     /**
