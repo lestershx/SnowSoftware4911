@@ -150,9 +150,9 @@ public class WorkPackageEntityManager implements Serializable {
      */
     public int getResponsibleEngineerId(String wpid) {
         TypedQuery<Integer> query = entityManager.createQuery(
-            "SELECT we.employeeId "
+            "SELECT we.compositeId.employeeId "
                 + "FROM WorkPackageEmployee we "
-                + "JOIN WorkPackage w ON we.workPackageId = w.workPackageId "
+                + "JOIN WorkPackage w ON we.compositeId.workPackageId = w.workPackageId "
                 + "WHERE w.workPackageId = :workPackageId "
                 + "AND we.associatedType = 'MANAGED'", Integer.class);
         query.setParameter("workPackageId", wpid);
