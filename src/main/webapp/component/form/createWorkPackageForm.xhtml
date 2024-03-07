@@ -46,7 +46,6 @@
                             <p:outputLabel for="engineerSelect" value="#{msgs.engineer}" />
                             <p:selectOneMenu id="engineerSelect" value="#{workPackageForm.selectedEngineer}">
                                 <f:selectItems value="#{workPackageForm.engineers}" var="engineer" itemValue="#{engineer}" itemLabel="#{engineer}" />
-                                <!-- <p:ajax event="change" update="selectedEngineerIndex" /> -->
                             </p:selectOneMenu>
                         </div>
                     </h:panelGroup>
