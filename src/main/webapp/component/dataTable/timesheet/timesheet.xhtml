@@ -55,20 +55,25 @@
                    styleClass="table-bordered">
         <!-- Project ID -->
         <p:column headerText="#{msgs.pID}" width="100">
-          <p:inputText value="#{editableRow.timesheetRow.projectId}"
-                       rendered="#{TimesheetData.editMode}"
-                       required="true"
-                       class="w-full"/>
+            <p:selectOneMenu value="#{editableRow.timesheetRow.projectId}"
+                             rendered="#{TimesheetData.editMode}"
+                             required="true"
+                             class="w-full">
+                <f:selectItems value="#{ProjectData.projectList}" var="project"
+                               itemValue="#{project.projectId}" itemLabel="#{project.projectId}" />
+            </p:selectOneMenu>
           <h:outputText value="#{editableRow.timesheetRow.projectId}"
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
         <!-- Work Package ID -->
         <p:column headerText="#{msgs.wpID}" width="100">
-          <p:inputText value="#{editableRow.timesheetRow.workPackageId}"
-                       rendered="#{TimesheetData.editMode}"
-                       required="true"
-                       disabled="#{not TimesheetData.editMode}"
-                       class="w-full"/>
+            <p:selectOneMenu value="#{editableRow.timesheetRow.workPackageId}"
+                             rendered="#{TimesheetData.editMode}"
+                             required="true"
+                             class="w-full">
+                <f:selectItems value="#{WorkPackageData.workPackageList}" var="wp"
+                               itemValue="#{wp.workPackageId}" itemLabel="#{wp.workPackageId}" />
+            </p:selectOneMenu>
           <h:outputText value="#{editableRow.timesheetRow.workPackageId}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
