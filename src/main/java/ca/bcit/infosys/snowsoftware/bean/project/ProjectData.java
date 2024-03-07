@@ -281,6 +281,12 @@ public class ProjectData implements Serializable {
         setCurrentProject(p);
     }
 
+    public void showAssignEmployeesDialogue(Project p) {
+        PrimeFaces.current().executeScript("PF('assignEmployeesDialog').show();");
+        // Trigger the action method
+        setCurrentProject(p);
+    }
+
     /**
      * Gets the current project selected by id.
      *

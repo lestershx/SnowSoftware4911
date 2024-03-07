@@ -37,6 +37,9 @@
               </div>
             </div>
           </h:form>
+          <p:dialog header="#{msgs.assignEmployees}" id="assignEmployeesDialog" widgetVar="assignEmployeesDialog" modal="true">
+            <ui:include src="/component/form/project/assignEmployeeToProject.xhtml"/>
+          </p:dialog>
         </div>
         <h:panelGroup id="projectListContent">
           <ui:include src="/component/dataTable/projectList/projectList.xhtml"/>
