@@ -85,3 +85,6 @@ body {
   white-space: pre-wrap;
   overflow-x: hidden;
 }
+.ui-growl-message {
+  font-size: 12px; /* Adjust the font size as needed */
+}

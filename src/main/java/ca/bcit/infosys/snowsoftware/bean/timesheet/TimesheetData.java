@@ -15,6 +15,7 @@ import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.DayOfWeek;
 import java.util.*;
 
 /**
@@ -204,29 +205,11 @@ public class TimesheetData implements Serializable {
             temp.add(row.getTimesheetRow());
         }
 
-        // EM retrieves all Timesheets belonging to this employee
-//        Timesheet[] timesheets = timesheetEntityManager.getAll(
-//            currentTimesheet.getEmployeeId()
-//        );
+        // Calls helper method to validate
+        if (validateInputs() == null) {
+            return null;
+        }
 
-        /*
-        Check to ensure that the edits to the Timesheet do not introduce a
-        duplicate end date compared to all other Timesheets owned by this
-        employee.
-         */
-//        for (Timesheet t : timesheets) {
-//            if (t.getEndDate().
-//                equals(this.currentTimesheet.getEndDate())
-//            ) {
-//                FacesContext context = FacesContext.getCurrentInstance();
-//                context.addMessage("date", new FacesMessage(
-//                    FacesMessage.SEVERITY_ERROR,
-//                    "Timesheet with end date already exists",
-//                    null)
-//                );
-//                return null;
-//            }
-//        }
         float newSum = 0;
         for (EditableTimesheetRow eRow : editableTimesheetRows) {
             newSum += eRow.getTimesheetRow().calculateRowTotalHours();
@@ -242,58 +225,46 @@ public class TimesheetData implements Serializable {
         }
 
         timesheetEntityManager.getEntityManager().flush();
-
         initializeList(currentTimesheet.getEmployeeId());
         refreshList();
         refreshRows();
 
-
         // After saving, switches back to not editable
         editMode = false;
-
         return "timesheetList?faces-redirect=true";
     }
 
     /**
-     * Submits the current timesheet in the process of creation.
-     *
-     * @return A string indicating the result of the submission.
+     * Helper method to validate Timesheet inputs before persisting to database.
+     * @return validated if checks pass, null otherwise
      */
-    @Transactional
-    public String submit() {
-
-
-        //TODO: will not be used in implementation but logic may be useful
-
-
-        /*
-        For each day in every TimesheetRow of currentTimesheet, check to make
-        sure that hours worked in that day does not exceed 24 hours.
-         */
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
-
-            float[] weeklyHours = {row.getMonHours(), row.getTueHours(),
-                row.getWedHours(), row.getThuHours(), row.getFriHours(),
-                row.getSatHours(), row.getSunHours()};
-            for (float hour : weeklyHours) {
-                if (hour > HOURS_IN_DAY) {
-                    FacesContext context = FacesContext.getCurrentInstance();
-                    context.addMessage(null, new FacesMessage(
-                        FacesMessage.SEVERITY_ERROR,
-                        "Cannot exceed 24 hours worked in 1 day",
-                        null)
-                    );
-                    return "";
-                }
-            }
+    private String validateInputs() {
+        if (currentTimesheet.getEndDate().getDayOfWeek() != DayOfWeek.FRIDAY) {
+            FacesContext context = FacesContext.getCurrentInstance();
+            context.addMessage("date", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "Timesheet end date must be Friday.",
+                null)
+            );
+            return null;
         }
 
-        for (Timesheet t : timesheetList) {
-            if (t.getEndDate().equals(
-                this.currentTimesheet.getEndDate()
-            )) {
+        // EM retrieves all Timesheets belonging to this employee
+        Timesheet[] timesheets = timesheetEntityManager.getAll(
+            currentTimesheet.getEmployeeId()
+        );
+
+        /*
+        Check to ensure that the edits to the Timesheet do not introduce a
+        duplicate end date compared to all other Timesheets owned by this
+        employee.
+         */
+        for (Timesheet t : timesheets) {
+            if ((t.getEndDate().
+                equals(this.currentTimesheet.getEndDate()) && (t != currentTimesheet))
+            ) {
                 FacesContext context = FacesContext.getCurrentInstance();
-                context.addMessage(null, new FacesMessage(
+                context.addMessage("date", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "Timesheet with end date already exists",
                     null)
@@ -301,15 +272,7 @@ public class TimesheetData implements Serializable {
                 return null;
             }
         }
-
-        // If the above checks pass, persist the currentTimesheet and its rows
-        timesheetEntityManager.persist(currentTimesheet);
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
-            timesheetRowEntityManager.persist(row);
-        }
-
-        refreshList();
-        return "success";
+        return "validated";
     }
 
     /**
