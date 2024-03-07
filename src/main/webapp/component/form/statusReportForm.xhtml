@@ -11,6 +11,11 @@
   </h:head>
   <h:body>
     <ui:composition>
+      <!-- Included here so that report styles are imported for this form -->
+      <h:head>
+        <h:outputStylesheet library="css" name="report.css"/>
+      </h:head>
+
       <h:form id="statusReportForm" class="py-3">
         <p:growl id="statusReportForm-msgs" showdetail="true" />
 
