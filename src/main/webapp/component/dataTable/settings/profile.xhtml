@@ -1,71 +1,138 @@
 <!DOCTYPE html>
-<html
-        xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:h="jakarta.faces.html"
-        xmlns:f="jakarta.faces.core"
-        xmlns:p="http://primefaces.org/ui"
-        xmlns:ui="jakarta.faces.facelets"
-        xmlns:util="jakarta.faces.composite/util">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:util="jakarta.faces.composite/util"
+>
+
 <h:head>
     <title>IGNORED</title>
     <style>
-.flex-container {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: 10px;
+<!--        .flex-container {-->
+<!--            display: flex;-->
+<!--            flex-direction: row;-->
+<!--            align-items: center;-->
+<!--            margin-bottom: 10px;-->
+<!--        }-->
 
-}
+<!--        .flex-item {-->
+<!--            margin-right: 10px;-->
+<!--        }-->
 
-.flex-item {
-    margin-right: 10px;
-}
-
-.input-text {
-    width: 200px;
-}
-
-
-
+<!--        .input-text {-->
+<!--            width: 200px;-->
+<!--        }-->
 
     </style>
 </h:head>
+
 <h:body>
-    <h1>PROFILE</h1>
     <h:form>
-        <h:form>
-            <div class="flex-container">
-                <div class="flex-item">
-                    <h:outputLabel for="userName" value="Username:" />
-                    <p:inputText id="userName" value="#{EmployeeData.currentEmployee.username}" readonly="#{not YourManagedBean.editableUserName}" styleClass="input-text" />
+        <h1>PROFILE
+            <p:commandButton icon="pi pi-pencil"
+                             update=":dialogs:edit-employee-content"
+                             oncomplete="PF('editProfileDialog').show()">
+                <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
+                <p:resetInput target=":dialogs:edit-employee-content" />
+            </p:commandButton>
+        </h1>
+
+        <div class="flex-container">
+            <div class="flex-item">
+                <div class="input-container">
+                    <p:outputLabel for="usernameRegisterInputField"
+                                   value="#{msgs.username}"/>
                 </div>
-                <div class="flex-item">
-                    <h:outputLabel for="password" value="Password:" />
-                    <p:inputText id="password" value="#{EmployeeData.currentEmployee.password}" readonly="#{not YourManagedBean.editablePassword}" styleClass="input-text" />
+                <div class="input-container">
+                    <p:inputText id="usernameRegisterInputField"
+                                 class="h-3rem"
+                                 value="#{EmployeeData.currentEmployee.username}"
+                                 required="true"
+                                 size="23">
+                        <p:message for="usernameRegisterInputField"/>
+                    </p:inputText>
                 </div>
             </div>
+            <div class="flex-item">
+                <div class="input-container">
+                    <p:outputLabel for="passwordRegisterInputField"
+                                   value="#{msgs.password}"/>
+                </div>
+                <div class="input-container">
+                    <p:password id="passwordRegisterInputField"
+                                class="h-3rem"
+                                value="#{EmployeeData.currentEmployee.password}"
+                                required="true"
+                                toggleMask="true"
+                                redisplay="true"/>
+                </div>
+            </div>
+        </div>
+    </h:form>
 
+    <h:form id="dialogs">
+        <!-- Edit Employee Dialog -->
+        <p:dialog responsive="true"
+                  header="#{msgs.editUserNameModel}"
+                  widgetVar="editProfileDialog"
+                  modal="true"
+                  minHeight="100"
+                  width="550">
+            <p:outputPanel id="edit-employee-content" class="ui-fluid">
+                <!-- Updated username and password input fields -->
+                <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:inputText id="editUsernameInputField"
+                                     class="h-3rem"
+                                     value="#{EmployeeData.employeeToEdit.username}"
+                                     required="true"
+                                     size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.username}"/>
+                    </span>
+                </div>
 
-<!--            <h:commandLink action="#{YourManagedBean.toggleEditable('userName')}">-->
-<!--                <util:primeFacesIcon icon="pencil" />-->
-<!--            </h:commandLink>-->
+                <div class="field p-2">
+        <span class="ui-float-label">
+            <p:password id="editPasswordInputField"
+                        class="h-3rem"
+                        value="#{EmployeeData.employeeToEdit.password}"
+                        required="true"
+                        toggleMask="true"
+                        redisplay="true"/>
+            <p:outputLabel for="@previous" value="#{msgs.password}"/>
+        </span>
+                </div>
 
-<!--            <h:commandLink action="#{YourManagedBean.showChangePasswordDialog}">-->
-<!--                <util:primeFacesIcon icon="pencil" />-->
-<!--            </h:commandLink>-->
-        </h:form>
+                <!-- Confirm password field -->
+                <div class="field p-2">
+        <span class="ui-float-label">
+            <p:password id="confirmPasswordInputField"
+                        class="h-3rem"
+                        required="true"
+                        toggleMask="true"
+                        redisplay="true"/>
+            <p:outputLabel for="@previous" value="Confirm Password"/>
+        </span>
+                </div>
 
-        <!-- Dialog for changing password -->
-        <p:dialog header="Change Password" widgetVar="changePasswordDialog" modal="true" resizable="false">
-            <h:outputLabel for="newPassword" value="New Password:" />
-            <p:password id="newPassword" value="#{YourManagedBean.newPassword}" />
+                <!-- Display custom error message if passwords do not match -->
+                <h:outputText value="Passwords do not match" style="color: red; display: block; margin-top: 5px;"
+                              rendered="#{not empty EmployeeData.confirmPassword and not EmployeeData.confirmPassword.equals(EmployeeData.employeeToEdit.password)}"/>
 
-            <h:outputLabel for="confirmPassword" value="Confirm Password:" />
-            <p:password id="confirmPassword" value="#{YourManagedBean.confirmPassword}" />
+                <!-- Display error message if passwords do not match -->
+<!--                <p:message for="matchValidator"/>-->
 
-            <p:commandButton value="Save" action="#{YourManagedBean.savePassword}" update="@form" oncomplete="PF('changePasswordDialog').hide()" />
-            <p:commandButton value="Cancel" onclick="PF('changePasswordDialog').hide()" />
+                <div class="flex flex-row-reverse">
+                    <!--Add employee button-->
+                    <p:commandButton style="margin-right: 10px" value="#{msgs.submit}"
+                                     action="#{EmployeeData.editEmployee()}"
+                                     onclick="PF('dlg2').hide();"/>
+                </div>
+            </p:outputPanel>
         </p:dialog>
     </h:form>
+
 </h:body>
 </html>

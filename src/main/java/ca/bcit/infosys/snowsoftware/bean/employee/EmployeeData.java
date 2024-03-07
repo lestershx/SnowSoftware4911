@@ -65,6 +65,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Getter for the currentEmployee.
+     * 
      * @return currentEmployee
      */
     public Employee getCurrentEmployee() {
@@ -73,6 +74,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Setter for the currentEmployee.
+     * 
      * @param currentEmployee to be set
      */
     public void setCurrentEmployee(Employee currentEmployee) {
@@ -81,6 +83,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Getter for the employeeToEdit.
+     * 
      * @return employeeToEdit
      */
     public Employee getEmployeeToEdit() {
@@ -89,10 +92,11 @@ public class EmployeeData implements Serializable {
 
     /**
      * Setter for the employeeToEdit.
+     * 
      * @param employeeToEdit to be set
      */
     public void setEmployeeToEdit(
-        Employee employeeToEdit) {
+            Employee employeeToEdit) {
         this.employeeToEdit = employeeToEdit;
     }
 
@@ -111,12 +115,13 @@ public class EmployeeData implements Serializable {
      * @param employeeToEditLabourGrade to be set
      */
     public void setEmployeeToEditLabourGrade(
-        Employee.LabourGrade employeeToEditLabourGrade) {
+            Employee.LabourGrade employeeToEditLabourGrade) {
         this.employeeToEditLabourGrade = employeeToEditLabourGrade;
     }
 
     /**
      * Getter for employeeToEditSelectedRole.
+     * 
      * @return employeeToEditSelectedRole
      */
     public String getEmployeeToEditSelectedRole() {
@@ -125,19 +130,22 @@ public class EmployeeData implements Serializable {
 
     /**
      * Setter for employeeToEditSelectedRole.
+     * 
      * @param employeeToEditSelectedRole as a string
      */
     public void setEmployeeToEditSelectedRole(String employeeToEditSelectedRole) {
         this.employeeToEditSelectedRole = employeeToEditSelectedRole;
     }
 
-    /* TODO: this method should refresh list based on your role.
-        ie if you are a PM, employeeList should only show employees associated
-        with the projects you are managing.
+    /*
+     * TODO: this method should refresh list based on your role.
+     * ie if you are a PM, employeeList should only show employees associated
+     * with the projects you are managing.
      */
 
     /**
      * Returns all employees required in view based on role.
+     * 
      * @return List of Employees
      */
     public List<Employee> getAllEmployees() {
@@ -147,6 +155,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Edits an Employee
+     * 
      * @return a string for navigation
      */
     public String editEmployee() {
@@ -182,6 +191,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Deletes an employee
+     * 
      * @return a string for navigation
      */
     public String deleteEmployee() {
@@ -201,7 +211,6 @@ public class EmployeeData implements Serializable {
         }
     }
 
-
     /**
      * Returns all employees required in view based on role.
      */
@@ -211,6 +220,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Changes the current employee's password.
+     * 
      * @param newPassword the employee's new password.
      * @return string for navigation.
      *
@@ -227,4 +237,7 @@ public class EmployeeData implements Serializable {
     public void clearEmployeeList() {
         employeeList.clear();
     }
+
+    private transient String confirmPassword;
+
 }
