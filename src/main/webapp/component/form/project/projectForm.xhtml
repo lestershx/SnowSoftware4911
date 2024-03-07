@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+  <title>IGNORED</title>
+</h:head>
+<h:body>
+  <ui:composition>
+    <h:head>
+      <h:outputStylesheet library="css" name="projectForm.css"/>
+    </h:head>
+    <!--register form-->
+    <div class="formInputs">
+      <div class="projectIdNameDescDiv">
+        <!--Project Id input field-->
+        <div class="field">
+          <span class="ui-float-label">
+              <p:inputText id="projectIdInputField" class="" value="#{ProjectBean.projectId}"
+                           required="true" validator="#{ProjectBean.validateProjectIdUnique}"
+                           maxlength="30" size="25"/>
+              <p:outputLabel for="@previous" value="#{msgs.projectId.toUpperCase()}"/>
+          </span>
+        </div>
+
+        <!--Project Name input field-->
+        <div class="field">
+          <span class="ui-float-label">
+              <p:inputText id="projectNameInputField" class="h-3rem" value="#{ProjectBean.projectName}"
+                           required="true" maxlength="50" size="25"/>
+              <p:outputLabel for="@previous" value="#{msgs.projectName.toUpperCase()}"/>
+          </span>
+        </div>
+
+        <!--Project Description input field-->
+        <div class="field">
+          <span class="output-label-above">
+              <p:outputLabel for="projectDescriptionInputArea" value="#{msgs.projectDesc.toUpperCase()}"/>
+              <p:inputTextarea id="projectDescriptionInputArea" rows="6" cols="25"
+                               value="#{ProjectBean.description}"
+                               styleClass="fixed-size-textarea" autoResize="false" maxlength="100"/>
+          </span>
+        </div>
+      </div>
+
+      <div id="projectManagerBudgetStatusDiv">
+        <!-- Project Manager Display field-->
+        <div class="field">
+          <span class="output-label-above">
+              <p:outputLabel for="projectManager" value="#{msgs.projectManager.toUpperCase()}"/>
+              <p:inputText id="projectManager"
+                           value="#{ProjectBean.projectManager.firstName} #{ProjectBean.projectManager.lastName}"
+                           readonly="true" size="25"/>
+          </span>
+        </div>
+
+        <!--Project Status dropdown field-->
+        <div id="projectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
+          <span class="output-label-above">
+              <p:outputLabel for="@next" value="#{msgs.status.toUpperCase()}"/>
+              <p:inputText id="projectStatusDropDownField" value="#{ProjectData.statusItems.get('Open')}"
+                           readonly="true" size="25"/>
+          </span>
+        </div>
+
+        <!-- Project Budget Input field-->
+        <div class="field">
+          <span class="output-label-above">
+              <p:outputLabel for="budgetInput" value="#{msgs.budgetCost.toUpperCase()}"/>
+              <p:inputNumber id="budgetInput" value="#{ProjectBean.projectBudget}" size="25"/>
+          </span>
+        </div>
+      </div>
+    </div>
+    <p:message id="message" for="projectIdInputField"/>
+    <div class="flex flex-row-reverse">
+      <p:commandButton style="margin-right: 10px" value="#{msgs.add}" action="#{ProjectBean.addProject()}"
+                       update="projectIdInputField, projectNameInputField, projectDescriptionInputArea,
+                       budgetInput, projectListContent, message"/>
+    </div>
+  </ui:composition>
+</h:body>
+</html>

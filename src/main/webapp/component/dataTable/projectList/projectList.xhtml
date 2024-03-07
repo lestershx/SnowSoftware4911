@@ -7,7 +7,7 @@
 <h:head>
   <title>IGNORED</title>
 </h:head>
-<h:body >
+<h:body>
   <ui:composition>
     <h:form id="projectListForm" class="h-full">
       <p:growl id="projectListFormMsgs" showDetail="true"/>
@@ -22,7 +22,8 @@
         <!-- Project ID -->
         <p:column headerText="#{msgs.projectID}" styleClass="column-bordered" width="100">
 
-            <h:commandLink value="#{project.projectId}" action="#{ProjectData.getCurrentProjectById(project.projectId)}" />
+          <h:commandLink value="#{project.projectId}"
+                         action="#{ProjectData.getCurrentProjectById(project.projectId)}"/>
 
         </p:column>
         <!-- Project Name -->
@@ -51,7 +52,10 @@
         </p:column>
         <!-- Edit Projects -->
         <p:column width="20">
-          <util:primeFacesIcon icon="pencil"/>
+          <p:commandButton icon="pi pi-pencil"
+                           action="#{ProjectData.showEditProjectModalDialogue(project)}"
+                           update="projectListPage:editProjectDialogue"
+                           styleClass="ui-button-link"/>
         </p:column>
         <!-- Archive Projects -->
         <p:column width="20">

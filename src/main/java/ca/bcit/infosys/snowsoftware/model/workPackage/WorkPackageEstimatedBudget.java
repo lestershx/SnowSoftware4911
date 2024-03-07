@@ -8,6 +8,7 @@ import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * The WorkPackageEstimate class represents the estimate for a work package.
@@ -95,5 +96,55 @@ public class WorkPackageEstimatedBudget implements Serializable {
      */
     public void setBudgetId(int budgetId) {
         this.budgetId = budgetId;
+    }
+
+    /**
+     * Compares this WorkPackageEstimatedBudget object
+     * with another object for equality.
+     * Two WorkPackageEstimatedBudget objects are considered equal
+     * if they have the same budgetId, workPackageId, and workPackage.
+     *
+     * @param o the object to compare with this WorkPackageEstimatedBudget
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        WorkPackageEstimatedBudget that = (WorkPackageEstimatedBudget) o;
+        return budgetId == that.budgetId
+                && Objects.equals(workPackageId, that.workPackageId)
+                && Objects.equals(workPackage, that.workPackage);
+    }
+
+    /**
+     * Generates a hash code for this WorkPackageEstimatedBudget object.
+     * The hash code is based on workPackageId, workPackage, and budgetId.
+     *
+     * @return a hash code value for this WorkPackageEstimatedBudget object
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(workPackageId, workPackage, budgetId);
+    }
+
+    /**
+     * Returns a string representation of this
+     * WorkPackageEstimatedBudget object.
+     * The string contains the values of
+     * workPackageId, workPackage, and budgetId.
+     *
+     * @return a string representation of this WorkPackageEstimatedBudget object
+     */
+    @Override
+    public String toString() {
+        return "WorkPackageEstimatedBudget{"
+                + "workPackageId='" + workPackageId + '\''
+                + ", workPackage=" + workPackage
+                + ", budgetId=" + budgetId + '}';
     }
 }
