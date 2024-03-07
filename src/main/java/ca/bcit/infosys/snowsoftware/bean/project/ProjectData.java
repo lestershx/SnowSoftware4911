@@ -3,7 +3,6 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -47,6 +46,14 @@ public class ProjectData implements Serializable {
     }
 
     /**
+     * The projectEntityManager variable is an instance of
+     * the ProjectEntityManager class. It is used to manage
+     * project entities, such as adding, editing, and deleting projects.
+     */
+    @Inject
+    private ProjectEntityManager projectEntityManager;
+
+    /**
      * Used to get the current employee logged in.
      */
     @Inject
@@ -56,14 +63,6 @@ public class ProjectData implements Serializable {
      * The current employee logged in to the system.
      */
     private Employee currentEmployee;
-
-    /**
-     * The projectEntityManager variable is an instance of
-     * the ProjectEntityManager class. It is used to manage
-     * project entities, such as adding, editing, and deleting projects.
-     */
-    @Inject
-    private ProjectEntityManager projectEntityManager;
 
     /**
      * The currentProject variable represents the currently active project.
@@ -80,12 +79,6 @@ public class ProjectData implements Serializable {
      * The selected filter tab for filtering projects by status.
      */
     private String selectedTabOutcome;
-
-    /**
-     * The newProject variable represents a new project to be
-     * added to the system.
-     */
-    private Project newProject;
 
     /**
      * The current active filter tab for filtering projects.
@@ -137,114 +130,6 @@ public class ProjectData implements Serializable {
         this.status = status;
     }
 
-    /**
-     * Adds a project to the system.
-     *
-     * @param project The project object representing the project to be added.
-     * @return A string indicating the success or failure of the operation.
-     */
-    @Transactional
-    public String addProject(Project project) {
-        try {
-            projectEntityManager.persist(project);
-            return "success";
-        } catch (PersistenceException p) {
-            return "failure";
-        }
-    }
-
-    /**
-     * Edits a project in the system.
-     *
-     * @return A string indicating the success or failure of the operation.
-     */
-    @Transactional
-    public String editProject(Project project) {
-        currentProject.setModifiedDate(LocalDate.now());
-        currentProject.setModifiedBy(currentEmployee.getFirstName() + " " + currentEmployee.getLastName());
-        currentProject.setProjectName(currentProject.getProjectName());
-        currentProject.setProjectDescription(currentProject.getProjectDescription());
-        currentProject.setProjectStatus(currentProject.getProjectStatus());
-        currentProject.setBudget(currentProject.getBudget());
-        try {
-            projectEntityManager.merge(currentProject);
-        } catch (PersistenceException p) {
-            System.out.println("Error in edit project.");
-        }
-        return null;
-    }
-
-    /**
-     * Deletes a project from the system.
-     *
-     * @param projectId The ID of the project to be deleted.
-     * @return A string indicating the success or failure of the operation.
-     */
-    public String deleteProject(String projectId) {
-        return null;
-    }
-
-    /**
-     * Saves the changes made to the current project.
-     *
-     * @return A string indicating the success or failure of the save operation.
-     */
-    public String save() {
-        return null;
-    }
-
-    /**
-     * Edits the budget of a project.
-     *
-     * @param budget The budget object representing the new budget
-     *               to be assigned to the project.
-     * @return A string indicating the success or failure of the operation.
-     */
-    public String editBudget(Budget budget) {
-        return null;
-    }
-
-    /**
-     * Formats the budget for readability.
-     *
-     * @param budget the budget to format
-     * @return the formatted budget
-     */
-    public String formatBudget(BigDecimal budget) {
-        DecimalFormat df = new DecimalFormat("#,###");
-        return df.format(new BigDecimal(String.valueOf(budget)));
-    }
-
-    /**
-     * Gets the list of all projects in the database
-     * that are assigned to the specified Project Manager.
-     *
-     * @return the list of all projects under management of
-     * the specified Project Manager
-     */
-    public List<Project> getProjectList() {
-        projectList.clear();
-        projectList = projectEntityManager.
-            getProjectsByStatus(selectedTabOutcome,
-                currentEmployee.getEmployeeId());
-        return projectList;
-    }
-
-    /**
-     * Gets the list of all projects by filter in the database
-     * that are assigned to the specified Project Manager.
-     *
-     * @param selectedTab the selected filter tab
-     * @param i           the current active index
-     */
-    public void filterProjectList(String selectedTab, int i) {
-        setActiveIndex(i);
-        this.selectedTabOutcome = selectedTab;
-        projectList.clear();
-        projectList = projectEntityManager.
-            getProjectsByStatus(selectedTabOutcome,
-                currentEmployee.getEmployeeId());
-    }
 
     /**
      * Gets the current active filter tab index.
@@ -282,9 +167,105 @@ public class ProjectData implements Serializable {
         this.currentProject = currentProject;
     }
 
+    /**
+     * Adds a project to the system.
+     *
+     * @param project The project object representing the project to be added.
+     * @return A string indicating the success or failure of the operation.
+     */
+    @Transactional
+    public String addProject(Project project) {
+        try {
+            projectEntityManager.persist(project);
+            return "success";
+        } catch (PersistenceException p) {
+            return "failure";
+        }
+    }
+
+    /**
+     * Edits a project in the system.
+     *
+     * @param project the updated project
+     * @return A string indicating the success or failure of the operation.
+     */
+    @Transactional
+    public String editProject(Project project) {
+        project.setModifiedDate(LocalDate.now());
+        project.setModifiedBy(currentEmployee.getFirstName()
+            + " " + currentEmployee.getLastName());
+        project.setProjectName(project.getProjectName());
+        project.setProjectDescription(project.getProjectDescription());
+        project.setProjectStatus(project.getProjectStatus());
+        project.setBudget(project.getBudget());
+        try {
+            projectEntityManager.merge(project);
+        } catch (PersistenceException p) {
+            System.out.println("Error in edit project.");
+        }
+        return null;
+    }
+
+    /**
+     * Deletes a project from the system.
+     *
+     * @param projectId The ID of the project to be deleted.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String deleteProject(String projectId) {
+        return null;
+    }
+
+    /**
+     * Formats the budget for readability.
+     *
+     * @param budget the budget to format
+     * @return the formatted budget
+     */
+    public String formatBudget(BigDecimal budget) {
+        DecimalFormat df = new DecimalFormat("#,###");
+        return df.format(new BigDecimal(String.valueOf(budget)));
+    }
+
+    /**
+     * Gets the list of all projects in the database
+     * that are assigned to the specified Project Manager.
+     *
+     * @return the list of all projects under management of
+     *         the specified Project Manager
+     */
+    public List<Project> getProjectList() {
+        projectList.clear();
+        projectList = projectEntityManager.
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
+        return projectList;
+    }
+
+    /**
+     * Gets the list of all projects by filter in the database
+     * that are assigned to the specified Project Manager.
+     *
+     * @param selectedTab the selected filter tab
+     * @param i           the current active index
+     */
+    public void filterProjectList(String selectedTab, int i) {
+        setActiveIndex(i);
+        this.selectedTabOutcome = selectedTab;
+        projectList.clear();
+        projectList = projectEntityManager.
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Renders the edit project modal dialogue on click of
+     * the edit button for the specified project.
+     *
+     * @param p the selected project
+     */
     public void showEditProjectModalDialogue(Project p) {
         PrimeFaces.current().executeScript("PF('editProjectDialog').show();");
-        // Trigger the action method
         setCurrentProject(p);
     }
 
