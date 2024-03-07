@@ -19,22 +19,37 @@
 }
 
 .ui-menuitem a {
-    color: var(--primary-color);
+    color: var(--text-color-secondary);
+    background-color: var(--surface-50);
 }
 
 body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link {
     padding: 0.75rem 0 !important;
 }
 
+/* Expanded menu */
 body .ui-tabs .ui-tabs-panels .ui-tabs-panel {
-    color: var(--primary-color);
+    color: var(--text-color);
+    background-color: var(--surface-50);
+    height: 100%;
 }
 
 .ui-tabs.ui-tabs-left>.ui-tabs-nav li a {
     width: 100%;
+    color: var(--text-color-secondary);
 }
 
 .nav-icon {
     font-size: 1.5rem !important;
-    color: var(--primary-color) !important;
+    color: var(--text-color-secondary) !important;
+}
+
+/* Settings and Logout icons */
+.bottomContainer a {
+    color: var(--text-color-secondary);
+}
+
+/* Gets rid of the border that surrounds the menu items */
+body .ui-menu {
+    border: none;
 }
