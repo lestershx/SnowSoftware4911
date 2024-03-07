@@ -16,7 +16,11 @@ import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.DayOfWeek;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -96,7 +100,7 @@ public class TimesheetData implements Serializable {
     /**
      * The current active filter tab for filtering time sheets.
      */
-    private int activeIndex = 0;
+    private int activeIndex;
 
     /**
      * The selected filter tab for filtering time sheets by status.
@@ -131,11 +135,11 @@ public class TimesheetData implements Serializable {
 
     /**
      * Setter for the editMode.
-     * @param editMode to set
+     * @param mode to set
      * @return string for navigation
      */
-    public String setEditMode(boolean editMode) {
-        this.editMode = editMode;
+    public String setEditMode(boolean mode) {
+        this.editMode = mode;
         return "timesheet?faces-redirect=true";
     }
 
@@ -261,7 +265,8 @@ public class TimesheetData implements Serializable {
          */
         for (Timesheet t : timesheets) {
             if ((t.getEndDate().
-                equals(this.currentTimesheet.getEndDate()) && (t != currentTimesheet))
+                equals(this.currentTimesheet.getEndDate())
+                && (t != currentTimesheet))
             ) {
                 FacesContext context = FacesContext.getCurrentInstance();
                 context.addMessage("date", new FacesMessage(
@@ -415,9 +420,6 @@ public class TimesheetData implements Serializable {
         editableTimesheetRows.remove(row);
         currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
         timesheetRowEntityManager.remove(row.getTimesheetRow());
-
-//        refreshRows();
-//        refreshList();
 
         return null;
     }
