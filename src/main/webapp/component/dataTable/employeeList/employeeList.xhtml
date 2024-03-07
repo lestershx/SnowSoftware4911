@@ -180,6 +180,15 @@
                             </p:selectOneRadio>
                         </div>
 
+                        <!--supervisor text search field-->
+                        <div class="field col-12 md:col-4 supervisorTextSearchDropDownDiv">
+                            <p:outputLabel value="${msgs.supervisor}" for="@next"/>
+                                <p:autoComplete id="supervisorTextSearchDropDown" dropdown="true"
+                                                value="#{RegisterEmployee.searchSupervisorText}"
+                                                completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
+                                                scrollHeight="250"/>
+                        </div>
+
                     </div>
 
                     <div class="flex flex-row-reverse">
