@@ -229,9 +229,9 @@ ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageInitialEstimate
-    ADD CONSTRAINT fk_WorkPackageEstimate_Initial_Estimate
+    ADD CONSTRAINT fk_WorkPackageInitialEstimate_PersonDay
         FOREIGN KEY (expenditureId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
-    ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
+    ADD CONSTRAINT fk_WorkPackageInitialEstimate_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageBudget
@@ -372,7 +372,7 @@ VALUES
     ('A20', 1, 'CREATED');
 
 -- Populating Budget data
-INSERT INTO Budget (budgetId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
+INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
                     P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
 VALUES
     (1, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100, 100, 100, 100, 100),
@@ -398,7 +398,19 @@ VALUES
     (21, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
     (22, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
     (23, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
-    (24, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100);
+    (24, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (25, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100, 100, 100, 100, 100),
+    (26, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (27, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (28, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100, 100, 100, 100, 100),
+    (29, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (30, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (31, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (32, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (33, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (34, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (35, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (36, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100);
 
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
@@ -435,7 +447,7 @@ VALUES
 
 
 -- Populating WorkPackageEstimate data
-INSERT INTO WorkPackageEstimate (workPackageId, budgetId)
+INSERT INTO WorkPackageEstimate (workPackageId, personDayId)
 VALUES
     ('A1', 1),
     ('B1', 2),
@@ -451,7 +463,7 @@ VALUES
     ('F2', 12);
 
 -- Populating WorkPackageBudget data
-INSERT INTO WorkPackageBudget (workPackageId, budgetId)
+INSERT INTO WorkPackageBudget (workPackageId, personDayId)
 VALUES
     ('A1', 13),
     ('B1', 14),
@@ -465,3 +477,19 @@ VALUES
     ('D2', 22),
     ('E2', 23),
     ('F2', 24);
+
+-- Populating WorkPackageInitialEstimate data
+INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
+VALUES
+    ('A1', 25),
+    ('B1', 26),
+    ('C1', 27),
+    ('D1', 28),
+    ('E1', 29),
+    ('F1', 30),
+    ('A2', 31),
+    ('B2', 32),
+    ('C2', 33),
+    ('D2', 34),
+    ('E2', 35),
+    ('F2', 36);
