@@ -17,6 +17,8 @@
       <p:menuitem value="#{TimesheetData.currentTimesheet.timesheetId}"/>
     </p:breadCrumb>
     <h:form id="timesheetForm">
+      <!-- filter out warnings from displaying in growl msgs -->
+      <p:growl id="timesheet-msgs" showSummary="true" severity="info,error,fatal"/>
       <div class="flex flex-row align-items-center w-full gap-3">
         <h1>#{msgs.timesheetPageTitle} #{TimesheetData.currentTimesheet.timesheetId}</h1>
         <!-- Edit Button -->
@@ -78,9 +80,10 @@
           <p:inputText value="#{editableRow.timesheetRow.satHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0" class="w-full"
-                       width="100"/>
+                       class="w-full"
+                       width="100">
+            <f:validateDoubleRange minimum = "0" maximum = "24.0" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.satHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -90,8 +93,9 @@
           <p:inputText value="#{editableRow.timesheetRow.sunHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0" class="w-full"/>
+                       class="w-full">
+            <f:validateDoubleRange minimum = "0" maximum = "24.0" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.sunHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -101,8 +105,9 @@
           <p:inputText value="#{editableRow.timesheetRow.monHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0" class="w-full"/>
+                       class="w-full">
+            <f:validateDoubleRange minimum = "0" maximum = "24.0" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.monHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -111,7 +116,9 @@
         <p:column headerText="#{msgs.tuesday}" width="100">
           <p:inputText value="#{editableRow.timesheetRow.tueHours}"
                        rendered="#{TimesheetData.editMode}"
-                       minValue="0.0" maxValue="24.0" class="w-full"/>
+                       class="w-full">
+            <f:validateDoubleRange minimum = "0" maximum = "24.0" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.tueHours}"
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
@@ -120,8 +127,9 @@
           <p:inputText value="#{editableRow.timesheetRow.wedHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0" class="w-full"/>
+                       class="w-full">
+            <f:validateDoubleRange minimum = "0" maximum = "24.0" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.wedHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -131,8 +139,9 @@
           <p:inputText value="#{editableRow.timesheetRow.thuHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0" class="w-full"/>
+                       class="w-full">
+            <f:validateDoubleRange minimum = "0" maximum = "24.0" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.thuHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -142,8 +151,9 @@
           <p:inputText value="#{editableRow.timesheetRow.friHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       minValue="0.0"
-                       maxValue="24.0" class="w-full"/>
+                       class="w-full">
+            <f:validateDoubleRange minimum = "0" maximum = "24.0" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.friHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -153,7 +163,9 @@
           <p:inputText value="#{editableRow.timesheetRow.notes}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
-                       class="w-full"/>
+                       class="w-full">
+            <f:validateLength maximum="100" />
+          </p:inputText>
           <h:outputText value="#{editableRow.timesheetRow.notes}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
@@ -223,7 +235,9 @@
       </p:dataTable>
     </h:form>
     <!-- Footer section -->
-    <ui:include src="timesheetFooter.xhtml"/>
+    <h:form>
+      <ui:include src="timesheetFooter.xhtml"/>
+    </h:form>
   </div>
 </h:body>
 </html>

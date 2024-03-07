@@ -80,3 +80,8 @@ body {
 .right-align {
     text-align: right;
 }
+
+.ui-growl {
+  white-space: pre-wrap;
+  overflow-x: hidden;
+}
