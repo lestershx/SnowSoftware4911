@@ -167,6 +167,9 @@ public class Employee implements Serializable {
     @JoinColumn(name = "supervisorId")
     private Employee supervisor;
 
+    /**
+     * The list of employees an individual employee manages.
+     */
     @OneToMany(mappedBy = "supervisor")
     private List<Employee> subordinates = new ArrayList<Employee>();
 
@@ -381,18 +384,34 @@ public class Employee implements Serializable {
         isSystemAdmin = systemAdmin;
     }
 
+    /**
+     * Getter for the supervisor.
+     * @return supervisor
+     */
     public Employee getSupervisor() {
         return supervisor;
     }
 
+    /**
+     * Setter for the supervisor.
+     * @param supervisor to be set
+     */
     public void setSupervisor(Employee supervisor) {
         this.supervisor = supervisor;
     }
 
+    /**
+     * Getter for subordinates.
+     * @return subordinates
+     */
     public List<Employee> getSubordinates() {
         return subordinates;
     }
 
+    /**
+     * Setter for subordinates.
+     * @param subordinates to be set
+     */
     public void setSubordinates(List<Employee> subordinates) {
         this.subordinates = subordinates;
     }

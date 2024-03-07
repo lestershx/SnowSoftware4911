@@ -30,15 +30,6 @@ CREATE TABLE Employee
     PRIMARY KEY(employeeId)
 );
 
--- CREATE TABLE SUPERVISOR_EMPLOYEE
-# DROP TABLE IF EXISTS SupervisorEmployee;
-# CREATE TABLE SupervisorEmployee
-# (
-#     supervisorId INT NOT NULL,
-#     employeeId INT NOT NULL,
-#     PRIMARY KEY (supervisorId, employeeId)
-# );
-
 -- CREATE TABLE TIMESHEET_APPROVER_EMPLOYEE
 DROP TABLE IF EXISTS TimesheetApproverEmployee;
 CREATE TABLE TimesheetApproverEmployee
@@ -190,12 +181,6 @@ ALTER TABLE Employee
     ADD CONSTRAINT fk_employee_labourGradeRate
         FOREIGN KEY (labourGradeId) REFERENCES LabourGradeRate(labourGradeId) ON UPDATE CASCADE;
 
-# ALTER TABLE SupervisorEmployee
-#     ADD CONSTRAINT fk_supervisoremployee_employee1
-#         FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
-#     ADD CONSTRAINT fk_supervisoremployee_employee2
-#         FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
-
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
         FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
@@ -264,17 +249,14 @@ VALUES
     ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, NULL, 10),
     ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL, 11);
 
+-- Setting all employee's supervisor to be 'HR'
 UPDATE Employee
 SET supervisorId = 10;
 
+-- Setting first 4 employee's supervisor to be 'HR2'
 UPDATE Employee
 SET supervisorId = 11
 WHERE employeeId < 5;
-
-# -- Populating supervisor data
-# INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
-#     (10, 1), (10, 2), (10, 3), (10, 4), (11, 5), (11, 6),
-#     (11, 7), (11, 8), (11, 9);
 
 -- Populating timesheet approver data
 INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
