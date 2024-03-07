@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:ui="jakarta.faces.facelets"
+        xmlns:util="jakarta.faces.composite/util">
+<h:head>
+    <title>IGNORED</title>
+    <style>
+        .settings-form {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        .settings-info {
+            border-collapse: collapse;
+            width: 100%;
+            border: 1px solid #333;
+            border-radius: 2px;
+            margin-top: 20px;
+        }
+
+        .settings-info th, .settings-info td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+
+    </style>
+</h:head>
+<h:body>
+    <h1>LEAVE</h1>
+    <h:form styleClass="settings-form">
+        <table class="settings-info">
+            <tbody>
+            <tr>
+                <th>Sick</th>
+                <th>Flex</th>
+                <th>Vacation</th>
+            </tr>
+            <tr>
+                <td>#{EmployeeData.currentEmployee.sickDaysTaken}</td>
+                <td>#{EmployeeData.currentEmployee.flexDays}</td>
+                <td>#{EmployeeData.currentEmployee.vacationDays}</td>
+            </tr>
+            </tbody>
+        </table>
+    </h:form>
+</h:body>
+</html>
