@@ -1,7 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.model.budget.Budget;
-import ca.bcit.infosys.snowsoftware.model.budget.BudgetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -27,7 +26,7 @@ public class NewWorkPackageData implements Serializable {
     /**
      * The work package ID.
      */
-    private String workPackageId;
+    private String workPackageId = "a";
 
     /**
      * The projectId variable represents a project ID.
@@ -45,13 +44,13 @@ public class NewWorkPackageData implements Serializable {
     private String parentWorkPackageId;
 
     /**
-     * The selectedEngineer variable represents the responsible engineer selected for the project.
+     * The selectedEngineer variable represents the responsible engineer
+     * selected for the project.
      */
     private String selectedEngineer;
 
     /**
      * The engineers variable represents a list of engineers.
-     * TODO: Replace with a list of engineers from the database.
      */
     private String[] engineers;
 
@@ -69,6 +68,7 @@ public class NewWorkPackageData implements Serializable {
         projectId = "";
         selectedEngineer = "";
         engineers = new String[]{"John Doe", "Jane Smith", "Bob Johnson"};
+        workPackageId = "";
     }
 
     /**
@@ -197,11 +197,13 @@ public class NewWorkPackageData implements Serializable {
      * @return the next page
      */
     public String nextAction() {
+        System.out.println("nextAction");
         return "";
     }
 
     /**
-     * Saves the form data and returns the next page. Used if the form is an Edit Work Package form.
+     * Saves the form data and returns the next page. Used if the form is an
+     * Edit Work Package form.
      * @return the next page
      */
     public String saveAction() {
