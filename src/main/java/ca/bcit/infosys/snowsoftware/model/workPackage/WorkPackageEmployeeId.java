@@ -1,5 +1,7 @@
 package ca.bcit.infosys.snowsoftware.model.workPackage;
 
+import jakarta.persistence.Embeddable;
+
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -11,6 +13,7 @@ import java.util.Objects;
  * @author Amedeo Romano
  * @version 1.0
  */
+@Embeddable
 public class WorkPackageEmployeeId implements Serializable {
 
     /**

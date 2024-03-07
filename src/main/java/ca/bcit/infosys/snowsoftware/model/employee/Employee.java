@@ -14,6 +14,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -405,6 +406,7 @@ public class Employee implements Serializable {
         return timesheetApprover;
     }
 
+
     /**
      * Setter for timesheetApprover.
      * @param timesheetApprover to be set.
@@ -415,12 +417,43 @@ public class Employee implements Serializable {
 
     /**
      * Returns the employee info as a string.
+     * Returns the hash code for this employee object.
+     * @return hash code for this employee object
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(employeeId);
+    }
+
+    /**
+     * Compares other object to the current Employee object.
+     * @param obj other object
+     * @return true if the objects are the same, vice versa
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || this.getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Employee otherEmp = (Employee) obj;
+        return this.employeeId == otherEmp.employeeId
+                && this.firstName.equals(otherEmp.firstName)
+                && this.lastName.equals(otherEmp.lastName);
+    }
+
+    /**
+     * Returns the employee info as a string.
      * @return employee info as a string
      */
+    @Override
     public String toString() {
         return
-            "ID: " + employeeId
-                + "\nNAME: " + firstName + " " + lastName
-                + "\nUSERNAME: " + username;
+                "ID: " + employeeId
+                    + "\nNAME: " + firstName + " " + lastName
+                    + "\nUSERNAME: " + username;
     }
 }

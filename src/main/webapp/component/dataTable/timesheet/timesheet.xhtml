@@ -52,7 +52,7 @@
                    showGridlines="true"
                    styleClass="table-bordered">
         <!-- Project ID -->
-        <p:column headerText="#{msgs.pID}" width="100">
+        <p:column headerText="#{msgs.pID}" width="80">
           <p:inputText value="#{editableRow.timesheetRow.projectId}"
                        rendered="#{TimesheetData.editMode}"
                        class="w-full"/>
@@ -60,7 +60,7 @@
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
         <!-- Work Package ID -->
-        <p:column headerText="#{msgs.wpID}" width="100">
+        <p:column headerText="#{msgs.wpID}" width="80">
           <p:inputText value="#{editableRow.timesheetRow.workPackageId}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -70,23 +70,23 @@
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Total -->
-        <p:column headerText="#{msgs.total}">
+        <p:column headerText="#{msgs.total}" width="80">
           <h:outputText value="#{editableRow.timesheetRow.calculateRowTotalHours()}"/>
         </p:column>
         <!-- Saturday -->
-        <p:column headerText="#{msgs.saturday}" width="100">
+        <p:column headerText="#{msgs.saturday}" width="65">
           <p:inputText value="#{editableRow.timesheetRow.satHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
                        minValue="0.0"
                        maxValue="24.0" class="w-full"
-                       width="100"/>
+                       width="65"/>
           <h:outputText value="#{editableRow.timesheetRow.satHours}"
                         rendered="#{not TimesheetData.editMode}"
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Sunday -->
-        <p:column headerText="#{msgs.sunday}" width="100">
+        <p:column headerText="#{msgs.sunday}" width="65">
           <p:inputText value="#{editableRow.timesheetRow.sunHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -97,7 +97,7 @@
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Monday -->
-        <p:column headerText="#{msgs.monday}" width="100">
+        <p:column headerText="#{msgs.monday}" width="65">
           <p:inputText value="#{editableRow.timesheetRow.monHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -108,7 +108,7 @@
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Tuesday -->
-        <p:column headerText="#{msgs.tuesday}" width="100">
+        <p:column headerText="#{msgs.tuesday}" width="65">
           <p:inputText value="#{editableRow.timesheetRow.tueHours}"
                        rendered="#{TimesheetData.editMode}"
                        minValue="0.0" maxValue="24.0" class="w-full"/>
@@ -116,7 +116,7 @@
                         rendered="#{not TimesheetData.editMode}"/>
         </p:column>
         <!-- Wednesday -->
-        <p:column headerText="#{msgs.wednesday}" width="100">
+        <p:column headerText="#{msgs.wednesday}" width="65">
           <p:inputText value="#{editableRow.timesheetRow.wedHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -127,7 +127,7 @@
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Thursday -->
-        <p:column headerText="#{msgs.thursday}" width="100">
+        <p:column headerText="#{msgs.thursday}" width="65">
           <p:inputText value="#{editableRow.timesheetRow.thuHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -138,7 +138,7 @@
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Friday -->
-        <p:column headerText="#{msgs.friday}" width="100">
+        <p:column headerText="#{msgs.friday}" width="65">
           <p:inputText value="#{editableRow.timesheetRow.friHours}"
                        rendered="#{TimesheetData.editMode}"
                        disabled="#{not TimesheetData.editMode}"
@@ -159,13 +159,13 @@
                         disabled="#{TimesheetData.editMode}"/>
         </p:column>
         <!-- Delete TimesheetRow -->
-        <p:column width="100">
+        <p:column width="65" rendered="#{TimesheetData.editMode}">
           <p:commandLink action="#{TimesheetData.deleteEditableRow(editableRow)}" rendered="#{TimesheetData.editMode}"
                          ajax="false" update="timesheetForm">
             <i class="pi pi-trash"/>
           </p:commandLink>
         </p:column>
-<!--        <p:column width="100">-->
+<!--        <p:column width="65">-->
 <!--          <p:commandButton value="#{msgs.save}"-->
 <!--                           update="timesheetForm"-->
 <!--                           form="timesheetForm"-->
@@ -175,9 +175,9 @@
 <!--                           class="w-full"/>-->
 <!--        </p:column>-->
         <!-- Total for each day -->
-        <p:columnGroup type="footer" styleClass="timesheet-footer">
+        <p:columnGroup type="footer">
           <p:row>
-            <p:column colspan="2" footerText="Totals:"/>
+            <p:column colspan="2" footerText="#{msgs.totalHours}"/>
             <p:column>
               <f:facet name="footer">
                 <h:outputText value="#{TimesheetData.currentTimesheet.calculateTotalHours()}"/>
