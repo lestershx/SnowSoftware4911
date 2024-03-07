@@ -122,11 +122,11 @@ CREATE TABLE Project
     PRIMARY KEY(projectId)
 );
 
--- CREATE TABLE BUDGET
-DROP TABLE IF EXISTS Budget;
-CREATE TABLE Budget
+-- CREATE TABLE PersonDay
+DROP TABLE IF EXISTS PersonDay;
+CREATE TABLE PersonDay
 (
-    budgetId INT NOT NULL UNIQUE AUTO_INCREMENT,
+    personDayId INT NOT NULL UNIQUE AUTO_INCREMENT,
     createdDate DATE,
     modifiedDate DATE,
     createdBy VARCHAR(50),
@@ -139,7 +139,7 @@ CREATE TABLE Budget
     P4PersonDays FLOAT,
     P5PersonDays FLOAT,
     P6PersonDays FLOAT,
-    PRIMARY KEY(budgetId)
+    PRIMARY KEY(personDayId)
 );
 
 -- CREATE TABLE WORK_PACKAGE_ESTIMATE
@@ -147,7 +147,7 @@ DROP TABLE IF EXISTS WorkPackageEstimate;
 CREATE TABLE WorkPackageEstimate
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    budgetId INT NOT NULL,
+    personDayId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
 
@@ -170,7 +170,16 @@ DROP TABLE IF EXISTS WorkPackageBudget;
 CREATE TABLE WorkPackageBudget
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    budgetId INT NOT NULL,
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE WORK_PACKAGE_INITIAL_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageInitialEstimate;
+CREATE TABLE WorkPackageInitialEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    expenditureId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
 
@@ -215,13 +224,19 @@ ALTER TABLE WorkPackage
 
 ALTER TABLE WorkPackageEstimate
     ADD CONSTRAINT fk_WorkPackageEstimate_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
 ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
+
+ALTER TABLE WorkPackageInitialEstimate
+    ADD CONSTRAINT fk_WorkPackageEstimate_Initial_Estimate
+        FOREIGN KEY (expenditureId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageBudget
     ADD CONSTRAINT fk_WorkPackageBudget_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackageBudget_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
