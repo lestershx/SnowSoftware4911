@@ -174,16 +174,23 @@ public class Employee implements Serializable {
     private List<Employee> subordinates = new ArrayList<Employee>();
 
     /**
-     * Set represents the timesheet approver of the employee.
-     * A set is used because an employee in the collection should only
-     * appear once. By default, the timesheetApprover is the same as the
-     * supervisor until changed.
+     * Represents the set of employees that can approve this employee's
+     * timesheets. A set is used here since an employee should only appear
+     * once in the collection.
      */
     @ManyToMany
     @JoinTable(name = "TimesheetApproverEmployee",
         joinColumns = @JoinColumn(name = "timesheetApproverEmployeeId"),
         inverseJoinColumns = @JoinColumn(name = "employeeId"))
-    private Set<Employee> timesheetApprover = new HashSet<>();
+    private Set<Employee> timesheetApprovers = new HashSet<>();
+
+    /**
+     * Represents the set of employees' timesheets that this employee can
+     * approve. A set is used here since an employee should only appear once
+     * in the collection.
+     */
+    @ManyToMany(mappedBy = "timesheetApprovers")
+    private Set<Employee> approvedBy = new HashSet<>();
 
     /**
      * The no argument constructor for an Employee.
@@ -417,19 +424,35 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Getter for timesheetApprover.
-     * @return timesheetApprover
+     * Getter for timesheetApprovers.
+     * @return timesheetApprovers
      */
-    public Set<Employee> getTimesheetApprover() {
-        return timesheetApprover;
+    public Set<Employee> getTimesheetApprovers() {
+        return timesheetApprovers;
     }
 
     /**
-     * Setter for timesheetApprover.
-     * @param timesheetApprover to be set.
+     * Setter for timesheetApprovers.
+     * @param timesheetApprovers to be set.
      */
-    public void setTimesheetApprover(Set<Employee> timesheetApprover) {
-        this.timesheetApprover = timesheetApprover;
+    public void setTimesheetApprovers(Set<Employee> timesheetApprovers) {
+        this.timesheetApprovers = timesheetApprovers;
+    }
+
+    /**
+     * Getter for approvedBy.
+     * @return approvedBy
+     */
+    public Set<Employee> getApprovedBy() {
+        return approvedBy;
+    }
+
+    /**
+     * Setter for approvedBy.
+     * @param approvedBy to be set
+     */
+    public void setApprovedBy(Set<Employee> approvedBy) {
+        this.approvedBy = approvedBy;
     }
 
     /**
