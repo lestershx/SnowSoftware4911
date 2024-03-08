@@ -25,14 +25,21 @@ public class EmployeeAssignmentData implements Serializable {
     @Inject
     private EmployeeEntityManager employeeEntityManager;
 
+    @Inject
+    private ProjectData projectData;
+
     private DualListModel<Employee> employees;
 
     @PostConstruct
     public void init() {
-        List<Employee> employeesSource = new ArrayList<>();
-        List<Employee> employeesTarget = new ArrayList<>();
+        //TODO: After supervisee list, change getAllEmployees() to get employee that the
+        // current user is supervising over
+        List<Employee> employeesSource = employeeEntityManager.getAllEmployees();
+        List<Employee> employeesTarget = projectData.getAssignedEmployees();
 
-        employeesSource = employeeEntityManager.getAllEmployees();
+        Employee projectManager = projectData.getProjectManager();
+        employeesSource.remove(projectManager);
+        employeesSource.removeAll(employeesTarget);
 
         employees = new DualListModel<>(employeesSource, employeesTarget);
     }
@@ -46,7 +53,10 @@ public class EmployeeAssignmentData implements Serializable {
     }
 
     public void assignEmployees() {
-
+        List<Employee> employeesToAdd = employees.getTarget();
+        for (Employee e : employeesToAdd) {
+            projectData.assignEmployee(e.getEmployeeId());
+        }
     }
 
 //    public void onTransfer(TransferEvent event) {

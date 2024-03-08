@@ -1,8 +1,11 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployeeId;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployeeId;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
@@ -113,18 +116,48 @@ public class ProjectEntityManager implements Serializable {
      * @param projectId the id of the project
      * @return a list of ProjectEmployee objects
      */
-    public List<ProjectEmployee> getEmployeesByProject(String projectId) {
-    	try {
-    		String queryString = "SELECT e FROM ProjectEmployee e WHERE "
-    				+ "e.projectId = :projectId";
-            TypedQuery<ProjectEmployee> query = entityManager.
-            		createQuery(queryString, ProjectEmployee.class);
-            query.setParameter("projectId", projectId);
-            List<ProjectEmployee> projectEmployeeList =  query.getResultList();
+    public List<Employee> getEmployeesByProject(String projectId) {
+        String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe ON e.employeeId = pe.compositeId.employeeId "
+            + "WHERE pe.compositeId.projectId = :projectId AND pe.associatedType = 'ASSIGNED'";
+        TypedQuery<Employee> query = entityManager.createQuery(queryString, Employee.class);
+        query.setParameter("projectId", projectId);
 
-            return projectEmployeeList;
-    	} catch (NoResultException e) {
-    		return null;
-    	}        
+        return query.getResultList();
+    }
+
+    public Employee getManagerByProject(String projectId) {
+        try {
+            String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe ON e.employeeId = pe.compositeId.employeeId "
+                + "WHERE pe.compositeId.projectId = :projectId AND pe.associatedType = 'CREATED'";
+            TypedQuery<Employee> query = entityManager.createQuery(queryString, Employee.class);
+            query.setParameter("projectId", projectId);
+
+            return query.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Assigns an Employee to a Project.
+     *
+     * @param pid the project id.
+     * @param eid the employee id.
+     */
+    public void assignEmployee(String pid, int eid, boolean manager) {
+        ProjectEmployeeId compositeId = new ProjectEmployeeId();
+        compositeId.setEmployeeId(eid);
+        compositeId.setProjectId(pid);
+
+        ProjectEmployee pe = new ProjectEmployee(compositeId);
+        pe.setEmployeeId(eid);
+        pe.setProjectId(pid);
+
+        if (manager) {
+            pe.setAssociatedType("CREATED");
+        } else {
+            pe.setAssociatedType("ASSIGNED");
+        }
+        entityManager.merge(pe);
     }
 }

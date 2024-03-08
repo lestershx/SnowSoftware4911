@@ -4,6 +4,7 @@ import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -177,6 +178,7 @@ public class ProjectData implements Serializable {
     public String addProject(Project project) {
         try {
             projectEntityManager.persist(project);
+            projectEntityManager.assignEmployee(project.getProjectId(), currentEmployee.getEmployeeId(), true);
             return "success";
         } catch (PersistenceException p) {
             return "failure";
@@ -235,6 +237,9 @@ public class ProjectData implements Serializable {
      *         the specified Project Manager
      */
     public List<Project> getProjectList() {
+        //TODO: Check if current employee is a supervisor,
+        // if they are a supervisor, projectList should be ALL projects
+        // in the system
         projectList.clear();
         projectList = projectEntityManager.
             getProjectsByStatus(selectedTabOutcome,
@@ -295,5 +300,21 @@ public class ProjectData implements Serializable {
     public boolean doesProjectExist(String pid) {
         Project result = projectEntityManager.find(pid);
         return !(result == null);
+    }
+
+    public List<Employee> getAssignedEmployees() {
+        return projectEntityManager.getEmployeesByProject(currentProject.getProjectId());
+    }
+
+    public Employee getProjectManager() {
+        return projectEntityManager.getManagerByProject(currentProject.getProjectId());
+    }
+
+    public void assignEmployee(int employeeId) {
+        try {
+            projectEntityManager.assignEmployee(currentProject.getProjectId(), employeeId, false);
+        } catch (PersistenceException p) {
+            System.out.println(p.getMessage());
+        }
     }
 }
