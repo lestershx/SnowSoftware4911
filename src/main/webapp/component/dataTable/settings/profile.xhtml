@@ -10,20 +10,6 @@
 <h:head>
     <title>IGNORED</title>
     <style>
-<!--        .flex-container {-->
-<!--            display: flex;-->
-<!--            flex-direction: row;-->
-<!--            align-items: center;-->
-<!--            margin-bottom: 10px;-->
-<!--        }-->
-
-<!--        .flex-item {-->
-<!--            margin-right: 10px;-->
-<!--        }-->
-
-<!--        .input-text {-->
-<!--            width: 200px;-->
-<!--        }-->
 
     </style>
 </h:head>
@@ -86,7 +72,7 @@
                     <span class="ui-float-label">
                         <p:inputText id="editUsernameInputField"
                                      class="h-3rem"
-                                     value="#{EmployeeData.employeeToEdit.username}"
+                                     value="#{EmployeeData.currentEmployee.username}"
                                      required="true"
                                      size="23"/>
                         <p:outputLabel for="@previous" value="#{msgs.username}"/>
@@ -94,42 +80,48 @@
                 </div>
 
                 <div class="field p-2">
-        <span class="ui-float-label">
-            <p:password id="editPasswordInputField"
-                        class="h-3rem"
-                        value="#{EmployeeData.employeeToEdit.password}"
-                        required="true"
-                        toggleMask="true"
-                        redisplay="true"/>
-            <p:outputLabel for="@previous" value="#{msgs.password}"/>
-        </span>
+                    <span class="ui-float-label">
+                        <p:password id="pwd1"
+                                    value="#{EmployeeData.currentEmployee.password}"
+                                    match="pwd2"
+                                    label="Password 1"
+                                    required="true"/>
+                        <p:outputLabel for="pwd1" value="#{msgs.password}"/>
+                    </span>
                 </div>
 
                 <!-- Confirm password field -->
                 <div class="field p-2">
-        <span class="ui-float-label">
-            <p:password id="confirmPasswordInputField"
-                        class="h-3rem"
-                        required="true"
-                        toggleMask="true"
-                        redisplay="true"/>
-            <p:outputLabel for="@previous" value="Confirm Password"/>
-        </span>
+                    <span class="ui-float-label">
+                        <p:password id="pwd2"
+                                    value="#{EmployeeData.confirmPassword}"
+                                    label="Confirm Password"
+                                    required="true"/>
+                        <p:outputLabel for="pwd2" value="Confirm Password"/>
+                    </span>
                 </div>
 
-                <!-- Display custom error message if passwords do not match -->
-                <h:outputText value="Passwords do not match" style="color: red; display: block; margin-top: 5px;"
-                              rendered="#{not empty EmployeeData.confirmPassword and not EmployeeData.confirmPassword.equals(EmployeeData.employeeToEdit.password)}"/>
+                <p:message for="pwd2" showDetail="true" />
 
-                <!-- Display error message if passwords do not match -->
-<!--                <p:message for="matchValidator"/>-->
+                <p:messages id="messages" showDetail="true" />
 
-                <div class="flex flex-row-reverse">
-                    <!--Add employee button-->
-                    <p:commandButton style="margin-right: 10px" value="#{msgs.submit}"
-                                     action="#{EmployeeData.editEmployee()}"
-                                     onclick="PF('dlg2').hide();"/>
+                <div class="flex flex-row-reverse mt-2">
+                    <p:commandButton value="Cancel"
+                                     type="button"
+                                     styleClass="small-button cancel-button"
+                                     onclick="PF('editProfileDialog').hide();"
+                                    style="background-color: #ddd; color: black"/>
+                    <p:spacer width="10" />
+
+                    <!-- Add employee button -->
+                    <p:commandButton value="Update"
+                                     action="#{EmployeeData.editOwnUsernameAndPassword(EmployeeData.currentEmployee.username,
+                                     EmployeeData.currentEmployee.password)}"
+                                     styleClass="small-button update-button"
+                                     onclick="PF('editProfileDialog').hide();"
+                                     update="messages"/>
                 </div>
+
             </p:outputPanel>
         </p:dialog>
     </h:form>
