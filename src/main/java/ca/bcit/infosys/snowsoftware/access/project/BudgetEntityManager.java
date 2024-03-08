@@ -1,6 +1,6 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
-import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
@@ -36,37 +36,37 @@ public class BudgetEntityManager implements Serializable {
      * @param budgetId primary key of the Budget record
      * @return the Budget with the key = budgetId, null if not found
      */
-    public Budget find(int budgetId) {
-        return entityManager.find(Budget.class, budgetId);
+    public PersonDay find(int budgetId) {
+        return entityManager.find(PersonDay.class, budgetId);
     }
 
     /**
      * Persist Budget record into the database. Budget ID must be unique.
      *
-     * @param budget the record to be persisted
+     * @param personDay the record to be persisted
      */
-    public void persist(Budget budget) {
-        entityManager.persist(budget);
+    public void persist(PersonDay personDay) {
+        entityManager.persist(personDay);
         entityManager.flush();
     }
 
     /**
      * Merge Budget record fields into existing database record.
      *
-     * @param budget the record to be merged
+     * @param personDay the record to be merged
      */
-    public void merge(Budget budget) {
-        entityManager.merge(budget);
+    public void merge(PersonDay personDay) {
+        entityManager.merge(personDay);
     }
 
     /**
      * Remove Budget record from the database.
      *
-     * @param budgetId primary key of the Budget record
+     * @param personDayId primary key of the Budget record
      */
-    public void remove(int budgetId) {
-        Budget budget = find(budgetId);
-        entityManager.remove(budget);
+    public void remove(int personDayId) {
+        PersonDay budget = find(personDayId);
+        entityManager.remove(personDayId);
     }
 
     /**
@@ -74,10 +74,10 @@ public class BudgetEntityManager implements Serializable {
      *
      * @return a list of all Budgets
      */
-    public List<Budget> getAllBudgets() {
-        String queryString = "SELECT b FROM Budget b";
-        TypedQuery<Budget> query = entityManager.
-            createQuery(queryString, Budget.class);
+    public List<PersonDay> getAllBudgets() {
+        String queryString = "SELECT b FROM PersonDay b";
+        TypedQuery<PersonDay> query = entityManager.
+            createQuery(queryString, PersonDay.class);
         return query.getResultList();
     }
 }

@@ -38,10 +38,10 @@ public class WorkPackageEstimatedBudget implements Serializable {
     private WorkPackage workPackage;
 
     /**
-     * The budgetId variable represents the identifier of a budget.
+     * The personDayId variable represents the identifier of a personDay.
      */
-    @Column(name = "budgetId")
-    private int budgetId;
+    @Column(name = "personDayId")
+    private int personDayId;
 
     /**
      * Retrieves the identifier of the work package.
@@ -80,29 +80,29 @@ public class WorkPackageEstimatedBudget implements Serializable {
     }
 
     /**
-     * Retrieves the identifier of the budget associated with this
+     * Retrieves the identifier of the personDay associated with this
      * WorkPackageEstimate.
      *
-     * @return The identifier of the budget.
+     * @return The identifier of the personDay.
      */
-    public int getBudgetId() {
-        return budgetId;
+    public int getPersonDayId() {
+        return personDayId;
     }
 
     /**
-     * Sets the budget identifier for the WorkPackageEstimate.
+     * Sets the personDay identifier for the WorkPackageEstimate.
      *
-     * @param budgetId The identifier of the budget.
+     * @param personDayId The identifier of the budget.
      */
-    public void setBudgetId(int budgetId) {
-        this.budgetId = budgetId;
+    public void setPersonDayId(int personDayId) {
+        this.personDayId = personDayId;
     }
 
     /**
      * Compares this WorkPackageEstimatedBudget object
      * with another object for equality.
      * Two WorkPackageEstimatedBudget objects are considered equal
-     * if they have the same budgetId, workPackageId, and workPackage.
+     * if they have the same personDayId, workPackageId, and workPackage.
      *
      * @param o the object to compare with this WorkPackageEstimatedBudget
      * @return true if the objects are equal, false otherwise
@@ -116,27 +116,27 @@ public class WorkPackageEstimatedBudget implements Serializable {
             return false;
         }
         WorkPackageEstimatedBudget that = (WorkPackageEstimatedBudget) o;
-        return budgetId == that.budgetId
+        return personDayId == that.personDayId
                 && Objects.equals(workPackageId, that.workPackageId)
                 && Objects.equals(workPackage, that.workPackage);
     }
 
     /**
      * Generates a hash code for this WorkPackageEstimatedBudget object.
-     * The hash code is based on workPackageId, workPackage, and budgetId.
+     * The hash code is based on workPackageId, workPackage, and personDayId.
      *
      * @return a hash code value for this WorkPackageEstimatedBudget object
      */
     @Override
     public int hashCode() {
-        return Objects.hash(workPackageId, workPackage, budgetId);
+        return Objects.hash(workPackageId, workPackage, personDayId);
     }
 
     /**
      * Returns a string representation of this
      * WorkPackageEstimatedBudget object.
      * The string contains the values of
-     * workPackageId, workPackage, and budgetId.
+     * workPackageId, workPackage, and personDayId.
      *
      * @return a string representation of this WorkPackageEstimatedBudget object
      */
@@ -145,6 +145,6 @@ public class WorkPackageEstimatedBudget implements Serializable {
         return "WorkPackageEstimatedBudget{"
                 + "workPackageId='" + workPackageId + '\''
                 + ", workPackage=" + workPackage
-                + ", budgetId=" + budgetId + '}';
+                + ", personDayId=" + personDayId + '}';
     }
 }
