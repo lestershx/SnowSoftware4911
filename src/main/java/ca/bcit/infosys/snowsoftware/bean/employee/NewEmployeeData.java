@@ -29,7 +29,7 @@ import java.util.ResourceBundle;
 public class NewEmployeeData implements Serializable {
 
     @Inject
-    private EmployeeData ed;
+    private EmployeeData employeeData;
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -354,8 +354,7 @@ public class NewEmployeeData implements Serializable {
         isHumanResource = false;
         isSystemAdmin = false;
 
-
-        ed.refreshList();
+        employeeData.refreshList();
         return "employeeList.xhtml";
     }
 
