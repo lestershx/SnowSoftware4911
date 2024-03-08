@@ -9,7 +9,7 @@
     flex-direction: column;
 }
 
-#formInputs {
+.formInputs {
     display: flex;
     flex-direction: row;
 }
@@ -20,4 +20,8 @@
 
 .field {
     margin: 1rem;
+}
+
+.edit-project-button {
+  margin-right: 10px;
 }
