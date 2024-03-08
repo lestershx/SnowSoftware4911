@@ -57,7 +57,10 @@
                 </p:column>
                 <!-- Archive Projects -->
                 <p:column width="20">
-                    <util:primeFacesIcon icon="inbox"/>
+                    <p:commandButton icon="pi pi-inbox bold-icon"
+                                     action="#{ProjectData.archiveProject(project)}"
+                                     update="@form"
+                                     styleClass="ui-button-link"/>
                 </p:column>
             </p:dataTable>
         </h:form>

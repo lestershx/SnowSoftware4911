@@ -22,7 +22,7 @@
                     <!-- Project ID -->
                     <div class="field">
                     <span class="ui-float-label">
-                        <p:inputText id="editProjectIdInputField" value="#{ProjectData.currentProject.projectId}"
+                        <p:inputText id="editProjectIdInputField" class="w-full" value="#{ProjectData.currentProject.projectId}"
                                      disabled="true"/>
                         <p:outputLabel for="@previous" value="#{msgs.projectId.toUpperCase()}"/>
                     </span>
@@ -30,7 +30,7 @@
                     <!-- Project Name -->
                     <div class="field">
                     <span class="ui-float-label">
-                        <p:inputText id="editProjectNameInputField" class="h-3rem"
+                        <p:inputText id="editProjectNameInputField" class="h-3rem w-full"
                                      value="#{ProjectData.currentProject.projectName}"
                                      required="true" maxlength="50" size="25"/>
                         <p:outputLabel for="@previous" value="#{msgs.projectName.toUpperCase()}"/>

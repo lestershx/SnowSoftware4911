@@ -207,12 +207,14 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Deletes a project from the system.
+     * Archives a project.
      *
-     * @param projectId The ID of the project to be deleted.
-     * @return A string indicating the success or failure of the operation.
+     * @param project the project to be archived.
+     * @return null for page redirection
      */
-    public String deleteProject(String projectId) {
+    public String archiveProject(Project project) {
+        project.setProjectStatus(Project.ProjectStatus.ARCHIVED);
+        projectEntityManager.merge(project);
         return null;
     }
 
