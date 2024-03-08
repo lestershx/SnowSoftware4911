@@ -85,7 +85,7 @@ public class ProjectEntityManager implements Serializable {
      */
     public List<Project> getProjectsByStatus(String status, int employeeId) {
         String queryProject = "SELECT p FROM Project p JOIN Employee e ON "
-            + "p.createdBy = e.firstName WHERE e.employeeId = :employeeId";
+            + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) WHERE e.employeeId = :employeeId";
         String queryStatus;
         if (!status.equals("ALL")) {
             queryStatus = " AND p.projectStatus = :projectStatus";

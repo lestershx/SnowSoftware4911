@@ -13,6 +13,7 @@ import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -26,6 +27,9 @@ import java.util.ResourceBundle;
 @Named("RegisterEmployee")
 @SessionScoped
 public class NewEmployeeData implements Serializable {
+
+    @Inject
+    private EmployeeData employeeData;
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -101,6 +105,12 @@ public class NewEmployeeData implements Serializable {
      * They can be HR or SA or none
      */
     private String selectedRole;
+
+    /**
+     * The text value of what a user puts into the
+     * supervisor search bar.
+     */
+    private String searchSupervisorText;
 
     /**
      * A string used for input validation.
@@ -256,6 +266,24 @@ public class NewEmployeeData implements Serializable {
     }
 
     /**
+     * Getter for searchSupervisorText.
+     *
+     * @return searchSupervisorText
+     */
+    public String getSearchSupervisorText() {
+        return searchSupervisorText;
+    }
+
+    /**
+     * Setter for searchSupervisorText.
+     *
+     * @param searchSupervisorText as a string
+     */
+    public void setSearchSupervisorText(String searchSupervisorText) {
+        this.searchSupervisorText = searchSupervisorText;
+    }
+
+    /**
      * Adds a new employee to the system.
      *
      * @return A string indicating the outcome of the add operation. Possible
@@ -326,8 +354,7 @@ public class NewEmployeeData implements Serializable {
         isHumanResource = false;
         isSystemAdmin = false;
 
-        employeeEntityManager.getAllEmployees();
-
+        employeeData.refreshList();
         return "employeeList.xhtml";
     }
 
@@ -341,4 +368,24 @@ public class NewEmployeeData implements Serializable {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
         return employee != null;
     }
+
+    /**
+     * Gets a list of supervisors for the Supervisor search bar
+     * @param supervisorName as the supervisor they are looking up.
+     * @return a supervisor employee
+     */
+    public List<Employee> completeSearchSupervisorText(String supervisorName) {
+        // TODO: add the function to grab the list of employees that are supervisors
+        // TODO: below is code from prime faces on how they got a list on countries in case you want an example
+//        String queryLowerCase = supervisorName.toLowerCase();
+//        List<String> countryList = new ArrayList<>();
+//        List<Country> countries = countryService.getCountries();
+//        for (Country country : countries) {
+//            countryList.add(country.getName());
+//        }
+//
+//        return countryList.stream().filter(t -> t.toLowerCase().startsWith(queryLowerCase)).collect(Collectors.toList());
+        return null;
+    }
+
 }

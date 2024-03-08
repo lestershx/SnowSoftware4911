@@ -174,8 +174,10 @@ public class NewProjectData implements Serializable {
         newProject.setProjectId(projectId);
         newProject.setCreatedDate(LocalDate.now());
         newProject.setModifiedDate(LocalDate.now());
-        newProject.setCreatedBy(projectManager.getFirstName());
-        newProject.setModifiedBy(projectManager.getFirstName());
+        newProject.setCreatedBy(projectManager.getFirstName()
+            + " " + projectManager.getLastName());
+        newProject.setModifiedBy(projectManager.getFirstName()
+            + " " + projectManager.getLastName());
         newProject.setProjectName(projectName);
         newProject.setProjectDescription(description);
         newProject.setProjectStatus(Project.ProjectStatus.OPEN);
