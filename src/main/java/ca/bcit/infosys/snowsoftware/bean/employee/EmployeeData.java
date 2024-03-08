@@ -40,7 +40,7 @@ public class EmployeeData implements Serializable {
     /**
      * Represents employee to edit.
      */
-    private Employee employeeToEdit;
+    private Employee employeeToEdit = new Employee();
 
     /**
      * Represents the labour grade of an employee to edit.
