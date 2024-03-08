@@ -2,6 +2,9 @@ package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.validator.ValidatorException;
 import jakarta.inject.Named;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
@@ -237,7 +240,76 @@ public class EmployeeData implements Serializable {
     public void clearEmployeeList() {
         employeeList.clear();
     }
-
+    private boolean passwordsMatch;
+    public boolean isPasswordsMatch() {
+        return passwordsMatch;
+    }
     private transient String confirmPassword;
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+    public void setPasswordsMatch(boolean passwordsMatch) {
+        this.passwordsMatch = passwordsMatch;
+    }
+    
+    public String editOwnUsernameAndPassword(String newUsername, String newPassword) {
+        if (currentEmployee != null) {
+            // Check if the confirm password matches the new password
+            if (!confirmPassword.equals(newPassword)) {
+                FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Passwords do not match", null);
+                FacesContext.getCurrentInstance().addMessage("dialogs:pwd2", message);
+                return null; // Return null to stay on the same page
+            }
+            // Update username and password
+            currentEmployee.setUsername(newUsername);
+            currentEmployee.setPassword(newPassword);
+
+            // Merge the updated employee
+            employeeEntityManager.merge(currentEmployee);
+
+            // Reset confirm password
+            confirmPassword = null;
+
+            // Hide the dialog or perform other necessary actions
+            PrimeFaces.current().executeScript("PF('editProfileDialog').hide()");
+
+            return "settings?faces-redirect=true";
+        } else {
+            return null;
+        }
+    }
+
+
+
+
+
+    /**
+     * Edits the currently logged-in Employee's username and password.
+     *
+     * @param newUsername the new username to set
+     * @param newPassword the new password to set
+     * @return a string for navigation
+     */
+//    public String editOwnUsernameAndPassword(String newUsername, String newPassword) {
+//        if (currentEmployee != null && passwordsMatch) {
+//            // Update username and password
+//            currentEmployee.setUsername(newUsername);
+//            currentEmployee.setPassword(newPassword);
+//
+//            // Merge the updated employee
+//            employeeEntityManager.merge(currentEmployee);
+//
+//            // Hide the dialog or perform other necessary actions
+//            PrimeFaces.current().executeScript("PF('editProfileDialog').hide()");
+//            return "success";
+//        } else {
+//            return null;
+//        }
+//    }
+
 
 }
+
