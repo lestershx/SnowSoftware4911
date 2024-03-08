@@ -197,15 +197,15 @@ ALTER TABLE SupervisorEmployee
 
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
-        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE TimesheetRow
     ADD CONSTRAINT fk_timesheetRow_timesheet
-        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE ON DELETE CASCADE;
+        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE;
 
 ALTER TABLE ProjectEmployee
     ADD CONSTRAINT fk_projectEmployee_employee
-        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE,
     ADD CONSTRAINT fk_projectEmployee_project
         FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE;
 
