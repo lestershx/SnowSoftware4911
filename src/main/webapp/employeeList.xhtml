@@ -18,15 +18,13 @@
       </ui:define>
       <ui:define name="content">
         <div>
-          <ui:include
-              src="/component/dataTable/employeeList/employeeList.xhtml"
-            />
+          <ui:include src="/component/dataTable/employeeList/employeeList.xhtml"/>
             <h:form id="dialogs">
                 <!-- Edit Employee Dialog -->
-                <ui:include src="/component/dataTable/employeeList/editEmployeeForm.xhtml"/>
+                <ui:include src="/component/form/employee/editEmployeeForm.xhtml"/>
 
                 <!-- Add Employee Dialog -->
-                <ui:include src="/component/dataTable/employeeList/addEmployeeForm.xhtml"/>
+                <ui:include src="/component/form/employee/addEmployeeForm.xhtml"/>
 
                 <!-- Delete Employee dialog -->
                 <p:confirmDialog widgetVar="deleteEmployeeDialog" showEffect="fade" width="300"
