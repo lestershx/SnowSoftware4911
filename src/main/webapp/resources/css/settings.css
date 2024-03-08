@@ -1,0 +1,49 @@
+.settings-form {
+    max-width: 400px;
+    margin: auto;
+    margin-left: 100px; /* Use double forward slash for comments */
+}
+
+.settings-info {
+    width: 90%;
+    margin: auto;
+    border: 1px solid #d6d6d6;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.settings-info td {
+    padding: 25px;
+    text-align: left;
+}
+
+.settings-info th {
+    background-color: #fff;
+    padding: 20px; /* Use double forward slash for comments */
+}
+
+.settings-info tr:nth-child(even) {
+    background-color: #fff;
+    border: 1px solid #d6d6d6;
+}
+
+.settings-info td:not(:last-child) {
+    border-right: 1px solid #d6d6d6;
+}
+
+.settings-info tr:not(:first-child) td {
+    border-top: 1px solid #d6d6d6;
+}
+
+.flex-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.flex-item {
+    margin-right: 30px;
+}
+
+
