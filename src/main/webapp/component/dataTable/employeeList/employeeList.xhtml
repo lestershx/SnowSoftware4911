@@ -205,7 +205,8 @@
                       widgetVar="dlg2"
                       modal="true"
                       minHeight="100"
-                      width="550">
+                      width="550"
+                      id="editEmployeeModalDialogue">
                 <p:outputPanel id="edit-employee-content" class="ui-fluid">
 
                     <div class="field p-2 registerFormLeftInputPadding">
@@ -256,7 +257,7 @@
                                 <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
                             </p:selectOneMenu>
                             </span>
-                        <p:message for="labourGradeDropDownField" />
+<!--                        <p:message for="labourGradeDropDownField" />-->
                     </div>
                     <!--role checkbox field-->
                     <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">
