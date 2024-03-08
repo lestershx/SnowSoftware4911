@@ -296,31 +296,31 @@ VALUES
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
                      projectName, projectDescription, projectStatus, budget)
 VALUES
-    ('A1', '2021-01-01', '2021-01-01', 'Betty', 'Betty', 'ProjectA1', 'This is database requirement', 'OPEN', 1000000),
+    ('A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA1', 'This is database requirement', 'OPEN', 1000000),
     ('B', '2021-01-01', '2021-01-01', 'Jake', 'Jake', 'ProjectB', 'React requirement', 'OPEN', 200000000),
     ('C', '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'ProjectC', 'JSF requirement', 'CLOSED', 3000000),
     ('D', '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'ProjectD', 'JSF requirement', 'CLOSED', 300000000),
     ('E', '2021-01-01', NULL, 'test', 'test', 'ProjectE', 'This is database requirement', 'CLOSED', 1000000),
     ('F', '2021-01-01', NULL, 'test', 'test', 'ProjectF', 'React requirement', 'OPEN', 200000000),
-    ('A2', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA2', 'This is database requirement', 'OPEN', 20240000),
-    ('A3', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA3', 'This is database requirement', 'CLOSED', 3403000),
-    ('A4', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA4', 'This is database requirement', 'OPEN', 7000400),
-    ('A5', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA5', 'This is database requirement', 'OPEN', 20240000),
-    ('A6', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA6', 'This is database requirement', 'CLOSED', 3403000),
-    ('A7', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA7', 'This is database requirement', 'ARCHIVED', 7000400),
-    ('A8', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA8', 'This is database requirement', 'ARCHIVED', 20240000),
-    ('A9', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA9', 'This is database requirement', 'CLOSED', 3403000),
-    ('A10', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA10', 'This is database requirement', 'OPEN', 7000400),
-    ('A11', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA11', 'This is database requirement', 'ARCHIVED', 3403000),
-    ('A12', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA12', 'This is database requirement', 'CLOSED', 7000400),
-    ('A13', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA13', 'This is database requirement', 'CLOSED', 3403000),
-    ('A14', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA14', 'This is database requirement', 'OPEN', 7000400),
-    ('A15', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA15', 'This is database requirement', 'OPEN', 20240000),
-    ('A16', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA16', 'This is database requirement', 'CLOSED', 3403000),
-    ('A17', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA17', 'This is database requirement', 'ARCHIVED', 7000400),
-    ('A18', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA18', 'This is database requirement', 'ARCHIVED', 20240000),
-    ('A19', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA19', 'This is database requirement', 'CLOSED', 3403000),
-    ('A20', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400);
+    ('A2', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA2', 'This is database requirement', 'OPEN', 20240000),
+    ('A3', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA3', 'This is database requirement', 'CLOSED', 3403000),
+    ('A4', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA4', 'This is database requirement', 'OPEN', 7000400),
+    ('A5', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA5', 'This is database requirement', 'OPEN', 20240000),
+    ('A6', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA6', 'This is database requirement', 'CLOSED', 3403000),
+    ('A7', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA7', 'This is database requirement', 'ARCHIVED', 7000400),
+    ('A8', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA8', 'This is database requirement', 'ARCHIVED', 20240000),
+    ('A9', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA9', 'This is database requirement', 'CLOSED', 3403000),
+    ('A10', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA10', 'This is database requirement', 'OPEN', 7000400),
+    ('A11', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA11', 'This is database requirement', 'ARCHIVED', 3403000),
+    ('A12', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA12', 'This is database requirement', 'CLOSED', 7000400),
+    ('A13', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA13', 'This is database requirement', 'CLOSED', 3403000),
+    ('A14', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA14', 'This is database requirement', 'OPEN', 7000400),
+    ('A15', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA15', 'This is database requirement', 'OPEN', 20240000),
+    ('A16', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA16', 'This is database requirement', 'CLOSED', 3403000),
+    ('A17', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA17', 'This is database requirement', 'ARCHIVED', 7000400),
+    ('A18', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA18', 'This is database requirement', 'ARCHIVED', 20240000),
+    ('A19', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA19', 'This is database requirement', 'CLOSED', 3403000),
+    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400);
 
 
 -- Populating ProjectEmployee data
@@ -362,7 +362,7 @@ VALUES
 INSERT INTO Budget (budgetId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
                     P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
 VALUES
-    (1, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100, 100, 100, 100, 100),
+    (1, '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 100, 100, 100, 100, 100, 100, 100, 100),
     (2, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
     (3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
     (4, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100, 100, 100, 100, 100),
@@ -374,7 +374,7 @@ VALUES
     (10, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
     (11, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
     (12, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
-    (13, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100, 100, 100, 100, 100),
+    (13, '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 100, 100, 100, 100, 100, 100, 100, 100),
     (14, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
     (15, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
     (16, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100, 100, 100, 100, 100),
@@ -391,7 +391,7 @@ VALUES
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
                          projectId, parentWorkPackageId)
 VALUES
-    ('A1', '2021-01-01', '2021-01-01', 'Betty', NULL, 'A1', 'A1'),
+    ('A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, 'A1', 'A1'),
     ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
     ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
     ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
