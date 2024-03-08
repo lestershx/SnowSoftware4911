@@ -13,7 +13,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
- * Represents a Budget in the Snow Software Solution enterprise system.
+ * Represents a PersonDay in the Snow Software Solution enterprise system.
  * Handles the number of person-days for each P-level which is used for
  * project management and calculation of charges.
  *
@@ -22,28 +22,28 @@ import java.time.LocalDate;
  */
 @Dependent
 @Entity
-@Table(name = "Budget")
-public class Budget implements Serializable {
+@Table(name = "PersonDay")
+public class PersonDay implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
     /**
-     * The budget id.
+     * The personDay id.
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "budgetId")
-    private int budgetId;
+    @Column(name = "personDayId")
+    private int personDayId;
 
     /**
-     * The date the budget was last modified.
+     * The date the personDay was last modified.
      */
     @Column(name = "modifiedDate")
     private LocalDate modifiedDate;
 
     /**
-     * The name of the person who last modified the budget.
+     * The name of the person who last modified the personDay.
      *
      * Note: Future improvements can be made by linking this to the actual
      * Employee using the employeeId.
@@ -52,7 +52,7 @@ public class Budget implements Serializable {
     private String modifiedBy;
 
     /**
-     * The name of the person who created the budget.
+     * The name of the person who created the personDay.
      *
      * Note: Future improvements can be made by linking this to the actual
      * Employee using the employeeId.
@@ -61,7 +61,7 @@ public class Budget implements Serializable {
     private String createdBy;
 
     /**
-     * The date the budget was created.
+     * The date the personDay was created.
      */
     @Column(name = "createdDate")
     private LocalDate createdDate;
@@ -117,23 +117,23 @@ public class Budget implements Serializable {
     /**
      * No argument constructor.
      */
-    public Budget() {
+    public PersonDay() {
     }
 
     /**
-     * Getter for the budget id.
-     * @return budgetId
+     * Getter for the personDay id.
+     * @return personDayId
      */
-    public int getBudgetId() {
-        return budgetId;
+    public int getPersonDayId() {
+        return personDayId;
     }
 
     /**
-     * Setter for the budget id.
-     * @param budgetId to set
+     * Setter for the personDay id.
+     * @param personDayId to set
      */
-    public void setBudgetId(int budgetId) {
-        this.budgetId = budgetId;
+    public void setPersonDayId(int personDayId) {
+        this.personDayId = personDayId;
     }
 
     /**
@@ -153,7 +153,7 @@ public class Budget implements Serializable {
     }
 
     /**
-     * Getter for the name of the person who last modified the budget.
+     * Getter for the name of the person who last modified the personDay.
      * @return modifiedBy
      */
     public String getModifiedBy() {
@@ -161,7 +161,7 @@ public class Budget implements Serializable {
     }
 
     /**
-     * Setter for the name of the person who last modified the budget.
+     * Setter for the name of the person who last modified the personDay.
      * @param modifiedBy the person to set
      */
     public void setModifiedBy(String modifiedBy) {
@@ -169,7 +169,7 @@ public class Budget implements Serializable {
     }
 
     /**
-     * Getter for the name of the person who created the budget.
+     * Getter for the name of the person who created the personDay.
      * @return createdBy
      */
     public String getCreatedBy() {
@@ -177,7 +177,7 @@ public class Budget implements Serializable {
     }
 
     /**
-     * Setter for the name of the person who created the budget.
+     * Setter for the name of the person who created the personDay.
      * @param createdBy the person to set
      */
     public void setCreatedBy(String createdBy) {
