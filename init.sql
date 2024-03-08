@@ -24,18 +24,18 @@ CREATE TABLE Employee
     vacationDays FLOAT,
     isHumanResource BOOLEAN,
     isSystemAdmin BOOLEAN,
-    supervisorId INT NOT NULL UNIQUE,
-    timesheetApproverId INT NOT NULL UNIQUE,
+    supervisorId INT,
+    FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId),
     PRIMARY KEY(employeeId)
 );
 
--- CREATE TABLE SUPERVISOR_EMPLOYEE
-DROP TABLE IF EXISTS SupervisorEmployee;
-CREATE TABLE SupervisorEmployee
+-- CREATE TABLE TIMESHEET_APPROVER_EMPLOYEE
+DROP TABLE IF EXISTS TimesheetApproverEmployee;
+CREATE TABLE TimesheetApproverEmployee
 (
-    supervisorId INT NOT NULL,
+    timesheetApproverEmployeeId INT NOT NULL,
     employeeId INT NOT NULL,
-    PRIMARY KEY (supervisorId, employeeId)
+    PRIMARY KEY (timesheetApproverEmployeeId, employeeId)
 );
 
 -- CREATE TABLE TIMESHEET
@@ -180,12 +180,6 @@ ALTER TABLE Employee
     ADD CONSTRAINT fk_employee_labourGradeRate
         FOREIGN KEY (labourGradeId) REFERENCES LabourGradeRate(labourGradeId) ON UPDATE CASCADE;
 
-ALTER TABLE SupervisorEmployee
-    ADD CONSTRAINT fk_supervisoremployee_employee1
-        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
-    ADD CONSTRAINT fk_supervisoremployee_employee2
-        FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
-
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
         FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
@@ -240,25 +234,33 @@ VALUES
 
 -- Populating employee data
 INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
-                      flexDays, vacationDays, isHumanResource, isSystemAdmin, supervisorId, timesheetApproverId)
+                      flexDays, vacationDays, isHumanResource, isSystemAdmin, supervisorId)
 VALUES
-    ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, 1, 1),
-    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, 2, 2),
-    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, 3, 3),
-    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, 4, 4),
-    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, 5, 5),
-    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, 6, 6),
-    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, 7, 7),
-    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, 8, 8),
-    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, 9, 9),
-    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, 10, 10);
+    ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, NULL),
+    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, NULL),
+    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL),
+    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL),
+    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL),
+    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL),
+    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL),
+    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL),
+    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL),
+    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, NULL),
+    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL);
 
--- Populating supervisor data
-INSERT INTO SupervisorEmployee (supervisorId, employeeId) VALUES
-    (1, 9),(1, 8),(1, 7),(1, 6),(1, 5),(1, 4), (1, 3),
-    (2, 9),(2, 8),(2, 7),(2, 6),(2, 5),(2, 4),
-    (3, 9),(3, 8),(3, 7),(3, 6),(3, 5),
-    (4, 9),(4, 8),(4, 7),(4, 6);
+-- Setting all employee's supervisor to be 'HR'
+UPDATE Employee
+SET supervisorId = 10;
+
+-- Setting first 4 employee's supervisor to be 'HR2'
+UPDATE Employee
+SET supervisorId = 11
+WHERE employeeId < 5;
+
+-- Populating timesheet approver data
+INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
+    (11, 1), (11, 2), (11, 3), (11, 4), (10, 5), (10, 6),
+    (10, 7), (10, 8), (10, 9), (11, 10), (10,11);
 
 -- Populating Timesheet data
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,

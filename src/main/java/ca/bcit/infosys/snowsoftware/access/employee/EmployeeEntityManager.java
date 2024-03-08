@@ -85,7 +85,7 @@ public class EmployeeEntityManager implements Serializable {
             TypedQuery<Employee> query = entityManager.createQuery(
                 "SELECT e from Employee e WHERE e.username LIKE :username "
                     + "ESCAPE '!'", Employee.class);
-            query.setParameter("username", "%" + username + "%");
+            query.setParameter("username",username);
             return query.getSingleResult();
         } catch (NoResultException e) {
             // returns null if nothing is found
@@ -124,4 +124,8 @@ public class EmployeeEntityManager implements Serializable {
             return null;
         }
     }
+
+    // getHREmployee()
+
+    // getAllProjectManagers()
 }

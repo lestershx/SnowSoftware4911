@@ -5,11 +5,20 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 
 /**
@@ -151,6 +160,38 @@ public class Employee implements Serializable {
      */
     @Column(name = "isSystemAdmin")
     private boolean isSystemAdmin;
+
+    /**
+     * This employee's supervisor.
+     */
+    @ManyToOne
+    @JoinColumn(name = "supervisorId")
+    private Employee supervisor;
+
+    /**
+     * The list of employees an individual employee manages.
+     */
+    @OneToMany(mappedBy = "supervisor")
+    private List<Employee> subordinates = new ArrayList<Employee>();
+
+    /**
+     * Represents the set of employees that can approve this employee's
+     * timesheets. A set is used here since an employee should only appear
+     * once in the collection.
+     */
+    @ManyToMany
+    @JoinTable(name = "TimesheetApproverEmployee",
+        joinColumns = @JoinColumn(name = "timesheetApproverEmployeeId"),
+        inverseJoinColumns = @JoinColumn(name = "employeeId"))
+    private Set<Employee> timesheetApprovers = new HashSet<>();
+
+    /**
+     * Represents the set of employees' timesheets that this employee can
+     * approve. A set is used here since an employee should only appear once
+     * in the collection.
+     */
+    @ManyToMany(mappedBy = "timesheetApprovers")
+    private Set<Employee> approvedBy = new HashSet<>();
 
     /**
      * The no argument constructor for an Employee.
@@ -352,6 +393,72 @@ public class Employee implements Serializable {
     }
 
     /**
+     * Getter for the supervisor.
+     * @return supervisor
+     */
+    public Employee getSupervisor() {
+        return supervisor;
+    }
+
+    /**
+     * Setter for the supervisor.
+     * @param supervisor to be set
+     */
+    public void setSupervisor(Employee supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    /**
+     * Getter for subordinates.
+     * @return subordinates
+     */
+    public List<Employee> getSubordinates() {
+        return subordinates;
+    }
+
+    /**
+     * Setter for subordinates.
+     * @param subordinates to be set
+     */
+    public void setSubordinates(List<Employee> subordinates) {
+        this.subordinates = subordinates;
+    }
+
+    /**
+     * Getter for timesheetApprovers.
+     * @return timesheetApprovers
+     */
+    public Set<Employee> getTimesheetApprovers() {
+        return timesheetApprovers;
+    }
+
+
+    /**
+     * Setter for timesheetApprovers.
+     * @param timesheetApprovers to be set.
+     */
+    public void setTimesheetApprovers(Set<Employee> timesheetApprovers) {
+        this.timesheetApprovers = timesheetApprovers;
+    }
+
+    /**
+     * Getter for approvedBy.
+     * @return approvedBy
+     */
+    public Set<Employee> getApprovedBy() {
+        return approvedBy;
+    }
+
+    /**
+     * Setter for approvedBy.
+     * @param approvedBy to be set
+     */
+    public void setApprovedBy(Set<Employee> approvedBy) {
+        this.approvedBy = approvedBy;
+    }
+
+    /**
+     * Returns the employee info as a string.
      * Returns the hash code for this employee object.
      * @return hash code for this employee object
      */
