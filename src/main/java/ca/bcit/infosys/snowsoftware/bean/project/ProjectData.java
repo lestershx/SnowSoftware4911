@@ -248,6 +248,7 @@ public class ProjectData implements Serializable {
         projectEntityManager.merge(project);
         return null;
     }
+
     /**
      * Formats the budget for readability.
      *
