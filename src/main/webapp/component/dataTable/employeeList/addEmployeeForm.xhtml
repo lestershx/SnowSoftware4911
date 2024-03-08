@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+    <h:outputStylesheet library="css" name="projectForm.css"/>
+</h:head>
+<h:body>
+    <ui:composition>
+        <!-- Edit Employee Dialog -->
+        <p:dialog header="#{msgs.newEmployeeModal}" widgetVar="dlg1" modal="true" minHeight="100" width="550">
+            <!--register form-->
+            <div class="flex flex-wrap registerFormInputContainer">
+                <!--first name input field-->
+                <div class="field p-2 registerFormLeftInputPadding">
+                    <span class="ui-float-label">
+                        <p:inputText id="firstNameRegisterInputField" class="h-3rem"
+                                     value="#{RegisterEmployee.firstName}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
+                    </span>
+                </div>
+                <!--last name input field-->
+                <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:inputText id="lastNameRegisterInputField" class="h-3rem"
+                                     value="#{RegisterEmployee.lastName}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
+                    </span>
+                </div>
+                <!--username input field-->
+                <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:inputText id="usernameRegisterInputField" class="h-3rem"
+                                     value="#{RegisterEmployee.username}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.username}"/>
+                        <p:message for="usernameRegisterInputField"/>
+                    </span>
+                </div>
+
+                <!--password input field-->
+                <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:password id="passwordRegisterInputField" class="h-3rem"
+                                    value="#{RegisterEmployee.password}" required="true" toggleMask="true"
+                                    redisplay="true"/>
+                        <p:outputLabel for="@previous" value="#{msgs.password}"/>
+                    </span>
+                </div>
+
+                <!--labour grade dropdown field-->
+                <div class="field col-12 md:col-4 registerDropDownDiv labourGradeDiv">
+                    <span class="ui-float-label">
+                        <p:selectOneMenu id="labourGradeDropDownField" required="true"
+                                         value="#{RegisterEmployee.labourGrade}" class="h-3rem" dynamic="true">
+                                <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
+                        </p:selectOneMenu>
+                    </span>
+                    <p:message for="labourGradeDropDownField"/>
+                </div>
+
+                <!--role checkbox field-->
+                <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">
+                    <p:selectOneRadio id="rolesRadio" styleClass="registerFormRadioButtons"
+                                      value="#{RegisterEmployee.selectedRole}" unselectable="true">
+                        <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN"/>
+                        <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES"/>
+                    </p:selectOneRadio>
+                </div>
+
+                <!--supervisor text search field-->
+                <div class="field col-12 md:col-4 supervisorTextSearchDropDownDiv">
+                    <p:outputLabel value="${msgs.supervisor}" for="@next"/>
+                    <p:autoComplete id="supervisorTextSearchDropDown" dropdown="true"
+                                    value="#{RegisterEmployee.searchSupervisorText}"
+                                    completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
+                                    scrollHeight="250"/>
+                </div>
+
+            </div>
+
+            <div class="flex flex-row-reverse">
+                <!--Add employee button-->
+                <p:commandButton style="margin-right: 10px" value="#{msgs.create}"
+                                 action="#{RegisterEmployee.addEmployee()}"
+                                 onclick="PF('dlg1').hide();"/>
+                <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
+            </div>
+
+        </p:dialog>
+    </ui:composition>
+</h:body>
+</html>

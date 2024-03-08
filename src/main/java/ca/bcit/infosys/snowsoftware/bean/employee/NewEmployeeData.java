@@ -41,7 +41,6 @@ public class NewEmployeeData implements Serializable {
 
     static {
         LABOUR_GRADE_ITEMS = new LinkedHashMap<>();
-        LABOUR_GRADE_ITEMS.put("Select Labour Grade", Employee.LabourGrade.NONE);
         LABOUR_GRADE_ITEMS.put("JS", Employee.LabourGrade.JS);
         LABOUR_GRADE_ITEMS.put("DS", Employee.LabourGrade.DS);
         LABOUR_GRADE_ITEMS.put("P1", Employee.LabourGrade.P1);
@@ -311,20 +310,18 @@ public class NewEmployeeData implements Serializable {
 
         isSystemAdmin = Objects.equals(selectedRole, "SYSTEM_ADMIN");
 
-        int labourGradeId = 0;
-        System.out.println("Labour grade is: " + labourGrade);
-        System.out.println("Labour grade ID is: " + labourGradeId);
+        int labourGradeId = 2;
 
         switch (labourGrade) {
-            case JS -> labourGradeId = 1;
-            case DS -> labourGradeId = 2;
-            case P1 -> labourGradeId = 3;
-            case P2 -> labourGradeId = 4;
-            case P3 -> labourGradeId = 5;
-            case P4 -> labourGradeId = 6;
-            case P5 -> labourGradeId = 7;
-            case P6 -> labourGradeId = 8;
-            case NONE -> {
+            case JS -> labourGradeId = 0;
+            case DS -> labourGradeId = 1;
+            case P1 -> labourGradeId = 2;
+            case P2 -> labourGradeId = 3;
+            case P3 -> labourGradeId = 4;
+            case P4 -> labourGradeId = 5;
+            case P5 -> labourGradeId = 6;
+            case P6 -> labourGradeId = 7;
+            default -> {
                 FacesMessage
                     message = new FacesMessage(bundle.getString(
                     "noLabourGradeSelected"));
@@ -332,7 +329,6 @@ public class NewEmployeeData implements Serializable {
                 context.addMessage("registerForm:labourGradeDropDownField",
                     message);
             }
-            default -> System.out.println("No labour grade selected");
         }
 
         Employee employee = new Employee();
@@ -350,7 +346,7 @@ public class NewEmployeeData implements Serializable {
         lastName = "";
         username = "";
         password = "";
-        labourGrade = Employee.LabourGrade.JS;
+        labourGrade = Employee.LabourGrade.P1;
         isHumanResource = false;
         isSystemAdmin = false;
 

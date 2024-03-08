@@ -115,12 +115,7 @@ public class Employee implements Serializable {
         /**
          * Pay grade level 6.
          */
-        P6,
-
-        /**
-         * If no pay grade selected.
-         */
-        NONE
+        P6
     }
 
     /**
@@ -180,9 +175,9 @@ public class Employee implements Serializable {
      * once in the collection.
      */
     @ManyToMany
-    @JoinTable(name = "TimesheetApproverEmployee",
-        joinColumns = @JoinColumn(name = "timesheetApproverEmployeeId"),
-        inverseJoinColumns = @JoinColumn(name = "employeeId"))
+//    @JoinTable(name = "TimesheetApproverEmployee",
+//        joinColumns = @JoinColumn(name = "timesheetApproverEmployeeId"),
+//        inverseJoinColumns = @JoinColumn(name = "employeeId"))
     private Set<Employee> timesheetApprovers = new HashSet<>();
 
     /**

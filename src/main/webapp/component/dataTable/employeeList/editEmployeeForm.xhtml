@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+    <h:outputStylesheet library="css" name="projectForm.css"/>
+</h:head>
+<h:body>
+    <ui:composition>
+        <p:dialog responsive="true"
+                  header="#{msgs.editEmployeeModal}"
+                  widgetVar="dlg2"
+                  modal="true"
+                  minHeight="100"
+                  width="550"
+                  id="editEmployeeModalDialogue">
+            <p:outputPanel id="edit-employee-content" class="ui-fluid">
+
+                <div class="field p-2 registerFormLeftInputPadding">
+                        <span class="ui-float-label">
+                            <p:inputText id="firstNameEditInputField" class="h-3rem"
+                                         value="#{EmployeeData.employeeToEdit.firstName}"
+                                         required="true" size="23"/>
+                            <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
+                        </span>
+                </div>
+
+                <!--last name input field-->
+                <div class="field p-2">
+                        <span class="ui-float-label">
+                            <p:inputText id="lastNameEditInputField" class="h-3rem"
+                                         value="#{EmployeeData.employeeToEdit.lastName}"
+                                         required="true" size="23"/>
+                            <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
+                        </span>
+                </div>
+
+
+                <!--username input field-->
+                <div class="field p-2">
+                        <span class="ui-float-label">
+                            <p:inputText id="usernameEditInputField" class="h-3rem"
+                                         value="#{EmployeeData.employeeToEdit.username}"
+                                         required="true" size="23"/>
+                            <p:outputLabel for="@previous" value="#{msgs.username}"/>
+                        </span>
+                </div>
+
+                <!--password input field-->
+                <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:password id="passwordEditInputField" class="h-3rem"
+                                    value="#{EmployeeData.employeeToEdit.password}"
+                                    required="true" toggleMask="true"
+                                    redisplay="true"/>
+                        <p:outputLabel for="@previous" value="#{msgs.password}"/>
+                    </span>
+                </div>
+
+                <!--labour grade dropdown field-->
+                <div class="field col-12 md:col-4 registerDropDownDiv labourGradeDiv">
+                        <span class="ui-float-label">
+                            <p:outputLabel for="@next" value="#{msgs.labourGrade.toUpperCase()}"/>
+                            <p:selectOneMenu id="labourGradeDropDownEditField" required="true"
+                                             value="#{EmployeeData.employeeToEditLabourGrade}"
+                                             class="h-3rem" dynamic="true">
+                                <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
+                            </p:selectOneMenu>
+                            </span>
+                    <!--                        <p:message for="labourGradeDropDownField" />-->
+                </div>
+                <!--role checkbox field-->
+                <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">
+                    <p:selectOneRadio id="editRolesRadio" styleClass="registerFormRadioButtons"
+                                      value="#{EmployeeData.employeeToEditSelectedRole}" unselectable="true">
+                        <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN"/>
+                        <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES"/>
+                    </p:selectOneRadio>
+                </div>
+
+                <div class="flex flex-row-reverse">
+                    <!--Add employee button-->
+                    <p:commandButton styleClass="edit-button" value="#{msgs.submit}"
+                                     action="#{EmployeeData.editEmployee()}"
+                                     onclick="PF('dlg2').hide();"/>
+                    <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
+                </div>
+
+            </p:outputPanel>
+        </p:dialog>
+    </ui:composition>
+</h:body>
+</html>

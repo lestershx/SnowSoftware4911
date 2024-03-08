@@ -151,17 +151,14 @@ public class EmployeeData implements Serializable {
 
         // TODO: need to fix message for no labour grade selected
         switch (employeeToEditLabourGrade) {
-            case JS -> employeeToEdit.setLabourGradeId(1);
-            case DS -> employeeToEdit.setLabourGradeId(2);
-            case P1 -> employeeToEdit.setLabourGradeId(3);
-            case P2 -> employeeToEdit.setLabourGradeId(4);
-            case P3 -> employeeToEdit.setLabourGradeId(5);
-            case P4 -> employeeToEdit.setLabourGradeId(6);
-            case P5 -> employeeToEdit.setLabourGradeId(7);
-            case P6 -> employeeToEdit.setLabourGradeId(8);
-            case NONE -> {
-                System.out.println("No labour grade selected");
-            }
+            case JS -> employeeToEdit.setLabourGradeId(0);
+            case DS -> employeeToEdit.setLabourGradeId(1);
+            case P1 -> employeeToEdit.setLabourGradeId(2);
+            case P2 -> employeeToEdit.setLabourGradeId(3);
+            case P3 -> employeeToEdit.setLabourGradeId(4);
+            case P4 -> employeeToEdit.setLabourGradeId(5);
+            case P5 -> employeeToEdit.setLabourGradeId(6);
+            case P6 -> employeeToEdit.setLabourGradeId(7);
             default -> System.out.println("No labour grade selected");
         }
 
@@ -218,5 +215,9 @@ public class EmployeeData implements Serializable {
 
     public void clearEmployeeList() {
         employeeList.clear();
+    }
+
+    public Employee.LabourGrade getLabourGradeEnum(int labourGrade) {
+        return Employee.LabourGrade.values()[labourGrade];
     }
 }
