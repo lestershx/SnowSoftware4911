@@ -254,7 +254,7 @@ public class EmployeeData implements Serializable {
     public void setPasswordsMatch(boolean passwordsMatch) {
         this.passwordsMatch = passwordsMatch;
     }
-    
+
     public String editOwnUsernameAndPassword(String newUsername, String newPassword) {
         if (currentEmployee != null) {
             // Check if the confirm password matches the new password
@@ -281,35 +281,5 @@ public class EmployeeData implements Serializable {
             return null;
         }
     }
-
-
-
-
-
-    /**
-     * Edits the currently logged-in Employee's username and password.
-     *
-     * @param newUsername the new username to set
-     * @param newPassword the new password to set
-     * @return a string for navigation
-     */
-//    public String editOwnUsernameAndPassword(String newUsername, String newPassword) {
-//        if (currentEmployee != null && passwordsMatch) {
-//            // Update username and password
-//            currentEmployee.setUsername(newUsername);
-//            currentEmployee.setPassword(newPassword);
-//
-//            // Merge the updated employee
-//            employeeEntityManager.merge(currentEmployee);
-//
-//            // Hide the dialog or perform other necessary actions
-//            PrimeFaces.current().executeScript("PF('editProfileDialog').hide()");
-//            return "success";
-//        } else {
-//            return null;
-//        }
-//    }
-
-
 }
 

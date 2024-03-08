@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <!--edit leave form-->
+
+      <h:form id="editLeaveForm" class="w-full">
+        <div class="field grid">
+          <p:outputLabel
+            for="sickDaysInputField"
+            styleClass="col-fixed"
+            class="w-16rem"
+            value="#{msgs.sickDays.toUpperCase()}"
+          />
+          <div class="col">
+            <p:inputText
+              id="sickDaysInputField"
+              value="#{EmployeeData.currentEmployee.sickDaysTaken}"
+            />
+            <p:message for="sickDaysInputField" styleClass="message" />
+          </div>
+        </div>
+
+        <div class="field grid">
+          <p:outputLabel
+            for="flexDaysInputField"
+            styleClass="col-fixed"
+            class="w-16rem"
+            value="#{msgs.flexDays.toUpperCase()}"
+          />
+          <div class="col">
+            <p:inputText
+              id="flexDaysInputField"
+              value="#{EmployeeData.currentEmployee.flexDays}"
+            />
+            <p:message for="flexDaysInputField" styleClass="message" />
+          </div>
+        </div>
+
+        <div class="field grid">
+          <p:outputLabel
+            for="vacationDaysInputField"
+            styleClass="col-fixed"
+            class="w-16rem"
+            value="#{msgs.vacationDays.toUpperCase()}"
+          />
+          <div class="col">
+            <p:inputText
+              id="vacationDaysInputField"
+              value="#{EmployeeData.currentEmployee.vacationDays}"
+            />
+            <p:message for="vacationDaysInputField" styleClass="message" />
+          </div>
+        </div>
+
+        <p:message for="editLeaveForm" />
+
+        <div class="flex justify-content-start">
+          <!--Save button-->
+          <div class="w-10rem" style="float: right">
+            <p:commandButton
+              class="ui-button primary-color w-8"
+              value="#{msgs.save.toUpperCase()}"
+              action="#{EmployeeData.saveLeave()}"
+              ajax="false"
+            />
+          </div>
+
+          <!--Cancel button-->
+          <div class="w-10rem">
+            <p:commandButton
+              class="ui-button primary-color w-8"
+              value="#{msgs.cancel.toUpperCase()}"
+              action="#{EmployeeData.cancelLeave()}"
+              ajax="false"
+            />
+          </div>
+        </div>
+      </h:form>
+    </ui:composition>
+  </h:body>
+</html>
