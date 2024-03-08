@@ -180,7 +180,7 @@
                 <p:column exportable="false">
                     <p:commandButton icon="pi pi-pencil" update=":dialogs:edit-employee-content"
                                      oncomplete="PF('dlg2').show()"
-                                     styleClass="edit-button rounded-button ui-button-icon" process="@this">
+                                     styleClass="ui-button-link bold-icon" process="@this">
                         <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
                         <p:resetInput target=":dialogs:edit-employee-content" />
                     </p:commandButton>
@@ -188,7 +188,7 @@
 
                 <!-- Delete employee -->
                 <p:column>
-                    <p:commandButton styleClass="ui-button-outlined ui-state-hover rounded-button" icon="pi pi-trash"
+                    <p:commandButton styleClass="ui-button-link bold-icon" icon="pi pi-trash"
                                      process="@this" oncomplete="PF('deleteEmployeeDialog').show()">
                         <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
                     </p:commandButton>
@@ -269,7 +269,7 @@
 
                     <div class="flex flex-row-reverse">
                         <!--Add employee button-->
-                        <p:commandButton style="margin-right: 10px" value="#{msgs.submit}"
+                        <p:commandButton styleClass="edit-button" value="#{msgs.submit}"
                                          action="#{EmployeeData.editEmployee()}"
                                          onclick="PF('dlg2').hide();"/>
                         <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
