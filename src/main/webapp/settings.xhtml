@@ -15,16 +15,22 @@
       <ui:define name="navigation">
         <ui:include src="/component/navigationBar/navigationBar.xhtml" />
       </ui:define>
-      <ui:define name="content">
-        <!-- <div> -->
-          <ui:include src="/component/dataTable/settings/leaveList.xhtml"/>
-          <ui:include src="/component/dataTable/settings/profile.xhtml"/>
-        <!-- Employee Data Table -->
-        <h:panelGroup rendered="true">
-          <ui:include src="/component/form/editLeaveForm.xhtml" />
-        </h:panelGroup>
-        <!-- </div> -->
-      </ui:define>
+        <ui:define name="content">
+            <div class="container">
+                <!-- Leave List-->
+                <div class="left-panel">
+                    <ui:include src="/component/dataTable/settings/leaveList.xhtml"/>
+                    <br/>
+                    <!-- Edit Leave Form -->
+                    <ui:include class="edit-leave-form" src="/component/form/editLeaveForm.xhtml" />
+                </div>
+
+                <!-- Profile -->
+                <div class="right-panel">
+                    <ui:include src="/component/dataTable/settings/profile.xhtml"/>
+                </div>
+            </div>
+        </ui:define>
     </ui:composition>
   </h:body>
 </html>
