@@ -98,17 +98,17 @@ public class EmployeeData implements Serializable {
      * @return employeeToEditLabourGrade
      */
     public Employee.LabourGrade getEmployeeToEditLabourGrade() {
-        return Employee.LabourGrade.values()[employeeToEdit.getLabourGradeId()];
+        return employeeToEditLabourGrade;
     }
 
     /**
      * Setter for the employeeToEditLabourGrade.
      *
-     * @param employeeToEdit to be set
+     * @param labourGrade to be set
      */
     public void setEmployeeToEditLabourGrade(
-        Employee employeeToEdit) {
-        this.employeeToEditLabourGrade = Employee.LabourGrade.values()[employeeToEdit.getLabourGradeId()];
+        Employee.LabourGrade labourGrade) {
+        this.employeeToEditLabourGrade = labourGrade;
     }
 
     /**

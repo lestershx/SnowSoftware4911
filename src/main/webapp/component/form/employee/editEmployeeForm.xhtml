@@ -15,43 +15,43 @@
                   header="#{msgs.editEmployeeModal}"
                   widgetVar="dlg2"
                   modal="true"
-                  minHeight="100"
-                  width="550"
-                  id="editEmployeeModalDialogue">
-            <p:outputPanel id="edit-employee-content" class="ui-fluid">
+                  minHeight="100" width="550"
+                  id="editEmployeeModalDialog">
+            <p:outputPanel id="edit-employee-content">
+                <h:form id="editEmployee">
+                    <div class="flex flex-row justify-content-between">
+                        <!--first name input field-->
+                        <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:inputText id="firstNameEditInputField" class="h-3rem"
+                                     value="#{EmployeeData.employeeToEdit.firstName}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
+                    </span>
+                        </div>
+                        <!--last name input field-->
+                        <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:inputText id="lastNameEditInputField" class="h-3rem"
+                                     value="#{EmployeeData.employeeToEdit.lastName}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
+                    </span>
+                        </div>
+                    </div>
+                    <div class="flex flex-row justify-content-between">
+                        <!--username input field-->
+                        <div class="field p-2">
+                    <span class="ui-float-label">
+                        <p:inputText id="usernameEditInputField" class="h-3rem"
+                                     value="#{EmployeeData.employeeToEdit.username}"
+                                     required="true" size="23"/>
+                        <p:outputLabel for="@previous" value="#{msgs.username}"/>
+                    </span>
+                        </div>
 
-                <div class="field p-2 registerFormLeftInputPadding">
-                        <span class="ui-float-label">
-                            <p:inputText id="firstNameEditInputField" class="h-3rem"
-                                         value="#{EmployeeData.employeeToEdit.firstName}"
-                                         required="true" size="23"/>
-                            <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
-                        </span>
-                </div>
-
-                <!--last name input field-->
-                <div class="field p-2">
-                        <span class="ui-float-label">
-                            <p:inputText id="lastNameEditInputField" class="h-3rem"
-                                         value="#{EmployeeData.employeeToEdit.lastName}"
-                                         required="true" size="23"/>
-                            <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
-                        </span>
-                </div>
-
-
-                <!--username input field-->
-                <div class="field p-2">
-                        <span class="ui-float-label">
-                            <p:inputText id="usernameEditInputField" class="h-3rem"
-                                         value="#{EmployeeData.employeeToEdit.username}"
-                                         required="true" size="23"/>
-                            <p:outputLabel for="@previous" value="#{msgs.username}"/>
-                        </span>
-                </div>
-
-                <!--password input field-->
-                <div class="field p-2">
+                        <!--password input field-->
+                        <div class="field p-2">
                     <span class="ui-float-label">
                         <p:password id="passwordEditInputField" class="h-3rem"
                                     value="#{EmployeeData.employeeToEdit.password}"
@@ -59,37 +59,41 @@
                                     redisplay="true"/>
                         <p:outputLabel for="@previous" value="#{msgs.password}"/>
                     </span>
-                </div>
-
-                <!--labour grade dropdown field-->
-                <div class="field col-12 md:col-4 registerDropDownDiv labourGradeDiv">
-                        <span class="ui-float-label">
-                            <p:outputLabel for="@next" value="#{msgs.labourGrade.toUpperCase()}"/>
-                            <p:selectOneMenu id="labourGradeDropDownEditField" required="true"
-                                             value="#{EmployeeData.employeeToEditLabourGrade}"
-                                             class="h-3rem" dynamic="true">
-                                <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
-                            </p:selectOneMenu>
-                            </span>
-                    <!--                        <p:message for="labourGradeDropDownField" />-->
-                </div>
-                <!--role checkbox field-->
-                <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">
-                    <p:selectOneRadio id="editRolesRadio" styleClass="registerFormRadioButtons"
-                                      value="#{EmployeeData.employeeToEditSelectedRole}" unselectable="true">
-                        <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN"/>
-                        <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES"/>
-                    </p:selectOneRadio>
-                </div>
-
-                <div class="flex flex-row-reverse">
-                    <!--Add employee button-->
-                    <p:commandButton styleClass="edit-button" value="#{msgs.submit}"
-                                     action="#{EmployeeData.editEmployee()}"
-                                     onclick="PF('dlg2').hide();"/>
-                    <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
-                </div>
-
+                        </div>
+                    </div>
+                    <div class="flex flex-row justify-content-between">
+                        <!--labour grade dropdown field-->
+                        <div class="field p-2 registerDropDownDiv labourGradeDiv">
+                    <span class="output-label-above">
+                        <p:outputLabel for="@next" value="#{msgs.labourGrade.toUpperCase()}"/>
+                        <p:selectOneMenu id="labourGradeDropDownEditField" required="true"
+                                         value="#{EmployeeData.employeeToEditLabourGrade}"
+                                         class="h-3rem">
+                            <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
+                        </p:selectOneMenu>
+                        </span>
+                            <!-- <p:message for="labourGradeDropDownField" /> -->
+                        </div>
+                        <!--role checkbox field-->
+                        <div class="editRadioButtons">
+                            <div class="field p-2">
+                                <p:selectOneRadio id="editRolesRadio"
+                                                  value="#{EmployeeData.employeeToEditSelectedRole}"
+                                                  unselectable="true">
+                                    <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN"/>
+                                    <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES"/>
+                                </p:selectOneRadio>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Edit employee button-->
+                    <div class="flex flex-row-reverse">
+                        <p:commandButton styleClass="edit-button" value="#{msgs.submit}"
+                                         action="#{EmployeeData.editEmployee()}"
+                                         onclick="PF('dlg2').hide();" update="@form" ajax="false"/>
+                        <!-- TODO: add a message dialog for success/unsuccessful creation of employee -->
+                    </div>
+                </h:form>
             </p:outputPanel>
         </p:dialog>
     </ui:composition>

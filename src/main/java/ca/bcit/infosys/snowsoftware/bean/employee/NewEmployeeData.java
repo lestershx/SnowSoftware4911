@@ -82,10 +82,11 @@ public class NewEmployeeData implements Serializable {
     private String password;
 
     /**
-     * Represents an employee's labour grade.
+     * Represents an employee's labour grade. Initialized to
+     * the default, the lowest level labour grade P1.
      */
     @NotNull
-    private Employee.LabourGrade labourGrade;
+    private Employee.LabourGrade labourGrade = Employee.LabourGrade.P1;
 
     /**
      * Represents an employee is HR or not.

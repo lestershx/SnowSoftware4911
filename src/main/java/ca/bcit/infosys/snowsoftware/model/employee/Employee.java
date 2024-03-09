@@ -175,9 +175,9 @@ public class Employee implements Serializable {
      * once in the collection.
      */
     @ManyToMany
-//    @JoinTable(name = "TimesheetApproverEmployee",
-//        joinColumns = @JoinColumn(name = "timesheetApproverEmployeeId"),
-//        inverseJoinColumns = @JoinColumn(name = "employeeId"))
+    @JoinTable(name = "TimesheetApproverEmployee",
+        joinColumns = @JoinColumn(name = "timesheetApproverEmployeeId"),
+        inverseJoinColumns = @JoinColumn(name = "employeeId"))
     private Set<Employee> timesheetApprovers = new HashSet<>();
 
     /**

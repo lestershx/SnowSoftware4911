@@ -11,8 +11,9 @@
 </h:head>
 <h:body>
     <ui:composition>
-        <!-- Edit Employee Dialog -->
-        <p:dialog header="#{msgs.newEmployeeModal}" widgetVar="dlg1" modal="true" minHeight="100" width="550">
+        <!--Edit Employee Dialog-->
+        <p:dialog header="#{msgs.newEmployeeModal}" widgetVar="dlg1"
+                  modal="true" minHeight="100" width="580">
             <!--register form-->
             <div class="flex flex-wrap registerFormInputContainer">
                 <!--first name input field-->
@@ -43,7 +44,6 @@
                         <p:message for="usernameRegisterInputField"/>
                     </span>
                 </div>
-
                 <!--password input field-->
                 <div class="field p-2">
                     <span class="ui-float-label">
@@ -53,46 +53,44 @@
                         <p:outputLabel for="@previous" value="#{msgs.password}"/>
                     </span>
                 </div>
-
                 <!--labour grade dropdown field-->
-                <div class="field col-12 md:col-4 registerDropDownDiv labourGradeDiv">
-                    <span class="ui-float-label">
+                <div class="field p-2 registerDropDownDiv labourGradeDiv">
+                    <span class="output-label-above ">
+                        <p:outputLabel value="${msgs.labourGrade.toUpperCase()}" for="@next"/>
                         <p:selectOneMenu id="labourGradeDropDownField" required="true"
-                                         value="#{RegisterEmployee.labourGrade}" class="h-3rem" dynamic="true">
-                                <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
+                                         value="#{RegisterEmployee.labourGrade}" class="h-3rem">
+                            <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
                         </p:selectOneMenu>
+                        <p:message for="labourGradeDropDownField"/>
                     </span>
-                    <p:message for="labourGradeDropDownField"/>
                 </div>
-
                 <!--role checkbox field-->
-                <div class="field col-12 md:col-4 registerDropDownDiv registerFormRightInputPadding">
+                <div class="field p-2 registerDropDownDiv registerFormRightInputPadding">
                     <p:selectOneRadio id="rolesRadio" styleClass="registerFormRadioButtons"
                                       value="#{RegisterEmployee.selectedRole}" unselectable="true">
                         <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN"/>
                         <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES"/>
                     </p:selectOneRadio>
                 </div>
-
                 <!--supervisor text search field-->
-                <div class="field col-12 md:col-4 supervisorTextSearchDropDownDiv">
-                    <p:outputLabel value="${msgs.supervisor}" for="@next"/>
-                    <p:autoComplete id="supervisorTextSearchDropDown" dropdown="true"
-                                    value="#{RegisterEmployee.searchSupervisorText}"
-                                    completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
-                                    scrollHeight="250"/>
+
+                <div class="field p-2 supervisorTextSearchDropDownDiv h-3rem">
+                    <span class="output-label-above ">
+                        <p:outputLabel value="${msgs.supervisor.toUpperCase()}" for="@next"/>
+                        <p:autoComplete id="supervisorTextSearchDropDown" dropdown="true"
+                                        value="#{RegisterEmployee.searchSupervisorText}"
+                                        completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
+                                        scrollHeight="250"/>
+                    </span>
                 </div>
-
             </div>
-
+            <!--Add employee button-->
             <div class="flex flex-row-reverse">
-                <!--Add employee button-->
                 <p:commandButton style="margin-right: 10px" value="#{msgs.create}"
                                  action="#{RegisterEmployee.addEmployee()}"
                                  onclick="PF('dlg1').hide();"/>
-                <!--  TODO: add a message dialog for success/unsuccessful creation of employee-->
+                <!-- TODO: add a message dialog for success/unsuccessful creation of employee -->
             </div>
-
         </p:dialog>
     </ui:composition>
 </h:body>

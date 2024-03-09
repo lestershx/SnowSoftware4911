@@ -13,12 +13,7 @@
     <ui:composition>
         <h:form id="employeeListHRSAForm">
             <p:growl id="employeeListHRSAForm-msgs" showDetail="true" />
-
-            <!-- Page title -->
-            <h1>#{msgs.empListPageTitle}</h1>
-
             <div class="employeePageHeader">
-
                 <!-- TODO: implement search bar -->
                 <!-- Search bar -->
                 <!--            <div class="ui-inputgroup employeeListSearchBar">-->
@@ -27,23 +22,6 @@
                 <!--                </span>-->
                 <!--                <p:inputText id="employeeListSearch" onkeyup="" placeholder="Search" size="30"/>-->
                 <!--            </div>-->
-
-                <!-- Register Employee Modal -->
-                <div id="registerFormDiv">
-                    <p:commandButton
-                            icon="pi pi-plus-circle"
-                            styleClass="white-icon"
-                            value="#{msgs.newEmployee}"
-                            type="button"
-                            onclick="PF('dlg1').show();"
-                    >
-                        <p:resetInput target=":dialogs:add-employee-content" />
-                    </p:commandButton>
-                </div>
-
-                <!-- Add employee dialog -->
-
-
             </div>
 
             <!--    Employee Datatable    -->
@@ -95,24 +73,24 @@
 
                 <!-- SUPERVISORS -->
                 <p:column
-                        headerText="SUPERVISORS"
+                        headerText="#{msgs.supervisor.toUpperCase()}"
                         styleClass="data-table-cell-text">
                     <!--          filterBy="#{employee.supervisors}"-->
                     <util:primeFacesIcon icon="user-plus" />
                 </p:column>
 
                 <!-- Edit employee -->
-                <p:column exportable="false">
-                    <p:commandButton icon="pi pi-pencil" update=":dialogs:edit-employee-content"
+                <p:column exportable="false" width="65">
+                    <p:commandButton icon="pi pi-pencil" update="editEmployee"
                                      oncomplete="PF('dlg2').show()"
                                      styleClass="ui-button-link bold-icon" process="@this">
                         <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
-                        <p:resetInput target=":dialogs:edit-employee-content" />
+                        <p:resetInput target="editEmployee" />
                     </p:commandButton>
                 </p:column>
 
                 <!-- Delete employee -->
-                <p:column>
+                <p:column width="65">
                     <p:commandButton styleClass="ui-button-link bold-icon" icon="pi pi-trash"
                                      process="@this" oncomplete="PF('deleteEmployeeDialog').show()">
                         <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
