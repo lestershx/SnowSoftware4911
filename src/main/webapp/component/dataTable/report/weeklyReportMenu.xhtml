@@ -21,7 +21,7 @@
           <h3>#{msgs.reportMenuTitle}</h3>
           <div class="formgrid grid">
             <!-- Select project by ID -->
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <p:outputLabel
                 for="weeklyReportProjectID"
                 value="#{msgs.projectID}"
@@ -36,7 +36,7 @@
               <p:message for="weeklyReportProjectID" />
             </div>
             <!-- Select report period -->
-            <div class="field col-9">
+            <div class="field col-12 lg:col-9 md:col-9">
               <p:outputLabel
                 for="weeklyReportReportPeriod"
                 value="#{msgs.reportPeriod}"
@@ -48,7 +48,7 @@
                   showOn="button"
                 />
                 <p:commandButton
-                  class="mx-2"
+                  class="mx-3"
                   value="#{msgs.submit}"
                   action="#"
                 />
