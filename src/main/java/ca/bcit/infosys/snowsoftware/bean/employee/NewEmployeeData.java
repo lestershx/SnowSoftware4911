@@ -28,12 +28,6 @@ import java.util.ResourceBundle;
 @SessionScoped
 public class NewEmployeeData implements Serializable {
 
-    @Inject
-    private EmployeeData employeeData;
-
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     /**
      * The labour grades that will appear on the front end as a dropdown list.
      */
@@ -50,6 +44,16 @@ public class NewEmployeeData implements Serializable {
         LABOUR_GRADE_ITEMS.put("P5", Employee.LabourGrade.P5);
         LABOUR_GRADE_ITEMS.put("P6", Employee.LabourGrade.P6);
     }
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * The EmployeeData class that holds data to be accessed
+     * by the EmployeeEntityManager to perform CRUD operations.
+     */
+    @Inject
+    private EmployeeData employeeData;
 
     /**
      * An injected instance of the EmployeeEntityManager to query the database.
@@ -293,35 +297,44 @@ public class NewEmployeeData implements Serializable {
      */
     public String addEmployee() {
 
-        //TODO: fix the error messaging for employee username being used and employee labourgrade
-
+        //TODO: fix the error messaging for employee username
+        // being used and employee labourgrade
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
-                context.getViewRoot().getLocale());
-
-        if (usernameAlreadyExists(username)) {
-            FacesMessage message = new FacesMessage(bundle.getString(
-                    "usernameAlreadyExists"));
-            message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("registerForm:usernameRegisterInputField",
-                    message);
-        }
+            context.getViewRoot().getLocale());
+        checkUsernameAlreadyExists(context, bundle);
 
         isHumanResource = Objects.equals(selectedRole, "HUMAN_RESOURCES");
 
         isSystemAdmin = Objects.equals(selectedRole, "SYSTEM_ADMIN");
 
-        int labourGradeId = 2;
+        int labourGradeId = EmployeeData.P1;
 
         switch (labourGrade) {
-            case JS -> labourGradeId = 0;
-            case DS -> labourGradeId = 1;
-            case P1 -> labourGradeId = 2;
-            case P2 -> labourGradeId = 3;
-            case P3 -> labourGradeId = 4;
-            case P4 -> labourGradeId = 5;
-            case P5 -> labourGradeId = 6;
-            case P6 -> labourGradeId = 7;
+            case JS -> {
+                labourGradeId = EmployeeData.JS;
+            }
+            case DS -> {
+                labourGradeId = EmployeeData.DS;
+            }
+            case P1 -> {
+                labourGradeId = EmployeeData.P1;
+            }
+            case P2 -> {
+                labourGradeId = EmployeeData.P2;
+            }
+            case P3 -> {
+                labourGradeId = EmployeeData.P3;
+            }
+            case P4 -> {
+                labourGradeId = EmployeeData.P4;
+            }
+            case P5 -> {
+                labourGradeId = EmployeeData.P5;
+            }
+            case P6 -> {
+                labourGradeId = EmployeeData.P6;
+            }
             default -> {
                 FacesMessage
                     message = new FacesMessage(bundle.getString(
@@ -343,6 +356,33 @@ public class NewEmployeeData implements Serializable {
 
         employeeEntityManager.persist(employee);
 
+        resetEmployeeFields();
+
+        employeeData.refreshList();
+        return "employeeList.xhtml";
+    }
+
+    /**
+     * Adds error message to context if username already exists.
+     *
+     * @param context the current context
+     * @param bundle the reource bundle
+     */
+    public void checkUsernameAlreadyExists(FacesContext context,
+                                           ResourceBundle bundle) {
+        if (usernameAlreadyExists(username)) {
+            FacesMessage message = new FacesMessage(bundle.getString(
+                "usernameAlreadyExists"));
+            message.setSeverity(FacesMessage.SEVERITY_ERROR);
+            context.addMessage("registerForm:usernameRegisterInputField",
+                message);
+        }
+    }
+
+    /**
+     * Resets the fields for the Employee.
+     */
+    public void resetEmployeeFields() {
         firstName = "";
         lastName = "";
         username = "";
@@ -350,9 +390,6 @@ public class NewEmployeeData implements Serializable {
         labourGrade = Employee.LabourGrade.P1;
         isHumanResource = false;
         isSystemAdmin = false;
-
-        employeeData.refreshList();
-        return "employeeList.xhtml";
     }
 
     /**
@@ -367,13 +404,16 @@ public class NewEmployeeData implements Serializable {
     }
 
     /**
-     * Gets a list of supervisors for the Supervisor search bar
+     * Gets a list of supervisors for the Supervisor search bar.
+     *
      * @param supervisorName as the supervisor they are looking up.
      * @return a supervisor employee
      */
     public List<Employee> completeSearchSupervisorText(String supervisorName) {
-        // TODO: add the function to grab the list of employees that are supervisors
-        // TODO: below is code from prime faces on how they got a list on countries in case you want an example
+        // TODO: add the function to grab the list of employees
+        //  that are supervisors
+        // TODO: below is code from prime faces on how they
+        //  got a list on countries in case you want an example
 //        String queryLowerCase = supervisorName.toLowerCase();
 //        List<String> countryList = new ArrayList<>();
 //        List<Country> countries = countryService.getCountries();

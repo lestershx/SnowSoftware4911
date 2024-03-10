@@ -25,6 +25,46 @@ import java.util.Objects;
 public class EmployeeData implements Serializable {
 
     /**
+     * Represents the Junior Manager pay grade level.
+     */
+    public static final int JS = 0;
+
+    /**
+     * Represents the Director Manager pay grade level.
+     */
+    public static final int DS = 1;
+
+    /**
+     * Represents the pay grade level 1.
+     */
+    public static final int P1 = 2;
+
+    /**
+     * Represents the pay grade level 2.
+     */
+    public static final int P2 = 3;
+
+    /**
+     * Represents the pay grade level 3.
+     */
+    public static final int P3 = 4;
+
+    /**
+     * Represents the pay grade level 4.
+     */
+    public static final int P4 = 5;
+
+    /**
+     * Represents the pay grade level 5.
+     */
+    public static final int P5 = 6;
+
+    /**
+     * Represents the pay grade level 6.
+     */
+    public static final int P6 = 7;
+
+    /**
      * The employeeEntityManager variable is an instance of the
      * EmployeeEntityManager class.
      * It handles CRUD functionality for the Employee entity.
@@ -123,7 +163,8 @@ public class EmployeeData implements Serializable {
      * Setter for employeeToEditSelectedRole.
      * @param employeeToEditSelectedRole as a string
      */
-    public void setEmployeeToEditSelectedRole(String employeeToEditSelectedRole) {
+    public void setEmployeeToEditSelectedRole(
+        String employeeToEditSelectedRole) {
         this.employeeToEditSelectedRole = employeeToEditSelectedRole;
     }
 
@@ -142,23 +183,25 @@ public class EmployeeData implements Serializable {
     }
 
     /**
-     * Edits an Employee
+     * Edits an Employee record in the database.
      * @return a string for navigation
      */
     public String editEmployee() {
-        employeeToEdit.setHumanResource(Objects.equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
-        employeeToEdit.setSystemAdmin(Objects.equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
+        employeeToEdit.setHumanResource(Objects.
+            equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
+        employeeToEdit.setSystemAdmin(Objects.
+            equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
 
         // TODO: need to fix message for no labour grade selected
         switch (employeeToEditLabourGrade) {
-            case JS -> employeeToEdit.setLabourGradeId(0);
-            case DS -> employeeToEdit.setLabourGradeId(1);
-            case P1 -> employeeToEdit.setLabourGradeId(2);
-            case P2 -> employeeToEdit.setLabourGradeId(3);
-            case P3 -> employeeToEdit.setLabourGradeId(4);
-            case P4 -> employeeToEdit.setLabourGradeId(5);
-            case P5 -> employeeToEdit.setLabourGradeId(6);
-            case P6 -> employeeToEdit.setLabourGradeId(7);
+            case JS -> employeeToEdit.setLabourGradeId(JS);
+            case DS -> employeeToEdit.setLabourGradeId(DS);
+            case P1 -> employeeToEdit.setLabourGradeId(P1);
+            case P2 -> employeeToEdit.setLabourGradeId(P2);
+            case P3 -> employeeToEdit.setLabourGradeId(P3);
+            case P4 -> employeeToEdit.setLabourGradeId(P4);
+            case P5 -> employeeToEdit.setLabourGradeId(P5);
+            case P6 -> employeeToEdit.setLabourGradeId(P6);
             default -> System.out.println("No labour grade selected");
         }
 
@@ -170,13 +213,14 @@ public class EmployeeData implements Serializable {
     }
 
     /**
-     * Deletes an employee
+     * Deletes an Employee record from the database.
      * @return a string for navigation
      */
     public String deleteEmployee() {
         if (employeeToEdit != null) {
             // Retrieve the managed entity or reattach it if detached
-            Employee managedEmployee = employeeEntityManager.find(employeeToEdit.getEmployeeId());
+            Employee managedEmployee = employeeEntityManager.
+                find(employeeToEdit.getEmployeeId());
             // Remove the entity
             employeeEntityManager.remove(managedEmployee);
             // Clear the reference to avoid accidental use
@@ -213,10 +257,20 @@ public class EmployeeData implements Serializable {
         return false;
     }
 
+    /**
+     * Clears the list of employees.
+     */
     public void clearEmployeeList() {
         employeeList.clear();
     }
 
+    /**
+     * Gets the labour grade enum code from the given labour
+     * grade id value.
+     * @param labourGrade the integer value representing the
+     *                    labour grade.
+     * @return the labour grade enum code
+     */
     public Employee.LabourGrade getLabourGradeEnum(int labourGrade) {
         return Employee.LabourGrade.values()[labourGrade];
     }
