@@ -3,6 +3,7 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -203,6 +204,36 @@ public class ProjectData implements Serializable {
         } catch (PersistenceException p) {
             System.out.println("Error in edit project.");
         }
+        return null;
+    }
+
+    /**
+     * Deletes a project from the system.
+     *
+     * @param projectId The ID of the project to be deleted.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String deleteProject(String projectId) {
+        return null;
+    }
+
+    /**
+     * Saves the changes made to the current project.
+     *
+     * @return A string indicating the success or failure of the save operation.
+     */
+    public String save() {
+        return null;
+    }
+
+    /**
+     * Edits the budget of a project.
+     *
+     * @param personDay The budget object representing the new budget
+     *               to be assigned to the project.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String editBudget(PersonDay personDay) {
         return null;
     }
 

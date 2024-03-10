@@ -1,12 +1,14 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
-import ca.bcit.infosys.snowsoftware.model.budget.BudgetRow;
+import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.util.Arrays;
 
 /**
  * The WorkPackageForm class represents the form data for the work package.
@@ -22,23 +24,35 @@ public class NewWorkPackageData implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
+     * The work package ID.
+     */
+    private String workPackageId;
+
+    /**
      * The projectId variable represents a project ID.
      */
     private String projectId;
-    // private int engineerIndex;
 
     /**
-     * The selectedEngineer variable represents a selected engineer for the
-     * project.
+     * The name of the project.
+     */
+    private String projectName;
+
+    /**
+     * The parent work package ID.
+     */
+    private String parentWorkPackageId;
+
+    /**
+     * The selectedEngineer variable represents the responsible engineer
+     * selected for the project.
      */
     private String selectedEngineer;
 
     /**
      * The engineers variable represents a list of engineers.
-     * TODO: Replace with a list of engineers from the database.
      */
-    private String[] engineers = {"John Smith", "David Smith",
-        "Peter Smith", "Paul Smith", "Patrick Smith"};
+    private String[] engineers;
 
     /**
      * The budgetTable variable represents a budget table.
@@ -53,7 +67,33 @@ public class NewWorkPackageData implements Serializable {
     public void init() {
         projectId = "";
         selectedEngineer = "";
-        // engineerIndex = 0;
+        engineers = new String[]{"John Doe", "Jane Smith", "Bob Johnson"};
+        workPackageId = "";
+    }
+
+    /**
+     * Loads the data.
+     * @param workPackage the WorkPackage.
+     * @param budget the Budget.
+     */
+    public void loadData(WorkPackage workPackage, Budget budget) {
+        // TODO: Load the data
+    }
+
+    /**
+     * Gets the work package ID.
+     * @return the work package ID
+     */
+    public String getWorkPackageId() {
+        return workPackageId;
+    }
+
+    /**
+     * Sets the work package ID.
+     * @param workPackageId the work package ID
+     */
+    public void setWorkPackageId(String workPackageId) {
+        this.workPackageId = workPackageId;
     }
 
     /**
@@ -72,17 +112,41 @@ public class NewWorkPackageData implements Serializable {
         this.projectId = projectId;
     }
 
-    //    public int getEngineerIndex() {
-    //        return engineerIndex;
-    //    }
-    //
-    //    public void setEngineerIndex(int engineerIndex) {
-    //        this.engineerIndex = engineerIndex;
-    //    }
+    /**
+     * Gets the name of the project.
+     * @return the name of the project
+     */
+    public String getProjectName() {
+        return projectName;
+    }
+
+    /**
+     * Sets the name of the project.
+     * @param projectName the name of the project
+     */
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
+    }
+
+    /**
+     * Gets the parent work package ID.
+     * @return the parent work package ID
+     */
+    public String getParentWorkPackageId() {
+        return parentWorkPackageId;
+    }
+
+    /**
+     * Sets the parent work package ID.
+     * @param parentWorkPackageId the parent work package ID
+     */
+    public void setParentWorkPackageId(String parentWorkPackageId) {
+        this.parentWorkPackageId = parentWorkPackageId;
+    }
 
     /**
      * Gets the list of engineers.
-     * @return the list of engineers
+     * @return the array of engineers
      */
     public String[] getEngineers() {
         return engineers;
@@ -112,19 +176,6 @@ public class NewWorkPackageData implements Serializable {
         this.selectedEngineer = selectedEngineer;
     }
 
-    //    public String getEngineer() {
-    //        return engineers[engineerIndex];
-    //    }
-    //
-    //    public void setEngineer(String engineer) {
-    //        for (int i = 0; i < engineers.length; i++) {
-    //            if (engineers[i].equals(engineer)) {
-    //                engineerIndex = i;
-    //                return;
-    //            }
-    //        }
-    //    }
-
     /**
      * Gets the budget table.
      * @return the budget table
@@ -142,18 +193,21 @@ public class NewWorkPackageData implements Serializable {
     }
 
     /**
-     * Submits the form data.
+     * Navigates to the next modal. Used if the form is a New Work Package form.
      * @return the next page
      */
-    public String submit() {
-        System.out.println("Project ID: " + projectId);
-        System.out.println("Selected Engineer: " + selectedEngineer);
-        for (String engineer : engineers) {
-            System.out.println(engineer);
-        }
-        for (BudgetRow row : budgetData.getRows()) {
-            System.out.println(row);
-        }
+    public String nextAction() {
+        System.out.println("nextAction");
+        return "";
+    }
+
+    /**
+     * Saves the form data and returns the next page. Used if the form is an
+     * Edit Work Package form.
+     * @return the next page
+     */
+    public String saveAction() {
+        System.out.println(this);
         return "";
     }
 
@@ -163,5 +217,18 @@ public class NewWorkPackageData implements Serializable {
      */
     public String cancelAction() {
         return "";
+    }
+
+    @Override
+    public String toString() {
+        return "NewWorkPackageData{"
+                + "workPackageId='" + workPackageId + '\''
+                + ", projectId='" + projectId + '\''
+                + ", projectName='" + projectName + '\''
+                + ", parentWorkPackageId='" + parentWorkPackageId + '\''
+                + ", selectedEngineer='" + selectedEngineer + '\''
+                + ", engineers=" + Arrays.toString(engineers)
+                + ", budgetData=" + budgetData
+                + '}';
     }
 }

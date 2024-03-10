@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <p:card class="reportMenu">
+        <h:form id="statusReportMenuForm">
+          <h3>#{msgs.statusReportMenuTitle}</h3>
+          <div class="formgrid grid">
+            <!-- Select a project -->
+            <div class="field col-12 lg:col-3 md:col-3">
+              <p:outputLabel
+                for="statusReportProjectID"
+                value="#{msgs.projectID}"
+              />
+              <p:selectOneMenu id="statusReportProjectID" value="test">
+                <f:selectItem
+                  itemLabel="#{msgs.select}"
+                  itemValue="#{msgs.select}"
+                />
+                <f:selectItems value="#{bean.projectIdList}" />
+              </p:selectOneMenu>
+              <p:message for="statusReportProjectID" />
+            </div>
+
+            <!-- Select a work package -->
+            <div class="field col-12 lg:col-3 md:col-3">
+              <p:outputLabel
+                for="statusReportWpId"
+                value="#{msgs.workPackageID}"
+              />
+              <p:selectOneMenu id="statusReportWpId" value="test">
+                <f:selectItem
+                  itemLabel="#{msgs.select}"
+                  itemValue="#{msgs.select}"
+                />
+                <f:selectItems value="#{bean.wpIdList}" />
+              </p:selectOneMenu>
+              <p:message for="statusReportWpId" />
+            </div>
+
+            <!-- Select report period -->
+            <div class="field col-12 lg:col-6 md:col-6">
+              <p:outputLabel
+                for="statusReportReportPeriod"
+                value="#{msgs.reportPeriod}"
+              />
+              <div>
+                <p:calendar
+                  id="statusReportReportPeriod"
+                  value="bean.currentDate"
+                  showOn="button"
+                />
+                <p:commandButton
+                  class="mx-3"
+                  value="#{msgs.submit}"
+                  action="#"
+                />
+              </div>
+              <p:message for="statusReportReportPeriod" />
+            </div>
+          </div>
+        </h:form>
+      </p:card>
+    </ui:composition>
+  </h:body>
+</html>

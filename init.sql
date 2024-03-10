@@ -122,11 +122,11 @@ CREATE TABLE Project
     PRIMARY KEY(projectId)
 );
 
--- CREATE TABLE BUDGET
-DROP TABLE IF EXISTS Budget;
-CREATE TABLE Budget
+-- CREATE TABLE PersonDay
+DROP TABLE IF EXISTS PersonDay;
+CREATE TABLE PersonDay
 (
-    budgetId INT NOT NULL UNIQUE AUTO_INCREMENT,
+    personDayId INT NOT NULL UNIQUE AUTO_INCREMENT,
     createdDate DATE,
     modifiedDate DATE,
     createdBy VARCHAR(50),
@@ -139,7 +139,7 @@ CREATE TABLE Budget
     P4PersonDays FLOAT,
     P5PersonDays FLOAT,
     P6PersonDays FLOAT,
-    PRIMARY KEY(budgetId)
+    PRIMARY KEY(personDayId)
 );
 
 -- CREATE TABLE WORK_PACKAGE_ESTIMATE
@@ -147,7 +147,7 @@ DROP TABLE IF EXISTS WorkPackageEstimate;
 CREATE TABLE WorkPackageEstimate
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    budgetId INT NOT NULL,
+    personDayId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
 
@@ -170,7 +170,16 @@ DROP TABLE IF EXISTS WorkPackageBudget;
 CREATE TABLE WorkPackageBudget
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    budgetId INT NOT NULL,
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE WORK_PACKAGE_INITIAL_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageInitialEstimate;
+CREATE TABLE WorkPackageInitialEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    expenditureId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
 
@@ -182,15 +191,15 @@ ALTER TABLE Employee
 
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
-        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE TimesheetRow
     ADD CONSTRAINT fk_timesheetRow_timesheet
-        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE ON DELETE CASCADE;
+        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE;
 
 ALTER TABLE ProjectEmployee
     ADD CONSTRAINT fk_projectEmployee_employee
-        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE,
     ADD CONSTRAINT fk_projectEmployee_project
         FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE;
 
@@ -209,13 +218,19 @@ ALTER TABLE WorkPackage
 
 ALTER TABLE WorkPackageEstimate
     ADD CONSTRAINT fk_WorkPackageEstimate_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
 ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
+ALTER TABLE WorkPackageInitialEstimate
+    ADD CONSTRAINT fk_WorkPackageInitialEstimate_PersonDay
+        FOREIGN KEY (expenditureId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_WorkPackageInitialEstimate_WorkPackage
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
+
 ALTER TABLE WorkPackageBudget
-    ADD CONSTRAINT fk_WorkPackageBudget_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget(budgetId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_WorkPackageBudget_PersonDay
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackageBudget_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
@@ -266,14 +281,14 @@ INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) 
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
-   (1, 1, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 5, 2, 40, 1),
-   (2, 2, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 7, 0, 40, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 10, 3, 40, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 1, 4, 55, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 2, 6, 65, 1),
-   (6, 1, '2024-02-08', NULL, '2024-02-15', 'TENTATIVE', 2, 6, 65, 1),
-   (7, 1, '2024-02-22', NULL, '2024-02-29', 'DENIED', 5, 2, 40, 1),
-   (8, 1, '2024-03-01', NULL, '2024-03-07', 'TENTATIVE', 5, 2, 40, 1);
+   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 5, 2, 40, 1),
+   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 0, 40, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 3, 40, 1),
+   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 1, 4, 55, 1),
+   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 2, 6, 65, 1),
+   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 2, 6, 65, 1),
+   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 5, 2, 40, 1),
+   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 5, 2, 40, 1);
 
 
 -- Populating TimesheetRow data
@@ -359,7 +374,7 @@ VALUES
     ('A20', 1, 'CREATED');
 
 -- Populating Budget data
-INSERT INTO Budget (budgetId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
+INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
                     P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
 VALUES
     (1, '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 100, 100, 100, 100, 100, 100, 100, 100),
@@ -385,7 +400,19 @@ VALUES
     (21, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
     (22, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
     (23, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
-    (24, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100);
+    (24, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (25, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100, 100, 100, 100, 100),
+    (26, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (27, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (28, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100, 100, 100, 100, 100),
+    (29, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (30, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (31, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (32, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (33, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (34, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (35, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (36, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100);
 
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
@@ -422,7 +449,7 @@ VALUES
 
 
 -- Populating WorkPackageEstimate data
-INSERT INTO WorkPackageEstimate (workPackageId, budgetId)
+INSERT INTO WorkPackageEstimate (workPackageId, personDayId)
 VALUES
     ('A1', 1),
     ('B1', 2),
@@ -438,7 +465,7 @@ VALUES
     ('F2', 12);
 
 -- Populating WorkPackageBudget data
-INSERT INTO WorkPackageBudget (workPackageId, budgetId)
+INSERT INTO WorkPackageBudget (workPackageId, personDayId)
 VALUES
     ('A1', 13),
     ('B1', 14),
@@ -452,3 +479,19 @@ VALUES
     ('D2', 22),
     ('E2', 23),
     ('F2', 24);
+
+-- Populating WorkPackageInitialEstimate data
+INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
+VALUES
+    ('A1', 25),
+    ('B1', 26),
+    ('C1', 27),
+    ('D1', 28),
+    ('E1', 29),
+    ('F1', 30),
+    ('A2', 31),
+    ('B2', 32),
+    ('C2', 33),
+    ('D2', 34),
+    ('E2', 35),
+    ('F2', 36);
