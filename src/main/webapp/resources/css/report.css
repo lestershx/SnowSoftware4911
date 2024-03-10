@@ -1,0 +1,21 @@
+/* Style the <p:card> that is used for report menu selection */
+.ui-card.reportMenu {
+  background-color: var(--surface-b);
+  padding: auto 0.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Overrides any height restrictions placed on datatable on other pages. */
+.ui-datatable .ui-datatable-tablewrapper {
+  max-height: 100% !important;
+}
+
+#statusReportFormContainer h4 {
+  margin: 0.5rem 0;
+}
+
+#statusReportFormContainer textarea {
+  width: 100%;
+  height: 8rem;
+}
