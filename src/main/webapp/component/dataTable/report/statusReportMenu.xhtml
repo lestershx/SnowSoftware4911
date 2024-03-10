@@ -16,7 +16,7 @@
           <h3>#{msgs.statusReportMenuTitle}</h3>
           <div class="formgrid grid">
             <!-- Select a project -->
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <p:outputLabel
                 for="statusReportProjectID"
                 value="#{msgs.projectID}"
@@ -32,7 +32,7 @@
             </div>
 
             <!-- Select a work package -->
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <p:outputLabel
                 for="statusReportWpId"
                 value="#{msgs.workPackageID}"
@@ -48,7 +48,7 @@
             </div>
 
             <!-- Select report period -->
-            <div class="field col-6">
+            <div class="field col-12 lg:col-6 md:col-6">
               <p:outputLabel
                 for="statusReportReportPeriod"
                 value="#{msgs.reportPeriod}"
@@ -60,7 +60,7 @@
                   showOn="button"
                 />
                 <p:commandButton
-                  class="mx-2"
+                  class="mx-3"
                   value="#{msgs.submit}"
                   action="#"
                 />

@@ -16,7 +16,7 @@
         <h:outputStylesheet library="css" name="report.css"/>
       </h:head>
 
-      <h:form id="statusReportForm" class="py-3">
+      <h:form id="statusReportForm">
         <p:growl id="statusReportForm-msgs" showdetail="true" />
 
         <!-- Header of statusReportForm -->
@@ -25,27 +25,27 @@
 
           <!-- Status Report dates and stuff -->
           <div class="grid mb-4">
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.date}:</h4>
               <h:outputText value="bean.currentDate" />
             </div>
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.startDate}:</h4>
               <h:outputText value="bean.startDate" />
             </div>
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.endDate}:</h4>
               <h:outputText value="bean.endDate" />
             </div>
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.workPackageID}:</h4>
               <h:outputText value="bean.workPackageID" />
             </div>
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.workPackageDescription}:</h4>
               <h:outputText value="bean.workPackageDescription" />
             </div>
-            <div class="field col-3">
+            <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.engineerText}:</h4>
               <h:outputText value="bean.engineer" />
             </div>
@@ -54,7 +54,7 @@
 
         <!-- Form fields -->
         <div id="statusReportFormContainer" class="grid w-full">
-          <div class="col-6 flex flex-column pr-4">
+          <div class="col-12 lg:col-6 md-col-6 flex flex-column pr-4">
             <h4>#{msgs.workAccomplished}</h4>
             <p:inputTextarea
               id="statusReportWorkAccomplished"
@@ -85,7 +85,7 @@
           </div>
 
           <!-- Input estimated effort remaining -->
-          <div class="col-6">
+          <div class="col-12 lg-col-6 md:col-6 flex flex-column">
             <h4>#{msgs.estimatedffortRemaining}</h4>
 
             <p:dataTable
