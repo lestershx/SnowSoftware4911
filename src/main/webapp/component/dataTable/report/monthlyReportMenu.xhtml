@@ -11,28 +11,54 @@
   </h:head>
   <h:body>
     <ui:composition>
-      <h:form id="monthlyReportMenuForm">
-        <h3>#{msgs.reportMenuTitle}</h3>
-        <h:panelGrid columns="3">
-          <h:outputText value="#{msgs.projectID}"></h:outputText>
-          <h:outputText value="#{msgs.reportPeriod}"></h:outputText>
-          <h:outputText value=""></h:outputText>
+      <!-- Included here so that report styles are imported for this form -->
+      <h:head>
+        <h:outputStylesheet library="css" name="report.css"/>
+      </h:head>
+      
+      <p:card class="reportMenu">
+        <h:form id="monthlyReportMenuForm">
+          <h3>#{msgs.reportMenuTitle}</h3>
+          <div class="formgrid grid">
+            <!-- Select a project -->
+            <div class="field col-12 lg:col-3 md:col-3">
+              <p:outputLabel
+                for="monthlyReportProjectID"
+                value="#{msgs.projectID}"
+              />
+              <p:selectOneMenu
+                id="monthlyReportProjectID"
+                value="report.projectId"
+              >
+                <f:selectItem itemLabel="#{msgs.select}" itemValue="" />
+                <f:selectItems value="#{report.projectIdList}" />
+              </p:selectOneMenu>
+              <p:message for="monthlyReportProjectID" />
+            </div>
 
-          <p:selectOneMenu id="monthlyReportProjectID" value="test">
-            <f:selectItem itemLabel="Select" itemValue="Select" />
-            <f:selectItems value="#{bean.projectIdList}" />
-          </p:selectOneMenu>
-          <p:calendar
-            id="monthlyReportReportPeriod"
-            value="bean.currentDate"
-            showOn="button"
-          />
-          <p:commandButton value="#{msgs.submit}" />
-
-          <p:message for="monthlyReportProjectID" />
-          <p:message for="monthlyReportReportPeriod" />
-        </h:panelGrid>
-      </h:form>
+            <!-- Select report period -->
+            <div class="field col-12 lg:col-9 md:col-9">
+              <p:outputLabel
+                for="monthlyReportReportPeriod"
+                value="#{msgs.reportPeriod}"
+              />
+              <div>
+                <p:calendar
+                  id="monthlyReportReportPeriod"
+                  value="bean.currentDate"
+                  showOn="button"
+                />
+                <p:commandButton
+                  class="mx-3"
+                  value="#{msgs.submit}"
+                  action="#"
+                />
+              </div>
+              <p:message for="monthlyReportReportPeriod" />
+            </div>
+          </div>
+        </h:form>
+      </p:card>
     </ui:composition>
   </h:body>
 </html>
