@@ -1,20 +1,16 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.application.FacesMessage;
 import jakarta.inject.Named;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
-import jakarta.jms.MapMessage;
 import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
-
-import static org.primefaces.component.focus.FocusBase.PropertyKeys.context;
 
 /**
  * The EmployeeData class represents the data related to Employees that will
@@ -44,7 +40,7 @@ public class EmployeeData implements Serializable {
     /**
      * Represents employee to edit.
      */
-    private Employee employeeToEdit;
+    private Employee employeeToEdit = new Employee();
 
     /**
      * Represents the labour grade of an employee to edit.
@@ -102,17 +98,17 @@ public class EmployeeData implements Serializable {
      * @return employeeToEditLabourGrade
      */
     public Employee.LabourGrade getEmployeeToEditLabourGrade() {
-        return employeeToEditLabourGrade;
+        return Employee.LabourGrade.values()[employeeToEdit.getLabourGradeId()];
     }
 
     /**
      * Setter for the employeeToEditLabourGrade.
      *
-     * @param employeeToEditLabourGrade to be set
+     * @param employeeToEdit to be set
      */
     public void setEmployeeToEditLabourGrade(
-        Employee.LabourGrade employeeToEditLabourGrade) {
-        this.employeeToEditLabourGrade = employeeToEditLabourGrade;
+        Employee employeeToEdit) {
+        this.employeeToEditLabourGrade = Employee.LabourGrade.values()[employeeToEdit.getLabourGradeId()];
     }
 
     /**
@@ -150,34 +146,30 @@ public class EmployeeData implements Serializable {
      * @return a string for navigation
      */
     public String editEmployee() {
-        if (employeeToEdit != null) {
+        employeeToEdit.setHumanResource(Objects.equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
+        employeeToEdit.setSystemAdmin(Objects.equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
 
-            employeeToEdit.setHumanResource(Objects.equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
-            employeeToEdit.setSystemAdmin(Objects.equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
-
-            // TODO: need to fix message for no labour grade selected
-            switch (employeeToEditLabourGrade) {
-                case JS -> employeeToEdit.setLabourGradeId(1);
-                case DS -> employeeToEdit.setLabourGradeId(2);
-                case P1 -> employeeToEdit.setLabourGradeId(3);
-                case P2 -> employeeToEdit.setLabourGradeId(4);
-                case P3 -> employeeToEdit.setLabourGradeId(5);
-                case P4 -> employeeToEdit.setLabourGradeId(6);
-                case P5 -> employeeToEdit.setLabourGradeId(7);
-                case P6 -> employeeToEdit.setLabourGradeId(8);
-                case NONE -> {
-                    System.out.println("No labour grade selected");
-                }
-                default -> System.out.println("No labour grade selected");
+        // TODO: need to fix message for no labour grade selected
+        switch (employeeToEditLabourGrade) {
+            case JS -> employeeToEdit.setLabourGradeId(1);
+            case DS -> employeeToEdit.setLabourGradeId(2);
+            case P1 -> employeeToEdit.setLabourGradeId(3);
+            case P2 -> employeeToEdit.setLabourGradeId(4);
+            case P3 -> employeeToEdit.setLabourGradeId(5);
+            case P4 -> employeeToEdit.setLabourGradeId(6);
+            case P5 -> employeeToEdit.setLabourGradeId(7);
+            case P6 -> employeeToEdit.setLabourGradeId(8);
+            case NONE -> {
+                System.out.println("No labour grade selected");
             }
-
-            employeeEntityManager.merge(employeeToEdit);
-            employeeEntityManager.getAllEmployees();
-            PrimeFaces.current().executeScript("PF('manageProductDialog').hide()");
-            return "success";
-        } else {
-            return null;
+            default -> System.out.println("No labour grade selected");
         }
+
+        // do a try-catch to handle issues with merging to db
+        employeeEntityManager.merge(employeeToEdit);
+        refreshList();
+        PrimeFaces.current().executeScript("PF('manageProductDialog').hide()");
+        return "success";
     }
 
     /**
@@ -193,7 +185,7 @@ public class EmployeeData implements Serializable {
             // Clear the reference to avoid accidental use
             employeeToEdit = null;
             // Refresh or update any necessary data
-            employeeEntityManager.getAllEmployees();
+            refreshList();
 
             return "success";
         } else {

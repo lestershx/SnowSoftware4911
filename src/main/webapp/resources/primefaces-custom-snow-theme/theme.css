@@ -213,6 +213,10 @@ body .ui-resizable-handle {
     --primary-800: #3f607f;
     --primary-900: #2e465c;
 }
+body .bold-icon {
+    font-weight: bold;
+}
+
 body .ui-button {
     background: #73afe6;
     color: #fff;

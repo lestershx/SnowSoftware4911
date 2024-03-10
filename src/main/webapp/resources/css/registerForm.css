@@ -30,6 +30,7 @@ body .ui-dialog .ui-dialog-titlebar {
 .registerDropDownDiv{
     width: 238px !important;
     margin-bottom: 0 !important;
+    padding: 0 !important;
 }
 
 .ui-datatable tfoot td .registerDropDownDiv {
