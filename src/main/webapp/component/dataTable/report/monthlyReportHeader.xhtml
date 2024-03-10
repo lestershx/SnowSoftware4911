@@ -13,18 +13,31 @@
     <ui:composition>
       <!-- Header of monthlyReportTable -->
       <div id="monthlyReportTableHeader">
-        <h3>#{msgs.monthlyReportTableTitle}</h3>
-        <p:panelGrid columns="4">
-          <h:outputText value="#{msgs.date}:"></h:outputText>
-          <h:outputText value="bean.currentDate"></h:outputText>
-          <h:outputText value="#{msgs.projectTitle}:"></h:outputText>
-          <h:outputText value="bean.currentProject.projectTitle"></h:outputText>
+        <h1>#{msgs.monthlyReportTableTitle}</h1>
 
-          <h:outputText value="#{msgs.reportPeriod}:"></h:outputText>
-          <h:outputText value="bean.reportPeriod"></h:outputText>
-          <h:outputText value="#{msgs.projectID}:"></h:outputText>
-          <h:outputText value="bean.currentProject.projectId"></h:outputText>
-        </p:panelGrid>
+        <div class="grid mb-4">
+          <!-- Current date -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.date}:</h4>
+            <h:outputText value="bean.currentDate" />
+          </div>
+          <!-- Report Period -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.reportPeriod}:</h4>
+            <h:outputText value="bean.reportPeriod" />
+          </div>
+          <!-- Project Title -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.projectTitle}:</h4>
+            <h:outputText value="bean.projectTitle" />
+          </div>
+          <!-- Project ID -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.projectId}:</h4>
+            <h:outputText value="bean.projectId" />
+          </div>
+        </div>
+
       </div>
     </ui:composition>
   </h:body>
