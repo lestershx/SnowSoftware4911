@@ -1,6 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
-import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -76,7 +76,7 @@ public class NewWorkPackageData implements Serializable {
      * @param workPackage the WorkPackage.
      * @param budget the Budget.
      */
-    public void loadData(WorkPackage workPackage, Budget budget) {
+    public void loadData(WorkPackage workPackage, PersonDay budget) {
         // TODO: Load the data
     }
 

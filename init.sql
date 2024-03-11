@@ -251,7 +251,7 @@ VALUES
 INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
                       flexDays, vacationDays, isHumanResource, isSystemAdmin, supervisorId)
 VALUES
-    ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, NULL),
+    ('Betty', 'Nguyen', 'uwu', 'password', 7, 1, 3.0, 14.3, false, false, NULL),
     ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, NULL),
     ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL),
     ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL),
@@ -260,7 +260,7 @@ VALUES
     ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL),
     ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL),
     ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL),
-    ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, NULL),
+    ('HR', 'HR', 'HR', 'test', 1, 1, 5.3, 11.1, true, false, NULL),
     ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL);
 
 -- Setting all employee's supervisor to be 'HR'

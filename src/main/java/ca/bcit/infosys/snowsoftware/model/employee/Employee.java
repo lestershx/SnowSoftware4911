@@ -115,12 +115,7 @@ public class Employee implements Serializable {
         /**
          * Pay grade level 6.
          */
-        P6,
-
-        /**
-         * If no pay grade selected.
-         */
-        NONE
+        P6
     }
 
     /**

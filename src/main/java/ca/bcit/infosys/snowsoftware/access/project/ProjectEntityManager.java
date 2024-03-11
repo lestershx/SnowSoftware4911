@@ -2,7 +2,6 @@ package ca.bcit.infosys.snowsoftware.access.project;
 
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
@@ -12,8 +11,6 @@ import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -85,7 +82,8 @@ public class ProjectEntityManager implements Serializable {
      */
     public List<Project> getProjectsByStatus(String status, int employeeId) {
         String queryProject = "SELECT p FROM Project p JOIN Employee e ON "
-            + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) WHERE e.employeeId = :employeeId";
+            + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) "
+            + "WHERE e.employeeId = :employeeId";
         String queryStatus;
         if (!status.equals("ALL")) {
             queryStatus = " AND p.projectStatus = :projectStatus";
@@ -114,17 +112,17 @@ public class ProjectEntityManager implements Serializable {
      * @return a list of ProjectEmployee objects
      */
     public List<ProjectEmployee> getEmployeesByProject(String projectId) {
-    	try {
-    		String queryString = "SELECT e FROM ProjectEmployee e WHERE "
-    				+ "e.projectId = :projectId";
+        try {
+            String queryString = "SELECT e FROM ProjectEmployee e WHERE "
+                + "e.projectId = :projectId";
             TypedQuery<ProjectEmployee> query = entityManager.
-            		createQuery(queryString, ProjectEmployee.class);
+                createQuery(queryString, ProjectEmployee.class);
             query.setParameter("projectId", projectId);
             List<ProjectEmployee> projectEmployeeList =  query.getResultList();
 
             return projectEmployeeList;
-    	} catch (NoResultException e) {
-    		return null;
-    	}        
+        } catch (NoResultException e) {
+            return null;
+        }
     }
 }

@@ -292,12 +292,12 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Renders the edit project modal dialogue on click of
+     * Renders the edit project modal dialog on click of
      * the edit button for the specified project.
      *
      * @param p the selected project
      */
-    public void showEditProjectModalDialogue(Project p) {
+    public void showEditProjectModalDialog(Project p) {
         PrimeFaces.current().executeScript("PF('editProjectDialog').show();");
         setCurrentProject(p);
     }
