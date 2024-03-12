@@ -51,8 +51,6 @@ public class Timesheet implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-
-
     /**
      * The id of the Timesheet.
      */
@@ -134,6 +132,18 @@ public class Timesheet implements Serializable {
     @Column(name = "modifiedDate")
     @Temporal(TemporalType.DATE)
     private LocalDate modifiedDate;
+
+    /**
+     * The string representation of the Timesheet.
+     */
+    @Column(name = "timesheetString")
+    private String timesheetString;
+
+    /**
+     * The encrypted hash of the Timesheet.
+     */
+    @Column(name = "encryptedHash")
+    private String encryptedHash;
 
     /**
      * Enumerated type for a Timesheet's ApprovalStatus.
@@ -476,6 +486,42 @@ public class Timesheet implements Serializable {
                     )
             );
         }
+    }
+
+    /**
+     * Getter for timesheetString.
+     *
+     * @return timesheetString
+     */
+    public String getTimesheetString() {
+        return timesheetString;
+    }
+
+    /**
+     * Setter for timesheetString.
+     *
+     * @param timesheetString to set
+     */
+    public void setTimesheetString(String timesheetString) {
+        this.timesheetString = timesheetString;
+    }
+
+    /**
+     * Getter for encryptedHash.
+     *
+     * @return encryptedHash
+     */
+    public String getEncryptedHash() {
+        return encryptedHash;
+    }
+
+    /**
+     * Setter for encryptedHash.
+     *
+     * @param encryptedHash to set
+     */
+    public void setEncryptedHash(String encryptedHash) {
+        this.encryptedHash = encryptedHash;
     }
 
     /**

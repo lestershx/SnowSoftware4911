@@ -12,8 +12,6 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.security.KeyPair;
-import java.security.KeyPairGenerator;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
 
@@ -323,38 +321,6 @@ public class NewEmployeeData implements Serializable {
         employee.setLabourGradeId(labourGradeId);
         employee.setHumanResource(isHumanResource);
         employee.setSystemAdmin(isSystemAdmin);
-
-        // PUBLIC-PRIVATE KEY GENERATION
-
-        // Generate key pair
-        KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
-        keyGen.initialize(4096);
-        KeyPair keyPair = keyGen.generateKeyPair();
-
-        // Store public key in Employee object
-        String publicKeyString =
-                Base64.getEncoder().encodeToString(keyPair.getPublic().getEncoded());
-        employee.setPublicKey(publicKeyString);
-
-        // Convert private key to string
-        String privateKeyString =
-                Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded());
-
-        // TODO: Send privateKeyString to the employee securely
-        // The private key will need to be displayed as a message on the page
-        // that a new employee is created on. The user who creates the new
-        // employee will then need to securely send the private key to the
-        // new employee. The private key must not be stored in the database.
-
-        // Display a global message to the user who generated the
-        // public-private key pair.
-        // When the user closes the growl notification, the private key will
-        // no longer be retrievable.
-        FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_INFO, "Info",
-                        "Private  key generated. Please send it to the "
-                                +
-                                "employee securely: " + privateKeyString));
 
         employeeEntityManager.persist(employee);
 

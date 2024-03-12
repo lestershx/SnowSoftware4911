@@ -26,7 +26,8 @@ CREATE TABLE Employee
     isSystemAdmin       BOOLEAN,
     supervisorId        INT         NOT NULL UNIQUE,
     timesheetApproverId INT         NOT NULL UNIQUE,
-    publicKey           TEXT        NOT NULL,
+    encryptedPrivateKey TEXT,
+    salt                TEXT,
     PRIMARY KEY (employeeId)
 );
 
@@ -43,16 +44,18 @@ CREATE TABLE SupervisorEmployee
 DROP TABLE IF EXISTS Timesheet;
 CREATE TABLE Timesheet
 (
-    timesheetId    INT                                      NOT NULL UNIQUE AUTO_INCREMENT,
-    employeeId     INT                                      NOT NULL,
-    createdDate    DATE                                     NOT NULL,
-    modifiedDate   DATE,
-    endDate        DATE                                     NOT NULL,
-    approvalStatus ENUM ('TENTATIVE', 'APPROVED', 'DENIED') NOT NULL,
-    overtime       FLOAT,
-    flextime       FLOAT,
-    totalHours     FLOAT,
-    versionId      INT,
+    timesheetId     INT                                      NOT NULL UNIQUE AUTO_INCREMENT,
+    employeeId      INT                                      NOT NULL,
+    createdDate     DATE                                     NOT NULL,
+    modifiedDate    DATE,
+    endDate         DATE                                     NOT NULL,
+    approvalStatus  ENUM ('TENTATIVE', 'APPROVED', 'DENIED') NOT NULL,
+    overtime        FLOAT,
+    flextime        FLOAT,
+    totalHours      FLOAT,
+    versionId       INT,
+    timesheetString TEXT,
+    encryptedHash   TEXT,
     PRIMARY KEY (timesheetId)
 );
 
@@ -175,6 +178,20 @@ CREATE TABLE WorkPackageBudget
     PRIMARY KEY (workPackageId)
 );
 
+-- CREATE TABLE PUBLIC_KEY_INFO --
+DROP TABLE IF EXISTS PublicKeyInfo;
+CREATE TABLE PublicKeyInfo
+(
+    employeeId INT NOT NULL,
+    publicKey  TEXT NOT NULL,
+    timestamp  TIMESTAMP NOT NULL,
+    PRIMARY KEY (employeeId),
+    CONSTRAINT fk_employee
+        FOREIGN KEY (employeeId)
+            REFERENCES Employee(employeeId)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE
+);
 
 -- Adding foreign keys
 ALTER TABLE Employee
@@ -242,35 +259,27 @@ VALUES (1, 'JS', 80),
 INSERT INTO Employee (firstName, lastName, username, password, labourGradeId,
                       sickDays,
                       flexDays, vacationDays, isHumanResource, isSystemAdmin,
-                      supervisorId, timesheetApproverId, publicKey)
+                      supervisorId, timesheetApproverId, encryptedPrivateKey)
 VALUES ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, 1,
-        1,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
+        1, NULL),
        ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, 2,
-        2,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
+        2, NULL),
        ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false,
-        false, 3, 3,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
+        false, 3, 3, NULL),
        ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, 4,
-        4,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
+        4, NULL),
        ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, 5,
-        5,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
-       ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, 6,
-        6,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
+        5, NULL),
+       ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4,
+        false, false, 6,
+        6, NULL),
        ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false,
-        7, 7,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
+        7, 7, NULL),
        ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false,
-        false, 8, 8,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
-       ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, 9, 9,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer'),
+        false, 8, 8, NULL),
+       ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, 9, 9, NULL),
        ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, 10, 10,
-        'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCiuHckCehsleiSWEYTr6LboVlvdsVgk5kG0yAldvK6K1E1hUQbZ0k2FCLoqoXAMtQn5bSOGdHhO/4mjQsvv9TpjyFwEfacYvyZpWTfHMrBiph4YSE6ACkAeT7jzs2rubCyfAUsR38SLaVAIquNENQK8HQzIp81P8VCJp4dizqAnf9mMIfYmmBXxKHXVrpDEYM8Yv5F2d0HCK8OgplRgeaIpKXCeOsFHS07n0hPv7J+FWduJHnnhOgFlPMyvA2/u96QzGLaTVhCjA4amHr/CTRlODQUOIcwEN7Sa65Z1CAkGjmKHtk5K0rMoIs/+AwOBJe8nXaT4H24mfpVZpnVy63ZXo9hHKiqIQOZooK3YRg6z1kZk3yvgW6QymSMA+LwTpjIjbMr4GFNuz9FoQgy9dDNAmTrQmsdo4lYA+asScJ2HfEy3QHjax8V7utzamJ99lIrsn9eUyDfvpotD7EBk2L5bOpmb391c8BcxbL6zptS5nKw+W1u6L+glgJIrKT8V2ErYZXqu3lEqXvPcQaIlwzpzkpz7owZtZYCplaDClq7NgaRVSAvhU/saGwk/70z33Xs/d19xBUCmRBI+tbeKKC9AaRWIGtf4tkihFRsOWaNh0H2Ka2GrrurPuGLEmkYWuDSK3wTgFcFXBR8l0VxohYFCCYrXhblVR8QpgDUWh+1AQ== user@computer');
+        NULL);
 
 -- Populating supervisor data
 INSERT INTO SupervisorEmployee (supervisorId, employeeId)

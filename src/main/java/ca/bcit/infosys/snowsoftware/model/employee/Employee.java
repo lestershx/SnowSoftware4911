@@ -115,11 +115,19 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Represents the public key of an employee.
-     * The public key is used for encryption and decryption purposes.
+     * Represents the encrypted private key of an Employee.
      */
-    @Column(name = "PublicKey")
-    private String publicKey;
+    @Column(name = "EncryptedPrivateKey")
+    private String encryptedPrivateKey;
+
+    /**
+     * Represents the salt of an Employee.
+     *
+     * The salt is a random value added to the password before hashing it.
+     * This adds an additional layer of security by preventing precomputed hash attacks.
+     */
+    @Column(name = "Salt")
+    private String salt;
 
     /**
      * The labour grade id of the Employee.
@@ -359,21 +367,39 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Retrieves the public key of the employee.
+     * Retrieves the encrypted private encrypted key of the employee.
      *
-     * @return The public key of the employee as a string.
+     * @return The encrypted private encrypted key of the employee as a string.
      */
-    public String getPublicKey() {
-        return publicKey;
+    public String getEncryptedPrivateKey() {
+        return encryptedPrivateKey;
     }
 
     /**
-     * Sets the public key of the employee.
+     * Sets the private encrypted key of the employee.
      *
-     * @param publicKey The public key to set.
+     * @param encryptedPrivateKey The encrypted private key to set.
      */
-    public void setPublicKey(String publicKey) {
-        this.publicKey = publicKey;
+    public void setEncryptedPrivateKey(String encryptedPrivateKey) {
+        this.encryptedPrivateKey = encryptedPrivateKey;
+    }
+
+    /**
+     * Retrieves the salt value associated with the Employee object.
+     *
+     * @return The salt value as an integer.
+     */
+    public String getSalt() {
+        return salt;
+    }
+
+    /**
+     * Sets the salt value associated with the Employee object.
+     *
+     * @param salt The salt value to set.
+     */
+    public void setSalt(String salt) {
+        this.salt = salt;
     }
 
     /**
