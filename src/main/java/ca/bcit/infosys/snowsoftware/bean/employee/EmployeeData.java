@@ -274,4 +274,82 @@ public class EmployeeData implements Serializable {
     public Employee.LabourGrade getLabourGradeEnum(int labourGrade) {
         return Employee.LabourGrade.values()[labourGrade];
     }
+    
+    /**
+     * Assigns a supervisor to an employee.
+     * New supervisor will be set as a timesheet approver.
+     * Previous supervisor will be unassigned as timesheet approver.
+     * 
+     * @param supervisorId id of the supervisor
+     * @param employeeId id of the employee being supervised
+     */
+    public void assignSupervisor(int supervisorId, int employeeId) {
+        employeeEntityManager.assignSupervisor(supervisorId, employeeId);
+    }
+    
+    /**
+     * Assigns a supervisor to an employee - overloaded method.
+     * New supervisor will be set as a timesheet approver.
+     * Previous supervisor will be unassigned as timesheet approver.
+     * 
+     * @param supervisor as an employee object
+     * @param employee as an employee object
+     */
+    public void assignSupervisor(Employee supervisor, Employee employee) {
+        employeeEntityManager.assignSupervisor(supervisor.getEmployeeId(), 
+            employee.getEmployeeId());
+    }
+    
+    /**
+     * Unassigns a supervisor to an employee.
+     * Supervisor will be removed as the timesheet approver.
+     * Employee will be left with null supervisor.
+     * 
+     * @param employeeId id of the subject employee
+     */
+    public void unassignSupervisor(int employeeId) {
+        employeeEntityManager.unassignSupervisor(employeeId);
+    }
+    
+    /**
+     * Assigns a timesheet approver to an employee.
+     * 
+     * @param tsAppId id of the ts approver
+     * @param employeeId id of the subject employee
+     */
+    public void assignTimesheetApprover(int tsAppId, int employeeId) {
+        employeeEntityManager.assignTimesheetApprover(tsAppId, employeeId);
+    }
+    
+    /**
+     * Assigns a timesheet approver to an employee - overloaded method.
+     * 
+     * @param tsApp timesheet approver as an employee object
+     * @param employee as an employee object
+     */
+    public void assignTimesheetApprover(Employee tsApp, Employee employee) {
+        employeeEntityManager.assignSupervisor(tsApp.getEmployeeId(),
+            employee.getEmployeeId());
+    }
+    
+    /**
+     * Unsssigns a timesheet approver to an employee.
+     * It will not allow the supervisor to be unassigned.
+     * 
+     * @param tsAppId id of the ts approver
+     * @param employeeId id of the subject employee
+     */
+    public void unassignTimesheetApprover(int tsAppId, int employeeId) {
+        employeeEntityManager.unassignTimesheetApprover(tsAppId, employeeId);
+    }
+    
+    /**
+     * Unsssigns all timesheet approvers to an employee except supervisor.
+     * 
+     * @param employeeId id of the subject employee
+     */
+    public void unassignAllTimesheetApprovers(int employeeId) {
+        employeeEntityManager.unassignAllTimesheetApprovers(employeeId);
+    }
+    
 }
