@@ -156,6 +156,7 @@ DROP TABLE IF EXISTS WorkPackage;
 CREATE TABLE WorkPackage
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    workPackageDescription VARCHAR(50),
     createdDate DATE,
     modifiedDate DATE,
     createdBy VARCHAR(50),
@@ -415,21 +416,21 @@ VALUES
     (36, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100);
 
 -- Populating WorkPackage data
-INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy, modifiedBy,
+INSERT INTO WorkPackage (workPackageId, workPackageDescription, createdDate, modifiedDate, createdBy, modifiedBy,
                          projectId, parentWorkPackageId)
 VALUES
-    ('A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, 'A1', 'A1'),
-    ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
-    ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
-    ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
-    ('E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
-    ('F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
-    ('A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
-    ('B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
-    ('C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
-    ('D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
-    ('E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
-    ('F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2');
+    ('A1', 'Description of work pacakge A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, 'A1', 'A1'),
+    ('B1', 'Description of work pacakge B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
+    ('C1', 'Description of work pacakge C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
+    ('D1', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
+    ('E1', 'Description of work pacakge E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
+    ('F1', 'Description of work pacakge F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
+    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
+    ('B2', 'Description of work pacakge B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
+    ('C2', 'Description of work pacakge C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
+    ('D2', 'Description of work pacakge D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
+    ('E2', 'Description of work pacakge E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
+    ('F2', 'Description of work pacakge F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2');
 
 -- Populating WorkPackageEmployee data
 INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
