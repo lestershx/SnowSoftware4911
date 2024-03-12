@@ -5,6 +5,7 @@ import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
@@ -16,6 +17,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -179,7 +181,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      *
      * This method updates the budget information of the specified work package.
      *
-     * @param budget budget object representing the updated budget information.
+     * @param personDay budget object representing the updated budget information.
      * @return A string representing the status of the operation.
      */
     public String editBudget(PersonDay personDay) {
@@ -361,5 +363,23 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public void unassign(String wpid, int eid) {
         workPackageEntityManager.unassign(wpid, eid);
+    }
+
+    public List<WorkPackageEmployee> getEmployeesAssignedToWorkPackage() {
+        return workPackageEntityManager.getEmployeesByWorkPackage(currentWorkPackage.getWorkPackageId());
+    }
+
+    public List<Employee> getEmployeesNotAssignedToWorkPackage() {
+        List<Employee> nonWorkPackageEmployees = new ArrayList<>();
+        List<Integer> workPackageEmployeeIds = getEmployeesAssignedToWorkPackage().stream()
+            .map(WorkPackageEmployee::getEmployeeId)
+            .collect(Collectors.toList());
+
+        for (ProjectEmployee pe : projectData.getEmployeesAssignedToProject()) {
+            if (!workPackageEmployeeIds.contains(pe.getEmployeeId())) {
+                nonWorkPackageEmployees.add(employeeEntityManager.find(pe.getEmployeeId()));
+            }
+        }
+        return nonWorkPackageEmployees;
     }
 }

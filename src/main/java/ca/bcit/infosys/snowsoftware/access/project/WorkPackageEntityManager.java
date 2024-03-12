@@ -1,8 +1,10 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 
 import java.io.Serial;
@@ -15,6 +17,7 @@ import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployeeId;
 
 import jakarta.persistence.TypedQuery;
+import jakarta.resource.spi.work.Work;
 
 /**
  * Handles CRUD operations for the WorkPackage class.
@@ -229,5 +232,18 @@ public class WorkPackageEntityManager implements Serializable {
         WorkPackageEmployee result = entityManager.find(
             WorkPackageEmployee.class, compositeId);
         entityManager.remove(result);
+    }
+
+    public List<WorkPackageEmployee> getEmployeesByWorkPackage(String wpid) {
+        try {
+            String queryString = "SELECT wpe FROM WorkPackageEmployee wpe WHERE "
+                + "wpe.compositeId.workPackageId = :workPackageId";
+            TypedQuery<WorkPackageEmployee> query = entityManager.
+                createQuery(queryString, WorkPackageEmployee.class);
+            query.setParameter("workPackageId", wpid);
+            return query.getResultList();
+        } catch (NoResultException e) {
+            return null;
+        }
     }
 }

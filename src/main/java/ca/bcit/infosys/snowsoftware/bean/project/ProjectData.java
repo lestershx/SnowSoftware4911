@@ -1,10 +1,14 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -322,5 +326,9 @@ public class ProjectData implements Serializable {
     public boolean doesProjectExist(String pid) {
         Project result = projectEntityManager.find(pid);
         return !(result == null);
+    }
+
+    public List<ProjectEmployee> getEmployeesAssignedToProject() {
+        return projectEntityManager.getEmployeesByProject(currentProject.getProjectId());
     }
 }
