@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+  <title>
+    #{msgs.loginPageTitle}
+  </title>
+  <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css"/>
+  <h:outputStylesheet library="css" name="styles.css"/>
+  <h:outputStylesheet library="css" name="loginForm.css"/>
+</h:head>
+<h:body>
+  <div id="bodyContainer" class="flex h-screen">
+    <div id="contentContainer" class="flex flex-column py-3 px-5 w-full h-full justify-content-center">
+      <div id="content" class="flex w-full justify-content-center">
+        <ui:include src="/component/form/project/assignEmployeeToProject.xhtml"/>
+      </div>
+      <div id="footer" class="relative w-full py-4 my-4">
+        <ui:insert name="footer">
+          <ui:include src="/component/footer/footer.xhtml"/>
+        </ui:insert>
+      </div>
+    </div>
+  </div>
+  <ui:debug/>
+</h:body>
+</html>

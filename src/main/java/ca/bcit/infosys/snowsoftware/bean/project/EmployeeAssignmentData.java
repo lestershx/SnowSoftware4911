@@ -54,37 +54,10 @@ public class EmployeeAssignmentData implements Serializable {
 
     public void assignEmployees() {
         List<Employee> employeesToAdd = employees.getTarget();
+        System.out.println(employeesToAdd.size());
         for (Employee e : employeesToAdd) {
-            projectData.assignEmployee(e.getEmployeeId());
+            System.out.println(e.getEmployeeId());
+//            projectData.assignEmployee(e.getEmployeeId());
         }
     }
-
-//    public void onTransfer(TransferEvent event) {
-//        StringBuilder builder = new StringBuilder();
-//        for (Object item : event.getItems()) {
-//            builder.append(((Country) item).getName()).append("<br />");
-//        }
-//
-//        FacesMessage msg = new FacesMessage();
-//        msg.setSeverity(FacesMessage.SEVERITY_INFO);
-//        msg.setSummary("Items Transferred");
-//        msg.setDetail(builder.toString());
-//
-//        FacesContext.getCurrentInstance().addMessage(null, msg);
-//    }
-//
-//    public void onSelect(SelectEvent<Country> event) {
-//        FacesContext context = FacesContext.getCurrentInstance();
-//        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Item Selected", event.getObject().getName()));
-//    }
-//
-//    public void onUnselect(UnselectEvent<Country> event) {
-//        FacesContext context = FacesContext.getCurrentInstance();
-//        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Item Unselected", event.getObject().getName()));
-//    }
-//
-//    public void onReorder() {
-//        FacesContext context = FacesContext.getCurrentInstance();
-//        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "List Reordered", null));
-//    }
 }

@@ -384,11 +384,11 @@ public class Employee implements Serializable {
      * Returns the employee info as a string.
      * @return employee info as a string
      */
-    @Override
-    public String toString() {
-        return
-                "ID: " + employeeId
-                    + "\nNAME: " + firstName + " " + lastName
-                    + "\nUSERNAME: " + username;
-    }
+//    @Override
+//    public String toString() {
+//        return
+//                "ID: " + employeeId
+//                    + "\nNAME: " + firstName + " " + lastName
+//                    + "\nUSERNAME: " + username;
+//    }
 }
