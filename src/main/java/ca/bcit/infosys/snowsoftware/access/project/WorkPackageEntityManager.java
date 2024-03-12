@@ -150,9 +150,10 @@ public class WorkPackageEntityManager implements Serializable {
      */
     public int getResponsibleEngineerId(String wpid) {
         TypedQuery<Integer> query = entityManager.createQuery(
-            "SELECT we.employeeId "
+            "SELECT we.compositeId.employeeId "
                 + "FROM WorkPackageEmployee we "
-                + "JOIN WorkPackage w ON we.workPackageId = w.workPackageId "
+                + "JOIN WorkPackage w ON we.compositeId.workPackageId = "
+                + "w.workPackageId "
                 + "WHERE w.workPackageId = :workPackageId "
                 + "AND we.associatedType = 'MANAGED'", Integer.class);
         query.setParameter("workPackageId", wpid);
@@ -177,7 +178,7 @@ public class WorkPackageEntityManager implements Serializable {
         WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
         compositeId.setEmployeeId(eid);
         compositeId.setWorkPackageId(wpid);
-    	
+
         WorkPackageEmployee we = new WorkPackageEmployee(compositeId);
         we.setEmployeeId(eid);
         we.setWorkPackageId(wpid);
@@ -194,18 +195,19 @@ public class WorkPackageEntityManager implements Serializable {
      * @param eid the employee id.
      */
     public void assignResponsibleEngineer(String wpid, int eid) {
-        //sets all the all the employees in this work package to ASSIGNED
-        String query1 = "UPDATE WorkPackageEmployee w SET w.associatedType = " 
-        		+ "'ASSIGNED' WHERE w.workPackageId = :wpid";
+        //sets all the employees in this work package to ASSIGNED
+        String query1 = "UPDATE WorkPackageEmployee w SET w.associatedType = "
+            + "'ASSIGNED' WHERE "
+            + "w.compositeId.workPackageId = :wpid";
             
-        entityManager.createNativeQuery(query1).
+        entityManager.createQuery(query1).
             setParameter("wpid", wpid).
             executeUpdate();
 
         WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
         compositeId.setEmployeeId(eid);
         compositeId.setWorkPackageId(wpid);
-    	
+
         WorkPackageEmployee we = new WorkPackageEmployee(compositeId);
         we.setEmployeeId(eid);
         we.setWorkPackageId(wpid);
@@ -225,7 +227,7 @@ public class WorkPackageEntityManager implements Serializable {
         compositeId.setEmployeeId(eid);
         compositeId.setWorkPackageId(wpid);
         WorkPackageEmployee result = entityManager.find(
-        		WorkPackageEmployee.class, compositeId);
+            WorkPackageEmployee.class, compositeId);
         entityManager.remove(result);
     }
 }

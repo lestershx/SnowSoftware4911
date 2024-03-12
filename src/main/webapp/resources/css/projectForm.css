@@ -3,13 +3,7 @@
     resize: none;
 }
 
-.output-label-above {
-    color: #656E9D;
-    display: flex;
-    flex-direction: column;
-}
-
-#formInputs {
+.formInputs {
     display: flex;
     flex-direction: row;
 }
@@ -20,4 +14,8 @@
 
 .field {
     margin: 1rem;
+}
+
+.edit-button {
+  margin-right: 10px;
 }

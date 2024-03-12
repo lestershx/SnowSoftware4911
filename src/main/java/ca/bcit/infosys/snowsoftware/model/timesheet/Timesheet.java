@@ -1,7 +1,6 @@
 package ca.bcit.infosys.snowsoftware.model.timesheet;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-
 import jakarta.enterprise.context.Dependent;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -116,7 +115,8 @@ public class Timesheet implements Serializable {
     @OneToMany(
             cascade = CascadeType.ALL,
             mappedBy = "timesheet",
-            fetch = FetchType.EAGER)
+            fetch = FetchType.EAGER,
+            orphanRemoval = true)
     private List<TimesheetRow> timesheetRows;
 
     /**
@@ -536,7 +536,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked in this Timesheet.
-     * @return tatal worked hours as a float
+     * @return total worked hours as a float
      */
     public float calculateTotalHours() {
         float sum = 0;

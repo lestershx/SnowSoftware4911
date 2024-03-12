@@ -38,6 +38,12 @@ public class WorkPackage implements Serializable {
     private String workPackageId;
 
     /**
+     * The description of the work package.
+     */
+    @Column(name = "workPackageDescription")
+    private String workPackageDescription;
+
+    /**
      * The creation date.
     */
     @Column(name = "createdDate")
@@ -93,6 +99,22 @@ public class WorkPackage implements Serializable {
     */
     public void setWorkPackageId(String workPackageId) {
         this.workPackageId = workPackageId;
+    }
+
+    /**
+     * Getter for the wp description.
+     * @return wp description
+    */
+    public String getWorkPackageDescription() {
+        return workPackageDescription;
+    }
+
+    /**
+     * Setter for the wp description.
+     * @param workPackageDescription the wp description
+    */
+    public void setWorkPackageDescription(String workPackageDescription) {
+        this.workPackageDescription = workPackageDescription;
     }
 
     /**

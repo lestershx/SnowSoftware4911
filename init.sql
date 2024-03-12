@@ -24,20 +24,20 @@ CREATE TABLE Employee
     vacationDays        FLOAT,
     isHumanResource     BOOLEAN,
     isSystemAdmin       BOOLEAN,
-    supervisorId        INT         NOT NULL UNIQUE,
-    timesheetApproverId INT         NOT NULL UNIQUE,
+    supervisorId INT,
     encryptedPrivateKey TEXT,
     salt                TEXT,
+    FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId),
     PRIMARY KEY (employeeId)
 );
 
--- CREATE TABLE SUPERVISOR_EMPLOYEE
-DROP TABLE IF EXISTS SupervisorEmployee;
-CREATE TABLE SupervisorEmployee
+-- CREATE TABLE TIMESHEET_APPROVER_EMPLOYEE
+DROP TABLE IF EXISTS TimesheetApproverEmployee;
+CREATE TABLE TimesheetApproverEmployee
 (
-    supervisorId INT NOT NULL,
-    employeeId   INT NOT NULL,
-    PRIMARY KEY (supervisorId, employeeId)
+    timesheetApproverEmployeeId INT NOT NULL,
+    employeeId INT NOT NULL,
+    PRIMARY KEY (timesheetApproverEmployeeId, employeeId)
 );
 
 -- CREATE TABLE TIMESHEET
@@ -126,15 +126,15 @@ CREATE TABLE Project
     PRIMARY KEY (projectId)
 );
 
--- CREATE TABLE BUDGET
-DROP TABLE IF EXISTS Budget;
-CREATE TABLE Budget
+-- CREATE TABLE PersonDay
+DROP TABLE IF EXISTS PersonDay;
+CREATE TABLE PersonDay
 (
-    budgetId     INT NOT NULL UNIQUE AUTO_INCREMENT,
-    createdDate  DATE,
+    personDayId INT NOT NULL UNIQUE AUTO_INCREMENT,
+    createdDate DATE,
     modifiedDate DATE,
-    createdBy    VARCHAR(50),
-    modifiedBy   VARCHAR(50),
+    createdBy VARCHAR(50),
+    modifiedBy VARCHAR(50),
     JSPersonDays FLOAT,
     DSPersonDays FLOAT,
     P1PersonDays FLOAT,
@@ -143,7 +143,7 @@ CREATE TABLE Budget
     P4PersonDays FLOAT,
     P5PersonDays FLOAT,
     P6PersonDays FLOAT,
-    PRIMARY KEY (budgetId)
+    PRIMARY KEY(personDayId)
 );
 
 -- CREATE TABLE WORK_PACKAGE_ESTIMATE
@@ -151,22 +151,23 @@ DROP TABLE IF EXISTS WorkPackageEstimate;
 CREATE TABLE WorkPackageEstimate
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    budgetId      INT         NOT NULL,
-    PRIMARY KEY (workPackageId)
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
 );
 
 -- CREATE TABLE WORK_PACKAGE
 DROP TABLE IF EXISTS WorkPackage;
 CREATE TABLE WorkPackage
 (
-    workPackageId       VARCHAR(30) NOT NULL UNIQUE,
-    createdDate         DATE,
-    modifiedDate        DATE,
-    createdBy           VARCHAR(50),
-    modifiedBy          VARCHAR(50),
-    projectId           VARCHAR(30),
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    workPackageDescription VARCHAR(50),
+    createdDate DATE,
+    modifiedDate DATE,
+    createdBy VARCHAR(50),
+    modifiedBy VARCHAR(50),
+    projectId VARCHAR(30),
     parentWorkPackageId VARCHAR(30),
-    PRIMARY KEY (workPackageId)
+    PRIMARY KEY(workPackageId)
 );
 
 -- CREATE TABLE WORK_PACKAGE_BUDGET
@@ -174,8 +175,17 @@ DROP TABLE IF EXISTS WorkPackageBudget;
 CREATE TABLE WorkPackageBudget
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    budgetId      INT         NOT NULL,
-    PRIMARY KEY (workPackageId)
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE WORK_PACKAGE_INITIAL_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageInitialEstimate;
+CREATE TABLE WorkPackageInitialEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    expenditureId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
 );
 
 -- CREATE TABLE PUBLIC_KEY_INFO --
@@ -196,52 +206,52 @@ CREATE TABLE PublicKeyInfo
 -- Adding foreign keys
 ALTER TABLE Employee
     ADD CONSTRAINT fk_employee_labourGradeRate
-        FOREIGN KEY (labourGradeId) REFERENCES LabourGradeRate (labourGradeId) ON UPDATE CASCADE;
-
-ALTER TABLE SupervisorEmployee
-    ADD CONSTRAINT fk_supervisoremployee_employee1
-        FOREIGN KEY (employeeId) REFERENCES Employee (employeeId) ON UPDATE CASCADE,
-    ADD CONSTRAINT fk_supervisoremployee_employee2
-        FOREIGN KEY (supervisorId) REFERENCES Employee (employeeId) ON UPDATE CASCADE;
+        FOREIGN KEY (labourGradeId) REFERENCES LabourGradeRate(labourGradeId) ON UPDATE CASCADE;
 
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
-        FOREIGN KEY (employeeId) REFERENCES Employee (employeeId) ON UPDATE CASCADE;
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE TimesheetRow
     ADD CONSTRAINT fk_timesheetRow_timesheet
-        FOREIGN KEY (timesheetId) REFERENCES Timesheet (timesheetId) ON UPDATE CASCADE ON DELETE CASCADE;
+        FOREIGN KEY (timesheetId) REFERENCES Timesheet(timesheetId) ON UPDATE CASCADE;
 
 ALTER TABLE ProjectEmployee
     ADD CONSTRAINT fk_projectEmployee_employee
-        FOREIGN KEY (employeeId) REFERENCES Employee (employeeId) ON UPDATE CASCADE,
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE,
     ADD CONSTRAINT fk_projectEmployee_project
-        FOREIGN KEY (projectId) REFERENCES Project (projectId) ON UPDATE CASCADE;
+        FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageEmployee
     ADD CONSTRAINT fk_workpackageEmployee_employee
-        FOREIGN KEY (employeeId) REFERENCES Employee (employeeId) ON UPDATE CASCADE,
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_workpackageEmployee_workpackage
-        FOREIGN KEY (workpackageId) REFERENCES WorkPackage (workPackageId) ON UPDATE CASCADE;
+        FOREIGN KEY (workpackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 -- Add constraints with ON DELETE and ON UPDATE actions
 ALTER TABLE WorkPackage
     ADD CONSTRAINT fk_WorkPackage_Project
-        FOREIGN KEY (projectId) REFERENCES Project (projectId) ON UPDATE CASCADE,
+        FOREIGN KEY (projectId) REFERENCES Project(projectId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackage_WorkPackage
-        FOREIGN KEY (parentWorkPackageId) REFERENCES WorkPackage (workpackageId) ON UPDATE CASCADE;
+        FOREIGN KEY (parentWorkPackageId) REFERENCES WorkPackage(workpackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageEstimate
     ADD CONSTRAINT fk_WorkPackageEstimate_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget (budgetId) ON UPDATE CASCADE,
-    ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
-        FOREIGN KEY (workPackageId) REFERENCES WorkPackage (workPackageId) ON UPDATE CASCADE;
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
+ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
+
+ALTER TABLE WorkPackageInitialEstimate
+    ADD CONSTRAINT fk_WorkPackageInitialEstimate_PersonDay
+        FOREIGN KEY (expenditureId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_WorkPackageInitialEstimate_WorkPackage
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 ALTER TABLE WorkPackageBudget
-    ADD CONSTRAINT fk_WorkPackageBudget_Budget
-        FOREIGN KEY (budgetId) REFERENCES Budget (budgetId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_WorkPackageBudget_PersonDay
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackageBudget_WorkPackage
-        FOREIGN KEY (workPackageId) REFERENCES WorkPackage (workPackageId) ON UPDATE CASCADE;
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 
 -- Populating labourGradeRate data
@@ -256,74 +266,55 @@ VALUES (1, 'JS', 80),
        (8, 'P6', 266);
 
 -- Populating employee data
-INSERT INTO Employee (firstName, lastName, username, password, labourGradeId,
-                      sickDays,
+INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
                       flexDays, vacationDays, isHumanResource, isSystemAdmin,
-                      supervisorId, timesheetApproverId, encryptedPrivateKey)
-VALUES ('Betty', 'Nguyen', 'uwu', 'password', 8, 1, 3.0, 14.3, false, false, 1,
-        1, NULL),
-       ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, 2,
-        2, NULL),
-       ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false,
-        false, 3, 3, NULL),
-       ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, 4,
-        4, NULL),
-       ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, 5,
-        5, NULL),
-       ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4,
-        false, false, 6,
-        6, NULL),
-       ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false,
-        7, 7, NULL),
-       ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false,
-        false, 8, 8, NULL),
-       ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, 9, 9, NULL),
-       ('HR', 'HR', 'HR', 'password', 1, 1, 5.3, 11.1, true, false, 10, 10,
-        NULL);
+                      supervisorId, encryptedPrivateKey, salt)
+VALUES
+    ('Betty', 'Nguyen', 'uwu', 'password', 7, 1, 3.0, 14.3, false, false,
+     NULL, NULL, NULL),
+    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false,
+     NULL, NULL, NULL),
+    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL, NULL, NULL),
+    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL, NULL, NULL),
+    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL, NULL, NULL),
+    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL, NULL, NULL),
+    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL, NULL, NULL),
+    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL, NULL, NULL),
+    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL, NULL, NULL),
+    ('HR', 'HR', 'HR', 'test', 1, 1, 5.3, 11.1, true, false, NULL, NULL, NULL),
+    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL, NULL, NULL);
 
--- Populating supervisor data
-INSERT INTO SupervisorEmployee (supervisorId, employeeId)
-VALUES (1, 9),
-       (1, 8),
-       (1, 7),
-       (1, 6),
-       (1, 5),
-       (1, 4),
-       (1, 3),
-       (2, 9),
-       (2, 8),
-       (2, 7),
-       (2, 6),
-       (2, 5),
-       (2, 4),
-       (3, 9),
-       (3, 8),
-       (3, 7),
-       (3, 6),
-       (3, 5),
-       (4, 9),
-       (4, 8),
-       (4, 7),
-       (4, 6);
+-- Setting all employee's supervisor to be 'HR'
+UPDATE Employee
+SET supervisorId = 10;
+
+-- Setting first 4 employee's supervisor to be 'HR2'
+UPDATE Employee
+SET supervisorId = 11
+WHERE employeeId < 5;
+
+-- Populating timesheet approver data
+INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
+    (11, 1), (11, 2), (11, 3), (11, 4), (10, 5), (10, 6),
+    (10, 7), (10, 8), (10, 9), (11, 10), (10,11);
 
 -- Populating Timesheet data
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
-                       endDate, approvalStatus, overtime, flextime, totalHours,
-                       versionId)
-VALUES (1, 1, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 5, 2, 40, 1),
-       (2, 2, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 7, 0, 40, 1),
-       (3, 3, '2024-02-01', NULL, '2024-02-07', 'APPROVED', 10, 3, 40, 1),
-       (4, 4, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 1, 4, 55, 1),
-       (5, 5, '2024-02-01', NULL, '2024-02-07', 'TENTATIVE', 2, 6, 65, 1),
-       (6, 1, '2024-02-08', NULL, '2024-02-15', 'TENTATIVE', 2, 6, 65, 1),
-       (7, 1, '2024-02-22', NULL, '2024-02-29', 'DENIED', 5, 2, 40, 1),
-       (8, 1, '2024-03-01', NULL, '2024-03-07', 'TENTATIVE', 5, 2, 40, 1);
+                       endDate, approvalStatus, overtime, flextime, totalHours, versionId)
+VALUES
+   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 5, 2, 40, 1),
+   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 0, 40, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 3, 40, 1),
+   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 1, 4, 55, 1),
+   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 2, 6, 65, 1),
+   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 2, 6, 65, 1),
+   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 5, 2, 40, 1),
+   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 5, 2, 40, 1);
 
 
 -- Populating TimesheetRow data
 INSERT INTO TimesheetRow (timesheetId, projectId, workPackageId, monHours,
-                          tueHours, wedHours, thuHours, friHours, satHours,
-                          sunHours, notes)
+                          tueHours, wedHours, thuHours, friHours, satHours, sunHours, notes)
 VALUES
     -- Timesheet for employee 1
     (1, 'A1', 'A1', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
@@ -338,208 +329,190 @@ VALUES
     (3, 'F', 'F6', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
 
 -- Populating Project data
-INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy,
-                     modifiedBy,
+INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
                      projectName, projectDescription, projectStatus, budget)
-VALUES ('A1', '2021-01-01', '2021-01-01', 'Betty', 'Betty', 'ProjectA1',
-        'This is database requirement', 'OPEN', 1000000),
-       ('B', '2021-01-01', '2021-01-01', 'Jake', 'Jake', 'ProjectB',
-        'React requirement', 'OPEN', 200000000),
-       ('C', '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'ProjectC',
-        'JSF requirement', 'CLOSED', 3000000),
-       ('D', '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'ProjectD',
-        'JSF requirement', 'CLOSED', 300000000),
-       ('E', '2021-01-01', NULL, 'test', 'test', 'ProjectE',
-        'This is database requirement', 'CLOSED', 1000000),
-       ('F', '2021-01-01', NULL, 'test', 'test', 'ProjectF',
-        'React requirement', 'OPEN', 200000000),
-       ('A2', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA2',
-        'This is database requirement', 'OPEN', 20240000),
-       ('A3', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA3',
-        'This is database requirement', 'CLOSED', 3403000),
-       ('A4', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA4',
-        'This is database requirement', 'OPEN', 7000400),
-       ('A5', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA5',
-        'This is database requirement', 'OPEN', 20240000),
-       ('A6', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA6',
-        'This is database requirement', 'CLOSED', 3403000),
-       ('A7', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA7',
-        'This is database requirement', 'ARCHIVED', 7000400),
-       ('A8', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA8',
-        'This is database requirement', 'ARCHIVED', 20240000),
-       ('A9', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA9',
-        'This is database requirement', 'CLOSED', 3403000),
-       ('A10', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA10',
-        'This is database requirement', 'OPEN', 7000400),
-       ('A11', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA11',
-        'This is database requirement', 'ARCHIVED', 3403000),
-       ('A12', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA12',
-        'This is database requirement', 'CLOSED', 7000400),
-       ('A13', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA13',
-        'This is database requirement', 'CLOSED', 3403000),
-       ('A14', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA14',
-        'This is database requirement', 'OPEN', 7000400),
-       ('A15', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA15',
-        'This is database requirement', 'OPEN', 20240000),
-       ('A16', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA16',
-        'This is database requirement', 'CLOSED', 3403000),
-       ('A17', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA17',
-        'This is database requirement', 'ARCHIVED', 7000400),
-       ('A18', '2021-08-09', '2021-12-23', 'Betty', 'Betty', 'ProjectA18',
-        'This is database requirement', 'ARCHIVED', 20240000),
-       ('A19', '2019-02-18', '2019-03-11', 'Betty', 'Betty', 'ProjectA19',
-        'This is database requirement', 'CLOSED', 3403000),
-       ('A20', '2020-06-18', '2022-11-01', 'Betty', 'Betty', 'ProjectA20',
-        'This is database requirement', 'OPEN', 7000400);
+VALUES
+    ('A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA1', 'This is database requirement', 'OPEN', 1000000),
+    ('B', '2021-01-01', '2021-01-01', 'Jake', 'Jake', 'ProjectB', 'React requirement', 'OPEN', 200000000),
+    ('C', '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 'ProjectC', 'JSF requirement', 'CLOSED', 3000000),
+    ('D', '2021-01-01', '2021-01-01', 'Richie', 'Richie', 'ProjectD', 'JSF requirement', 'CLOSED', 300000000),
+    ('E', '2021-01-01', NULL, 'test', 'test', 'ProjectE', 'This is database requirement', 'CLOSED', 1000000),
+    ('F', '2021-01-01', NULL, 'test', 'test', 'ProjectF', 'React requirement', 'OPEN', 200000000),
+    ('A2', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA2', 'This is database requirement', 'OPEN', 20240000),
+    ('A3', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA3', 'This is database requirement', 'CLOSED', 3403000),
+    ('A4', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA4', 'This is database requirement', 'OPEN', 7000400),
+    ('A5', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA5', 'This is database requirement', 'OPEN', 20240000),
+    ('A6', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA6', 'This is database requirement', 'CLOSED', 3403000),
+    ('A7', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA7', 'This is database requirement', 'ARCHIVED', 7000400),
+    ('A8', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA8', 'This is database requirement', 'ARCHIVED', 20240000),
+    ('A9', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA9', 'This is database requirement', 'CLOSED', 3403000),
+    ('A10', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA10', 'This is database requirement', 'OPEN', 7000400),
+    ('A11', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA11', 'This is database requirement', 'ARCHIVED', 3403000),
+    ('A12', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA12', 'This is database requirement', 'CLOSED', 7000400),
+    ('A13', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA13', 'This is database requirement', 'CLOSED', 3403000),
+    ('A14', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA14', 'This is database requirement', 'OPEN', 7000400),
+    ('A15', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA15', 'This is database requirement', 'OPEN', 20240000),
+    ('A16', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA16', 'This is database requirement', 'CLOSED', 3403000),
+    ('A17', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA17', 'This is database requirement', 'ARCHIVED', 7000400),
+    ('A18', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA18', 'This is database requirement', 'ARCHIVED', 20240000),
+    ('A19', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA19', 'This is database requirement', 'CLOSED', 3403000),
+    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400);
 
 
 -- Populating ProjectEmployee data
 INSERT INTO ProjectEmployee (projectId, employeeId, associatedType)
-VALUES ('A1', 1, 'CREATED'),
-       ('B', 2, 'CREATED'),
-       ('C', 3, 'CREATED'),
-       ('D', 8, 'CREATED'),
-       ('E', 9, 'CREATED'),
-       ('F', 9, 'CREATED'),
-       ('A1', 2, 'ASSIGNED'),
-       ('B', 3, 'ASSIGNED'),
-       ('C', 2, 'ASSIGNED'),
-       ('D', 3, 'ASSIGNED'),
-       ('E', 2, 'ASSIGNED'),
-       ('F', 3, 'ASSIGNED'),
-       ('A2', 1, 'CREATED'),
-       ('A3', 1, 'CREATED'),
-       ('A4', 1, 'CREATED'),
-       ('A5', 1, 'CREATED'),
-       ('A6', 1, 'CREATED'),
-       ('A7', 1, 'CREATED'),
-       ('A8', 1, 'CREATED'),
-       ('A9', 1, 'CREATED'),
-       ('A10', 1, 'CREATED'),
-       ('A11', 1, 'CREATED'),
-       ('A12', 1, 'CREATED'),
-       ('A13', 1, 'CREATED'),
-       ('A14', 1, 'CREATED'),
-       ('A15', 1, 'CREATED'),
-       ('A16', 1, 'CREATED'),
-       ('A17', 1, 'CREATED'),
-       ('A18', 1, 'CREATED'),
-       ('A19', 1, 'CREATED'),
-       ('A20', 1, 'CREATED');
+VALUES
+    ('A1', 1, 'CREATED'),
+    ('B', 2, 'CREATED'),
+    ('C', 3, 'CREATED'),
+    ('D', 8, 'CREATED'),
+    ('E', 9, 'CREATED'),
+    ('F', 9, 'CREATED'),
+    ('A1', 2, 'ASSIGNED'),
+    ('B', 3, 'ASSIGNED'),
+    ('C', 2, 'ASSIGNED'),
+    ('D', 3, 'ASSIGNED'),
+    ('E', 2, 'ASSIGNED'),
+    ('F', 3, 'ASSIGNED'),
+    ('A2', 1, 'CREATED'),
+    ('A3', 1, 'CREATED'),
+    ('A4', 1, 'CREATED'),
+    ('A5', 1, 'CREATED'),
+    ('A6', 1, 'CREATED'),
+    ('A7', 1, 'CREATED'),
+    ('A8', 1, 'CREATED'),
+    ('A9', 1, 'CREATED'),
+    ('A10', 1, 'CREATED'),
+    ('A11', 1, 'CREATED'),
+    ('A12', 1, 'CREATED'),
+    ('A13', 1, 'CREATED'),
+    ('A14', 1, 'CREATED'),
+    ('A15', 1, 'CREATED'),
+    ('A16', 1, 'CREATED'),
+    ('A17', 1, 'CREATED'),
+    ('A18', 1, 'CREATED'),
+    ('A19', 1, 'CREATED'),
+    ('A20', 1, 'CREATED');
 
 -- Populating Budget data
-INSERT INTO Budget (budgetId, createdDate, modifiedDate, createdBy, modifiedBy,
-                    JSPersonDays, DSPersonDays,
-                    P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays,
-                    P5PersonDays, P6PersonDays)
-VALUES (1, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100,
-        100, 100, 100, 100),
-       (2, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100,
-        100, 100, 100, 100),
-       (4, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100,
-        100, 100, 100, 100),
-       (5, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (6, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (7, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (8, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100,
-        100, 100, 100, 100),
-       (9, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (10, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100,
-        100, 100, 100, 100, 100),
-       (11, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (12, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (13, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100,
-        100, 100, 100, 100),
-       (14, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (15, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100,
-        100, 100, 100, 100, 100),
-       (16, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100,
-        100, 100, 100, 100),
-       (17, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (18, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (19, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (20, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100,
-        100, 100, 100, 100, 100),
-       (21, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (22, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100,
-        100, 100, 100, 100, 100),
-       (23, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100),
-       (24, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100,
-        100, 100, 100);
+INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
+                    P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
+VALUES
+    (1, '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 100, 100, 100, 100, 100, 100, 100, 100),
+    (2, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (3, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (4, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100, 100, 100, 100, 100),
+    (5, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (6, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (7, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (8, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (9, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (10, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (11, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (12, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (13, '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 100, 100, 100, 100, 100, 100, 100, 100),
+    (14, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (15, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (16, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100, 100, 100, 100, 100),
+    (17, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (18, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (19, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (20, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (21, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (22, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (23, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (24, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (25, '2021-01-01', '2021-01-01', 'Betty', 'Betty', 100, 100, 100, 100, 100, 100, 100, 100),
+    (26, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (27, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (28, '2021-01-01', '2021-01-01', 'Richie', 'Richie', 100, 100, 100, 100, 100, 100, 100, 100),
+    (29, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (30, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (31, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (32, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (33, '2021-01-01', '2021-01-01', 'Jake', 'Jake', 100, 100, 100, 100, 100, 100, 100, 100),
+    (34, '2021-01-01', '2021-01-01', 'Zackery', 'Zackery', 100, 100, 100, 100, 100, 100, 100, 100),
+    (35, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100),
+    (36, '2021-01-01', '2021-01-01', 'test', 'test', 100, 100, 100, 100, 100, 100, 100, 100);
 
 -- Populating WorkPackage data
-INSERT INTO WorkPackage (workPackageId, createdDate, modifiedDate, createdBy,
-                         modifiedBy,
+INSERT INTO WorkPackage (workPackageId, workPackageDescription, createdDate, modifiedDate, createdBy, modifiedBy,
                          projectId, parentWorkPackageId)
-VALUES ('A1', '2021-01-01', '2021-01-01', 'Betty', NULL, 'A1', 'A1'),
-       ('B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
-       ('C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
-       ('D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
-       ('E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
-       ('F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
-       ('A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
-       ('B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
-       ('C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
-       ('D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
-       ('E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
-       ('F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2');
+VALUES
+    ('A1', 'Description of work pacakge A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, 'A1', 'A1'),
+    ('B1', 'Description of work pacakge B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
+    ('C1', 'Description of work pacakge C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
+    ('D1', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
+    ('E1', 'Description of work pacakge E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
+    ('F1', 'Description of work pacakge F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
+    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
+    ('B2', 'Description of work pacakge B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
+    ('C2', 'Description of work pacakge C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
+    ('D2', 'Description of work pacakge D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
+    ('E2', 'Description of work pacakge E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
+    ('F2', 'Description of work pacakge F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2');
 
 -- Populating WorkPackageEmployee data
 INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
-VALUES ('A1', 1, 'MANAGED'),
-       ('B1', 2, 'MANAGED'),
-       ('C1', 3, 'MANAGED'),
-       ('D1', 8, 'MANAGED'),
-       ('E1', 9, 'MANAGED'),
-       ('F1', 9, 'MANAGED'),
-       ('A2', 2, 'ASSIGNED'),
-       ('B2', 3, 'ASSIGNED'),
-       ('C2', 2, 'ASSIGNED'),
-       ('D2', 3, 'ASSIGNED'),
-       ('E2', 2, 'ASSIGNED'),
-       ('F2', 3, 'ASSIGNED');
+VALUES
+    ('A1', 1, 'MANAGED'),
+    ('B1', 2, 'MANAGED'),
+    ('C1', 3, 'MANAGED'),
+    ('D1', 8, 'MANAGED'),
+    ('E1', 9, 'MANAGED'),
+    ('F1', 9, 'MANAGED'),
+    ('A2', 2, 'ASSIGNED'),
+    ('B2', 3, 'ASSIGNED'),
+    ('C2', 2, 'ASSIGNED'),
+    ('D2', 3, 'ASSIGNED'),
+    ('E2', 2, 'ASSIGNED'),
+    ('F2', 3, 'ASSIGNED');
 
 
 -- Populating WorkPackageEstimate data
-INSERT INTO WorkPackageEstimate (workPackageId, budgetId)
-VALUES ('A1', 1),
-       ('B1', 2),
-       ('C1', 3),
-       ('D1', 4),
-       ('E1', 5),
-       ('F1', 6),
-       ('A2', 7),
-       ('B2', 8),
-       ('C2', 9),
-       ('D2', 10),
-       ('E2', 11),
-       ('F2', 12);
+INSERT INTO WorkPackageEstimate (workPackageId, personDayId)
+VALUES
+    ('A1', 1),
+    ('B1', 2),
+    ('C1', 3),
+    ('D1', 4),
+    ('E1', 5),
+    ('F1', 6),
+    ('A2', 7),
+    ('B2', 8),
+    ('C2', 9),
+    ('D2', 10),
+    ('E2', 11),
+    ('F2', 12);
 
 -- Populating WorkPackageBudget data
-INSERT INTO WorkPackageBudget (workPackageId, budgetId)
-VALUES ('A1', 13),
-       ('B1', 14),
-       ('C1', 15),
-       ('D1', 16),
-       ('E1', 17),
-       ('F1', 18),
-       ('A2', 19),
-       ('B2', 20),
-       ('C2', 21),
-       ('D2', 22),
-       ('E2', 23),
-       ('F2', 24);
+INSERT INTO WorkPackageBudget (workPackageId, personDayId)
+VALUES
+    ('A1', 13),
+    ('B1', 14),
+    ('C1', 15),
+    ('D1', 16),
+    ('E1', 17),
+    ('F1', 18),
+    ('A2', 19),
+    ('B2', 20),
+    ('C2', 21),
+    ('D2', 22),
+    ('E2', 23),
+    ('F2', 24);
+
+-- Populating WorkPackageInitialEstimate data
+INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
+VALUES
+    ('A1', 25),
+    ('B1', 26),
+    ('C1', 27),
+    ('D1', 28),
+    ('E1', 29),
+    ('F1', 30),
+    ('A2', 31),
+    ('B2', 32),
+    ('C2', 33),
+    ('D2', 34),
+    ('E2', 35),
+    ('F2', 36);
