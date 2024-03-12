@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
-import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
@@ -17,12 +16,11 @@ import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployeeId;
 
 import jakarta.persistence.TypedQuery;
-import jakarta.resource.spi.work.Work;
 
 /**
  * Handles CRUD operations for the WorkPackage class.
  *
- * @author Buck Sin
+ * @author Buck Sin, Betty Nguyen
  * @version 1.0
  */
 @Dependent
@@ -112,14 +110,14 @@ public class WorkPackageEntityManager implements Serializable {
     }
 
     /**
-     * Gets the Budget ID of the specified work package.
+     * Gets the Person Day ID of the specified work package.
      *
      * @param wpid the work package id.
-     * @return the budget id.
+     * @return the person day id.
      */
-    public int getBudgetIdByWorkPackage(String wpid) {
+    public int getPersonDayIdByWorkPackage(String wpid) {
         return entityManager.createQuery(
-                "SELECT wb.budgetId FROM WorkPackage w"
+                "SELECT wb.personDayId FROM WorkPackage w"
                     + " INNER JOIN WorkPackageBudget wb ON"
                     + " w.workPackageId = wb.workPackageId WHERE"
                     + " w.workPackageId = :workPackageId", Integer.class).
@@ -134,7 +132,7 @@ public class WorkPackageEntityManager implements Serializable {
      */
     public int getEstimatedBudgetIdByWorkPackage(String wpid) {
         return entityManager.createQuery(
-                "SELECT wb.budgetId FROM WorkPackage w "
+                "SELECT wb.personDayId FROM WorkPackage w "
                     + "INNER JOIN WorkPackageEstimatedBudget wb ON"
                     + " w.workPackageId = wb.workPackageId "
                     + "WHERE w.workPackageId = :workPackageId",

@@ -167,24 +167,24 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     }
 
     /**
-     * Adds the budget to the work package.
-     * A budget is the financial resources allocated to the work package.
+     * Adds the person day to the work package.
+     * A person day is the financial resources allocated to the work package.
      *
      * @return A string representing the status of the operation.
      */
-    public String addBudget() {
+    public String addPersonDay() {
         return null;
     }
 
     /**
-     * Edits the budget of a given work package.
+     * Edits the person day of a given work package.
      *
      * This method updates the budget information of the specified work package.
      *
-     * @param personDay budget object representing the updated budget information.
+     * @param personDay person day object representing the updated budget information.
      * @return A string representing the status of the operation.
      */
-    public String editBudget(PersonDay personDay) {
+    public String editPersonDay(PersonDay personDay) {
         return null;
     }
 
@@ -289,8 +289,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param wpid the work package id.
      * @return the budget id linked to the work package.
      */
-    public int getWorkPackageBudgetId(String wpid) {
-        return workPackageEntityManager.getBudgetIdByWorkPackage(wpid);
+    public int getWorkPackagePersonDayId(String wpid) {
+        return workPackageEntityManager.getPersonDayIdByWorkPackage(wpid);
     }
 
     /**
