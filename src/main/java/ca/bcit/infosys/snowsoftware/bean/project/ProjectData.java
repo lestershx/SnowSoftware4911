@@ -182,6 +182,8 @@ public class ProjectData implements Serializable {
     public String addProject(Project project) {
         try {
             projectEntityManager.persist(project);
+            projectEntityManager.assignEmployee(project.getProjectId(),
+                currentEmployee.getEmployeeId(), true);
             return "success";
         } catch (PersistenceException p) {
             return "failure";
@@ -272,6 +274,9 @@ public class ProjectData implements Serializable {
      *         the specified Project Manager
      */
     public List<Project> getProjectList() {
+        //TODO: Check if current employee is a supervisor,
+        // if they are a supervisor, projectList should be ALL projects
+        // in the system
         projectList.clear();
         projectList = projectEntityManager.
             getProjectsByStatus(selectedTabOutcome,
@@ -307,6 +312,18 @@ public class ProjectData implements Serializable {
     }
 
     /**
+     * Opens the "Assign Employees" Dialog on the ProjectList View.
+     *
+     * @param p the Project to open the dialog for.
+     */
+    public void showAssignEmployeesDialogue(Project p) {
+        PrimeFaces.current().executeScript(
+            "PF('assignEmployeesDialog').show();");
+        // Trigger the action method
+        setCurrentProject(p);
+    }
+
+    /**
      * Gets the current project selected by id.
      *
      * @param pid the project id.
@@ -328,7 +345,50 @@ public class ProjectData implements Serializable {
         return !(result == null);
     }
 
-    public List<ProjectEmployee> getEmployeesAssignedToProject() {
+    public List<Employee> getEmployeesAssignedToProject() {
         return projectEntityManager.getEmployeesByProject(currentProject.getProjectId());
+    }
+
+    /**
+     * Gets the Employees assigned to the current project.
+     *
+     * @return List of Employees assigned to current project.
+     */
+    public List<Employee> getAssignedEmployees() {
+        return projectEntityManager.getEmployeesByProject(
+            currentProject.getProjectId());
+    }
+
+    /**
+     * Gets the Project Manager of the current project.
+     *
+     * @return Employee that is managing the current project
+     */
+    public Employee getProjectManager() {
+        return projectEntityManager.getManagerByProject(
+            currentProject.getProjectId());
+    }
+
+    /**
+     * Assign the given employee id to the current project.
+     *
+     * @param employeeId employeeId of the Employee to assign to the current
+     *                   project.
+     */
+    public void assignEmployee(int employeeId) {
+        try {
+            projectEntityManager.assignEmployee(currentProject.getProjectId(),
+                employeeId, false);
+        } catch (PersistenceException p) {
+            System.out.println(p.getMessage());
+        }
+    }
+
+    /**
+     * Remove all currently "ASSIGNED" Employees from the current project.
+     */
+    public void resetAssignedEmployees() {
+        projectEntityManager.removeAllEmployeesFromProject(
+            currentProject.getProjectId());
     }
 }
