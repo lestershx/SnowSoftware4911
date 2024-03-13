@@ -6,7 +6,6 @@ import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -14,12 +13,15 @@ import jakarta.inject.Named;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
+import org.primefaces.model.TreeNode;
 
 /**
  * The WorkPackageData class represents the data related to work packages.
@@ -29,7 +31,7 @@ import org.primefaces.model.SortMeta;
  * This class extends Prime Faces Lazy Data Model to lazy load data into the
  * data tables.
  *
- * @author Amedeo Romano, Betty Nguye
+ * @author Amedeo Romano, Betty Nguyen, Tracy Ly
  * @version 1.0
  */
 @Named("WorkPackageData")
@@ -97,9 +99,15 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * The list of work packages that are a part
-     * of the selected projet.
+     * of the selected project.
      */
     private List<WorkPackage> workPackageList;
+
+    /**
+     * The root node of the tree created from the list 
+     * of work packages.
+     */
+    private TreeNode<WorkPackage> workPackageNode;
 
     /**
      * Post construct method that initializes the list of work packages.
@@ -107,6 +115,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     @PostConstruct
     public void init() {
         workPackageList = new ArrayList<>();
+        workPackageNode = new DefaultTreeNode<WorkPackage>();
     }
 
     /**
@@ -314,7 +323,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         int responsibleEngineerId = workPackageEntityManager.
             getResponsibleEngineerId(wpid);
         if (responsibleEngineerId == -1) {
-            return "No assigned Responsible Engineer";
+            return "None assigned";
         } else {
             Employee re = getResponsibleEngineer(responsibleEngineerId);
             return re.getFirstName();
@@ -362,4 +371,63 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     public void unassign(String wpid, int eid) {
         workPackageEntityManager.unassign(wpid, eid);
     }
+
+    /**
+     * Gets the work package root node for the PrimeFaces TreeTable.
+     * 
+     * @return the root node of the work package tree
+     */
+    public TreeNode<WorkPackage> getworkPackageNode() {
+        workPackageNode = createWorkPackageNodes();
+        return workPackageNode;
+    }
+
+    /**
+     * Sets the work package root node for the PrimeFaces TreeTable.
+     * 
+     * @param workPackageNode the root node of the work package tree
+     */
+    public void setworkPackageNode(TreeNode<WorkPackage> workPackageNode) {
+        this.workPackageNode = workPackageNode;
+    }
+
+    /**
+     * Creates a PrimeFaces TreeTable of work packages
+     * using the work package list.
+     * 
+     * @return the root node containing the work package tree
+     */
+    public TreeNode<WorkPackage> createWorkPackageNodes() {
+        workPackageList = getWorkPackageList();
+        workPackageNode = new DefaultTreeNode<>();
+        Map<String, TreeNode<WorkPackage>> allNodes = new HashMap<>();
+
+        // Create nodes for each work package
+        for (WorkPackage wp : workPackageList) {
+            TreeNode<WorkPackage> node = new DefaultTreeNode<>(wp, null);
+            allNodes.put(wp.getWorkPackageId(), node);
+        }
+
+        // Build the tree structure using the nodes
+        for (WorkPackage wp : workPackageList) {
+            String wpid = wp.getWorkPackageId();
+            String parentWpid = wp.getParentWorkPackageId();
+
+            // If a work package's parentWorkPackageId is null, empty, or 
+            // refers to its own workPackageId, add it to the root node
+            if (parentWpid == null || parentWpid.isEmpty() 
+                || parentWpid.equals(wp.getWorkPackageId())) {
+
+                workPackageNode.getChildren().add(allNodes.get(wpid));
+            } else {
+                // Add the work package node to an existing node as a child
+                TreeNode<WorkPackage> parentNode = allNodes.get(parentWpid);
+                if (parentNode != null) {
+                    parentNode.getChildren().add(allNodes.get(wpid));
+                }
+            }
+        }
+        return workPackageNode;
+    }
+
 }

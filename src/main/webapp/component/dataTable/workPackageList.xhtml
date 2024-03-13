@@ -10,8 +10,8 @@
 </h:head>
 <h:body>
   <ui:composition>
-    <div>
-      <p:dataTable id="workPackageList" value="#{WorkPackageData.workPackageList}"
+    <h:form>
+      <p:treeTable id="workPackageList" value="#{WorkPackageData.workPackageNode}"
                    widgetVar="wp" var="wp"
                    editable="true" showGridlines="true"
                    paginator="true" rows="10"
@@ -41,14 +41,20 @@
         </p:column>
         <!-- edit -->
         <p:column width="20">
-          <util:primeFacesIcon icon="pencil"/>
+          <p:commandButton icon="pi pi-pencil bold-icon"
+                                     action="#{WorkPackageData.editWorkPackage(wp)}"
+                                     update="@form"
+                                     styleClass="ui-button-link"/>
         </p:column>
         <!-- archive -->
         <p:column width="20">
-          <util:primeFacesIcon icon="inbox"/>
+          <p:commandButton icon="pi pi-inbox bold-icon"
+                           action="#{WorkPackageData.deleteWorkPackage(wp.workPackageId)}"
+                           update="@form"
+                           styleClass="ui-button-link"/>
         </p:column>
-      </p:dataTable>
-    </div>
+      </p:treeTable>
+    </h:form>
   </ui:composition>
 </h:body>
 </html>
