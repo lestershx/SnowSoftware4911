@@ -4,8 +4,6 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployeeId;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployeeId;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
@@ -15,8 +13,6 @@ import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -88,7 +84,8 @@ public class ProjectEntityManager implements Serializable {
      */
     public List<Project> getProjectsByStatus(String status, int employeeId) {
         String queryProject = "SELECT p FROM Project p JOIN Employee e ON "
-            + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) WHERE e.employeeId = :employeeId";
+            + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) "
+            + "WHERE e.employeeId = :employeeId";
         String queryStatus;
         if (!status.equals("ALL")) {
             queryStatus = " AND p.projectStatus = :projectStatus";

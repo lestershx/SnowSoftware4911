@@ -3,6 +3,7 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.annotation.PostConstruct;
@@ -219,6 +220,38 @@ public class ProjectData implements Serializable {
     }
 
     /**
+     * Saves the changes made to the current project.
+     *
+     * @return A string indicating the success or failure of the save operation.
+     */
+    public String save() {
+        return null;
+    }
+
+    /**
+     * Edits the budget of a project.
+     *
+     * @param personDay The budget object representing the new budget
+     *               to be assigned to the project.
+     * @return A string indicating the success or failure of the operation.
+     */
+    public String editBudget(PersonDay personDay) {
+        return null;
+    }
+
+    /**
+     * Archives a project.
+     *
+     * @param project the project to be archived.
+     * @return null for page redirection
+     */
+    public String archiveProject(Project project) {
+        project.setProjectStatus(Project.ProjectStatus.ARCHIVED);
+        projectEntityManager.merge(project);
+        return null;
+    }
+
+    /**
      * Formats the budget for readability.
      *
      * @param budget the budget to format
@@ -264,12 +297,12 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Renders the edit project modal dialogue on click of
+     * Renders the edit project modal dialog on click of
      * the edit button for the specified project.
      *
      * @param p the selected project
      */
-    public void showEditProjectModalDialogue(Project p) {
+    public void showEditProjectModalDialog(Project p) {
         PrimeFaces.current().executeScript("PF('editProjectDialog').show();");
         setCurrentProject(p);
     }
