@@ -114,19 +114,32 @@ public class ProjectEntityManager implements Serializable {
      * @return a list of ProjectEmployee objects
      */
     public List<Employee> getEmployeesByProject(String projectId) {
-        String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe ON e.employeeId = pe.compositeId.employeeId "
-            + "WHERE pe.compositeId.projectId = :projectId AND pe.associatedType = 'ASSIGNED'";
-        TypedQuery<Employee> query = entityManager.createQuery(queryString, Employee.class);
+        String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe "
+            + "ON e.employeeId = pe.compositeId.employeeId "
+            + "WHERE pe.compositeId.projectId = :projectId "
+            + "AND pe.associatedType = 'ASSIGNED'";
+        TypedQuery<Employee> query = entityManager.createQuery(
+            queryString, Employee.class);
         query.setParameter("projectId", projectId);
 
         return query.getResultList();
     }
 
+    /**
+     * Returns the ProjectManager of the given ProjectId.
+     *
+     * @param projectId ProjectId of the targeted Project.
+     * @return the Employee in charge of the Project.
+     */
     public Employee getManagerByProject(String projectId) {
         try {
-            String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe ON e.employeeId = pe.compositeId.employeeId "
-                + "WHERE pe.compositeId.projectId = :projectId AND pe.associatedType = 'CREATED'";
-            TypedQuery<Employee> query = entityManager.createQuery(queryString, Employee.class);
+            String queryString = "SELECT e FROM Employee e "
+                + "JOIN ProjectEmployee pe "
+                + "ON e.employeeId = pe.compositeId.employeeId "
+                + "WHERE pe.compositeId.projectId = :projectId "
+                + "AND pe.associatedType = 'CREATED'";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
             query.setParameter("projectId", projectId);
 
             return query.getSingleResult();
@@ -140,6 +153,7 @@ public class ProjectEntityManager implements Serializable {
      *
      * @param pid the project id.
      * @param eid the employee id.
+     * @param manager boolean whether the employee is a manager.
      */
     public void assignEmployee(String pid, int eid, boolean manager) {
         ProjectEmployeeId compositeId = new ProjectEmployeeId();
@@ -158,10 +172,16 @@ public class ProjectEntityManager implements Serializable {
         entityManager.merge(pe);
     }
 
+    /**
+     * Remove all "ASSIGNED" Employees from the given Project.
+     *
+     * @param pid the project id that you want to remove Employees
+     *            from.
+     */
     public void removeAllEmployeesFromProject(String pid) {
-        entityManager.createQuery("DELETE FROM ProjectEmployee pe WHERE pe.compositeId.projectId = :pid " +
-                "AND pe.associatedType = 'ASSIGNED'")
-            .setParameter("pid", pid)
-            .executeUpdate();
+        entityManager.createQuery("DELETE FROM ProjectEmployee pe "
+                + "WHERE pe.compositeId.projectId = :pid "
+                + "AND pe.associatedType = 'ASSIGNED'").
+            setParameter("pid", pid).executeUpdate();
     }
 }
