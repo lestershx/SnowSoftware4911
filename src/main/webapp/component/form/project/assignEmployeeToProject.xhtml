@@ -13,15 +13,15 @@
             <h:outputStylesheet library="css" name="projectForm.css"/>
         </h:head>
         <!--register form-->
-        <h:form id="assignEmployeeForm" class="flex">
+        <h:form id="assignEmployeeForm">
             <div class="formInputs">
                 <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
                             itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                             itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
                             showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
             </div>
-            <div class="flex flex-row-reverse">
-                <p:commandButton style="margin-right: 10px" value="#{msgs.add}" action="#{employeeAssignmentData.assignEmployees()}"/>
+            <div>
+                <p:commandButton style="margin-right: 10px" value="#{msgs.assign}" action="#{employeeAssignmentData.assignEmployees()}"/>
             </div>
         </h:form>
     </ui:composition>
