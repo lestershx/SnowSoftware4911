@@ -12,6 +12,9 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 /**
  * The EmployeeData class represents the data related to Employees that will
  * be used in the frontend.
@@ -350,6 +353,27 @@ public class EmployeeData implements Serializable {
      */
     public void unassignAllTimesheetApprovers(int employeeId) {
         employeeEntityManager.unassignAllTimesheetApprovers(employeeId);
+    }
+
+    /**
+     * Extracts the user id from the select supervisor dropdown menu.
+     *
+     * @param input as a string
+     * @return the extracted employee id
+     */
+    public int extractIdFromDropDownString(String input) {
+
+        Pattern pattern = Pattern.compile("ID: (\\d+)");
+
+        Matcher matcher = pattern.matcher(input);
+
+        if (matcher.find()) {
+            String idString = matcher.group(1);
+            return Integer.parseInt(idString);
+        } else {
+            throw new IllegalArgumentException("ID not found in the input string.");
+        }
+
     }
     
 }
