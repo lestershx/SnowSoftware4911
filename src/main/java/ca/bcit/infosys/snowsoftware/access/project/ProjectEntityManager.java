@@ -157,4 +157,11 @@ public class ProjectEntityManager implements Serializable {
         }
         entityManager.merge(pe);
     }
+
+    public void removeAllEmployeesFromProject(String pid) {
+        entityManager.createQuery("DELETE FROM ProjectEmployee pe WHERE pe.compositeId.projectId = :pid " +
+                "AND pe.associatedType = 'ASSIGNED'")
+            .setParameter("pid", pid)
+            .executeUpdate();
+    }
 }

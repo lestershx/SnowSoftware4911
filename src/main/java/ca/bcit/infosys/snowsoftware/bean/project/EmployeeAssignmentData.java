@@ -49,6 +49,7 @@ public class EmployeeAssignmentData implements Serializable {
     }
 
     public void assignEmployees() {
+        projectData.resetAssignedEmployees();
         List<Employee> employeesToAdd = employees.getTarget();
         System.out.println(employeesToAdd.size());
         for (Employee e : employeesToAdd) {

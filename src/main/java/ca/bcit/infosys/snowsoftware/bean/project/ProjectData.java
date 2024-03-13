@@ -350,4 +350,8 @@ public class ProjectData implements Serializable {
             System.out.println(p.getMessage());
         }
     }
+
+    public void resetAssignedEmployees() {
+        projectEntityManager.removeAllEmployeesFromProject(currentProject.getProjectId());
+    }
 }
