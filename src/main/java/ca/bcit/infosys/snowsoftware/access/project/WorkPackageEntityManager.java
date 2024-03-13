@@ -115,12 +115,16 @@ public class WorkPackageEntityManager implements Serializable {
      * @return the budget id.
      */
     public int getBudgetIdByWorkPackage(String wpid) {
-        return entityManager.createQuery(
+        try {
+            return entityManager.createQuery(
                 "SELECT wb.personDayId FROM WorkPackage w"
                     + " INNER JOIN WorkPackageBudget wb ON"
                     + " w.workPackageId = wb.workPackageId WHERE"
                     + " w.workPackageId = :workPackageId", Integer.class).
             setParameter("workPackageId", wpid).getSingleResult();
+        } catch (Exception e) {
+            return -1;
+        }
     }
 
     /**
@@ -130,7 +134,8 @@ public class WorkPackageEntityManager implements Serializable {
      * @return the estimated budget id.
      */
     public int getEstimatedBudgetIdByWorkPackage(String wpid) {
-        return entityManager.createQuery(
+        try {
+            return entityManager.createQuery(
                 "SELECT wb.personDayId FROM WorkPackage w "
                     + "INNER JOIN WorkPackageEstimatedBudget wb ON"
                     + " w.workPackageId = wb.workPackageId "
@@ -138,6 +143,9 @@ public class WorkPackageEntityManager implements Serializable {
                 Integer.class).
             setParameter("workPackageId", wpid).
             getSingleResult();
+        } catch (Exception e) {       
+            return -1;
+        }
     }
 
     /**
