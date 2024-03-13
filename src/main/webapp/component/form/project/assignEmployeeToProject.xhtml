@@ -18,8 +18,7 @@
                 <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
                             itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                             itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
-                            showSourceControls="false" showTargetControls="false" converter="employeeConverter"
-                immediate="true"/>
+                            showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
             </div>
             <div class="flex flex-row-reverse">
                 <p:commandButton style="margin-right: 10px" value="#{msgs.add}" action="#{employeeAssignmentData.assignEmployees()}"/>

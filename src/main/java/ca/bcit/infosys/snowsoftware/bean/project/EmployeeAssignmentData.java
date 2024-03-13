@@ -4,17 +4,13 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import org.primefaces.event.TransferEvent;
 import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
-import java.util.ArrayList;
 
 @Named
 @RequestScoped
@@ -56,8 +52,7 @@ public class EmployeeAssignmentData implements Serializable {
         List<Employee> employeesToAdd = employees.getTarget();
         System.out.println(employeesToAdd.size());
         for (Employee e : employeesToAdd) {
-            System.out.println(e.getEmployeeId());
-//            projectData.assignEmployee(e.getEmployeeId());
+            projectData.assignEmployee(e.getEmployeeId());
         }
     }
 }

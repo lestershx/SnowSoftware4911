@@ -1,16 +1,25 @@
 package ca.bcit.infosys.snowsoftware.model.employee;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
-import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
-@FacesConverter("employeeConverter")
-public class EmployeeConverter implements Converter<Employee> {
+import java.io.Serial;
+import java.io.Serializable;
+
+@Named
+@RequestScoped
+public class EmployeeConverter implements Converter, Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     @Inject
-    private EmployeeEntityManager employeeEntityManager; // Assuming you have an EmployeeService to retrieve Employee objects
+    private EmployeeEntityManager employeeEntityManager;
 
     @Override
     public Employee getAsObject(FacesContext context, UIComponent component, String value) {
@@ -19,17 +28,17 @@ public class EmployeeConverter implements Converter<Employee> {
         }
         try {
             int employeeId = Integer.parseInt(value);
-            return employeeEntityManager.find(employeeId); // Assuming you have a method to retrieve Employee by ID
+            return employeeEntityManager.find(employeeId);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Invalid employee ID: " + value, e);
         }
     }
 
     @Override
-    public String getAsString(FacesContext context, UIComponent component, Employee value) {
+    public String getAsString(FacesContext context, UIComponent component, Object value) {
         if (value == null) {
             return "";
         }
-        return String.valueOf(value.getEmployeeId());
+        return String.valueOf(((Employee) value).getEmployeeId());
     }
 }
