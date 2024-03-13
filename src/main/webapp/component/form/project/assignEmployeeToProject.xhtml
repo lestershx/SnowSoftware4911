@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+</h:head>
+<h:body>
+    <ui:composition>
+        <h:head>
+            <h:outputStylesheet library="css" name="projectForm.css"/>
+        </h:head>
+        <!--register form-->
+        <h:form id="assignEmployeeForm">
+            <div class="formInputs">
+                <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
+                            itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
+                            itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
+                            showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
+            </div>
+            <div>
+                <p:commandButton style="margin-right: 10px" value="#{msgs.assign}" action="#{employeeAssignmentData.assignEmployees()}"/>
+            </div>
+        </h:form>
+    </ui:composition>
+</h:body>
+</html>

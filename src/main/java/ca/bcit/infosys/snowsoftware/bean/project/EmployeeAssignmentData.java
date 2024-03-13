@@ -1,0 +1,89 @@
+package ca.bcit.infosys.snowsoftware.bean.project;
+
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import jakarta.annotation.PostConstruct;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import org.primefaces.model.DualListModel;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.List;
+
+/**
+ * EmployeeAssignmentData acts as the backing bean for the Assign Employees
+ * Dialog in ProjectList.
+ *
+ * @author Lester Shun
+ * @version 1.0
+ */
+@Named
+@RequestScoped
+public class EmployeeAssignmentData implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /** Injected EmployeeEntityManager to get employee data.*/
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
+
+    /** Injected ProjectData to get project data.*/
+    @Inject
+    private ProjectData projectData;
+
+    /** DualListModel for Employees used for Primefaces PickList.*/
+    private DualListModel<Employee> employees;
+
+    /**
+     * PostConstruct initialization method that gets the list of employees able
+     * to be assigned to the project and a list of employees already assigned to
+     * it to render the PickList. The Project Manager is omitted from these
+     * lists.
+     */
+    @PostConstruct
+    public void init() {
+        //TODO: After supervisee list, change getAllEmployees() to get
+        // employee that the current user is supervising over
+        List<Employee> employeesSource =
+            employeeEntityManager.getAllEmployees();
+        List<Employee> employeesTarget = projectData.getAssignedEmployees();
+
+        Employee projectManager = projectData.getProjectManager();
+        employeesSource.remove(projectManager);
+        employeesSource.removeAll(employeesTarget);
+
+        employees = new DualListModel<>(employeesSource, employeesTarget);
+    }
+
+    /**
+     * Getter for the Employees DualListModel.
+     *
+     * @return DualListModel of Employees.
+     */
+    public DualListModel<Employee> getEmployees() {
+        return employees;
+    }
+
+    /**
+     * Setter for the Employees DualListModel.
+     *
+     * @param employees DualListModel of Employees.
+     */
+    public void setEmployees(DualListModel<Employee> employees) {
+        this.employees = employees;
+    }
+
+    /**
+     * Reassign the employees in the project from the
+     * employees currently in the target list in the DualListModel.
+     */
+    public void assignEmployees() {
+        projectData.resetAssignedEmployees();
+        List<Employee> employeesToAdd = employees.getTarget();
+        for (Employee e : employeesToAdd) {
+            projectData.assignEmployee(e.getEmployeeId());
+        }
+    }
+}
