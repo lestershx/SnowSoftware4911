@@ -12,14 +12,10 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
-import java.util.stream.Collectors;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
@@ -359,9 +355,11 @@ public class NewEmployeeData implements Serializable {
 
         employeeEntityManager.persist(employee);
 
-        int supervisorId = employeeData.extractIdFromDropDownString(searchSupervisorText);
+        int supervisorId = employeeData.
+            extractIdFromDropDownString(searchSupervisorText);
 
-        employeeEntityManager.assignSupervisor(supervisorId, employee.getEmployeeId());
+        employeeEntityManager.
+            assignSupervisor(supervisorId, employee.getEmployeeId());
 
         resetEmployeeFields();
 
@@ -409,24 +407,6 @@ public class NewEmployeeData implements Serializable {
     public boolean usernameAlreadyExists(String inputUsername) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
         return employee != null;
-    }
-
-    /**
-     * Gets a list of supervisors for the Supervisor search bar.
-     *
-     * @param supervisorName as the supervisor they are looking up.
-     * @return a supervisor employee
-     */
-    public List<String> completeSearchSupervisorText(String supervisorName) {
-        String queryLowerCase = supervisorName.toLowerCase();
-        List<Employee> employees = employeeEntityManager.getAllEmployees();
-
-        // This is to change the output of the list to be: 1 - firstName lastName
-        return employees.stream()
-            .filter(employee -> employee.getFirstName().toLowerCase().startsWith(queryLowerCase))
-            .map(employee -> String.format("%d - %s %s", employee.getEmployeeId(),
-                employee.getFirstName(), employee.getLastName()))
-            .collect(Collectors.toList());
     }
 
 }

@@ -14,6 +14,7 @@ import java.util.Objects;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * The EmployeeData class represents the data related to Employees that will
@@ -97,6 +98,12 @@ public class EmployeeData implements Serializable {
     private String employeeToEditSelectedRole;
 
     /**
+     * The string value of what a user selects in
+     * the supervisor search bar.
+     */
+    private String searchSupervisorText;
+
+    /**
      * Represents a list of employees visible for certain roles and pages, such
      * as Employee Manager, Human Resources, etc.
      */
@@ -169,6 +176,24 @@ public class EmployeeData implements Serializable {
     public void setEmployeeToEditSelectedRole(
         String employeeToEditSelectedRole) {
         this.employeeToEditSelectedRole = employeeToEditSelectedRole;
+    }
+
+    /**
+     * Getter for searchSupervisorText.
+     *
+     * @return searchSupervisorText
+     */
+    public String getSearchSupervisorText() {
+        return searchSupervisorText;
+    }
+
+    /**
+     * Setter for searchSupervisorText.
+     *
+     * @param searchSupervisorText as a string
+     */
+    public void setSearchSupervisorText(String searchSupervisorText) {
+        this.searchSupervisorText = searchSupervisorText;
     }
 
     /* TODO: this method should refresh list based on your role.
@@ -370,8 +395,69 @@ public class EmployeeData implements Serializable {
             String idString = matcher.group(1);
             return Integer.parseInt(idString);
         } else {
-            throw new IllegalArgumentException("ID not found in the input string.");
+            throw new IllegalArgumentException(
+                "ID not found in the input string."
+            );
         }
+    }
+
+    /**
+     * Gets a list of supervisors for the Supervisor search bar.
+     *
+     * @param supervisorName as the supervisor they are looking up.
+     * @return a supervisor employee
+     */
+    public List<String> completeSearchSupervisorText(String supervisorName) {
+        String queryLowerCase = supervisorName.toLowerCase();
+        List<Employee> employees = employeeEntityManager.getAllEmployees();
+
+        // This is to change the output of the list to be:
+        // 1 - firstName lastName
+        return employees.stream().
+            filter(employee -> employee.getFirstName().
+                toLowerCase().startsWith(queryLowerCase)).
+            map(employee -> String.format(
+                "%d - %s %s", employee.getEmployeeId(),
+                employee.getFirstName(), employee.getLastName())).
+            collect(Collectors.toList());
+    }
+
+    /**
+     * Concats the employees supervisors firstName and lastName
+     * to get the supervisor's full name.
+     *
+     * @param employee as the employee whose supervisor we want
+     * @return the full name of the supervisor
+     */
+    public String getSupervisorFullName(Employee employee) {
+        if (employee != null && employee.getSupervisor() != null) {
+            return employee.getSupervisor().getFirstName()
+                + " " + employee.getSupervisor().getLastName();
+        } else {
+            return "no Supervisor";
+        }
+    }
+
+    /**
+     * Changes an employee's supervisor.
+     *
+     * @return path to page we want to navigate too
+     */
+    public String changeEmployeeSupervisor() {
+
+        if (employeeToEdit.getSupervisor() != null) {
+            employeeEntityManager.unassignSupervisor(
+                employeeToEdit.getEmployeeId());
+        }
+
+        int supervisorId = extractIdFromDropDownString(searchSupervisorText);
+        employeeEntityManager.assignSupervisor(
+            supervisorId, employeeToEdit.getEmployeeId());
+
+        searchSupervisorText = "";
+        refreshList();
+
+        return "employeeList.xhtml";
     }
     
 }
