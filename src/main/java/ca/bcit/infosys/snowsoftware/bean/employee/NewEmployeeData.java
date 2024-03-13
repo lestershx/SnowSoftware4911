@@ -13,6 +13,7 @@ import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -360,8 +361,6 @@ public class NewEmployeeData implements Serializable {
 
         int supervisorId = employeeData.extractIdFromDropDownString(searchSupervisorText);
 
-        System.out.println(searchSupervisorText);
-//        System.out.println("Search Supervisor id = " +);
         employeeEntityManager.assignSupervisor(supervisorId, employee.getEmployeeId());
 
         resetEmployeeFields();
@@ -418,17 +417,16 @@ public class NewEmployeeData implements Serializable {
      * @param supervisorName as the supervisor they are looking up.
      * @return a supervisor employee
      */
-    public List<Employee> completeSearchSupervisorText(String supervisorName) {
-        // TODO: add the function to grab the list of employees
-        //  that are supervisors
-        // TODO: below is code from prime faces on how they
-        //  got a list on countries in case you want an example
+    public List<String> completeSearchSupervisorText(String supervisorName) {
         String queryLowerCase = supervisorName.toLowerCase();
         List<Employee> employees = employeeEntityManager.getAllEmployees();
-        List<Employee> employeeList = new ArrayList<>(employees);
 
-        return employeeList.stream().filter(t -> t.getFirstName().toLowerCase().startsWith(queryLowerCase)).collect(
-            Collectors.toList());
+        // This is to change the output of the list to be: 1 - firstName lastName
+        return employees.stream()
+            .filter(employee -> employee.getFirstName().toLowerCase().startsWith(queryLowerCase))
+            .map(employee -> String.format("%d - %s %s", employee.getEmployeeId(),
+                employee.getFirstName(), employee.getLastName()))
+            .collect(Collectors.toList());
     }
 
 }

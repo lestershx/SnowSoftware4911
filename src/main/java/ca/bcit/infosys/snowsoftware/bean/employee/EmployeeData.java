@@ -362,8 +362,7 @@ public class EmployeeData implements Serializable {
      * @return the extracted employee id
      */
     public int extractIdFromDropDownString(String input) {
-
-        Pattern pattern = Pattern.compile("ID: (\\d+)");
+        Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
 
         Matcher matcher = pattern.matcher(input);
 
@@ -373,7 +372,6 @@ public class EmployeeData implements Serializable {
         } else {
             throw new IllegalArgumentException("ID not found in the input string.");
         }
-
     }
     
 }
