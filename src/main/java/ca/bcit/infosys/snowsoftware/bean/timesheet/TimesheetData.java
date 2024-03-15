@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
+import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
@@ -7,6 +8,7 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -61,6 +63,14 @@ public class TimesheetData implements Serializable {
      */
     @Inject
     private TimesheetEntityManager timesheetEntityManager;
+
+    /**
+     * The workPackageEntityManager variable is an instance of the
+     * WorkPackageEntityManager class. It is used to manage workPackage data,
+     * such as adding, editing, deleting, and saving workPackages.
+     */
+    @Inject
+    private WorkPackageEntityManager workPackageEntityManager;
 
     /**
      * The timesheetRowEntityManager variable is an instance of the
@@ -268,7 +278,7 @@ public class TimesheetData implements Serializable {
         for (Timesheet t : timesheets) {
             if ((t.getEndDate().
                 equals(this.currentTimesheet.getEndDate())
-                && (t != currentTimesheet))
+                && (t.getTimesheetId() != currentTimesheet.getTimesheetId()))
             ) {
                 FacesContext context = FacesContext.getCurrentInstance();
                 context.addMessage("date", new FacesMessage(
@@ -279,6 +289,28 @@ public class TimesheetData implements Serializable {
                 return null;
             }
         }
+
+        // Validates that dropdown select wp belongs to its parent project
+        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
+            WorkPackage wp = workPackageEntityManager.
+                find(row.getWorkPackageId());
+
+            if (row.getProjectId() != wp.getProjectId()) {
+                FacesContext context = FacesContext.getCurrentInstance();
+
+                System.out.println(row.getProjectId());
+                System.out.println(wp.getProjectId());
+                context.addMessage("date", new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Selected work package does not belong to the"
+                       + " selected project",
+                    null)
+                );
+
+                return null;
+            }
+        }
+
         return "validated";
     }
 
