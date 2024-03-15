@@ -71,7 +71,7 @@
                              rendered="#{TimesheetData.editMode}"
                              required="true"
                              class="w-full">
-                <f:selectItems value="#{WorkPackageData.workPackageList}" var="wp"
+                <f:selectItems value="#{WorkPackageData.employeeWorkPackageList}" var="wp"
                                itemValue="#{wp.workPackageId}" itemLabel="#{wp.workPackageId}" />
             </p:selectOneMenu>
           <h:outputText value="#{editableRow.timesheetRow.workPackageId}"

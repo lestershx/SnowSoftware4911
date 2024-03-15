@@ -29,7 +29,7 @@ import org.primefaces.model.SortMeta;
  * This class extends Prime Faces Lazy Data Model to lazy load data into the
  * data tables.
  *
- * @author Amedeo Romano, Betty Nguye
+ * @author Amedeo Romano, Betty Nguyen
  * @version 1.0
  */
 @Named("WorkPackageData")
@@ -97,16 +97,23 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * The list of work packages that are a part
-     * of the selected projet.
+     * of the selected project.
      */
     private List<WorkPackage> workPackageList;
 
     /**
-     * Post construct method that initializes the list of work packages.
+     * The list of all WorkPackages that are associated with the currently
+     * logged in Employee.
+     */
+    private List<WorkPackage> employeeWorkPackageList;
+
+    /**
+     * Post construct method that initializes the lists of work packages.
      */
     @PostConstruct
     public void init() {
         workPackageList = new ArrayList<>();
+        employeeWorkPackageList = new ArrayList<>();
     }
 
     /**
@@ -361,5 +368,20 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public void unassign(String wpid, int eid) {
         workPackageEntityManager.unassign(wpid, eid);
+    }
+
+    public List<WorkPackage> getEmployeeWorkPackageList() {
+        return employeeWorkPackageList;
+    }
+
+    public void setEmployeeWorkPackageList(
+        List<WorkPackage> employeeWorkPackageList) {
+        this.employeeWorkPackageList = employeeWorkPackageList;
+    }
+
+    public void getEmployeeWorkPackages(int employeeId) {
+
+        employeeWorkPackageList = workPackageEntityManager.
+            getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE);
     }
 }
