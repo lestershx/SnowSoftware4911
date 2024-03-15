@@ -177,7 +177,7 @@ public class WorkPackageEntityManager implements Serializable {
         WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
         compositeId.setEmployeeId(eid);
         compositeId.setWorkPackageId(wpid);
-    	
+
         WorkPackageEmployee we = new WorkPackageEmployee(compositeId);
         we.setEmployeeId(eid);
         we.setWorkPackageId(wpid);
@@ -241,11 +241,12 @@ public class WorkPackageEntityManager implements Serializable {
     public List<WorkPackage> getWorkPackagesByEmployeeId(
         int eid, int first, int pageSize) {
         List<WorkPackageEmployee> temp = entityManager.createQuery(
-            "SELECT w FROM WorkPackageEmployee w WHERE w.employee.employeeId = :employeeId",
+            "SELECT w FROM WorkPackageEmployee w WHERE"
+                + " w.employee.employeeId = :employeeId",
             WorkPackageEmployee.class).setParameter("employeeId", eid).
-            // Set the first result index for pagination
+                // Set the first result index for pagination
                 setFirstResult(first).
-            // Set the maximum number of results to retrieve for pagination
+                // Set the maximum number of results to retrieve for pagination
                 setMaxResults(pageSize).getResultList();
 
         List<WorkPackage> wps = new ArrayList<>();

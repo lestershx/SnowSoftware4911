@@ -6,7 +6,6 @@ import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.Budget;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -370,15 +369,27 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         workPackageEntityManager.unassign(wpid, eid);
     }
 
+    /**
+     * Getter for the employeeWorkPackageList.
+     * @return employeeWorkPackageList
+     */
     public List<WorkPackage> getEmployeeWorkPackageList() {
         return employeeWorkPackageList;
     }
 
+    /**
+     * Setter for the employeeWorkPackageList.
+     * @param employeeWorkPackageList to set
+     */
     public void setEmployeeWorkPackageList(
         List<WorkPackage> employeeWorkPackageList) {
         this.employeeWorkPackageList = employeeWorkPackageList;
     }
 
+    /**
+     * Retrieves all workPackages belonging to an Employee from the database.
+     * @param employeeId of the employee
+     */
     public void getEmployeeWorkPackages(int employeeId) {
 
         employeeWorkPackageList = workPackageEntityManager.
