@@ -6,7 +6,6 @@ import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -29,7 +28,7 @@ import org.primefaces.model.SortMeta;
  * This class extends Prime Faces Lazy Data Model to lazy load data into the
  * data tables.
  *
- * @author Amedeo Romano, Betty Nguye
+ * @author Amedeo Romano, Betty Nguyen
  * @version 1.0
  */
 @Named("WorkPackageData")
@@ -97,16 +96,23 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * The list of work packages that are a part
-     * of the selected projet.
+     * of the selected project.
      */
     private List<WorkPackage> workPackageList;
 
     /**
-     * Post construct method that initializes the list of work packages.
+     * The list of all WorkPackages that are associated with the currently
+     * logged in Employee.
+     */
+    private List<WorkPackage> employeeWorkPackageList;
+
+    /**
+     * Post construct method that initializes the lists of work packages.
      */
     @PostConstruct
     public void init() {
         workPackageList = new ArrayList<>();
+        employeeWorkPackageList = new ArrayList<>();
     }
 
     /**
@@ -361,5 +367,32 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public void unassign(String wpid, int eid) {
         workPackageEntityManager.unassign(wpid, eid);
+    }
+
+    /**
+     * Getter for the employeeWorkPackageList.
+     * @return employeeWorkPackageList
+     */
+    public List<WorkPackage> getEmployeeWorkPackageList() {
+        return employeeWorkPackageList;
+    }
+
+    /**
+     * Setter for the employeeWorkPackageList.
+     * @param employeeWorkPackageList to set
+     */
+    public void setEmployeeWorkPackageList(
+        List<WorkPackage> employeeWorkPackageList) {
+        this.employeeWorkPackageList = employeeWorkPackageList;
+    }
+
+    /**
+     * Retrieves all workPackages belonging to an Employee from the database.
+     * @param employeeId of the employee
+     */
+    public void getEmployeeWorkPackages(int employeeId) {
+
+        employeeWorkPackageList = workPackageEntityManager.
+            getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE);
     }
 }

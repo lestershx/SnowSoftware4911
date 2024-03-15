@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
+import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
@@ -7,20 +8,21 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
-
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Map;
-import java.util.LinkedHashMap;
-import java.util.List;
+import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -61,6 +63,14 @@ public class TimesheetData implements Serializable {
      */
     @Inject
     private TimesheetEntityManager timesheetEntityManager;
+
+    /**
+     * The workPackageEntityManager variable is an instance of the
+     * WorkPackageEntityManager class. It is used to manage workPackage data,
+     * such as adding, editing, deleting, and saving workPackages.
+     */
+    @Inject
+    private WorkPackageEntityManager workPackageEntityManager;
 
     /**
      * The timesheetRowEntityManager variable is an instance of the
@@ -138,7 +148,6 @@ public class TimesheetData implements Serializable {
 
     /**
      * Setter for the editMode.
-     *
      * @param mode to set
      * @return string for navigation
      */
@@ -212,29 +221,11 @@ public class TimesheetData implements Serializable {
             temp.add(row.getTimesheetRow());
         }
 
-        // EM retrieves all Timesheets belonging to this employee
-//        Timesheet[] timesheets = timesheetEntityManager.getAll(
-//            currentTimesheet.getEmployeeId()
-//        );
+        // Calls helper method to validate
+        if (validateInputs() == null) {
+            return null;
+        }
 
-        /*
-        Check to ensure that the edits to the Timesheet do not introduce a
-        duplicate end date compared to all other Timesheets owned by this
-        employee.
-         */
-//        for (Timesheet t : timesheets) {
-//            if (t.getEndDate().
-//                equals(this.currentTimesheet.getEndDate())
-//            ) {
-//                FacesContext context = FacesContext.getCurrentInstance();
-//                context.addMessage("date", new FacesMessage(
-//                    FacesMessage.SEVERITY_ERROR,
-//                    "Timesheet with end date already exists",
-//                    null)
-//                );
-//                return null;
-//            }
-//        }
         float newSum = 0;
         for (EditableTimesheetRow eRow : editableTimesheetRows) {
             newSum += eRow.getTimesheetRow().calculateRowTotalHours();
@@ -250,58 +241,47 @@ public class TimesheetData implements Serializable {
         }
 
         timesheetEntityManager.getEntityManager().flush();
-
         initializeList(currentTimesheet.getEmployeeId());
         refreshList();
         refreshRows();
 
-
         // After saving, switches back to not editable
         editMode = false;
-
         return "timesheetList?faces-redirect=true";
     }
 
     /**
-     * Submits the current timesheet in the process of creation.
-     *
-     * @return A string indicating the result of the submission.
+     * Helper method to validate Timesheet inputs before persisting to database.
+     * @return validated if checks pass, null otherwise
      */
-    @Transactional
-    public String submit() {
-
-
-        //TODO: will not be used in implementation but logic may be useful
-
-
-        /*
-        For each day in every TimesheetRow of currentTimesheet, check to make
-        sure that hours worked in that day does not exceed 24 hours.
-         */
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
-
-            float[] weeklyHours = {row.getMonHours(), row.getTueHours(),
-                row.getWedHours(), row.getThuHours(), row.getFriHours(),
-                row.getSatHours(), row.getSunHours()};
-            for (float hour : weeklyHours) {
-                if (hour > HOURS_IN_DAY) {
-                    FacesContext context = FacesContext.getCurrentInstance();
-                    context.addMessage(null, new FacesMessage(
-                        FacesMessage.SEVERITY_ERROR,
-                        "Cannot exceed 24 hours worked in 1 day",
-                        null)
-                    );
-                    return "";
-                }
-            }
+    private String validateInputs() {
+        if (currentTimesheet.getEndDate().getDayOfWeek() != DayOfWeek.FRIDAY) {
+            FacesContext context = FacesContext.getCurrentInstance();
+            context.addMessage("date", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "Timesheet end date must be Friday.",
+                null)
+            );
+            return null;
         }
 
-        for (Timesheet t : timesheetList) {
-            if (t.getEndDate().equals(
-                this.currentTimesheet.getEndDate()
-            )) {
+        // EM retrieves all Timesheets belonging to this employee
+        Timesheet[] timesheets = timesheetEntityManager.getAll(
+            currentTimesheet.getEmployeeId()
+        );
+
+        /*
+        Check to ensure that the edits to the Timesheet do not introduce a
+        duplicate end date compared to all other Timesheets owned by this
+        employee.
+         */
+        for (Timesheet t : timesheets) {
+            if ((t.getEndDate().
+                equals(this.currentTimesheet.getEndDate())
+                && (t.getTimesheetId() != currentTimesheet.getTimesheetId()))
+            ) {
                 FacesContext context = FacesContext.getCurrentInstance();
-                context.addMessage(null, new FacesMessage(
+                context.addMessage("date", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "Timesheet with end date already exists",
                     null)
@@ -310,19 +290,36 @@ public class TimesheetData implements Serializable {
             }
         }
 
-        // If the above checks pass, persist the currentTimesheet and its rows
-        timesheetEntityManager.persist(currentTimesheet);
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
-            timesheetRowEntityManager.persist(row);
+        // Validates that dropdown select wp belongs to its parent project
+        List<TimesheetRow> temp = new ArrayList<>();
+        for (EditableTimesheetRow eRow : editableTimesheetRows) {
+            temp.add(eRow.getTimesheetRow());
         }
 
-        refreshList();
-        return "success";
+        for (TimesheetRow row : temp) {
+            WorkPackage wp = workPackageEntityManager.
+                find(row.getWorkPackageId());
+
+            if (!row.getProjectId().equals(wp.getProjectId())) {
+                FacesContext context = FacesContext.getCurrentInstance();
+
+                context.addMessage("wp", new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Selected work package does not belong to the"
+                       + " selected project",
+                    null)
+                );
+
+                return null;
+            }
+        }
+
+        return "validated";
     }
 
     /**
      * Refreshes the list of Timesheets.
-     * <p>
+     *
      * The refreshList method updates the timesheetList field by retrieving
      * the latest Timesheets from the TimesheetEntityManager. It is called when
      * the list of Timesheets needs to be refreshed, such as after adding or
@@ -339,7 +336,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Refreshes the list of EditableTimesheetRows.
-     * <p>
+     *
      * The refreshRows method updates the editableTimesheetRows field by
      * retrieving the latest TimesheetsRows from the TimesheetRowEntityManager.
      * It is called when prior to rendering the edit Timesheet view, and
@@ -389,7 +386,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Set the current timesheet.
-     * <p>
+     *
      * This method sets the currently selected timesheet to the provided
      * Timesheet.
      *
