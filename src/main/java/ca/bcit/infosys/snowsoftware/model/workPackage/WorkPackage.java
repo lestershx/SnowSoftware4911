@@ -244,6 +244,8 @@ public class WorkPackage implements Serializable {
         }
         WorkPackage that = (WorkPackage) o;
         return Objects.equals(workPackageId, that.workPackageId)
+                && Objects.equals(workPackageDescription, 
+                that.workPackageDescription)
                 && Objects.equals(createdDate, that.createdDate)
                 && Objects.equals(modifiedDate, that.modifiedDate)
                 && Objects.equals(projectId, that.projectId)
@@ -260,7 +262,7 @@ public class WorkPackage implements Serializable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(workPackageId, createdDate,
-                modifiedDate, projectId, parentWorkPackageId);
+        return Objects.hash(workPackageId, workPackageDescription,
+            createdDate, modifiedDate, projectId, parentWorkPackageId);
     }
 }
