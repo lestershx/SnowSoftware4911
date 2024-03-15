@@ -195,7 +195,8 @@ public class ProjectEntityManager implements Serializable {
         List<ProjectEmployee> temp = entityManager.createQuery(
             "SELECT p FROM ProjectEmployee p WHERE"
                 + " p.employee.employeeId = :employeeId",
-            ProjectEmployee.class).setParameter("employeeId", eid).getResultList();
+            ProjectEmployee.class).setParameter("employeeId", eid).
+            getResultList();
 
         List<Project> projects = new ArrayList<>();
         for (ProjectEmployee pe : temp) {
