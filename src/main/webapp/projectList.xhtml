@@ -25,18 +25,22 @@
                             <div class="flex align-items-center">
                                 <p:commandButton value="#{msgs.addNewProject}" onclick="PF('newProjectDialog').show()"
                                                  icon="pi pi-plus-circle" styleClass="white-icon"/>
-                                <p:dialog header="#{msgs.addNewProject}" id="newProjectDialogue"
+                                <p:dialog header="#{msgs.addNewProject}" id="newProjectDialog"
                                           widgetVar="newProjectDialog" modal="true">
-                                    <ui:include src="/component/form/project/projectForm.xhtml"/>
+                                    <ui:include src="/component/form/project/addProjectForm.xhtml"/>
                                 </p:dialog>
                             </div>
                         </div>
                     </h:form>
                 </div>
-                <!--Edit Project Modal Dialogue-->
-                <p:dialog header="#{msgs.editProject}" id="editProjectDialogue"
+                <!--Edit Project Modal Dialog-->
+                <p:dialog header="#{msgs.editProject}" id="editProjectDialog"
                           widgetVar="editProjectDialog" modal="true">
                     <ui:include src="/component/form/project/editProjectForm.xhtml"/>
+                </p:dialog>
+                <p:dialog header="#{msgs.assignEmployees} #{ProjectData.currentProject.projectId}"
+                          id="assignEmployeesDialog" widgetVar="assignEmployeesDialog" modal="true">
+                    <ui:include src="/component/form/project/assignEmployeeToProject.xhtml"/>
                 </p:dialog>
                 <h:panelGroup id="projectListContent">
                     <ui:include src="/component/dataTable/projectList/projectList.xhtml"/>

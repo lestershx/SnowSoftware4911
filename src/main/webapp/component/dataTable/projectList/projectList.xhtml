@@ -45,19 +45,25 @@
                     <h:outputText value="#{project.projectStatus}"/>
                 </p:column>
                 <!-- Add Employees -->
-                <p:column width="20">
-                    <util:primeFacesIcon icon="user-plus"/>
+                <p:column width="20" rendered="#{true}">
+                    <p:commandButton icon="pi pi-user-plus bold-icon"
+                                     action="#{ProjectData.showAssignEmployeesDialogue(project)}"
+                                     update="assignEmployeesDialog"
+                                     styleClass="ui-button-link"/>
                 </p:column>
                 <!-- Edit Projects -->
                 <p:column width="20">
                     <p:commandButton icon="pi pi-pencil bold-icon"
-                                     action="#{ProjectData.showEditProjectModalDialogue(project)}"
+                                     action="#{ProjectData.showEditProjectModalDialog(project)}"
                                      update="editProjectForm"
                                      styleClass="ui-button-link"/>
                 </p:column>
                 <!-- Archive Projects -->
                 <p:column width="20">
-                    <util:primeFacesIcon icon="inbox"/>
+                    <p:commandButton icon="pi pi-inbox bold-icon"
+                                     action="#{ProjectData.archiveProject(project)}"
+                                     update="@form"
+                                     styleClass="ui-button-link"/>
                 </p:column>
             </p:dataTable>
         </h:form>

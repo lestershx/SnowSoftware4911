@@ -3,7 +3,7 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
-import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
@@ -188,7 +188,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param budget budget object representing the updated budget information.
      * @return A string representing the status of the operation.
      */
-    public String editBudget(Budget budget) {
+    public String editBudget(PersonDay personDay) {
         return null;
     }
 

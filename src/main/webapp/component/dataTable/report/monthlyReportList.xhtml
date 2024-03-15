@@ -27,73 +27,98 @@
         paginatorPosition="bottom"
       >
         <!-- Work Package ID -->
-        <p:column headerText="#{msgs.wpID}" styleClass="data-table-cell-text">
+        <p:column
+          headerText="#{msgs.wpID}"
+          styleClass="data-table-cell-text"
+          groupRow="true"
+        >
           <h:outputText value="report.workPackageId" />
         </p:column>
-        <!-- Budget (PD) -->
+
+        <!-- Column to specify units -->
+        <p:column width="40">
+          <div class="pb-2 horizontalCellDivider">
+            <h:outputText value="PD" />
+          </div>
+          <div class="pt-2">
+            <h:outputText value="$" />
+          </div>
+        </p:column>
+
+        <!-- Budget -->
         <p:column
-          headerText="#{msgs.budgetPD}"
+          headerText="#{msgs.budget}"
           styleClass="data-table-cell-text"
         >
-          <h:outputText value="report.budgetInPD" />
+          <!-- PD -->
+          <div class="pb-2 horizontalCellDivider">
+            <h:outputText value="report.budgetInPD" />
+          </div>
+          <!-- $ -->
+          <div class="pt-2">
+            <h:outputText value="report.budgetInDollar" />
+          </div>
         </p:column>
-        <!-- Budget ($) -->
-        <p:column headerText="#{msgs.budget}" styleClass="data-table-cell-text">
-          <h:outputText value="report.budgetInDollar" />
-        </p:column>
-        <!-- Planned Effort (PD) -->
-        <p:column
-          headerText="#{msgs.plannedEffortPD}"
-          styleClass="data-table-cell-text"
-        >
-          <h:outputText value="report.plannedEffortInPD" />
-        </p:column>
-        <!-- Planned Effort ($) -->
+
+        <!-- Planned Effort -->
         <p:column
           headerText="#{msgs.plannedEffort}"
           styleClass="data-table-cell-text"
         >
-          <h:outputText value="report.plannedEffortInDollar" />
+          <!-- PD -->
+          <div class="pb-2 horizontalCellDivider">
+            <h:outputText value="report.plannedEffortInPD" />
+          </div>
+          <!-- $ -->
+          <div class="pt-2">
+            <h:outputText value="report.plannedEffortInDollar" />
+          </div>
         </p:column>
-        <!-- Actual Effort to Date (PD) -->
-        <p:column
-          headerText="#{msgs.actualEffortPD}"
-          styleClass="data-table-cell-text"
-        >
-          <h:outputText value="report.actualEffortInPD" />
-        </p:column>
-        <!-- Actual Effort to Date ($) -->
+
+        <!-- Actual Effort to Date -->
         <p:column
           headerText="#{msgs.actualEffort}"
           styleClass="data-table-cell-text"
         >
-          <h:outputText value="report.actualReportInDollar" />
+          <!-- PD -->
+          <div class="pb-2 horizontalCellDivider">
+            <h:outputText value="report.actualEffortInPD" />
+          </div>
+          <!-- $ -->
+          <div class="pt-2">
+            <h:outputText value="report.actualEffortInDollar" />
+          </div>
         </p:column>
-        <!-- Estimated at Completion (PD) -->
-        <p:column
-          headerText="#{msgs.completionEstimatePD}"
-          styleClass="data-table-cell-text"
-        >
-          <h:outputText value="report.completionEstimateInPD" />
-        </p:column>
-        <!-- Estimated at Completion ($) -->
+
+        <!-- Estimated at Completion -->
         <p:column
           headerText="#{msgs.completionEstimate}"
           styleClass="data-table-cell-text"
         >
-          <h:outputText value="report.completionEstimateInDollar" />
+          <!-- PD -->
+          <div class="pb-2 horizontalCellDivider">
+            <h:outputText value="report.completionEstimateInPD" />
+          </div>
+          <!-- $ -->
+          <div class="pt-2">
+            <h:outputText value="report.completionEstimateInDollar" />
+          </div>
         </p:column>
+
         <!-- Variance (%) -->
         <p:column
           headerText="#{msgs.variance}"
           styleClass="data-table-cell-text"
+          groupRow="true"
         >
           <h:outputText value="report.variance" />
         </p:column>
+
         <!-- Completion (%) -->
         <p:column
           headerText="#{msgs.completion}"
           styleClass="data-table-cell-text"
+          groupRow="true"
         >
           <h:outputText value="report.completion" />
         </p:column>
