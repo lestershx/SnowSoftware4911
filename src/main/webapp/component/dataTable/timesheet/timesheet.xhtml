@@ -59,7 +59,7 @@
                              rendered="#{TimesheetData.editMode}"
                              required="true"
                              class="w-full">
-                <f:selectItems value="#{ProjectData.projectList}" var="project"
+                <f:selectItems value="#{ProjectData.employeeProjects}" var="project"
                                itemValue="#{project.projectId}" itemLabel="#{project.projectId}" />
             </p:selectOneMenu>
           <h:outputText value="#{editableRow.timesheetRow.projectId}"

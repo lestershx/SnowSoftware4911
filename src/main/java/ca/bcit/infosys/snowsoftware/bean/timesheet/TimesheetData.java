@@ -291,16 +291,19 @@ public class TimesheetData implements Serializable {
         }
 
         // Validates that dropdown select wp belongs to its parent project
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
+        List<TimesheetRow> temp = new ArrayList<>();
+        for (EditableTimesheetRow eRow : editableTimesheetRows) {
+            temp.add(eRow.getTimesheetRow());
+        }
+
+        for (TimesheetRow row : temp) {
             WorkPackage wp = workPackageEntityManager.
                 find(row.getWorkPackageId());
 
-            if (row.getProjectId() != wp.getProjectId()) {
+            if (!row.getProjectId().equals(wp.getProjectId())) {
                 FacesContext context = FacesContext.getCurrentInstance();
 
-                System.out.println(row.getProjectId());
-                System.out.println(wp.getProjectId());
-                context.addMessage("date", new FacesMessage(
+                context.addMessage("wp", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "Selected work package does not belong to the"
                        + " selected project",
