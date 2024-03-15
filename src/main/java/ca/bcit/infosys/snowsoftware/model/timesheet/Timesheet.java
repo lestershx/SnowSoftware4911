@@ -610,11 +610,7 @@ public class Timesheet implements Serializable {
             return false;
         }
         Timesheet timesheet = (Timesheet) o;
-        return timesheetId == timesheet.timesheetId
-                && employeeId == timesheet.employeeId
-                && Objects.equals(employee, timesheet.employee)
-                && Objects.equals(createdDate, timesheet.createdDate)
-                && Objects.equals(modifiedDate, timesheet.modifiedDate);
+        return timesheetId == timesheet.timesheetId;
     }
 
     /**

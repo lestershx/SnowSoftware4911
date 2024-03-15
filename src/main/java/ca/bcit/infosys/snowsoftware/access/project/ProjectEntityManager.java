@@ -13,6 +13,7 @@ import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -183,5 +184,24 @@ public class ProjectEntityManager implements Serializable {
                 + "WHERE pe.compositeId.projectId = :pid "
                 + "AND pe.associatedType = 'ASSIGNED'").
             setParameter("pid", pid).executeUpdate();
+    }
+
+    /**
+     * Fetch all Projects belonging to an Employee.
+     * @param eid is the employeeId
+     * @return list of projects belonging to the Employee
+     */
+    public List<Project> getProjectsByEmployeeId(int eid) {
+        List<ProjectEmployee> temp = entityManager.createQuery(
+            "SELECT p FROM ProjectEmployee p WHERE"
+                + " p.employee.employeeId = :employeeId",
+            ProjectEmployee.class).setParameter("employeeId", eid).
+            getResultList();
+
+        List<Project> projects = new ArrayList<>();
+        for (ProjectEmployee pe : temp) {
+            projects.add(pe.getProject());
+        }
+        return projects;
     }
 }
