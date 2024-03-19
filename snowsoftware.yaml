@@ -7,27 +7,16 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      bb: web
+      snowsoftware: web
   template:
     metadata:
       labels:
-        bb: web
+        snowsoftware: web
     spec:
       containers:
-        - name: snowsoftware-container
-          image: snowsoftware:latest
+        - name: sss-wildfly-container
+          image: wildfly-1
           imagePullPolicy: Never
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: snowsoftware-entrypoint
-  namespace: default
-spec:
-  type: NodePort
-  selector:
-    bb: web
-  ports:
-    - port: 3000
-      targetPort: 3000
-      nodePort: 30001
+        - name: sss-mysql-container
+          image: mysql-1
+          imagePullPolicy: Never
