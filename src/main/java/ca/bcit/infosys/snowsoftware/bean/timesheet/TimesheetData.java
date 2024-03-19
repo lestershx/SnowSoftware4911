@@ -462,7 +462,16 @@ public class TimesheetData implements Serializable {
             row.getTimesheetRow().getWorkPackageId() == null) {
             editableTimesheetRows.remove(row);
         } else {
-            timesheetRowEntityManager.remove(row.getTimesheetRow());
+
+            /*
+            Checks that the row is in the persistence context before calling
+            remove()
+             */
+            if (timesheetRowEntityManager.find(row.getTimesheetRow().
+                getTimesheetRowId()) != null) {
+                timesheetRowEntityManager.remove(row.getTimesheetRow());
+            }
+
             currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
             editableTimesheetRows.remove(row);
         }
