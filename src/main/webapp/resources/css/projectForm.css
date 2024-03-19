@@ -19,3 +19,15 @@
 .edit-button {
   margin-right: 10px;
 }
+
+#assignEmployeeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+}
+
+.ui-widget-content.ui-picklist-list {
+    width: 300px;
+    height: 350px;
+}

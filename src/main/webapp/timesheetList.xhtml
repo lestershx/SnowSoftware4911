@@ -7,6 +7,8 @@
 >
 <f:metadata>
   <f:viewAction action="#{TimesheetData.initializeList(EmployeeData.currentEmployee.employeeId)}"/>
+  <f:viewAction action="#{WorkPackageData.getEmployeeWorkPackages(EmployeeData.currentEmployee.employeeId)}"/>
+  <f:viewAction action="#{ProjectData.initializeList()}"/>
 </f:metadata>
 
 <h:head>

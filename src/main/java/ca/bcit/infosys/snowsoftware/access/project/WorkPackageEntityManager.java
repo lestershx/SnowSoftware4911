@@ -115,12 +115,16 @@ public class WorkPackageEntityManager implements Serializable {
      * @return the budget id.
      */
     public int getBudgetIdByWorkPackage(String wpid) {
-        return entityManager.createQuery(
-                "SELECT wb.budgetId FROM WorkPackage w"
+        try {
+            return entityManager.createQuery(
+                "SELECT wb.personDayId FROM WorkPackage w"
                     + " INNER JOIN WorkPackageBudget wb ON"
                     + " w.workPackageId = wb.workPackageId WHERE"
                     + " w.workPackageId = :workPackageId", Integer.class).
             setParameter("workPackageId", wpid).getSingleResult();
+        } catch (Exception e) {
+            return -1;
+        }
     }
 
     /**
@@ -130,14 +134,18 @@ public class WorkPackageEntityManager implements Serializable {
      * @return the estimated budget id.
      */
     public int getEstimatedBudgetIdByWorkPackage(String wpid) {
-        return entityManager.createQuery(
-                "SELECT wb.budgetId FROM WorkPackage w "
+        try {
+            return entityManager.createQuery(
+                "SELECT wb.personDayId FROM WorkPackage w "
                     + "INNER JOIN WorkPackageEstimatedBudget wb ON"
                     + " w.workPackageId = wb.workPackageId "
                     + "WHERE w.workPackageId = :workPackageId",
                 Integer.class).
             setParameter("workPackageId", wpid).
             getSingleResult();
+        } catch (Exception e) {       
+            return -1;
+        }
     }
 
     /**
@@ -229,5 +237,33 @@ public class WorkPackageEntityManager implements Serializable {
         WorkPackageEmployee result = entityManager.find(
             WorkPackageEmployee.class, compositeId);
         entityManager.remove(result);
+    }
+
+    /**
+     * Gets all the work packages belonging to the specified
+     * Employee identified by employee ID.
+     *
+     * @param eid the employee ID
+     * @param first the first index of the dataset
+     * @param pageSize the page size for pagination
+     * @return a list of work packages belonging to the Employee
+     */
+    public List<WorkPackage> getWorkPackagesByEmployeeId(
+        int eid, int first, int pageSize) {
+        List<WorkPackageEmployee> temp = entityManager.createQuery(
+            "SELECT w FROM WorkPackageEmployee w WHERE"
+                + " w.employee.employeeId = :employeeId",
+            WorkPackageEmployee.class).setParameter("employeeId", eid).
+                // Set the first result index for pagination
+                setFirstResult(first).
+                // Set the maximum number of results to retrieve for pagination
+                setMaxResults(pageSize).getResultList();
+
+        List<WorkPackage> wps = new ArrayList<>();
+        for (WorkPackageEmployee e : temp) {
+            wps.add(e.getWorkPackage());
+        }
+
+        return wps;
     }
 }

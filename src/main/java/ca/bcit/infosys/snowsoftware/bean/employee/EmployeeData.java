@@ -289,6 +289,9 @@ public class EmployeeData implements Serializable {
      * Clears the list of employees.
      */
     public void clearEmployeeList() {
+        if (employeeList == null) {
+            return;
+        }
         employeeList.clear();
     }
 
