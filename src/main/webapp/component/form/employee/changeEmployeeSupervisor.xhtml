@@ -46,14 +46,16 @@
                                         completeMethod="#{EmployeeData.completeSearchSupervisorText}"
                                         scrollHeight="250"
                                         required="true"
+                                        requiredMessage="#{msgs.fieldRequired}"
                         />
                     </span>
+                        <p:message for="supervisorTextSearchDropDown" />
                     </div>
 
                     <div class="flex flex-row-reverse">
                         <p:commandButton styleClass="edit-button" value="#{msgs.submit}"
                                          action="#{EmployeeData.changeEmployeeSupervisor()}"
-                                         onclick="PF('changeEmployeeSupervisorDialog').hide();" update="@form" ajax="false"/>
+                                         update="changeEmployeeSupervisor @form"/>
                         <!-- TODO: add a message dialog for success/unsuccessful creation of employee -->
                     </div>
                 </h:form>

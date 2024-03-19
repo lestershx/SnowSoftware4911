@@ -31,42 +31,42 @@ public class EmployeeData implements Serializable {
     /**
      * Represents the Junior Manager pay grade level.
      */
-    public static final int JS = 0;
+    public static final int JS = 1;
 
     /**
      * Represents the Director Manager pay grade level.
      */
-    public static final int DS = 1;
+    public static final int DS = 2;
 
     /**
      * Represents the pay grade level 1.
      */
-    public static final int P1 = 2;
+    public static final int P1 = 3;
 
     /**
      * Represents the pay grade level 2.
      */
-    public static final int P2 = 3;
+    public static final int P2 = 4;
 
     /**
      * Represents the pay grade level 3.
      */
-    public static final int P3 = 4;
+    public static final int P3 = 5;
 
     /**
      * Represents the pay grade level 4.
      */
-    public static final int P4 = 5;
+    public static final int P4 = 6;
 
     /**
      * Represents the pay grade level 5.
      */
-    public static final int P5 = 6;
+    public static final int P5 = 7;
 
     /**
      * Represents the pay grade level 6.
      */
-    public static final int P6 = 7;
+    public static final int P6 = 8;
 
     /**
      * The employeeEntityManager variable is an instance of the
@@ -300,7 +300,7 @@ public class EmployeeData implements Serializable {
      * @return the labour grade enum code
      */
     public Employee.LabourGrade getLabourGradeEnum(int labourGrade) {
-        return Employee.LabourGrade.values()[labourGrade];
+        return Employee.LabourGrade.values()[labourGrade - 1];
     }
     
     /**
