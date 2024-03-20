@@ -411,7 +411,17 @@ public class ProjectData implements Serializable {
      * Initializes the list of the logged in Employee's projects.
      */
     public void initializeList() {
+        
         employeeProjects = projectEntityManager.
             getProjectsByEmployeeId(currentEmployee.getEmployeeId());
+
+        /*
+        Manually add the Time-off special project that is not associated with
+        any employee (common to all employees)
+         */
+        Project timeOffProject = projectEntityManager.find("010");
+        if (timeOffProject != null) {
+            employeeProjects.add(timeOffProject);
+        }
     }
 }

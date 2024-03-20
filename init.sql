@@ -336,7 +336,8 @@ VALUES
     ('A17', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA17', 'This is database requirement', 'ARCHIVED', 7000400),
     ('A18', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA18', 'This is database requirement', 'ARCHIVED', 20240000),
     ('A19', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA19', 'This is database requirement', 'CLOSED', 3403000),
-    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400);
+    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400),
+    ('010', '2020-01-01', NULL, 'SA SA', 'SA SA', 'Time-off', 'This project is dedicated to the allocation of time-off for a TimesheetRow', 'OPEN', NULL);
 
 
 -- Populating ProjectEmployee data
@@ -446,7 +447,11 @@ VALUES
     ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A3', 'A3'),
     ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A4', 'A4'),
     ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
-    ('A55', 'Description of work pacakge A55', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5');
+    ('A55', 'Description of work pacakge A55', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
+    ('FLEX', 'Flex time-off', '2020-01-01', NULL, NULL, NULL, '010', 'FLEX'),
+    ('STAT', 'Stat holiday time-off', '2020-01-01', NULL, NULL, NULL, '010', 'STAT'),
+    ('VACN', 'Vacation time-off', '2020-01-01', NULL, NULL, NULL, '010', 'VACN'),
+    ('SICK', 'Sick time-off', '2020-01-01', NULL, NULL, NULL, '010', 'SICK');
 
 -- Populating WorkPackageEmployee data
 INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
