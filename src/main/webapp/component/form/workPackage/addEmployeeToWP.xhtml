@@ -3,20 +3,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:f="http://xmlns.jcp.org/jsf/core"
       xmlns:ui="jakarta.faces.facelets">
 <h:head>
     <title>IGNORED</title>
-    <h:outputStylesheet library="css" name="projectForm.css"/>
 </h:head>
 <h:body>
     <ui:composition>
-        <h:form>
-            <p:growl id="msg" showDetail="true" escape="false"/>
-
-            <div class="card">
-                <h5 style="margin-top: 0">Basic PickList</h5>
-                <p:pickList id="pickList" value="#{pickListView.cities}" var="cities" itemLabel="#{cities}" itemValue="#{cities}"/>
+        <h:head>
+            <h:outputStylesheet library="css" name="projectForm.css"/>
+        </h:head>
+        <!--Add Employees in Project to WPs-->
+        <h:form id="assignEmployeesToWPForm">
+            <div class="formInputs">
+                <p:pickList id="wpEmployeePickList" value="#{ProjectData.employeesAssignedToProject}" var="employee"
+                            itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
+                            itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
+                            showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
+            </div>
+            <div>
+                <p:commandButton styleClass="edit-button" value="#{msgs.assign}"
+                                 action="#{employeeAssignmentData.assignEmployees()}"/>
             </div>
         </h:form>
     </ui:composition>

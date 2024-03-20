@@ -86,6 +86,8 @@ public class ProjectData implements Serializable {
      */
     private List<Project> employeeProjects;
 
+    private List<Employee> employeesAssignedToProject;
+
     /**
      * The selected filter tab for filtering projects by status.
      */
@@ -110,6 +112,7 @@ public class ProjectData implements Serializable {
     public void init() {
         currentProject = new Project();
         projectList = new ArrayList<>();
+        employeesAssignedToProject = new ArrayList<>();
         selectedTabOutcome = "ALL";
         currentEmployee = employeeData.getCurrentEmployee();
     }
@@ -352,7 +355,14 @@ public class ProjectData implements Serializable {
     }
 
     public List<Employee> getEmployeesAssignedToProject() {
-        return projectEntityManager.getEmployeesByProject(currentProject.getProjectId());
+        employeesAssignedToProject.clear();
+        employeesAssignedToProject = projectEntityManager.
+            getEmployeesByProject(currentProject.getProjectId());
+        return employeesAssignedToProject;
+    }
+
+    public void setEmployeesAssignedToProject(List<Employee> employeesAssignedToProject) {
+        this.employeesAssignedToProject = employeesAssignedToProject;
     }
 
     /**

@@ -406,7 +406,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      *
      * @return the root node of the work package tree
      */
-    public TreeNode<WorkPackage> getworkPackageNode() {
+    public TreeNode<WorkPackage> getWorkPackageNode() {
         workPackageNode = createWorkPackageNodes();
         return workPackageNode;
     }
