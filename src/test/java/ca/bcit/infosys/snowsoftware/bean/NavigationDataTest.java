@@ -21,7 +21,7 @@ class NavigationDataTest {
     @Test
     void testConstants() {
         assertEquals("login", NavigationData.LOGIN_OUTCOME);
-        assertEquals("timesheet", NavigationData.TIMESHEET_OUTCOME);
+        assertEquals("timesheetList", NavigationData.TIMESHEET_OUTCOME);
         assertEquals("employeeList", NavigationData.EMPLOYEE_OUTCOME);
         assertEquals("projectList", NavigationData.PROJECT_OUTCOME);
         assertEquals("workPackageList", NavigationData.WORK_PACKAGE_OUTCOME);

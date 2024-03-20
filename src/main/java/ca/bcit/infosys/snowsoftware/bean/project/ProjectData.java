@@ -76,9 +76,15 @@ public class ProjectData implements Serializable {
     private Project currentProject;
 
     /**
-     * The projectList variable represents a list of projects.
+     * The projectList variable represents a list of projects based on filters.
      */
     private List<Project> projectList;
+
+    /**
+     * The List of projects belonging to the currently logged in Employee,
+     * results are not filtered by status.
+     */
+    private List<Project> employeeProjects;
 
     /**
      * The selected filter tab for filtering projects by status.
@@ -390,5 +396,30 @@ public class ProjectData implements Serializable {
     public void resetAssignedEmployees() {
         projectEntityManager.removeAllEmployeesFromProject(
             currentProject.getProjectId());
+    }
+
+    /**
+     * Getter for employeeProjects.
+     * @return employeeProjects
+     */
+    public List<Project> getEmployeeProjects() {
+        return employeeProjects;
+    }
+
+    /**
+     * Setter for employeeProjects.
+     * @param employeeProjects to set
+     */
+    public void setEmployeeProjects(
+        List<Project> employeeProjects) {
+        this.employeeProjects = employeeProjects;
+    }
+
+    /**
+     * Initializes the list of the logged in Employee's projects.
+     */
+    public void initializeList() {
+        employeeProjects = projectEntityManager.
+            getProjectsByEmployeeId(currentEmployee.getEmployeeId());
     }
 }
