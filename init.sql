@@ -348,7 +348,7 @@ VALUES
     ('D', 8, 'CREATED'),
     ('E', 9, 'CREATED'),
     ('F', 9, 'CREATED'),
-    ('A1', 2, 'ASSIGNED'),
+    ('A2', 2, 'ASSIGNED'),
     ('B', 3, 'ASSIGNED'),
     ('C', 2, 'ASSIGNED'),
     ('D', 3, 'ASSIGNED'),
@@ -422,7 +422,10 @@ VALUES
     (42, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (43, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (44, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
-    (45, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100);
+    (45, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (46, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (47, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (48, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100);
 
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, workPackageDescription, createdDate, modifiedDate, createdBy, modifiedBy,
@@ -434,15 +437,16 @@ VALUES
     ('D1', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
     ('E1', 'Description of work pacakge E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
     ('F1', 'Dscription of work pacakge F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
-    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
+    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A2', 'A2'),
     ('B2', 'Description of work pacakge B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
     ('C2', 'Description of work pacakge C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
     ('D2', 'Description of work pacakge D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
     ('E2', 'Description of work pacakge E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
     ('F2', 'Description of work pacakge F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2'),
-    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
-    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
-    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A3');
+    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A3', 'A3'),
+    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A4', 'A4'),
+    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
+    ('A55', 'Description of work pacakge A55', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5');
 
 -- Populating WorkPackageEmployee data
 INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
@@ -461,7 +465,9 @@ VALUES
     ('F2', 3, 'ASSIGNED'),
     ('A3', 1, 'ASSIGNED'),
     ('A4', 1, 'ASSIGNED'),
-    ('A5', 1, 'ASSIGNED');
+    ('A5', 1, 'ASSIGNED'),
+    ('A55', 1, 'ASSIGNED');
+    
 
 
 -- Populating WorkPackageEstimate data
@@ -481,7 +487,8 @@ VALUES
     ('F2', 12),
     ('A3', 37),
     ('A4', 38),
-    ('A5', 39);
+    ('A5', 39),
+    ('A55', 46);
 
 -- Populating WorkPackageBudget data
 INSERT INTO WorkPackageBudget (workPackageId, personDayId)
@@ -500,7 +507,9 @@ VALUES
     ('F2', 24),
     ('A3', 40),
     ('A4', 41),
-    ('A5', 42);
+    ('A5', 42),
+    ('A55', 47);
+
 
 -- Populating WorkPackageInitialEstimate data
 INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
@@ -519,4 +528,5 @@ VALUES
     ('F2', 36),
     ('A3', 43),
     ('A4', 44),
-    ('A5', 45);
+    ('A5', 45),
+    ('A55', 48);

@@ -9,7 +9,7 @@
 >
   <h:head>
     <title>IGNORED</title>
-    <h:outputStylesheet library="css" name="projectForm.css" />
+    <h:outputStylesheet library="css" name="registerForm.css" />
   </h:head>
   <h:body>
     <ui:composition>
@@ -172,15 +172,16 @@
                   for="@next"
                 />
                 <p:autoComplete
-                  id="supervisorAddTextSearchDropDown"
+                  id="supervisorTextSearchDropDown"
                   dropdown="true"
                   value="#{RegisterEmployee.searchSupervisorText}"
-                  completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
+                  completeMethod="#{EmployeeData.completeSearchSupervisorText}"
                   scrollHeight="250"
+                  required="true"
                   requiredMessage="#{msgs.fieldRequired}"
                 />
               </span>
-              <p:message for="supervisorAddTextSearchDropDown" />
+              <p:message for="supervisorTextSearchDropDown" />
             </div>
           </div>
           <!--Add employee button-->
@@ -212,7 +213,7 @@
               type="button"
               styleClass="ui-button-secondary"
               icon="pi pi-check"
-              onclick="PF('successAddEmployeeDialog').hide();"
+              onclick="PF('successAddEmployeeDialog').hide();location.reload();"
             />
           </div>
         </h:form>

@@ -301,6 +301,8 @@ public class NewEmployeeData implements Serializable {
      */
     public String addEmployee() {
 
+        //TODO: fix the error messaging for employee username
+        // being used and employee labourgrade
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());
@@ -408,28 +410,6 @@ public class NewEmployeeData implements Serializable {
     public boolean usernameAlreadyExists(String inputUsername) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
         return employee != null;
-    }
-
-    /**
-     * Gets a list of supervisors for the Supervisor search bar.
-     *
-     * @param supervisorName as the supervisor they are looking up.
-     * @return a supervisor employee
-     */
-    public List<Employee> completeSearchSupervisorText(String supervisorName) {
-        // TODO: add the function to grab the list of employees
-        //  that are supervisors
-        // TODO: below is code from prime faces on how they
-        //  got a list on countries in case you want an example
-//        String queryLowerCase = supervisorName.toLowerCase();
-//        List<String> countryList = new ArrayList<>();
-//        List<Country> countries = countryService.getCountries();
-//        for (Country country : countries) {
-//            countryList.add(country.getName());
-//        }
-//
-//        return countryList.stream().filter(t -> t.toLowerCase().startsWith(queryLowerCase)).collect(Collectors.toList());
-        return null;
     }
 
 }

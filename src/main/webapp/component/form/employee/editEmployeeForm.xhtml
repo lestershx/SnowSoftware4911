@@ -9,7 +9,7 @@
 >
   <h:head>
     <title>IGNORED</title>
-    <h:outputStylesheet library="css" name="projectForm.css" />
+    <h:outputStylesheet library="css" name="registerForm.css" />
   </h:head>
   <h:body>
     <ui:composition>
@@ -26,7 +26,7 @@
         <p:ajax
           event="close"
           oncomplete="PF('dlg2').jq.find('.ui-state-error').removeClass('ui-state-error')"
-          update=":addEmployeeForm"
+          update=":editEmployee"
         />
         <p:outputPanel id="edit-employee-content">
           <h:form id="editEmployee">
@@ -180,11 +180,10 @@
                 value="#{msgs.submit}"
                 action="#{EmployeeData.editEmployee()}"
                 process="@form"
-                update="editEmployee @form"
+                update="editEmployee"
+                oncomplete="if (args &amp;&amp; !args.validationFailed) 
+              {PF('dlg2').hide(); PF('successEditEmployeeDialog').show();}"
               />
-              <!-- oncomplete="if (args &amp;&amp; !args.validationFailed) 
-              {PF('dlg2').hide(); PF('successEditEmployeeDialog').show();}" -->
-              <!-- onclick="PF('dlg2').hide();" -->
             </div>
           </h:form>
         </p:outputPanel>
@@ -204,9 +203,9 @@
               type="button"
               styleClass="ui-button-secondary"
               icon="pi pi-check"
-              update="editEmployee @form"
+              update="editEmployee"
+              onclick="PF('successEditEmployeeDialog').hide();location.reload();"
             />
-            <!-- onclick="PF('successEditEmployeeDialog').hide();" -->
           </div>
         </h:form>
       </p:dialog>

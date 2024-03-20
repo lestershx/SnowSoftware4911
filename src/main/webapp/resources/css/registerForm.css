@@ -88,3 +88,19 @@ body .ui-dialog.ui-resizable .ui-dialog-content {
   display: flex !important;
   flex-direction: column !important;
 }
+
+.changeEmployeeText {
+  padding-left: 10px;
+}
+
+.noTopPadding {
+  padding-top: 0;
+}
+
+.lastTextInChangeSupervisor {
+  margin-bottom: 30px;
+}
+
+.boldText {
+  font-weight: bold;
+}
