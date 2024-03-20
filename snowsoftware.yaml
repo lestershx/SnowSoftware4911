@@ -1,22 +1,40 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: snowsoftware
-  namespace: default
+  name: snowsoftware-deployment
 spec:
   replicas: 1
   selector:
     matchLabels:
-      snowsoftware: web
+      app: snowsoftware
   template:
     metadata:
       labels:
-        snowsoftware: web
+        app: snowsoftware
     spec:
       containers:
-        - name: sss-wildfly-container
-          image: wildfly-1
-          imagePullPolicy: Never
-        - name: sss-mysql-container
-          image: mysql-1
-          imagePullPolicy: Never
+        - name: mysql
+          image: mysql:latest
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: root
+            - name: MYSQL_DATABASE
+              value: snowsoftware
+          ports:
+            - containerPort: 3306
+        - name: wildfly
+          image: btynn/snowsoftware:latest
+          ports:
+            - containerPort: 8080
+            - containerPort: 9990
+          env:
+            - name: DATASOURCE_NAME
+              value: snowsoftware
+            - name: MYSQL_ROOT_PASSWORD
+              value: root
+            - name: MYSQL_DATABASE
+              value: snowsoftware
+            - name: MYSQL_USER
+              value: time
+            - name: MYSQL_PASSWORD
+              value: sheet
