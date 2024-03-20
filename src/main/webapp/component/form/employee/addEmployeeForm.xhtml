@@ -7,7 +7,7 @@
       xmlns:ui="jakarta.faces.facelets">
 <h:head>
     <title>IGNORED</title>
-    <h:outputStylesheet library="css" name="projectForm.css"/>
+    <h:outputStylesheet library="css" name="registerForm.css"/>
 </h:head>
 <h:body>
     <ui:composition>
@@ -79,8 +79,10 @@
                         <p:outputLabel value="${msgs.supervisor.toUpperCase()}" for="@next"/>
                         <p:autoComplete id="supervisorTextSearchDropDown" dropdown="true"
                                         value="#{RegisterEmployee.searchSupervisorText}"
-                                        completeMethod="#{RegisterEmployee.completeSearchSupervisorText}"
-                                        scrollHeight="250"/>
+                                        completeMethod="#{EmployeeData.completeSearchSupervisorText}"
+                                        scrollHeight="250"
+                                        required="true"
+                        />
                     </span>
                 </div>
             </div>

@@ -13,7 +13,6 @@ import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -111,8 +110,8 @@ public class NewEmployeeData implements Serializable {
     private String selectedRole;
 
     /**
-     * The text value of what a user puts into the
-     * supervisor search bar.
+     * The string value of what a user selects in
+     * the supervisor search bar.
      */
     private String searchSupervisorText;
 
@@ -356,6 +355,12 @@ public class NewEmployeeData implements Serializable {
 
         employeeEntityManager.persist(employee);
 
+        int supervisorId = employeeData.
+            extractIdFromDropDownString(searchSupervisorText);
+
+        employeeEntityManager.
+            assignSupervisor(supervisorId, employee.getEmployeeId());
+
         resetEmployeeFields();
 
         employeeData.refreshList();
@@ -387,6 +392,7 @@ public class NewEmployeeData implements Serializable {
         lastName = "";
         username = "";
         password = "";
+        searchSupervisorText = "";
         labourGrade = Employee.LabourGrade.P1;
         isHumanResource = false;
         isSystemAdmin = false;
@@ -401,28 +407,6 @@ public class NewEmployeeData implements Serializable {
     public boolean usernameAlreadyExists(String inputUsername) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
         return employee != null;
-    }
-
-    /**
-     * Gets a list of supervisors for the Supervisor search bar.
-     *
-     * @param supervisorName as the supervisor they are looking up.
-     * @return a supervisor employee
-     */
-    public List<Employee> completeSearchSupervisorText(String supervisorName) {
-        // TODO: add the function to grab the list of employees
-        //  that are supervisors
-        // TODO: below is code from prime faces on how they
-        //  got a list on countries in case you want an example
-//        String queryLowerCase = supervisorName.toLowerCase();
-//        List<String> countryList = new ArrayList<>();
-//        List<Country> countries = countryService.getCountries();
-//        for (Country country : countries) {
-//            countryList.add(country.getName());
-//        }
-//
-//        return countryList.stream().filter(t -> t.toLowerCase().startsWith(queryLowerCase)).collect(Collectors.toList());
-        return null;
     }
 
 }
