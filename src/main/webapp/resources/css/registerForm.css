@@ -21,8 +21,8 @@ body .ui-dialog .ui-dialog-titlebar {
 
 .registerDropDownDiv {
   margin-left: 8px !important;
-  width: 220px !important;
-  margin-bottom: 0 !important;
+  width: 250px !important;
+  /* margin-bottom: 0 !important; */
   padding: 0 !important;
 }
 
@@ -35,7 +35,7 @@ body .ui-dialog .ui-dialog-titlebar {
 }
 
 .registerFormRightInputPadding {
-  padding-left: 32px !important;
+  margin: 15px 35px !important;
 }
 
 .ui-selectonemenu {

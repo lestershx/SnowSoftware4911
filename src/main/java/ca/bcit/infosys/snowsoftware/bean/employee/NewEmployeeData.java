@@ -4,6 +4,8 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.UIViewRoot;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -17,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
+
+import org.primefaces.PrimeFaces;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
@@ -297,12 +301,13 @@ public class NewEmployeeData implements Serializable {
      */
     public String addEmployee() {
 
-        //TODO: fix the error messaging for employee username
-        // being used and employee labourgrade
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());
         checkUsernameAlreadyExists(context, bundle);
+        if (context.isValidationFailed()) {
+            return "failure";
+        }
 
         isHumanResource = Objects.equals(selectedRole, "HUMAN_RESOURCES");
 
@@ -374,8 +379,10 @@ public class NewEmployeeData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                 "usernameAlreadyExists"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("registerForm:usernameRegisterInputField",
+            context.addMessage("addEmployeeForm:usernameRegisterInputField",
                 message);
+
+            context.validationFailed();
         }
     }
 
