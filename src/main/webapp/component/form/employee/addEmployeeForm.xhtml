@@ -179,9 +179,19 @@
                   scrollHeight="250"
                   required="true"
                   requiredMessage="#{msgs.fieldRequired}"
-                />
+                >
+                  <!-- add a p:ajax here so that when user select an option, error message disappears -->
+                  <p:ajax
+                    update="msgSupervisorTextSearchDropDown"
+                    event="change"
+                    oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"
+                  />
+                </p:autoComplete>
               </span>
-              <p:message for="supervisorTextSearchDropDown" />
+              <p:message
+                id="msgSupervisorTextSearchDropDown"
+                for="supervisorTextSearchDropDown"
+              />
             </div>
           </div>
           <!--Add employee button-->

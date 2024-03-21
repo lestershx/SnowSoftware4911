@@ -246,7 +246,11 @@ public class EmployeeData implements Serializable {
         }
 
         // do a try-catch to handle issues with merging to db
-        employeeEntityManager.merge(employeeToEdit);
+        try {
+            employeeEntityManager.merge(employeeToEdit);
+        } catch (Exception e) {
+            return "failure";
+        }
         refreshList();
         PrimeFaces.current().executeScript("PF('manageProductDialog').hide()");
         return "employeeList.xhtml";
@@ -510,7 +514,7 @@ public class EmployeeData implements Serializable {
      * Checks if a given username already exists in the employee database.
      *
      * @param inputUsername The username to check.
-     * @return true if the username already exists, false otherwise.
+     * @return true if the username already exists , false otherwise.
      */
     public boolean usernameAlreadyExists(String inputUsername) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);

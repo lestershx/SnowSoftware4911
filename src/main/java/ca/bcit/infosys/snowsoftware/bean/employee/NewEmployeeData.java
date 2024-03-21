@@ -301,8 +301,6 @@ public class NewEmployeeData implements Serializable {
      */
     public String addEmployee() {
 
-        //TODO: fix the error messaging for employee username
-        // being used and employee labourgrade
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());

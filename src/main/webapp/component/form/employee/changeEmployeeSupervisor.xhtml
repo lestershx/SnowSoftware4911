@@ -56,16 +56,25 @@
                   for="@next"
                 />
                 <p:autoComplete
-                  id="supervisorTextSearchDropDown"
+                  id="changeSupervisorTextSearchDropDown"
                   dropdown="true"
                   value="#{EmployeeData.searchSupervisorText}"
                   completeMethod="#{EmployeeData.completeSearchSupervisorText}"
                   scrollHeight="250"
                   required="true"
                   requiredMessage="#{msgs.fieldRequired}"
-                />
+                >
+                  <p:ajax
+                    update="msgChangeSupervisorTextSearchDropDown"
+                    event="change"
+                    oncomplete="PF('changeEmployeeSupervisorDialog').jq.find('.ui-state-error').removeClass('ui-state-error')"
+                  />
+                </p:autoComplete>
               </span>
-              <p:message for="supervisorTextSearchDropDown" />
+              <p:message
+                id="msgChangeSupervisorTextSearchDropDown"
+                for="changeSupervisorTextSearchDropDown"
+              />
             </div>
 
             <div class="flex flex-row-reverse">
