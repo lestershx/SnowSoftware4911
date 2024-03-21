@@ -2,11 +2,13 @@ package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.application.ViewHandler;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.application.FacesMessage;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -111,6 +113,11 @@ public class NewPasswordData implements Serializable {
     }
 
     /**
+     * Confirm that password changed successful
+     */
+    private boolean passwordChangedSuccessfully;
+
+    /**
      * Checks if a password meets the required complexity criteria.
      *
      * @param password The password to validate.
@@ -211,6 +218,34 @@ public class NewPasswordData implements Serializable {
                     "successPasswordChanged"));
             message.setSeverity(FacesMessage.SEVERITY_INFO);
             context.addMessage(null, message);
+
+            passwordChangedSuccessfully = true;
         }
     }
+    /**
+     * Hides the success dialog when the user clicks on the "OK" button.
+     */
+    public void hideSuccessDialog() {
+        passwordChangedSuccessfully = false;
+    }
+
+    /**
+     * Sets the status of password change success.
+     *
+     * @param passwordChangedSuccessfully The status of password change success.
+     */
+    public void setPasswordChangedSuccessfully(boolean passwordChangedSuccessfully) {
+        this.passwordChangedSuccessfully = passwordChangedSuccessfully;
+    }
+
+    /**
+     * Retrieves the status of password change success.
+     *
+     * @return The status of password change success.
+     */
+    public boolean isPasswordChangedSuccessfully() {
+        return passwordChangedSuccessfully;
+    }
+
+
 }

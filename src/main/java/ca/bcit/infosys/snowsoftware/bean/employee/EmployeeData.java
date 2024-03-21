@@ -94,6 +94,11 @@ public class EmployeeData implements Serializable {
     }
 
     /**
+     * Confirm that username changed successful
+     */
+    private boolean usernameChangedSuccessfully = false;
+
+    /**
      * Setter for the employeeToEdit.
      * 
      * @param employeeToEdit to be set
@@ -240,46 +245,51 @@ public class EmployeeData implements Serializable {
     public void clearEmployeeList() {
         employeeList.clear();
     }
-    private boolean passwordsMatch;
-    public boolean isPasswordsMatch() {
-        return passwordsMatch;
-    }
-    private transient String confirmPassword;
-    public String getConfirmPassword() {
-        return confirmPassword;
-    }
-    public void setConfirmPassword(String confirmPassword) {
-        this.confirmPassword = confirmPassword;
-    }
-    public void setPasswordsMatch(boolean passwordsMatch) {
-        this.passwordsMatch = passwordsMatch;
-    }
 
-    public String editOwnUsernameAndPassword(String newUsername, String newPassword) {
+    public boolean changeUsername(String newUsername) {
         if (currentEmployee != null) {
-            // Check if the confirm password matches the new password
-            if (!confirmPassword.equals(newPassword)) {
-                FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Passwords do not match", null);
-                FacesContext.getCurrentInstance().addMessage("dialogs:pwd2", message);
-                return null; // Return null to stay on the same page
-            }
-            // Update username and password
             currentEmployee.setUsername(newUsername);
-            currentEmployee.setPassword(newPassword);
-
-            // Merge the updated employee
             employeeEntityManager.merge(currentEmployee);
-
-            // Reset confirm password
-            confirmPassword = null;
-
-            // Hide the dialog or perform other necessary actions
-            PrimeFaces.current().executeScript("PF('editProfileDialog').hide()");
-
-            return "settings?faces-redirect=true";
-        } else {
-            return null;
+            setUsernameChangedSuccessfully(true);
+            return true;
         }
+        return false;
     }
+
+
+    public String changeUsernameAndShowDialog(String newUsername) {
+        boolean usernameChanged = changeUsername(newUsername);
+        if (usernameChanged) {
+            // Username changed successfully, perform any additional logic here
+            setUsernameChangedSuccessfully(true); // Set flag indicating successful change
+            return "success"; // Or return a navigation outcome if needed
+        }
+        return null;
+    }
+
+
+    /**
+     * Resets the flag indicating successful username change.
+     */
+    public void resetUsernameChangedSuccessfully() {
+        setUsernameChangedSuccessfully(false);
+    }
+
+    /**
+     * Getter for usernameChangedSuccessfully
+     * @return usernameChangedSuccessfully
+     */
+    public boolean isUsernameChangedSuccessfully() {
+        return usernameChangedSuccessfully;
+    }
+
+    /**
+     * Setter for usernameChangedSuccessfully
+     * @param usernameChangedSuccessfully changed
+     */
+    public void setUsernameChangedSuccessfully(boolean usernameChangedSuccessfully) {
+        this.usernameChangedSuccessfully = usernameChangedSuccessfully;
+    }
+
 }
 

@@ -1,21 +1,21 @@
 body {
   font-family: 'Osaka', sans-serif;
 }
+
 .container {
   display: flex;
   justify-content: space-between;
 }
 
 .left-panel {
-  width: 50%;
+  width: 40%;
 }
-
-.right-panel {
-  width: 50%;
+.right-panel{
+  width: 60%;
 }
 
 .left-panel .edit-leave-form {
-  margin-top: 20px;
+  margin-top: 50px;
 }
 
 .left-panel .leave-list {
@@ -29,7 +29,7 @@ body {
 }
 
 .settings-info {
-  width: 90%;
+  width: 100%;
   margin: auto;
   border: 1px solid #d6d6d6;
   border-radius: 10px;
@@ -67,5 +67,18 @@ body {
 }
 
 .flex-item {
+  display: flex;
+  align-items: center;
   margin-right: 30px;
 }
+
+.flex-item:last-child {
+  margin-right: 0;
+}
+
+.flex-item .input-container {
+  display: flex;
+  align-items: center;
+}
+
+
