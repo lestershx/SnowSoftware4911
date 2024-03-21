@@ -411,7 +411,7 @@ public class ProjectData implements Serializable {
      * Initializes the list of the logged in Employee's projects.
      */
     public void initializeList() {
-        
+
         employeeProjects = projectEntityManager.
             getProjectsByEmployeeId(currentEmployee.getEmployeeId());
 

@@ -233,6 +233,7 @@ public class TimesheetData implements Serializable {
 
         currentTimesheet.setTotalHours(newSum);
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
+//        currentTimesheet.setFlextime(currentTimesheet.calculateFlexHours());
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
@@ -245,6 +246,8 @@ public class TimesheetData implements Serializable {
         refreshList();
         refreshRows();
 
+        currentTimesheet.setFlextime(currentTimesheet.calculateFlexHours());
+
         // After saving, switches back to not editable
         editMode = false;
         return "timesheetList?faces-redirect=true";
@@ -255,8 +258,9 @@ public class TimesheetData implements Serializable {
      * @return validated if checks pass, null otherwise
      */
     private String validateInputs() {
+        FacesContext context = FacesContext.getCurrentInstance();
+
         if (currentTimesheet.getEndDate().getDayOfWeek() != DayOfWeek.FRIDAY) {
-            FacesContext context = FacesContext.getCurrentInstance();
             context.addMessage("date", new FacesMessage(
                 FacesMessage.SEVERITY_ERROR,
                 "Timesheet end date must be Friday.",
@@ -280,7 +284,6 @@ public class TimesheetData implements Serializable {
                 equals(this.currentTimesheet.getEndDate())
                 && (t.getTimesheetId() != currentTimesheet.getTimesheetId()))
             ) {
-                FacesContext context = FacesContext.getCurrentInstance();
                 context.addMessage("date", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "Timesheet with end date already exists",
@@ -301,7 +304,6 @@ public class TimesheetData implements Serializable {
                 find(row.getWorkPackageId());
 
             if (!row.getProjectId().equals(wp.getProjectId())) {
-                FacesContext context = FacesContext.getCurrentInstance();
 
                 context.addMessage("wp", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
@@ -309,7 +311,22 @@ public class TimesheetData implements Serializable {
                        + " selected project",
                     null)
                 );
+                return null;
+            }
 
+            /*
+            A timesheet can only have overtime hours if the total hours worked
+            is greater than 40.
+             */
+            if (currentTimesheet.getOvertime() > 0.0f
+                && calculateEditableRowsTotalHours() <= Timesheet.
+                MAX_REGULAR_HOURS) {
+                context.addMessage("overtime", new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "You must work over 40 hours in a week to log"
+                        + " overtime hours",
+                    null)
+                );
                 return null;
             }
         }
@@ -458,8 +475,8 @@ public class TimesheetData implements Serializable {
      * @return navigation string
      */
     public String deleteEditableRow(EditableTimesheetRow row) {
-        if (row.getTimesheetRow().getProjectId() == null ||
-            row.getTimesheetRow().getWorkPackageId() == null) {
+        if (row.getTimesheetRow().getProjectId() == null
+            || row.getTimesheetRow().getWorkPackageId() == null) {
             editableTimesheetRows.remove(row);
         } else {
 
@@ -510,5 +527,21 @@ public class TimesheetData implements Serializable {
      */
     public void setActiveIndex(int activeIndex) {
         this.activeIndex = activeIndex;
+    }
+
+    /**
+     * Helper method to calculate the totalHours across all
+     * editableTimesheetRows belonging to the currentTimesheet. Refers
+     * to rows in the process of being edited that have yet to be persisted
+     * to the database.
+     *
+     * @return sum of hours in all editableTimesheetRows
+     */
+    private float calculateEditableRowsTotalHours() {
+        float sum = 0;
+        for (EditableTimesheetRow row : editableTimesheetRows) {
+            sum += row.getTimesheetRow().calculateRowTotalHours();
+        }
+        return sum;
     }
 }
