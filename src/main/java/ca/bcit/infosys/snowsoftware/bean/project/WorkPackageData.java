@@ -5,6 +5,7 @@ import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -463,5 +464,26 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
         employeeWorkPackageList = workPackageEntityManager.
             getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE);
+
+        /*
+        Manually add the Time-off special wps that are not associated with
+        any employee (common to all employees)
+         */
+        WorkPackage flex = workPackageEntityManager.find("FLEX");
+        if (flex != null) {
+            employeeWorkPackageList.add(flex);
+        }
+        WorkPackage stat = workPackageEntityManager.find("STAT");
+        if (stat != null) {
+            employeeWorkPackageList.add(stat);
+        }
+        WorkPackage vacn = workPackageEntityManager.find("VACN");
+        if (vacn != null) {
+            employeeWorkPackageList.add(vacn);
+        }
+        WorkPackage sick = workPackageEntityManager.find("SICK");
+        if (sick != null) {
+            employeeWorkPackageList.add(sick);
+        }
     }
 }
