@@ -21,6 +21,7 @@
             <div class="input-container">
                 <p:outputLabel for="usernameInputField" value="#{msgs.username}"/>
             </div>
+        <!--  Username field-->
             <div class="input-container">
                 <p:inputText id="usernameInputField"
                              class="h-3rem"
@@ -36,6 +37,7 @@
                     <p:resetInput target=":edit-username-content" />
                 </p:commandButton>
             </div>
+        <!--  Password field          -->
             <div class="flex-item">
                 <div class="input-container">
                     <p:outputLabel for="currentPassword" value="#{msgs.password}"/>
@@ -89,20 +91,21 @@
                 <p:commandButton value="Update"
                                  action="#{EmployeeData.changeUsernameAndShowDialog(EmployeeData.currentEmployee.username)}"
                                  styleClass="small-button update-button"
-                                 onclick="PF('editProfileDialog').hide();"
+                                 oncomplete="if (args &amp;&amp; !args.validationFailed) PF('editProfileDialog').hide(); PF('successUserNameDialog').show();"
                                  update=":edit-username-content"/>
             </div>
         </p:outputPanel>
     </p:dialog>
     </h:form>
 
-    <p:dialog header="Success1" widgetVar="successUsernameDialog" modal="true" resizable="false" closable="false"
-              visible="#{EmployeeData.usernameChangedSuccessfully}">
-        <h:panelGrid columns="1" cellpadding="10">
-            <h:outputText value="Username changed successfully!" />
-            <p:commandButton value="OK" actionListener="#{EmployeeData.resetUsernameChangedSuccessfully}"
-                             oncomplete="PF('successUsernameDialog').hide();" />
-        </h:panelGrid>
+
+    <p:dialog id="successUserNameDialog" widgetVar="successUserNameDialog" modal="true" resizable="false" showEffect="fade" hideEffect="fade" closable="false">
+        <h:form>
+            <h:panelGrid columns="1" cellpadding="5">
+                <h:outputText value="Username changed successfully!" />
+                <p:commandButton value="OK" type="button" onclick="PF('successUserNameDialog').hide(); window.location.reload();" />
+            </h:panelGrid>
+        </h:form>
     </p:dialog>
 
 

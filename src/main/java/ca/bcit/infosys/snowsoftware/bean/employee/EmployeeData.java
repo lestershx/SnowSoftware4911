@@ -96,7 +96,7 @@ public class EmployeeData implements Serializable {
     /**
      * Confirm that username changed successful
      */
-    private boolean usernameChangedSuccessfully = false;
+    private boolean usernameChangedSuccessfully;
 
     /**
      * Setter for the employeeToEdit.
@@ -250,46 +250,36 @@ public class EmployeeData implements Serializable {
         if (currentEmployee != null) {
             currentEmployee.setUsername(newUsername);
             employeeEntityManager.merge(currentEmployee);
-            setUsernameChangedSuccessfully(true);
+            usernameChangedSuccessfully = true;
             return true;
         }
         return false;
     }
 
 
-    public String changeUsernameAndShowDialog(String newUsername) {
+    public void changeUsernameAndShowDialog(String newUsername) {
         boolean usernameChanged = changeUsername(newUsername);
         if (usernameChanged) {
-            // Username changed successfully, perform any additional logic here
-            setUsernameChangedSuccessfully(true); // Set flag indicating successful change
-            return "success"; // Or return a navigation outcome if needed
+            usernameChangedSuccessfully = true;
+            PrimeFaces.current().executeScript("PF('successUserNameDialog').show()");
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "Failed to change username."));
         }
-        return null;
     }
 
-
-    /**
-     * Resets the flag indicating successful username change.
-     */
-    public void resetUsernameChangedSuccessfully() {
-        setUsernameChangedSuccessfully(false);
-    }
-
-    /**
-     * Getter for usernameChangedSuccessfully
-     * @return usernameChangedSuccessfully
-     */
     public boolean isUsernameChangedSuccessfully() {
         return usernameChangedSuccessfully;
     }
 
-    /**
-     * Setter for usernameChangedSuccessfully
-     * @param usernameChangedSuccessfully changed
-     */
     public void setUsernameChangedSuccessfully(boolean usernameChangedSuccessfully) {
         this.usernameChangedSuccessfully = usernameChangedSuccessfully;
     }
 
+    /**
+     * Hides the success dialog when the user clicks on the "OK" button.
+     */
+    public void hideUsernameSuccessDialog() {
+        usernameChangedSuccessfully = false;
+    }
 }
 
