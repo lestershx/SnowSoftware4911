@@ -324,22 +324,22 @@ public class TimesheetData implements Serializable {
                 );
                 return null;
             }
+        }
 
-            /*
+        /*
             A timesheet can only have overtime hours if the total hours worked
             is greater than 40.
              */
-            if (currentTimesheet.getOvertime() > 0.0f
-                && calculateEditableRowsTotalHours() <= Timesheet.
-                MAX_REGULAR_HOURS) {
-                context.addMessage("overtime", new FacesMessage(
-                    FacesMessage.SEVERITY_ERROR,
-                    "You must work over 40 hours in a week to log"
-                        + " overtime hours",
-                    null)
-                );
-                return null;
-            }
+        if (currentTimesheet.getOvertime() > 0.0f
+            && calculateEditableRowsTotalHours() <= Timesheet.
+            MAX_REGULAR_HOURS) {
+            context.addMessage("overtime", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "You must work over 40 hours in a week to log"
+                    + " overtime hours",
+                null)
+            );
+            return null;
         }
 
         return "validated";

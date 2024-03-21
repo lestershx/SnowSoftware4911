@@ -282,14 +282,14 @@ INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) 
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
-   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 5, 2, 40, 1),
-   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 0, 40, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 3, 40, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 1, 4, 55, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 2, 6, 65, 1),
-   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 2, 6, 65, 1),
-   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 5, 2, 40, 1),
-   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 5, 2, 40, 1);
+   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
+   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 22, 72, 1),
+   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
+   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
+   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
 
 
 -- Populating TimesheetRow data
@@ -298,15 +298,15 @@ INSERT INTO TimesheetRow (timesheetId, projectId, workPackageId, monHours,
 VALUES
     -- Timesheet for employee 1
     (1, 'A1', 'A1', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (2, 'B', 'B8', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
+    (2, 'B', 'B1', 8, 8, 8, 0, 0, 0, 0, 'Regular working hours'),
 
     -- Timesheet for employee 2
-    (2, 'C', 'C3', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (2, 'D', 'D4', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
+    (2, 'C', 'C2', 0, 0, 0, 8, 8, 0, 0, 'Regular working hours'),
+    (2, 'E', 'E2', 0, 0, 0, 0, 4, 4, 0, 'Regular working hours'),
 
     -- Timesheet for employee 3
-    (3, 'E', 'E5', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (3, 'F', 'F6', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
+    (3, 'D', 'D2', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
+    (3, 'F', 'F2', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
 
 -- Populating Project data
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
