@@ -246,6 +246,4 @@ public class NewPasswordData implements Serializable {
     public boolean isPasswordChangedSuccessfully() {
         return passwordChangedSuccessfully;
     }
-
-
 }

@@ -3,8 +3,7 @@
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui"
       xmlns:f="jakarta.faces.core"
-      xmlns:ui="jakarta.faces.facelets"
-      xmlns:util="jakarta.faces.composite/util">
+>
 
 <h:head>
     <title>IGNORED</title>
@@ -21,7 +20,7 @@
             <div class="input-container">
                 <p:outputLabel for="usernameInputField" value="#{msgs.username}"/>
             </div>
-        <!--  Username field-->
+            <!--  Username field-->
             <div class="input-container">
                 <p:inputText id="usernameInputField"
                              class="h-3rem"
@@ -33,11 +32,11 @@
                 <p:commandButton icon="pi pi-pencil"
                                  update=":edit-username-content"
                                  oncomplete="PF('editProfileDialog').show()">
-                    <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
-                    <p:resetInput target=":edit-username-content" />
+                    <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
+                    <p:resetInput target=":edit-username-content"/>
                 </p:commandButton>
             </div>
-        <!--  Password field          -->
+            <!--  Password field          -->
             <div class="flex-item">
                 <div class="input-container">
                     <p:outputLabel for="currentPassword"
@@ -53,7 +52,7 @@
                     <p:commandButton icon="pi pi-pencil"
                                      update=":edit-employee-content"
                                      oncomplete="PF('changePasswordDialog').show()">
-                        <p:resetInput target=":edit-employee-content" />
+                        <p:resetInput target=":edit-employee-content"/>
                     </p:commandButton>
                 </div>
             </div>
@@ -61,48 +60,57 @@
     </h:form>
     <!-- Pop up to Update username  -->
     <p:dialog responsive="true"
-              header="#{msgs.editUserNameModel}"
+              header="#{msgs.updateUsername.toUpperCase()}"
               widgetVar="editProfileDialog"
               modal="true"
               minHeight="100"
               width="550">
         <h:form id="edit-username-content" class="w-full p-5">
-        <p:outputPanel id="edit-username-content" class="ui-fluid">
-        <div class="field p-2">
+            <p:outputPanel id="edit-username-content" class="ui-fluid">
+                <div class="field p-2">
             <span class="ui-float-label">
-                <p:inputText id="editUsernameInputField"
-                             class="h-3rem"
-                             alue="#{EmployeeData.currentEmployee.username}"
-                             required="true"
-                             size="23"/>
+            <p:inputText id="editUsernameInputField"
+                 class="h-3rem"
+                 value="#{EmployeeData.currentEmployee.username}"
+                 required="true"
+                 size="23"/>
                 <p:outputLabel for="@previous" value="#{msgs.username}"/>
             </span>
-        </div>
-            <div class="flex flex-row-reverse mt-2">
-                <p:commandButton value="Cancel"
-                                 type="button"
-                                 styleClass="small-button cancel-button"
-                                 onclick="PF('editProfileDialog').hide();"
-                                 style="background-color: #ddd; color: black"/>
-                <p:spacer width="10" />
+                </div>
+                <div class="flex flex-row-reverse mt-2">
+                    <p:commandButton value="Cancel"
+                                     type="button"
+                                     styleClass="small-button cancel-button"
+                                     onclick="PF('editProfileDialog').hide();"
+                                     style="background-color: #ddd; color: black"/>
+                    <p:spacer width="10"/>
 
-                <!-- Add employee button -->
-                <p:commandButton value="Update"
-                                 action="#{EmployeeData.changeUsernameAndShowDialog(EmployeeData.currentEmployee.username)}"
-                                 styleClass="small-button update-button"
-                                 oncomplete="if (args &amp;&amp; !args.validationFailed) PF('editProfileDialog').hide(); PF('successUserNameDialog').show();"
-                                 update=":edit-username-content"/>
-            </div>
-        </p:outputPanel>
+                    <!-- Add employee button -->
+                    <p:commandButton value="#{msgs.submit}"
+                                     action="#{EmployeeData.changeUsernameAndShowDialog(EmployeeData.currentEmployee.username)}"
+                                     styleClass="small-button update-button"
+                                     oncomplete="if (!args.validationFailed) { PF('editProfileDialog').hide(); PF('successUserNameDialog').show(); }"
+                    />
+                </div>
+
+            </p:outputPanel>
         </h:form>
     </p:dialog>
 
     <!-- Pop up to show Updated username successful -->
-    <p:dialog id="successUserNameDialog" widgetVar="successUserNameDialog" modal="true" resizable="false" showEffect="fade" hideEffect="fade" closable="false">
+    <p:dialog header="Success"
+              id="successUserNameDialog"
+              widgetVar="successUserNameDialog"
+              modal="true" resizable="false"
+              showEffect="fade" hideEffect="fade"
+              closable="false"
+              visible="#{EmployeeData.usernameChangedSuccessfully}">
         <h:form>
             <h:panelGrid columns="1" cellpadding="5">
-                <h:outputText value="Username changed successfully!" />
-                <p:commandButton value="OK" type="button" onclick="PF('successUserNameDialog').hide(); window.location.reload();" />
+                <h:outputText value="Username changed successfully!"/>
+                <p:commandButton value="OK"
+                                 actionListener="#{EmployeeData.hideUsernameSuccessDialog}"
+                                 onclick="PF('successUserNameDialog').hide(); window.location.reload();"/>
             </h:panelGrid>
         </h:form>
     </p:dialog>
@@ -171,7 +179,7 @@
                                  process="@form"
                                  oncomplete="if (args &amp;&amp; !args.validationFailed) PF('changePasswordDialog').hide(); PF('successDialog').show();"/>
 
-                <p:spacer width="10" />
+                <p:spacer width="10"/>
                 <p:commandButton value="Cancel"
                                  type="button"
                                  styleClass="small-button cancel-button"
@@ -188,9 +196,9 @@
               closable="false"
               visible="#{ChangePassword.passwordChangedSuccessfully}">
         <h:panelGrid columns="1" cellpadding="10">
-            <h:outputText value="Password changed successfully!" />
+            <h:outputText value="Password changed successfully!"/>
             <p:commandButton value="OK" actionListener="#{ChangePassword.hideSuccessDialog}"
-                             oncomplete="PF('successDialog').hide(); window.location.reload();" />
+                             oncomplete="PF('successDialog').hide(); window.location.reload();"/>
         </h:panelGrid>
     </p:dialog>
 </h:body>
