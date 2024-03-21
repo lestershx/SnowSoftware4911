@@ -40,7 +40,8 @@
         <!--  Password field          -->
             <div class="flex-item">
                 <div class="input-container">
-                    <p:outputLabel for="currentPassword" value="#{msgs.password}"/>
+                    <p:outputLabel for="currentPassword"
+                                   value="#{msgs.password}"/>
                 </div>
                 <div class="input-container">
                     <p:password id="currentPassword"
@@ -58,26 +59,24 @@
             </div>
         </div>
     </h:form>
-
-    <h:form id="edit-username-content">
+    <!-- Pop up to Update username  -->
     <p:dialog responsive="true"
               header="#{msgs.editUserNameModel}"
               widgetVar="editProfileDialog"
               modal="true"
               minHeight="100"
               width="550">
-
+        <h:form id="edit-username-content" class="w-full p-5">
         <p:outputPanel id="edit-username-content" class="ui-fluid">
-        <!-- Updated username and password input fields -->
         <div class="field p-2">
-                    <span class="ui-float-label">
-                        <p:inputText id="editUsernameInputField"
-                                     class="h-3rem"
-                                     value="#{EmployeeData.currentEmployee.username}"
-                                     required="true"
-                                     size="23"/>
-                        <p:outputLabel for="@previous" value="#{msgs.username}"/>
-                    </span>
+            <span class="ui-float-label">
+                <p:inputText id="editUsernameInputField"
+                             class="h-3rem"
+                             alue="#{EmployeeData.currentEmployee.username}"
+                             required="true"
+                             size="23"/>
+                <p:outputLabel for="@previous" value="#{msgs.username}"/>
+            </span>
         </div>
             <div class="flex flex-row-reverse mt-2">
                 <p:commandButton value="Cancel"
@@ -95,10 +94,10 @@
                                  update=":edit-username-content"/>
             </div>
         </p:outputPanel>
+        </h:form>
     </p:dialog>
-    </h:form>
 
-
+    <!-- Pop up to show Updated username successful -->
     <p:dialog id="successUserNameDialog" widgetVar="successUserNameDialog" modal="true" resizable="false" showEffect="fade" hideEffect="fade" closable="false">
         <h:form>
             <h:panelGrid columns="1" cellpadding="5">
@@ -108,8 +107,7 @@
         </h:form>
     </p:dialog>
 
-
-    <!--    Update password form-->
+    <!--    Pop up to Update password form-->
     <p:dialog responsive="true"
               header="#{msgs.updateProfile.toUpperCase()}"
               widgetVar="changePasswordDialog"
@@ -124,24 +122,28 @@
             <!--current password input field-->
             <div class="field w-full p-2">
             <span class="ui-float-label">
-                <p:password id="currentPasswordInputField" class="w-full h-3rem"
+                <p:password id="currentPasswordInputField"
+                            class="w-full h-3rem"
                             value="#{ChangePassword.currentPassword}"
                             required="true"
-                            toggleMask="true" redisplay="true" feedback="true"
+                            toggleMask="true"
+                            redisplay="true"
+                            feedback="true"
                             requiredMessage="#{msgs.fieldRequired}"/>
-                <p:outputLabel for="currentPasswordInputField"
-                               value="#{msgs.currentPassword}"/>
+                <p:outputLabel for="currentPasswordInputField" value="#{msgs.currentPassword}"/>
             </span>
-                <h:message for="currentPasswordInputField"
-                           styleClass="message"/>
+                <h:message for="currentPasswordInputField" styleClass="message"/>
             </div>
             <!--new password input field-->
             <div class="field w-full p-2">
             <span class="ui-float-label">
-                <p:password id="newPasswordInputField" class="w-full h-3rem"
+                <p:password id="newPasswordInputField"
+                            class="w-full h-3rem"
                             value="#{ChangePassword.newPassword}"
                             required="true"
-                            toggleMask="true" redisplay="true" feedback="true"
+                            toggleMask="true"
+                            redisplay="true"
+                            feedback="true"
                             requiredMessage="#{msgs.fieldRequired}"/>
                 <p:outputLabel for="newPasswordInputField" value="#{msgs.newPassword}"/>
             </span>
@@ -150,18 +152,17 @@
             </div>
             <!--confirm new password input field-->
             <div class="field w-full p-2">
-            <span class="ui-float-label">
-                <p:password id="confirmNewPasswordInputField" class="h-3rem"
-                            value="#{ChangePassword.confirmPassword}"
-                            required="true"
-                            toggleMask="true" redisplay="true"
-                            requiredMessage="#{msgs.fieldRequired}"/>
-                <p:outputLabel for="confirmNewPasswordInputField"
-                               value="#{msgs.confirmPassword}"/>
-            </span>
+                <span class="ui-float-label">
+                    <p:password id="confirmNewPasswordInputField" class="h-3rem"
+                                value="#{ChangePassword.confirmPassword}"
+                                required="true"
+                                toggleMask="true" redisplay="true"
+                                requiredMessage="#{msgs.fieldRequired}"/>
+                    <p:outputLabel for="confirmNewPasswordInputField"
+                                   value="#{msgs.confirmPassword}"/>
+                </span>
             </div>
-            <h:message for="confirmNewPasswordInputField"
-                       styleClass="message"/>
+            <h:message for="confirmNewPasswordInputField" styleClass="message"/>
             <!--change password button-->
             <div class="flex flex-row-reverse mt-2">
                 <p:commandButton value="#{msgs.submit}"
@@ -177,10 +178,14 @@
                                  onclick="PF('changePasswordDialog').hide();"
                                  style="background-color: #ddd; color: black"/>
             </div>
-
         </h:form>
     </p:dialog>
-    <p:dialog header="Success" widgetVar="successDialog" modal="true" resizable="false" closable="false"
+    <!-- Pop up to show change Password successful   -->
+    <p:dialog header="Success"
+              widgetVar="successDialog"
+              modal="true"
+              resizable="false"
+              closable="false"
               visible="#{ChangePassword.passwordChangedSuccessfully}">
         <h:panelGrid columns="1" cellpadding="10">
             <h:outputText value="Password changed successfully!" />
@@ -188,6 +193,5 @@
                              oncomplete="PF('successDialog').hide(); window.location.reload();" />
         </h:panelGrid>
     </p:dialog>
-
 </h:body>
 </html>
