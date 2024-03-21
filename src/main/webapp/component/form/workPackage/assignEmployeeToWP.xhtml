@@ -13,16 +13,16 @@
             <h:outputStylesheet library="css" name="projectForm.css"/>
         </h:head>
         <!--Add Employees in Project to WPs-->
-        <h:form id="assignEmployeesToWPForm">
+        <h:form id="assignEmployeesWPForm">
             <div class="formInputs">
-                <p:pickList id="wpEmployeePickList" value="#{ProjectData.employeesAssignedToProject}" var="employee"
-                            itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
+                <p:pickList id="wpEmployeePickList" value="#{employeeAssignmentData.WPEmployees}"
+                            var="employee" itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                             itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
                             showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
             </div>
             <div>
                 <p:commandButton styleClass="edit-button" value="#{msgs.assign}"
-                                 action="#{employeeAssignmentData.assignEmployees()}"/>
+                                 action="#{employeeAssignmentData.assignEmployeesWP()}"/>
             </div>
         </h:form>
     </ui:composition>

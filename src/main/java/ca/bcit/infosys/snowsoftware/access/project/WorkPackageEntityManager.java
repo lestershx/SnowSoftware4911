@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.access.project;
 
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
@@ -268,16 +269,29 @@ public class WorkPackageEntityManager implements Serializable {
         return wps;
     }
 
-    public List<WorkPackageEmployee> getEmployeesByWorkPackage(String wpid) {
+    public List<Employee> getEmployeesByWorkPackage(String wpid) {
         try {
             String queryString = "SELECT wpe FROM WorkPackageEmployee wpe WHERE "
                 + "wpe.compositeId.workPackageId = :workPackageId";
-            TypedQuery<WorkPackageEmployee> query = entityManager.
-                createQuery(queryString, WorkPackageEmployee.class);
+            TypedQuery<Employee> query = entityManager.
+                createQuery(queryString, Employee.class);
             query.setParameter("workPackageId", wpid);
             return query.getResultList();
         } catch (NoResultException e) {
             return null;
         }
+    }
+
+    /**
+     * Remove all "ASSIGNED" Employees from the given Work Package.
+     *
+     * @param wpid the work package id that you want to remove Employees
+     *            from.
+     */
+    public void removeAllEmployeesFromWP(String wpid) {
+        entityManager.createQuery("DELETE FROM WorkPackageEmployee wpe "
+                + "WHERE wpe.compositeId.workPackageId = :wpid "
+                + "AND wpe.associatedType = 'ASSIGNED'").
+            setParameter("wpid", wpid).executeUpdate();
     }
 }

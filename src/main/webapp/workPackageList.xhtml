@@ -33,6 +33,10 @@
               </div>
             </div>
           </h:form>
+            <p:dialog header="#{msgs.assignEmployees} #{WorkPackageData.currentWorkPackage.workPackageId}"
+                      id="assignEmployeesWPDialog" widgetVar="assignEmployeesWPDialog" modal="true">
+                <ui:include src="/component/form/workPackage/assignEmployeeToWP.xhtml"/>
+            </p:dialog>
         </div>
         <ui:include src="/component/dataTable/workPackageList.xhtml"/>
       </div>

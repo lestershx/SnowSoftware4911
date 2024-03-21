@@ -5,6 +5,7 @@ import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -363,6 +365,18 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     }
 
     /**
+     * Opens the "Assign Employees" Dialog on the WorkPackageList View.
+     *
+     * @param wp the Work Package to open the dialog for.
+     */
+    public void showAssignEmployeesWPDialog(WorkPackage wp) {
+        PrimeFaces.current().executeScript(
+            "PF('assignEmployeesWPDialog').show();");
+        // Trigger the action method
+        setCurrentWorkPackage(wp);
+    }
+
+    /**
      * Assigns a responsible engineer to the a work package
      * Replaces current responsible engineer if there is one.
      *
@@ -381,24 +395,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public void unassign(String wpid, int eid) {
         workPackageEntityManager.unassign(wpid, eid);
-    }
-
-    public List<WorkPackageEmployee> getEmployeesAssignedToWorkPackage() {
-        return workPackageEntityManager.getEmployeesByWorkPackage(currentWorkPackage.getWorkPackageId());
-    }
-
-    public List<Employee> getEmployeesNotAssignedToWorkPackage() {
-        List<Employee> nonWorkPackageEmployees = new ArrayList<>();
-        List<Integer> workPackageEmployeeIds = getEmployeesAssignedToWorkPackage().stream()
-            .map(WorkPackageEmployee::getEmployeeId)
-            .collect(Collectors.toList());
-
-        for (Employee pe : projectData.getEmployeesAssignedToProject()) {
-            if (!workPackageEmployeeIds.contains(pe.getEmployeeId())) {
-                nonWorkPackageEmployees.add(employeeEntityManager.find(pe.getEmployeeId()));
-            }
-        }
-        return nonWorkPackageEmployees;
     }
 
     /**
@@ -481,8 +477,15 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param employeeId of the employee
      */
     public void getEmployeeWorkPackages(int employeeId) {
-
         employeeWorkPackageList = workPackageEntityManager.
             getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE);
+    }
+
+    /**
+     * Remove all currently "ASSIGNED" Employees from the current project.
+     */
+    public void resetAssignedEmployees() {
+        workPackageEntityManager.removeAllEmployeesFromWP(
+            currentWorkPackage.getWorkPackageId());
     }
 }

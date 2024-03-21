@@ -325,7 +325,7 @@ public class ProjectData implements Serializable {
      *
      * @param p the Project to open the dialog for.
      */
-    public void showAssignEmployeesDialogue(Project p) {
+    public void showAssignEmployeesDialog(Project p) {
         PrimeFaces.current().executeScript(
             "PF('assignEmployeesDialog').show();");
         // Trigger the action method
