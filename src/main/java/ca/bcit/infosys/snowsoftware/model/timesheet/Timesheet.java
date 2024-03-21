@@ -600,13 +600,17 @@ public class Timesheet implements Serializable {
      * Calculates the flex hours added for this Timesheet as a function
      * of the number of hours worked over 40 subtracted by OT hours logged.
      *
+     * @param hours is total Timesheet hours in the currentTimesheet derived
+     *              from the editableRows rather than Timesheet.totalHours which
+     *              at this point of execution has not passed validation and
+     *              been updated
      * @return calculated flexHours
      */
-    public float calculateFlexHours() {
+    public float calculateFlexHours(float hours) {
         float total = calculateTotalHours();
         float flex = 0;
         if (total >= MAX_REGULAR_HOURS) {
-            flex = totalHours - MAX_REGULAR_HOURS - overtime;
+            flex = hours - MAX_REGULAR_HOURS - overtime;
         }
 
         if (flex >= 0) {

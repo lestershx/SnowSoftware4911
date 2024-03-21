@@ -233,7 +233,9 @@ public class TimesheetData implements Serializable {
 
         currentTimesheet.setTotalHours(newSum);
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
-//        currentTimesheet.setFlextime(currentTimesheet.calculateFlexHours());
+        currentTimesheet.setFlextime(currentTimesheet.
+            calculateFlexHours(calculateEditableRowsTotalHours()));
+
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
@@ -245,8 +247,6 @@ public class TimesheetData implements Serializable {
         initializeList(currentTimesheet.getEmployeeId());
         refreshList();
         refreshRows();
-
-        currentTimesheet.setFlextime(currentTimesheet.calculateFlexHours());
 
         // After saving, switches back to not editable
         editMode = false;
