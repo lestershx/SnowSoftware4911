@@ -306,7 +306,7 @@ public class NewEmployeeData implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());
-        checkUsernameAlreadyExists(context, bundle);
+        employeeData.checkUsernameAlreadyExists(context, bundle, username);
         if (context.isValidationFailed()) {
             return "failure";
         }
@@ -363,29 +363,16 @@ public class NewEmployeeData implements Serializable {
 
         employeeEntityManager.persist(employee);
 
+        int supervisorId = employeeData.
+            extractIdFromDropDownString(searchSupervisorText);
+
+        employeeEntityManager.
+            assignSupervisor(supervisorId, employee.getEmployeeId());
+
         resetEmployeeFields();
 
         employeeData.refreshList();
         return "employeeList.xhtml";
-    }
-
-    /**
-     * Adds error message to context if username already exists.
-     *
-     * @param context the current context
-     * @param bundle the reource bundle
-     */
-    public void checkUsernameAlreadyExists(FacesContext context,
-                                           ResourceBundle bundle) {
-        if (usernameAlreadyExists(username)) {
-            FacesMessage message = new FacesMessage(bundle.getString(
-                "usernameAlreadyExists"));
-            message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("addEmployeeForm:usernameRegisterInputField",
-                message);
-
-            context.validationFailed();
-        }
     }
 
     /**
@@ -399,17 +386,6 @@ public class NewEmployeeData implements Serializable {
         labourGrade = Employee.LabourGrade.P1;
         isHumanResource = false;
         isSystemAdmin = false;
-    }
-
-    /**
-     * Checks if a given username already exists in the employee database.
-     *
-     * @param inputUsername The username to check.
-     * @return true if the username already exists, false otherwise.
-     */
-    public boolean usernameAlreadyExists(String inputUsername) {
-        Employee employee = employeeEntityManager.findByUsername(inputUsername);
-        return employee != null;
     }
 
 }

@@ -205,6 +205,10 @@
         widgetVar="successAddEmployeeDialog"
         modal="true"
       >
+        <p:ajax
+          event="close"
+          oncomplete="PF('successAddEmployeeDialog').hide();location.reload();"
+        />
         <h:form>
           <div class="text-center">
             <p>#{msgs.successEmployeeCreated}</p>

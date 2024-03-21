@@ -29,7 +29,7 @@
           update=":editEmployee"
         />
         <p:outputPanel id="edit-employee-content">
-          <h:form id="editEmployee">
+          <h:form id="editEmployee" rendered="true">
             <div class="flex flex-row justify-content-between">
               <!--first name input field-->
               <div class="field p-2">
@@ -151,7 +151,6 @@
                     />
                   </p:selectOneMenu>
                 </span>
-                <!-- <p:message for="labourGradeDropDownField" /> -->
               </div>
               <!--role checkbox field-->
               <div class="editRadioButtons">
@@ -195,6 +194,10 @@
         widgetVar="successEditEmployeeDialog"
         modal="true"
       >
+        <p:ajax
+          event="close"
+          oncomplete="PF('successEditEmployeeDialog').hide();location.reload();"
+        />
         <h:form>
           <div class="text-center">
             <p>#{msgs.successEmployeeEditted}</p>

@@ -1,6 +1,10 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.html.HtmlForm;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
@@ -11,7 +15,7 @@ import org.primefaces.PrimeFaces;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
-
+import java.util.ResourceBundle;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -215,6 +219,14 @@ public class EmployeeData implements Serializable {
      * @return a string for navigation
      */
     public String editEmployee() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+            context.getViewRoot().getLocale());
+        checkUsernameAlreadyExists(context, bundle, employeeToEdit.getUsername());
+        if (context.isValidationFailed()) {
+            return "failure";
+        }
+
         employeeToEdit.setHumanResource(Objects.
             equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
         employeeToEdit.setSystemAdmin(Objects.
@@ -461,6 +473,48 @@ public class EmployeeData implements Serializable {
         refreshList();
 
         return "employeeList.xhtml";
+    }
+
+    /**
+     * Adds error message to context if username already exists.
+     *
+     * @param context the current context
+     * @param bundle the reource bundle
+     */
+    public void checkUsernameAlreadyExists(FacesContext context,
+                                           ResourceBundle bundle, String username) {
+        if (usernameAlreadyExists(username)) {
+            FacesMessage message = new FacesMessage(bundle.getString("usernameAlreadyExists"));
+            message.setSeverity(FacesMessage.SEVERITY_ERROR);
+
+            UIComponent component = UIComponent.getCurrentComponent(context);
+            while (component != null && !(component instanceof HtmlForm)) {
+                component = component.getParent();
+            }
+
+            // If the current form is Edit Employee, add the message to the usernameEditInputField.
+            // Otherwise, add the message to the usernameRegisterInputField.
+            if (component != null && "editEmployee".equals(component.getId())) {
+                context.addMessage("editEmployee:usernameEditInputField", message);
+            } else {
+                context.addMessage("addEmployeeForm:usernameRegisterInputField", message);
+            }
+
+            context.validationFailed();
+        }
+        
+    }
+
+
+    /**
+     * Checks if a given username already exists in the employee database.
+     *
+     * @param inputUsername The username to check.
+     * @return true if the username already exists, false otherwise.
+     */
+    public boolean usernameAlreadyExists(String inputUsername) {
+        Employee employee = employeeEntityManager.findByUsername(inputUsername);
+        return employee != null;
     }
     
 }
