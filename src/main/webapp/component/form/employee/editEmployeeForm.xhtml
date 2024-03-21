@@ -1,101 +1,217 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
-<h:head>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
     <title>IGNORED</title>
-    <h:outputStylesheet library="css" name="registerForm.css"/>
-</h:head>
-<h:body>
+    <h:outputStylesheet library="css" name="registerForm.css" />
+  </h:head>
+  <h:body>
     <ui:composition>
-        <p:dialog responsive="true"
-                  header="#{msgs.editEmployeeModal}"
-                  widgetVar="dlg2"
-                  modal="true"
-                  minHeight="100" width="550"
-                  id="editEmployeeModalDialog">
-            <p:outputPanel id="edit-employee-content">
-                <h:form id="editEmployee">
-                    <div class="flex flex-row justify-content-between">
-                        <!--first name input field-->
-                        <div class="field p-2">
-                    <span class="ui-float-label">
-                        <p:inputText id="firstNameEditInputField" class="h-3rem"
-                                     value="#{EmployeeData.employeeToEdit.firstName}"
-                                     required="true" size="23"/>
-                        <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
-                    </span>
-                        </div>
-                        <!--last name input field-->
-                        <div class="field p-2">
-                    <span class="ui-float-label">
-                        <p:inputText id="lastNameEditInputField" class="h-3rem"
-                                     value="#{EmployeeData.employeeToEdit.lastName}"
-                                     required="true" size="23"/>
-                        <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
-                    </span>
-                        </div>
-                    </div>
-                    <div class="flex flex-row justify-content-between">
-                        <!--username input field-->
-                        <div class="field p-2">
-                    <span class="ui-float-label">
-                        <p:inputText id="usernameEditInputField" class="h-3rem"
-                                     value="#{EmployeeData.employeeToEdit.username}"
-                                     required="true" size="23"/>
-                        <p:outputLabel for="@previous" value="#{msgs.username}"/>
-                    </span>
-                        </div>
+      <!--Edit Employee Dialog-->
+      <p:dialog
+        responsive="true"
+        header="#{msgs.editEmployeeModal}"
+        widgetVar="dlg2"
+        modal="true"
+        minHeight="100"
+        width="580"
+        id="editEmployeeModalDialog"
+      >
+        <p:ajax
+          event="close"
+          oncomplete="PF('dlg2').jq.find('.ui-state-error').removeClass('ui-state-error')"
+          update=":editEmployee"
+        />
+        <p:outputPanel id="edit-employee-content">
+          <h:form id="editEmployee" rendered="true">
+            <div class="flex flex-row justify-content-between">
+              <!--first name input field-->
+              <div class="field p-2">
+                <span class="ui-float-label">
+                  <p:inputText
+                    id="firstNameEditInputField"
+                    class="h-3rem"
+                    value="#{EmployeeData.employeeToEdit.firstName}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}"
+                  >
+                    <p:ajax
+                      update="msgFirstNameEditInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg2').jq.find('.ui-state-error').removeClass('ui-state-error')"
+                    />
+                  </p:inputText>
+                  <p:outputLabel for="@previous" value="#{msgs.firstName}" />
+                </span>
+                <p:message
+                  id="msgFirstNameEditInputField"
+                  for="firstNameEditInputField"
+                />
+              </div>
+              <!--last name input field-->
+              <div class="field p-2">
+                <span class="ui-float-label">
+                  <p:inputText
+                    id="lastNameEditInputField"
+                    class="h-3rem"
+                    value="#{EmployeeData.employeeToEdit.lastName}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}"
+                  >
+                    <p:ajax
+                      update="msgLastNameEditInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg2').jq.find('.ui-state-error').removeClass('ui-state-error')"
+                    />
+                  </p:inputText>
+                  <p:outputLabel for="@previous" value="#{msgs.lastName}" />
+                </span>
+                <p:message
+                  id="msgLastNameEditInputField"
+                  for="lastNameEditInputField"
+                />
+              </div>
+            </div>
+            <div class="flex flex-row justify-content-between">
+              <!--username input field-->
+              <div class="field p-2">
+                <span class="ui-float-label">
+                  <p:inputText
+                    id="usernameEditInputField"
+                    class="h-3rem"
+                    value="#{EmployeeData.employeeToEdit.username}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}"
+                  >
+                    <p:ajax
+                      update="msgUsernameEditInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg2').jq.find('.ui-state-error').removeClass('ui-state-error')"
+                    />
+                  </p:inputText>
+                  <p:outputLabel for="@previous" value="#{msgs.username}" />
+                </span>
+                <p:message
+                  id="msgUsernameEditInputField"
+                  for="usernameEditInputField"
+                />
+              </div>
 
-                        <!--password input field-->
-                        <div class="field p-2">
-                    <span class="ui-float-label">
-                        <p:password id="passwordEditInputField" class="h-3rem"
-                                    value="#{EmployeeData.employeeToEdit.password}"
-                                    required="true" toggleMask="true"
-                                    redisplay="true"/>
-                        <p:outputLabel for="@previous" value="#{msgs.password}"/>
-                    </span>
-                        </div>
-                    </div>
-                    <div class="flex flex-row justify-content-between">
-                        <!--labour grade dropdown field-->
-                        <div class="field p-2 registerDropDownDiv labourGradeDiv">
-                    <span class="output-label-above">
-                        <p:outputLabel for="@next" value="#{msgs.labourGrade.toUpperCase()}"/>
-                        <p:selectOneMenu id="labourGradeDropDownEditField" required="true"
-                                         value="#{EmployeeData.employeeToEditLabourGrade}"
-                                         class="h-3rem">
-                            <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
-                        </p:selectOneMenu>
-                        </span>
-                            <!-- <p:message for="labourGradeDropDownField" /> -->
-                        </div>
-                        <!--role checkbox field-->
-                        <div class="editRadioButtons">
-                            <div class="field p-2">
-                                <p:selectOneRadio id="editRolesRadio"
-                                                  value="#{EmployeeData.employeeToEditSelectedRole}"
-                                                  unselectable="true">
-                                    <f:selectItem itemLabel="System Admin" itemValue="SYSTEM_ADMIN"/>
-                                    <f:selectItem itemLabel="Human Resources" itemValue="HUMAN_RESOURCES"/>
-                                </p:selectOneRadio>
-                            </div>
-                        </div>
-                    </div>
-                    <!--Edit employee button-->
-                    <div class="flex flex-row-reverse">
-                        <p:commandButton styleClass="edit-button" value="#{msgs.submit}"
-                                         action="#{EmployeeData.editEmployee()}"
-                                         onclick="PF('dlg2').hide();" update="@form" ajax="false"/>
-                        <!-- TODO: add a message dialog for success/unsuccessful creation of employee -->
-                    </div>
-                </h:form>
-            </p:outputPanel>
-        </p:dialog>
+              <!--password input field-->
+              <div class="field p-2">
+                <span class="ui-float-label">
+                  <p:password
+                    id="passwordEditInputField"
+                    class="h-3rem"
+                    value="#{EmployeeData.employeeToEdit.password}"
+                    required="true"
+                    toggleMask="true"
+                    redisplay="true"
+                    requiredMessage="#{msgs.fieldRequired}"
+                  >
+                    <p:ajax
+                      update="msgPasswordEditInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg2').jq.find('.ui-state-error').removeClass('ui-state-error')"
+                    />
+                  </p:password>
+                  <p:outputLabel for="@previous" value="#{msgs.password}" />
+                </span>
+                <p:message
+                  id="msgPasswordEditInputField"
+                  for="passwordEditInputField"
+                />
+              </div>
+            </div>
+            <div class="flex flex-row justify-content-between">
+              <!--labour grade dropdown field-->
+              <div class="field p-2 registerDropDownDiv labourGradeDiv">
+                <span class="output-label-above">
+                  <p:outputLabel
+                    for="@next"
+                    value="#{msgs.labourGrade.toUpperCase()}"
+                  />
+                  <p:selectOneMenu
+                    id="labourGradeDropDownEditField"
+                    required="true"
+                    value="#{EmployeeData.employeeToEditLabourGrade}"
+                    class="h-3rem"
+                  >
+                    <f:selectItems
+                      value="#{RegisterEmployee.labourGradeItems}"
+                    />
+                  </p:selectOneMenu>
+                </span>
+              </div>
+              <!--role checkbox field-->
+              <div class="editRadioButtons">
+                <div class="field p-2">
+                  <p:selectOneRadio
+                    id="editRolesRadio"
+                    value="#{EmployeeData.employeeToEditSelectedRole}"
+                    unselectable="true"
+                  >
+                    <f:selectItem
+                      itemLabel="System Admin"
+                      itemValue="SYSTEM_ADMIN"
+                    />
+                    <f:selectItem
+                      itemLabel="Human Resources"
+                      itemValue="HUMAN_RESOURCES"
+                    />
+                  </p:selectOneRadio>
+                </div>
+              </div>
+            </div>
+            <!--Edit employee button-->
+            <div class="flex flex-row-reverse">
+              <p:commandButton
+                styleClass="edit-button"
+                value="#{msgs.submit}"
+                action="#{EmployeeData.editEmployee()}"
+                process="@form"
+                update="editEmployee"
+                oncomplete="if (args &amp;&amp; !args.validationFailed) 
+              {PF('dlg2').hide(); PF('successEditEmployeeDialog').show();}"
+              />
+            </div>
+          </h:form>
+        </p:outputPanel>
+      </p:dialog>
+
+      <!-- Message dialog for successfully editting employee -->
+      <p:dialog
+        header="#{msgs.success}"
+        widgetVar="successEditEmployeeDialog"
+        modal="true"
+      >
+        <p:ajax
+          event="close"
+          oncomplete="PF('successEditEmployeeDialog').hide();location.reload();"
+        />
+        <h:form>
+          <div class="text-center">
+            <p>#{msgs.successEmployeeEditted}</p>
+            <p:commandButton
+              value="#{msgs.ok}"
+              type="button"
+              styleClass="ui-button-secondary"
+              icon="pi pi-check"
+              update="editEmployee"
+              onclick="PF('successEditEmployeeDialog').hide();location.reload();"
+            />
+          </div>
+        </h:form>
+      </p:dialog>
     </ui:composition>
-</h:body>
+  </h:body>
 </html>
