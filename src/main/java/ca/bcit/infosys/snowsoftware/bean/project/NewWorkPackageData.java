@@ -1,7 +1,5 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
-import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -61,6 +59,18 @@ public class NewWorkPackageData implements Serializable {
     private BudgetData budgetData;
 
     /**
+     * The WorkPackageData class that stores WorkPackage related information.
+     */
+    @Inject
+    private WorkPackageData workPackageData;
+
+    /**
+     * The ProjectData class that stores Project related information.
+     */
+    @Inject
+    private ProjectData projectData;
+
+    /**
      * Initializes the form data.
      */
     @PostConstruct
@@ -69,19 +79,42 @@ public class NewWorkPackageData implements Serializable {
         selectedEngineer = "";
         engineers = new String[]{"John Doe", "Jane Smith", "Bob Johnson"};
         workPackageId = "";
+        budgetData.init();
     }
 
     /**
-     * Loads the data.
-     * @param workPackage the WorkPackage.
-     * @param budget the Budget.
+     * Resets the form data.
      */
-    public void loadData(WorkPackage workPackage, PersonDay budget) {
-        // TODO: Load the data
+    public void reset() {
+        projectId = "";
+        projectName = "";
+        selectedEngineer = "";
+        workPackageId = "";
+        parentWorkPackageId = "";
+        budgetData.init();
+    }
+
+    /**
+     * Loads the current data from ProjectData and WorkPackageData.
+     */
+    public void loadCurrentData() {
+        if (projectData.getCurrentProject() != null) {
+            projectId = projectData.getCurrentProject().getProjectId();
+            projectName = projectData.getCurrentProject().getProjectName();
+        }
+        if (workPackageData.getCurrentWorkPackage() != null) {
+            workPackageId =
+                    workPackageData.getCurrentWorkPackage().getWorkPackageId();
+            parentWorkPackageId =
+                    workPackageData.getCurrentWorkPackage().getParentWorkPackageId();
+            selectedEngineer =
+                    workPackageData.getWorkPackageResponsibleEngineer(workPackageId);
+        }
     }
 
     /**
      * Gets the work package ID.
+     *
      * @return the work package ID
      */
     public String getWorkPackageId() {
@@ -90,6 +123,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Sets the work package ID.
+     *
      * @param workPackageId the work package ID
      */
     public void setWorkPackageId(String workPackageId) {
@@ -98,6 +132,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Gets the project ID.
+     *
      * @return the project ID
      */
     public String getProjectId() {
@@ -106,6 +141,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Sets the project ID.
+     *
      * @param projectId the project ID
      */
     public void setProjectId(String projectId) {
@@ -114,6 +150,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Gets the name of the project.
+     *
      * @return the name of the project
      */
     public String getProjectName() {
@@ -122,6 +159,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Sets the name of the project.
+     *
      * @param projectName the name of the project
      */
     public void setProjectName(String projectName) {
@@ -130,6 +168,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Gets the parent work package ID.
+     *
      * @return the parent work package ID
      */
     public String getParentWorkPackageId() {
@@ -138,6 +177,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Sets the parent work package ID.
+     *
      * @param parentWorkPackageId the parent work package ID
      */
     public void setParentWorkPackageId(String parentWorkPackageId) {
@@ -146,6 +186,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Gets the list of engineers.
+     *
      * @return the array of engineers
      */
     public String[] getEngineers() {
@@ -154,6 +195,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Sets the list of engineers.
+     *
      * @param engineers the list of engineers
      */
     public void setEngineers(String[] engineers) {
@@ -162,6 +204,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Gets the selected engineer.
+     *
      * @return the selected engineer
      */
     public String getSelectedEngineer() {
@@ -170,6 +213,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Sets the selected engineer.
+     *
      * @param selectedEngineer the selected engineer
      */
     public void setSelectedEngineer(String selectedEngineer) {
@@ -178,6 +222,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Gets the budget table.
+     *
      * @return the budget table
      */
     public BudgetData getBudgetTable() {
@@ -186,6 +231,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Sets the budget table.
+     *
      * @param budgetData the budget table
      */
     public void setBudgetTable(BudgetData budgetData) {
@@ -194,6 +240,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Navigates to the next modal. Used if the form is a New Work Package form.
+     *
      * @return the next page
      */
     public String nextAction() {
@@ -204,6 +251,7 @@ public class NewWorkPackageData implements Serializable {
     /**
      * Saves the form data and returns the next page. Used if the form is an
      * Edit Work Package form.
+     *
      * @return the next page
      */
     public String saveAction() {
@@ -213,6 +261,7 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Cancels the form data.
+     *
      * @return the current page
      */
     public String cancelAction() {
