@@ -11,17 +11,15 @@
 </h:head>
 <h:body>
     <h:form styleClass="settings-form">
-        <h1>LEAVE
-            <p:commandButton icon="pi pi-plus">
-
-            </p:commandButton>
+        <h1>#{msgs.leave.toUpperCase()}
+            <p:commandButton icon="pi pi-plus"></p:commandButton>
         </h1>
         <table class="settings-info">
             <tbody>
             <tr>
-                <th>Sick</th>
-                <th>Flex</th>
-                <th>Vacation</th>
+                <th>#{msgs.sick}</th>
+                <th>#{msgs.flex1}</th>
+                <th>#{msgs.vacation}</th>
             </tr>
             <tr>
                 <td>#{EmployeeData.currentEmployee.sickDaysTaken}</td>

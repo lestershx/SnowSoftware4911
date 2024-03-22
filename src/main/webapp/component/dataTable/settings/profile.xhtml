@@ -2,20 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:f="jakarta.faces.core"
->
+      xmlns:f="jakarta.faces.core">
 
 <h:head>
     <title>IGNORED</title>
-    <style>
-
-    </style>
 </h:head>
-
 <h:body>
-    <h:form>
-        <h1>PROFILE
-        </h1>
+    <h:form id="profileForm">
+        <h1>#{msgs.profile.toUpperCase()}</h1>
         <div class="flex-container">
             <div class="input-container">
                 <p:outputLabel for="usernameInputField" value="#{msgs.username}"/>
@@ -78,7 +72,7 @@
             </span>
                 </div>
                 <div class="flex flex-row-reverse mt-2">
-                    <p:commandButton value="Cancel"
+                    <p:commandButton value="#{msgs.cancel}"
                                      type="button"
                                      styleClass="small-button cancel-button"
                                      onclick="PF('editProfileDialog').hide();"
@@ -89,26 +83,25 @@
                     <p:commandButton value="#{msgs.submit}"
                                      action="#{EmployeeData.changeUsernameAndShowDialog(EmployeeData.currentEmployee.username)}"
                                      styleClass="small-button update-button"
+                                     update=":edit-username-content :profileForm"
                                      oncomplete="if (!args.validationFailed) { PF('editProfileDialog').hide(); PF('successUserNameDialog').show(); }"
                     />
                 </div>
-
             </p:outputPanel>
         </h:form>
     </p:dialog>
 
     <!-- Pop up to show Updated username successful -->
-    <p:dialog header="Success"
-              id="successUserNameDialog"
+    <p:dialog header="#{msgs.success}"
               widgetVar="successUserNameDialog"
               modal="true" resizable="false"
               showEffect="fade" hideEffect="fade"
               closable="false"
               visible="#{EmployeeData.usernameChangedSuccessfully}">
-        <h:form>
+        <h:form id="successUserNameDialog">
             <h:panelGrid columns="1" cellpadding="5">
-                <h:outputText value="Username changed successfully!"/>
-                <p:commandButton value="OK"
+                <h:outputText value="#{msgs.changedSuccess}"/>
+                <p:commandButton value="{msgs.ok}"
                                  actionListener="#{EmployeeData.hideUsernameSuccessDialog}"
                                  onclick="PF('successUserNameDialog').hide(); window.location.reload();"/>
             </h:panelGrid>
@@ -121,7 +114,8 @@
               widgetVar="changePasswordDialog"
               modal="true"
               minHeight="100"
-              width="550">
+              width="550"
+              appendToBody="true">
         <h:form id="edit-employee-content" class="w-full p-5">
             <p:messages id="globalMessages"
                         globalOnly="true"
@@ -155,19 +149,19 @@
                             requiredMessage="#{msgs.fieldRequired}"/>
                 <p:outputLabel for="newPasswordInputField" value="#{msgs.newPassword}"/>
             </span>
-                <h:message for="newPasswordInputField"
-                           styleClass="message"/>
+                <h:message for="newPasswordInputField" styleClass="message"/>
             </div>
             <!--confirm new password input field-->
             <div class="field w-full p-2">
                 <span class="ui-float-label">
-                    <p:password id="confirmNewPasswordInputField" class="h-3rem"
+                    <p:password id="confirmNewPasswordInputField"
+                                class="h-3rem"
                                 value="#{ChangePassword.confirmPassword}"
                                 required="true"
-                                toggleMask="true" redisplay="true"
+                                toggleMask="true"
+                                redisplay="true"
                                 requiredMessage="#{msgs.fieldRequired}"/>
-                    <p:outputLabel for="confirmNewPasswordInputField"
-                                   value="#{msgs.confirmPassword}"/>
+                    <p:outputLabel for="confirmNewPasswordInputField" value="#{msgs.confirmPassword}"/>
                 </span>
             </div>
             <h:message for="confirmNewPasswordInputField" styleClass="message"/>
@@ -180,7 +174,7 @@
                                  oncomplete="if (args &amp;&amp; !args.validationFailed) PF('changePasswordDialog').hide(); PF('successDialog').show();"/>
 
                 <p:spacer width="10"/>
-                <p:commandButton value="Cancel"
+                <p:commandButton value="#{msgs.cancel}"
                                  type="button"
                                  styleClass="small-button cancel-button"
                                  onclick="PF('changePasswordDialog').hide();"
@@ -189,15 +183,16 @@
         </h:form>
     </p:dialog>
     <!-- Pop up to show change Password successful   -->
-    <p:dialog header="Success"
+    <p:dialog header="#{msgs.success}"
               widgetVar="successDialog"
               modal="true"
               resizable="false"
               closable="false"
               visible="#{ChangePassword.passwordChangedSuccessfully}">
         <h:panelGrid columns="1" cellpadding="10">
-            <h:outputText value="Password changed successfully!"/>
-            <p:commandButton value="OK" actionListener="#{ChangePassword.hideSuccessDialog}"
+            <h:outputText value="#{msgs.passworkChanged}"/>
+            <p:commandButton value="#{msgs.ok}"
+                             actionListener="#{ChangePassword.hideSuccessDialog}"
                              oncomplete="PF('successDialog').hide(); window.location.reload();"/>
         </h:panelGrid>
     </p:dialog>
