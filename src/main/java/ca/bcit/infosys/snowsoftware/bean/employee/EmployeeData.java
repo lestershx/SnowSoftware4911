@@ -483,30 +483,39 @@ public class EmployeeData implements Serializable {
      * Adds error message to context if username already exists.
      *
      * @param context the current context
-     * @param bundle the reource bundle
+     * @param bundle the resource bundle
+     * @param username the username to check
      */
     public void checkUsernameAlreadyExists(FacesContext context,
-                                           ResourceBundle bundle, String username) {
-        if (usernameAlreadyExists(username)) {
-            FacesMessage message = new FacesMessage(bundle.getString("usernameAlreadyExists"));
-            message.setSeverity(FacesMessage.SEVERITY_ERROR);
+                                           ResourceBundle bundle, 
+                                           String username) {
+        // Get the current component and check if it is the Edit Employee form.
+        UIComponent component = UIComponent.getCurrentComponent(context);
+        while (component != null && !(component instanceof HtmlForm)) {
+            component = component.getParent();
+        }
+        boolean isEditing = component != null 
+            && "editEmployee".equals(component.getId());
 
-            UIComponent component = UIComponent.getCurrentComponent(context);
-            while (component != null && !(component instanceof HtmlForm)) {
-                component = component.getParent();
-            }
+        FacesMessage message = new FacesMessage(
+            bundle.getString("usernameAlreadyExists"));
+        message.setSeverity(FacesMessage.SEVERITY_ERROR);
 
-            // If the current form is Edit Employee, add the message to the usernameEditInputField.
-            // Otherwise, add the message to the usernameRegisterInputField.
-            if (component != null && "editEmployee".equals(component.getId())) {
-                context.addMessage("editEmployee:usernameEditInputField", message);
-            } else {
-                context.addMessage("addEmployeeForm:usernameRegisterInputField", message);
-            }
-
+        // Check if the username exists in the database when adding a new employee.
+        if (usernameAlreadyExists(username) && !isEditing) {
+            context.addMessage("addEmployeeForm:usernameRegisterInputField", 
+                message);
+            
             context.validationFailed();
         }
         
+        // Check if the username exists in the database when editing an employee.
+        if (usernameAlreadyExists(username, employeeToEdit.getEmployeeId()) 
+            && isEditing) {
+            context.addMessage("editEmployee:usernameEditInputField", message);
+            
+            context.validationFailed();
+        }
     }
 
 
@@ -518,7 +527,22 @@ public class EmployeeData implements Serializable {
      */
     public boolean usernameAlreadyExists(String inputUsername) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
+        
         return employee != null;
     }
-    
+
+    /**
+     * Checks if a given username already exists in the employee database 
+     *      and is not the employee being edited. 
+     * 
+     * @param inputUsername The username to check.
+     * @param employeeId The id of the employee being edited.
+     * @return true if the username already exists and is not the employee 
+     *      being edited, false otherwise.
+    */
+    public boolean usernameAlreadyExists(String inputUsername, int employeeId) {
+        Employee employee = employeeEntityManager.findByUsername(inputUsername);
+        
+        return employee != null && employee.getEmployeeId() != employeeId;
+    }    
 }
