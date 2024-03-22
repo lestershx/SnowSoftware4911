@@ -67,8 +67,8 @@ public class EmployeeAssignmentData implements Serializable {
         employeesSource.removeAll(employeesTarget);
 
         employees = new DualListModel<>(employeesSource, employeesTarget);
-        wpEmployees = new DualListModel<>(
-            getEmployeesNotAssignedToWorkPackage(), getEmployeesAssignedToWorkPackage());
+        wpEmployees = new DualListModel<>(workPackageData.getEmployeesNotAssignedToWorkPackage(),
+            workPackageData.getEmployeesAssignedToWorkPackage());
     }
 
     /**
@@ -114,29 +114,4 @@ public class EmployeeAssignmentData implements Serializable {
                 e.getEmployeeId());
         }
     }
-
-
-    public List<Employee> getEmployeesAssignedToWorkPackage() {
-        List<Employee> employees = new ArrayList<>();
-        if (workPackageData.getCurrentWorkPackage() != null) {
-            employees = workPackageEntityManager.getEmployeesByWorkPackage(workPackageData.
-                getCurrentWorkPackage().getWorkPackageId());
-        }
-        return employees;
-    }
-
-    public List<Employee> getEmployeesNotAssignedToWorkPackage() {
-        List<Employee> nonWorkPackageEmployees = new ArrayList<>();
-        List<Integer> workPackageEmployeeIds = getEmployeesAssignedToWorkPackage().stream()
-            .map(Employee::getEmployeeId)
-            .collect(Collectors.toList());
-
-        for (Employee pe : projectData.getEmployeesAssignedToProject()) {
-            if (!workPackageEmployeeIds.contains(pe.getEmployeeId())) {
-                nonWorkPackageEmployees.add(employeeEntityManager.find(pe.getEmployeeId()));
-            }
-        }
-        return nonWorkPackageEmployees;
-    }
-
 }

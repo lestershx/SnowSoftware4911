@@ -354,17 +354,6 @@ public class ProjectData implements Serializable {
         return !(result == null);
     }
 
-    public List<Employee> getEmployeesAssignedToProject() {
-        employeesAssignedToProject.clear();
-        employeesAssignedToProject = projectEntityManager.
-            getEmployeesByProject(currentProject.getProjectId());
-        return employeesAssignedToProject;
-    }
-
-    public void setEmployeesAssignedToProject(List<Employee> employeesAssignedToProject) {
-        this.employeesAssignedToProject = employeesAssignedToProject;
-    }
-
     /**
      * Gets the Employees assigned to the current project.
      *

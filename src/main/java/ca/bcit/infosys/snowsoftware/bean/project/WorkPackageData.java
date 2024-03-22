@@ -488,4 +488,29 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         workPackageEntityManager.removeAllEmployeesFromWP(
             currentWorkPackage.getWorkPackageId());
     }
+
+    public List<Employee> getEmployeesAssignedToWorkPackage() {
+        List<Employee> employees = new ArrayList<>();
+        if (currentWorkPackage != null) {
+            employees = workPackageEntityManager.getEmployeesByWorkPackage(
+                currentWorkPackage.getWorkPackageId());
+        }
+        return employees;
+    }
+
+    public List<Employee> getEmployeesNotAssignedToWorkPackage() {
+
+        List<Employee> nonWorkPackageEmployees = new ArrayList<>();
+
+        for (Employee pe : projectData.getAssignedEmployees()) {
+            for (Employee wpe : getEmployeesAssignedToWorkPackage()) {
+                if (!pe.equals(wpe)) {
+                    nonWorkPackageEmployees.add(pe);
+                } else {
+                    break;
+                }
+            }
+        }
+        return nonWorkPackageEmployees;
+    }
 }

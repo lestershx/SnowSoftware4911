@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets"
-      xmlns:util="jakarta.faces.composite/util">
+      xmlns:ui="jakarta.faces.facelets">
 <h:head>
     <title>IGNORED</title>
 </h:head>
@@ -39,10 +37,10 @@
                 <p:column headerText="#{msgs.engineer}" styleClass="column-bordered" width="100">
                     <h:outputText value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
                 </p:column>
-                <!-- Add Employees -->
+                <!-- Add Employees To Work Package -->
                 <p:column width="20" rendered="#{true}">
                     <p:commandButton icon="pi pi-user-plus bold-icon"
-                                     action="#{WorkPackageData.showAssignEmployeesWPDialog(project)}"
+                                     action="#{WorkPackageData.showAssignEmployeesWPDialog(wp)}"
                                      update="assignEmployeesWPDialog"
                                      styleClass="ui-button-link"/>
                 </p:column>
