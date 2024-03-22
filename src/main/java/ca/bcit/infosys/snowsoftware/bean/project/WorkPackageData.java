@@ -1,7 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
-import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.PersonDaysEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
@@ -71,7 +71,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * It provides methods to add, edit, and retrieve budget information.
      */
     @Inject
-    private BudgetEntityManager budgetEntityManager;
+    private PersonDaysEntityManager personDaysEntityManager;
 
     /**
      * The EmployeeEntityManager that handles CRUD operations
