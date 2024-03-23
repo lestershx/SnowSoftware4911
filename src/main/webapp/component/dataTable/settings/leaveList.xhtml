@@ -10,10 +10,15 @@
     <title>IGNORED</title>
 </h:head>
 <h:body>
-    <h:form styleClass="settings-form">
-        <h1>#{msgs.leave.toUpperCase()}
-            <p:commandButton icon="pi pi-plus"></p:commandButton>
-        </h1>
+    <h:form styleClass="settings-form" id="leaveList">
+        <h2>#{msgs.leave.toUpperCase()}
+            <p:commandButton 
+                id="editLeaveButton" 
+                class="h-2rem w-2rem ml-4"
+                icon="pi pi-plus" 
+                onclick="event.preventDefault(); showEditLeaveForm();" 
+            />
+        </h2>
         <table class="settings-info">
             <tbody>
             <tr>

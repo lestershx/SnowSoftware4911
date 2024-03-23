@@ -1,18 +1,11 @@
 body {
-  font-family: 'Osaka', sans-serif;
+  font-family: "Osaka", sans-serif;
 }
 
-.container {
+/* .container {
   display: flex;
   justify-content: space-between;
-}
-
-.left-panel {
-  width: 40%;
-}
-.right-panel{
-  width: 60%;
-}
+} */
 
 .left-panel .edit-leave-form {
   margin-top: 50px;
@@ -62,13 +55,14 @@ body {
 .flex-container {
   display: flex;
   flex-direction: row;
-  align-items: center;
-  margin-bottom: 30px;
+  /* align-items: center; */
+  /* margin-bottom: 30px; */
+  /* justify-content: space-around; */
 }
 
 .flex-item {
-  display: flex;
-  align-items: center;
+  /* display: flex;
+  align-items: center; */
   margin-right: 30px;
 }
 
@@ -81,4 +75,6 @@ body {
   align-items: center;
 }
 
-
+#editLeaveForm {
+  display: none;
+}

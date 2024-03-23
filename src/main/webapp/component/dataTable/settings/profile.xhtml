@@ -9,26 +9,29 @@
 </h:head>
 <h:body>
     <h:form id="profileForm">
-        <h1>#{msgs.profile.toUpperCase()}</h1>
+        <h2>#{msgs.profile.toUpperCase()}</h2>
         <div class="flex-container">
-            <div class="input-container">
-                <p:outputLabel for="usernameInputField" value="#{msgs.username}"/>
-            </div>
+            
             <!--  Username field-->
-            <div class="input-container">
-                <p:inputText id="usernameInputField"
-                             class="h-3rem"
-                             value="#{EmployeeData.currentEmployee.username}"
-                             required="true"
-                             size="23">
-                    <p:message for="usernameInputField"/>
-                </p:inputText>
-                <p:commandButton icon="pi pi-pencil"
-                                 update=":edit-username-content"
-                                 oncomplete="PF('editProfileDialog').show()">
-                    <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
-                    <p:resetInput target=":edit-username-content"/>
-                </p:commandButton>
+            <div class="flex-item">
+                <div class="input-container">
+                    <p:outputLabel for="usernameInputField" value="#{msgs.username}"/>
+                </div>
+                <div class="input-container">
+                    <p:inputText id="usernameInputField"
+                                class="h-3rem"
+                                value="#{EmployeeData.currentEmployee.username}"
+                                required="true"
+                                size="23">
+                        <!-- <p:message for="usernameInputField"/> -->
+                    </p:inputText>
+                    <p:commandButton icon="pi pi-pencil"
+                                    update=":edit-username-content"
+                                    oncomplete="PF('editProfileDialog').show()">
+                        <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
+                        <p:resetInput target=":edit-username-content"/>
+                    </p:commandButton>
+                </div>
             </div>
             <!--  Password field          -->
             <div class="flex-item">

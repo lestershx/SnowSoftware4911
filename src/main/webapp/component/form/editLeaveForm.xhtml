@@ -14,13 +14,31 @@
     <ui:composition>
       <!--edit leave form-->
 
-      <h:form id="editLeaveForm" class="w-full">
-        <div class="field grid">
+      <h:form
+        id="editLeaveForm"
+        class="border-solid border-200 surface-ground border-round-md p-4 max-w-min"
+      >
+        <div class="flex flex-row align-items-baseline ml-2 h-3rem">
+          <p:outputLabel
+            for="statutoryHolidayInputField"
+            styleClass="col-fixed"
+            class="w-16rem"
+            value="#{msgs.statutoryHolidays}"
+          />
+          <div class="col">
+            <p:inputText
+              id="statutoryHolidayInputField"
+              value="#{EmployeeData.currentEmployee.sickDaysTaken}"
+            />
+            <p:message for="statutoryHolidayInputField" styleClass="message" />
+          </div>
+        </div>
+        <div class="flex flex-row align-items-baseline ml-2 h-3rem">
           <p:outputLabel
             for="sickDaysInputField"
             styleClass="col-fixed"
             class="w-16rem"
-            value="#{msgs.sickDays.toUpperCase()}"
+            value="#{msgs.sickDays}"
           />
           <div class="col">
             <p:inputText
@@ -31,12 +49,12 @@
           </div>
         </div>
 
-        <div class="field grid">
+        <div class="flex flex-row align-items-baseline ml-2 h-3rem">
           <p:outputLabel
             for="flexDaysInputField"
             styleClass="col-fixed"
             class="w-16rem"
-            value="#{msgs.flexDays.toUpperCase()}"
+            value="#{msgs.flexDays}"
           />
           <div class="col">
             <p:inputText
@@ -47,12 +65,12 @@
           </div>
         </div>
 
-        <div class="field grid">
+        <div class="flex flex-row align-items-baseline ml-2 h-3rem">
           <p:outputLabel
             for="vacationDaysInputField"
             styleClass="col-fixed"
             class="w-16rem"
-            value="#{msgs.vacationDays.toUpperCase()}"
+            value="#{msgs.vacationDays}"
           />
           <div class="col">
             <p:inputText
@@ -65,23 +83,28 @@
 
         <p:message for="editLeaveForm" />
 
-        <div class="flex justify-content-start">
-          <!--Save button-->
+        <div class="flex justify-content-end">
+          <!--Save button
+          TODO: Replace function in EmployeeData in action attribute -->
           <div class="w-10rem" style="float: right">
             <p:commandButton
               class="ui-button primary-color w-8"
-              value="#{msgs.save.toUpperCase()}"
+              value="#{msgs.save}"
               action="#{EmployeeData.saveLeave()}"
               ajax="false"
             />
           </div>
 
-          <!--Cancel button-->
+          <!--Cancel button
+          TODO: replace 'onclick' with 'action' attribute to call a function in EmployeeData to
+            1. Reset input fields
+            2. Call JS functions as below: event.preventDefault(); hideEditLeaveForm();
+          -->
           <div class="w-10rem">
             <p:commandButton
-              class="ui-button primary-color w-8"
-              value="#{msgs.cancel.toUpperCase()}"
-              action="#{EmployeeData.cancelLeave()}"
+              class="bg-white text-primary w-8"
+              value="#{msgs.cancel}"
+              onclick="event.preventDefault(); hideEditLeaveForm();"
               ajax="false"
             />
           </div>
