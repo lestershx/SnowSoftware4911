@@ -54,8 +54,7 @@ CREATE TABLE Timesheet
     flextime        FLOAT,
     totalHours      FLOAT,
     versionId       INT,
-    timesheetString TEXT,
-    encryptedHash   TEXT,
+    electronicSignature   TEXT,
     PRIMARY KEY (timesheetId)
 );
 

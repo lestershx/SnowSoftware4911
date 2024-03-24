@@ -7,6 +7,7 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 
 import java.io.Serial;
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -16,14 +17,16 @@ import java.util.List;
  * @version 1.0
  */
 @Stateless
-public class PublicKeyInfoEntityManager {
+public class PublicKeyInfoEntityManager implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
     /**
-     * The EntityManager used for managing the persistence of PublicKeyInfo entities.
-     * It is responsible for retrieving, persisting, merging, and removing PublicKeyInfo entities from the database.
+     * The EntityManager used for managing the persistence of PublicKeyInfo
+     * entities.
+     * It is responsible for retrieving, persisting, merging, and removing
+     * PublicKeyInfo entities from the database.
      */
     @PersistenceContext(unitName = "snow-software-solutions")
     private EntityManager entityManager;
@@ -31,9 +34,10 @@ public class PublicKeyInfoEntityManager {
     /**
      * Retrieves the PublicKeyInfo entity with the specified employeeId.
      *
-     * @param employeeId the employee ID associated with the PublicKeyInfo entity
+     * @param employeeId the employee ID associated with the PublicKeyInfo
+     *                   entity
      * @return the PublicKeyInfo entity with the specified employeeId,
-     *         or null if no entity is found
+     *      or null if no entity is found
      */
     public PublicKeyInfo find(int employeeId) {
         return entityManager.find(PublicKeyInfo.class, employeeId);
@@ -54,7 +58,8 @@ public class PublicKeyInfoEntityManager {
     /**
      * Merges the provided PublicKeyInfo entity into the database.
      * If the entity does not exist, it will be inserted as a new record.
-     * If the entity already exists, it will be updated with the provided values.
+     * If the entity already exists, it will be updated with the provided
+     * values.
      *
      * @param publicKeyEntity the PublicKeyInfo entity to be merged
      */
@@ -63,10 +68,13 @@ public class PublicKeyInfoEntityManager {
     }
 
     /**
-     * Removes the PublicKeyInfo entity with the specified employeeId from the database.
-     * If no entity is found with the provided employeeId, no action will be taken.
+     * Removes the PublicKeyInfo entity with the specified employeeId from
+     * the database.
+     * If no entity is found with the provided employeeId, no action will be
+     * taken.
      *
-     * @param employeeId the employee ID associated with the PublicKeyInfo entity to be removed
+     * @param employeeId the employee ID associated with the PublicKeyInfo
+     *                   entity to be removed
      */
     public void remove(int employeeId) {
         PublicKeyInfo publicKeyEntity = find(employeeId);
@@ -76,12 +84,15 @@ public class PublicKeyInfoEntityManager {
     }
 
     /**
+     * Retrieves all public keys stored in the database.
      *
-     * @return
+     * @return a list of PublicKeyInfo objects representing the public keys,
+     *         or an empty list if no keys are found
      */
     public List<PublicKeyInfo> getAllPublicKeys() {
         String queryString = "SELECT p FROM PublicKeyInfo p";
-        TypedQuery<PublicKeyInfo> query = entityManager.createQuery(queryString, PublicKeyInfo.class);
+        TypedQuery<PublicKeyInfo> query =
+                entityManager.createQuery(queryString, PublicKeyInfo.class);
         return query.getResultList();
     }
 }
