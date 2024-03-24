@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <!-- Header of weeklyReportTable -->
+      <div id="weeklyReportTableHeader">
+        <h1>#{msgs.weeklyReportTableTitle}</h1>
+
+        <div class="grid mb-4">
+          <div class="field col-6 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.date}:</h4>
+            <h:outputText value="bean.currentDate" />
+          </div>
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.startDate}:</h4>
+            <h:outputText value="bean.startDate" />
+          </div>
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.endDate}:</h4>
+            <h:outputText value="bean.endDate" />
+          </div>
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.projectTitle}:</h4>
+            <h:outputText value="bean.projectTitle" />
+          </div>
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.projectID}:</h4>
+            <h:outputText value="bean.currentProject.projectId" />
+          </div>
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.projectManager}:</h4>
+            <h:outputText value="bean.projectManager" />
+          </div>
+        </div>
+      </div>
+    </ui:composition>
+  </h:body>
+</html>

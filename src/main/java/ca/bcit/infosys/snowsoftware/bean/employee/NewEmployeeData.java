@@ -4,6 +4,8 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.UIViewRoot;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -13,9 +15,12 @@ import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
+
+import org.primefaces.PrimeFaces;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
@@ -27,9 +32,6 @@ import java.util.ResourceBundle;
 @SessionScoped
 public class NewEmployeeData implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     /**
      * The labour grades that will appear on the front end as a dropdown list.
      */
@@ -37,7 +39,6 @@ public class NewEmployeeData implements Serializable {
 
     static {
         LABOUR_GRADE_ITEMS = new LinkedHashMap<>();
-        LABOUR_GRADE_ITEMS.put("Select Labour Grade", Employee.LabourGrade.NONE);
         LABOUR_GRADE_ITEMS.put("JS", Employee.LabourGrade.JS);
         LABOUR_GRADE_ITEMS.put("DS", Employee.LabourGrade.DS);
         LABOUR_GRADE_ITEMS.put("P1", Employee.LabourGrade.P1);
@@ -47,6 +48,16 @@ public class NewEmployeeData implements Serializable {
         LABOUR_GRADE_ITEMS.put("P5", Employee.LabourGrade.P5);
         LABOUR_GRADE_ITEMS.put("P6", Employee.LabourGrade.P6);
     }
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * The EmployeeData class that holds data to be accessed
+     * by the EmployeeEntityManager to perform CRUD operations.
+     */
+    @Inject
+    private EmployeeData employeeData;
 
     /**
      * An injected instance of the EmployeeEntityManager to query the database.
@@ -79,10 +90,11 @@ public class NewEmployeeData implements Serializable {
     private String password;
 
     /**
-     * Represents an employee's labour grade.
+     * Represents an employee's labour grade. Initialized to
+     * the default, the lowest level labour grade P1.
      */
     @NotNull
-    private Employee.LabourGrade labourGrade;
+    private Employee.LabourGrade labourGrade = Employee.LabourGrade.P1;
 
     /**
      * Represents an employee is HR or not.
@@ -101,6 +113,12 @@ public class NewEmployeeData implements Serializable {
      * They can be HR or SA or none
      */
     private String selectedRole;
+
+    /**
+     * The text value of what a user puts into the
+     * supervisor search bar.
+     */
+    private String searchSupervisorText;
 
     /**
      * A string used for input validation.
@@ -256,6 +274,24 @@ public class NewEmployeeData implements Serializable {
     }
 
     /**
+     * Getter for searchSupervisorText.
+     *
+     * @return searchSupervisorText
+     */
+    public String getSearchSupervisorText() {
+        return searchSupervisorText;
+    }
+
+    /**
+     * Setter for searchSupervisorText.
+     *
+     * @param searchSupervisorText as a string
+     */
+    public void setSearchSupervisorText(String searchSupervisorText) {
+        this.searchSupervisorText = searchSupervisorText;
+    }
+
+    /**
      * Adds a new employee to the system.
      *
      * @return A string indicating the outcome of the add operation. Possible
@@ -265,38 +301,46 @@ public class NewEmployeeData implements Serializable {
      */
     public String addEmployee() {
 
-        //TODO: fix the error messaging for employee username being used and employee labourgrade
-
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
-                context.getViewRoot().getLocale());
-
-        if (usernameAlreadyExists(username)) {
-            FacesMessage message = new FacesMessage(bundle.getString(
-                    "usernameAlreadyExists"));
-            message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("registerForm:usernameRegisterInputField",
-                    message);
+            context.getViewRoot().getLocale());
+        employeeData.checkUsernameAlreadyExists(context, bundle, username);
+        if (context.isValidationFailed()) {
+            return "failure";
         }
 
         isHumanResource = Objects.equals(selectedRole, "HUMAN_RESOURCES");
 
         isSystemAdmin = Objects.equals(selectedRole, "SYSTEM_ADMIN");
 
-        int labourGradeId = 0;
-        System.out.println("Labour grade is: " + labourGrade);
-        System.out.println("Labour grade ID is: " + labourGradeId);
+        int labourGradeId = EmployeeData.P1;
 
         switch (labourGrade) {
-            case JS -> labourGradeId = 1;
-            case DS -> labourGradeId = 2;
-            case P1 -> labourGradeId = 3;
-            case P2 -> labourGradeId = 4;
-            case P3 -> labourGradeId = 5;
-            case P4 -> labourGradeId = 6;
-            case P5 -> labourGradeId = 7;
-            case P6 -> labourGradeId = 8;
-            case NONE -> {
+            case JS -> {
+                labourGradeId = EmployeeData.JS;
+            }
+            case DS -> {
+                labourGradeId = EmployeeData.DS;
+            }
+            case P1 -> {
+                labourGradeId = EmployeeData.P1;
+            }
+            case P2 -> {
+                labourGradeId = EmployeeData.P2;
+            }
+            case P3 -> {
+                labourGradeId = EmployeeData.P3;
+            }
+            case P4 -> {
+                labourGradeId = EmployeeData.P4;
+            }
+            case P5 -> {
+                labourGradeId = EmployeeData.P5;
+            }
+            case P6 -> {
+                labourGradeId = EmployeeData.P6;
+            }
+            default -> {
                 FacesMessage
                     message = new FacesMessage(bundle.getString(
                     "noLabourGradeSelected"));
@@ -304,7 +348,6 @@ public class NewEmployeeData implements Serializable {
                 context.addMessage("registerForm:labourGradeDropDownField",
                     message);
             }
-            default -> System.out.println("No labour grade selected");
         }
 
         Employee employee = new Employee();
@@ -318,27 +361,29 @@ public class NewEmployeeData implements Serializable {
 
         employeeEntityManager.persist(employee);
 
-        firstName = "";
-        lastName = "";
-        username = "";
-        password = "";
-        labourGrade = Employee.LabourGrade.JS;
-        isHumanResource = false;
-        isSystemAdmin = false;
+        int supervisorId = employeeData.
+            extractIdFromDropDownString(searchSupervisorText);
 
-        employeeEntityManager.getAllEmployees();
+        employeeEntityManager.
+            assignSupervisor(supervisorId, employee.getEmployeeId());
 
+        resetEmployeeFields();
+
+        employeeData.refreshList();
         return "employeeList.xhtml";
     }
 
     /**
-     * Checks if a given username already exists in the employee database.
-     *
-     * @param inputUsername The username to check.
-     * @return true if the username already exists, false otherwise.
+     * Resets the fields for the Employee.
      */
-    public boolean usernameAlreadyExists(String inputUsername) {
-        Employee employee = employeeEntityManager.findByUsername(inputUsername);
-        return employee != null;
+    public void resetEmployeeFields() {
+        firstName = "";
+        lastName = "";
+        username = "";
+        password = "";
+        labourGrade = Employee.LabourGrade.P1;
+        isHumanResource = false;
+        isSystemAdmin = false;
     }
+
 }

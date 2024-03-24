@@ -1,54 +1,65 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets"
-      xmlns:util="jakarta.faces.composite/util">
+      xmlns:ui="jakarta.faces.facelets">
 <h:head>
-  <title>IGNORED</title>
+    <title>IGNORED</title>
 </h:head>
 <h:body>
-  <ui:composition>
-    <div>
-      <p:dataTable id="workPackageList" value="#{WorkPackageData.workPackageList}"
-                   widgetVar="wp" var="wp"
-                   editable="true" showGridlines="true"
-                   paginator="true" rows="10"
-                   rowsPerPageTemplate="10,15,20"
-                   paginatorTemplate="{FirstPageLink} {PreviousPageLink}
+    <ui:composition>
+        <h:form>
+            <p:treeTable id="workPackageList" value="#{WorkPackageData.workPackageNode}"
+                         widgetVar="wp" var="wp"
+                         editable="true" showGridlines="true"
+                         paginator="true" rows="10"
+                         rowsPerPageTemplate="10,15,20"
+                         paginatorTemplate="{FirstPageLink} {PreviousPageLink}
                    {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                   paginatorPosition="bottom" lazy="false">
-        <!-- WP ID -->
-        <p:column headerText="#{msgs.wpID}" styleClass="column-bordered" width="100">
-          <h:outputText value="#{wp.workPackageId}"/>
-        </p:column>
-        <!-- Budget ID -->
-        <p:column headerText="#{msgs.budgetID}" styleClass="column-bordered" width="100">
-          <h:outputText value="#{WorkPackageData.getWorkPackageBudgetId(wp.workPackageId)}"/>
-        </p:column>
-        <!-- Estimated Budget ID -->
-        <p:column headerText="#{msgs.estimatedBudgetID}" styleClass="column-bordered" width="100">
-          <h:outputText value="#{WorkPackageData.getWorkPackageEstimatedBudgetId(wp.workPackageId)}"/>
-        </p:column>
-        <!-- Date Created-->
-        <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
-          <h:outputText value="#{wp.createdDate}"/>
-        </p:column>
-        <!-- Engineer -->
-        <p:column headerText="#{msgs.engineer}" styleClass="column-bordered" width="100">
-          <h:outputText value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
-        </p:column>
-        <!-- edit -->
-        <p:column width="20">
-          <util:primeFacesIcon icon="pencil"/>
-        </p:column>
-        <!-- archive -->
-        <p:column width="20">
-          <util:primeFacesIcon icon="inbox"/>
-        </p:column>
-      </p:dataTable>
-    </div>
-  </ui:composition>
+                         paginatorPosition="bottom" lazy="false">
+                <!-- WP ID -->
+                <p:column headerText="#{msgs.wpID}" styleClass="column-bordered" width="100">
+                    <h:outputText value="#{wp.workPackageId}"/>
+                </p:column>
+                <!-- Budget ID -->
+                <p:column headerText="#{msgs.budgetID}" styleClass="column-bordered" width="100">
+                    <h:outputText value="#{WorkPackageData.getWorkPackagePersonDayId(wp.workPackageId)}"/>
+                </p:column>
+                <!-- Estimated Budget ID -->
+                <p:column headerText="#{msgs.estimatedBudgetID}" styleClass="column-bordered" width="100">
+                    <h:outputText value="#{WorkPackageData.getWorkPackageEstimatedBudgetId(wp.workPackageId)}"/>
+                </p:column>
+                <!-- Date Created-->
+                <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
+                    <h:outputText value="#{wp.createdDate}"/>
+                </p:column>
+                <!-- Engineer -->
+                <p:column headerText="#{msgs.engineer}" styleClass="column-bordered" width="100">
+                    <h:outputText value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
+                </p:column>
+                <!-- Add Employees To Work Package -->
+                <p:column width="20" rendered="#{true}">
+                    <p:commandButton icon="pi pi-user-plus bold-icon"
+                                     action="#{WorkPackageData.showAssignEmployeesWPDialog(wp)}"
+                                     update="assignEmployeesWPDialog"
+                                     styleClass="ui-button-link"/>
+                </p:column>
+                <!-- Edit Work Package-->
+                <p:column width="20">
+                    <p:commandButton icon="pi pi-pencil bold-icon"
+                                     action="#{WorkPackageData.editWorkPackage(wp)}"
+                                     update="@form"
+                                     styleClass="ui-button-link"/>
+                </p:column>
+                <!-- Archive Work Package-->
+                <p:column width="20">
+                    <p:commandButton icon="pi pi-inbox bold-icon"
+                                     action="#{WorkPackageData.deleteWorkPackage(wp.workPackageId)}"
+                                     update="@form"
+                                     styleClass="ui-button-link"/>
+                </p:column>
+            </p:treeTable>
+        </h:form>
+    </ui:composition>
 </h:body>
 </html>

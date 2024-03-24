@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+    <h:outputStylesheet library="css" name="projectForm.css"/>
+</h:head>
+<h:body>
+    <ui:composition>
+        <!-- This must be here for the styles to be applied -->
+        <h:head>
+            <h:outputStylesheet library="css" name="projectForm.css"/>
+        </h:head>
+        <!-- Edit Project Form -->
+        <h:form id="editProjectForm">
+            <div class="formInputs">
+                <div class="projectIdNameDescDiv">
+                    <!-- Project ID -->
+                    <div class="field">
+                    <span class="ui-float-label">
+                        <p:inputText id="editProjectIdInputField" class="w-full" value="#{ProjectData.currentProject.projectId}"
+                                     disabled="true"/>
+                        <p:outputLabel for="@previous" value="#{msgs.projectId.toUpperCase()}"/>
+                    </span>
+                    </div>
+                    <!-- Project Name -->
+                    <div class="field">
+                    <span class="ui-float-label">
+                        <p:inputText id="editProjectNameInputField" class="h-3rem w-full"
+                                     value="#{ProjectData.currentProject.projectName}"
+                                     required="true" maxlength="50" size="25"/>
+                        <p:outputLabel for="@previous" value="#{msgs.projectName.toUpperCase()}"/>
+                  </span>
+                    </div>
+                    <!-- Project Description -->
+                    <div class="field">
+                    <span class="output-label-above">
+                        <p:outputLabel for="@next" value="#{msgs.projectDesc.toUpperCase()}"/>
+                        <p:inputTextarea id="editProjectDescriptionInputArea" rows="6" cols="25"
+                                         value="#{ProjectData.currentProject.projectDescription}"
+                                         styleClass="fixed-size-textarea" autoResize="false" maxlength="100"/>
+                  </span>
+                    </div>
+                </div>
+                <div id="editProjectManagerBudgetStatusDiv">
+                    <!-- Project Manager -->
+                    <div class="field">
+                      <span class="output-label-above">
+                          <p:outputLabel for="@next" value="#{msgs.projectManager.toUpperCase()}"/>
+                          <p:inputText id="editProjectManager"
+                                       value="#{ProjectData.currentProject.createdBy}"
+                                       disabled="true" size="25"/>
+                      </span>
+                    </div>
+                    <!-- Project Status -->
+                    <div id="editProjectStatusDiv" class="field col-12 md:col-4 registerDropDownDiv">
+                    <span class="output-label-above">
+                        <p:outputLabel for="@next" value="#{msgs.status.toUpperCase()}"/>
+                        <p:selectOneMenu id="editProjectStatusDropDownField"
+                                         value="#{ProjectData.currentProject.projectStatus}">
+                            <f:selectItems value="#{ProjectData.statusItems}"/>
+                        </p:selectOneMenu>
+                    </span>
+                    </div>
+                    <!-- Project Budget -->
+                    <div class="field">
+                    <span class="output-label-above">
+                        <p:outputLabel for="@next" value="#{msgs.budgetCost.toUpperCase()}"/>
+                        <p:inputNumber id="editBudgetInput" value="#{ProjectData.currentProject.budget}" size="25"/>
+                    </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-row-reverse">
+                <p:commandButton value="#{msgs.submit}"
+                                 action="#{ProjectData.editProject(ProjectData.currentProject)}"
+                                 update="editProjectForm"
+                                 ajax="false" styleClass="edit-button"/>
+            </div>
+        </h:form>
+    </ui:composition>
+</h:body>
+</html>

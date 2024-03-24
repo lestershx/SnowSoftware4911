@@ -1,7 +1,6 @@
 package ca.bcit.infosys.snowsoftware.model.timesheet;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-
 import jakarta.enterprise.context.Dependent;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -44,13 +43,17 @@ import java.util.Objects;
 @Table(name = "Timesheet")
 public class Timesheet implements Serializable {
 
+    /**
+     * The maximum amount of regular hours worked in a Timesheet/week.
+     */
+    public static final float MAX_REGULAR_HOURS = 40.0f;
+
     /** Week fields of week ending on Friday. */
     public static final WeekFields FRIDAY_END
         = WeekFields.of(DayOfWeek.SATURDAY, 1);
 
     @Serial
     private static final long serialVersionUID = 1L;
-
 
 
     /**
@@ -118,7 +121,8 @@ public class Timesheet implements Serializable {
     @OneToMany(
             cascade = CascadeType.ALL,
             mappedBy = "timesheet",
-            fetch = FetchType.EAGER)
+            fetch = FetchType.EAGER,
+            orphanRemoval = true)
     private List<TimesheetRow> timesheetRows;
 
     /**
@@ -490,7 +494,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked in this Timesheet.
-     * @return tatal worked hours as a float
+     * @return total worked hours as a float
      */
     public float calculateTotalHours() {
         float sum = 0;
@@ -593,6 +597,30 @@ public class Timesheet implements Serializable {
     }
 
     /**
+     * Calculates the flex hours added for this Timesheet as a function
+     * of the number of hours worked over 40 subtracted by OT hours logged.
+     *
+     * @param hours is total Timesheet hours in the currentTimesheet derived
+     *              from the editableRows rather than Timesheet.totalHours which
+     *              at this point of execution has not passed validation and
+     *              been updated
+     * @return calculated flexHours
+     */
+    public float calculateFlexHours(float hours) {
+        float total = calculateTotalHours();
+        float flex = 0;
+        if (total >= MAX_REGULAR_HOURS) {
+            flex = hours - MAX_REGULAR_HOURS - overtime;
+        }
+
+        if (flex >= 0) {
+            return flex;
+        } else {
+            return 0;
+        }
+    }
+
+    /**
      * Checks if this Timesheet object is equal to another object.
      * Two Timesheet objects are considered equal
      * if they have the same timesheetId, employeeId,
@@ -610,11 +638,7 @@ public class Timesheet implements Serializable {
             return false;
         }
         Timesheet timesheet = (Timesheet) o;
-        return timesheetId == timesheet.timesheetId
-                && employeeId == timesheet.employeeId
-                && Objects.equals(employee, timesheet.employee)
-                && Objects.equals(createdDate, timesheet.createdDate)
-                && Objects.equals(modifiedDate, timesheet.modifiedDate);
+        return timesheetId == timesheet.timesheetId;
     }
 
     /**

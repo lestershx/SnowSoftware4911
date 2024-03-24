@@ -27,7 +27,7 @@ public class NavigationData implements Serializable {
     /**
      * Represents the outcome for the timesheet page.
      */
-    public static final String TIMESHEET_OUTCOME = "timesheet";
+    public static final String TIMESHEET_OUTCOME = "timesheetList";
 
     /**
      * Represents the outcome for the employee list page.

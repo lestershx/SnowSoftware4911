@@ -1,20 +1,26 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.budget.Budget;
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
 import jakarta.transaction.Transactional;
+import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -45,6 +51,14 @@ public class ProjectData implements Serializable {
     }
 
     /**
+     * The projectEntityManager variable is an instance of
+     * the ProjectEntityManager class. It is used to manage
+     * project entities, such as adding, editing, and deleting projects.
+     */
+    @Inject
+    private ProjectEntityManager projectEntityManager;
+
+    /**
      * Used to get the current employee logged in.
      */
     @Inject
@@ -56,34 +70,28 @@ public class ProjectData implements Serializable {
     private Employee currentEmployee;
 
     /**
-     * The projectEntityManager variable is an instance of
-     * the ProjectEntityManager class. It is used to manage
-     * project entities, such as adding, editing, and deleting projects.
-     */
-    @Inject
-    private ProjectEntityManager projectEntityManager;
-
-    /**
      * The currentProject variable represents the currently active project.
      * It holds an instance of the Project class.
      */
-    private Project currentProject = new Project();
+    private Project currentProject;
 
     /**
-     * The projectList variable represents a list of projects.
+     * The projectList variable represents a list of projects based on filters.
      */
     private List<Project> projectList;
+
+    /**
+     * The List of projects belonging to the currently logged in Employee,
+     * results are not filtered by status.
+     */
+    private List<Project> employeeProjects;
+
+    private List<Employee> employeesAssignedToProject;
 
     /**
      * The selected filter tab for filtering projects by status.
      */
     private String selectedTabOutcome;
-
-    /**
-     * The newProject variable represents a new project to be
-     * added to the system.
-     */
-    private Project newProject;
 
     /**
      * The current active filter tab for filtering projects.
@@ -97,11 +105,14 @@ public class ProjectData implements Serializable {
 
     /**
      * Constructor: initializes the project list and sets active
-     * filter tab to 'ALL' projects.
+     * filter tab to 'ALL' projects, sets current employee, and
+     * instantiates current project.
      */
     @PostConstruct
     public void init() {
+        currentProject = new Project();
         projectList = new ArrayList<>();
+        employeesAssignedToProject = new ArrayList<>();
         selectedTabOutcome = "ALL";
         currentEmployee = employeeData.getCurrentEmployee();
     }
@@ -117,6 +128,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Gets the selected project status.
+     *
      * @return the selected status.
      */
     public Project.ProjectStatus getStatus() {
@@ -125,10 +137,48 @@ public class ProjectData implements Serializable {
 
     /**
      * Sets the selected project status.
+     *
      * @param status the selected status
      */
     public void setStatus(Project.ProjectStatus status) {
         this.status = status;
+    }
+
+
+    /**
+     * Gets the current active filter tab index.
+     *
+     * @return the active filter tab index
+     */
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    /**
+     * Sets the current active filter tab index.
+     *
+     * @param activeIndex to set
+     */
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
+    }
+
+    /**
+     * The project selected.
+     *
+     * @return the current project to display the view
+     */
+    public Project getCurrentProject() {
+        return currentProject;
+    }
+
+    /**
+     * Sets the selected project.
+     *
+     * @param currentProject to set
+     */
+    public void setCurrentProject(Project currentProject) {
+        this.currentProject = currentProject;
     }
 
     /**
@@ -141,6 +191,8 @@ public class ProjectData implements Serializable {
     public String addProject(Project project) {
         try {
             projectEntityManager.persist(project);
+            projectEntityManager.assignEmployee(project.getProjectId(),
+                currentEmployee.getEmployeeId(), true);
             return "success";
         } catch (PersistenceException p) {
             return "failure";
@@ -150,10 +202,23 @@ public class ProjectData implements Serializable {
     /**
      * Edits a project in the system.
      *
-     * @param project The project object representing the project to be edited.
+     * @param project the updated project
      * @return A string indicating the success or failure of the operation.
      */
+    @Transactional
     public String editProject(Project project) {
+        project.setModifiedDate(LocalDate.now());
+        project.setModifiedBy(currentEmployee.getFirstName()
+            + " " + currentEmployee.getLastName());
+        project.setProjectName(project.getProjectName());
+        project.setProjectDescription(project.getProjectDescription());
+        project.setProjectStatus(project.getProjectStatus());
+        project.setBudget(project.getBudget());
+        try {
+            projectEntityManager.merge(project);
+        } catch (PersistenceException p) {
+            System.out.println("Error in edit project.");
+        }
         return null;
     }
 
@@ -179,11 +244,23 @@ public class ProjectData implements Serializable {
     /**
      * Edits the budget of a project.
      *
-     * @param budget The budget object representing the new budget
+     * @param personDay The budget object representing the new budget
      *               to be assigned to the project.
      * @return A string indicating the success or failure of the operation.
      */
-    public String editBudget(Budget budget) {
+    public String editBudget(PersonDay personDay) {
+        return null;
+    }
+
+    /**
+     * Archives a project.
+     *
+     * @param project the project to be archived.
+     * @return null for page redirection
+     */
+    public String archiveProject(Project project) {
+        project.setProjectStatus(Project.ProjectStatus.ARCHIVED);
+        projectEntityManager.merge(project);
         return null;
     }
 
@@ -206,6 +283,9 @@ public class ProjectData implements Serializable {
      *         the specified Project Manager
      */
     public List<Project> getProjectList() {
+        //TODO: Check if current employee is a supervisor,
+        // if they are a supervisor, projectList should be ALL projects
+        // in the system
         projectList.clear();
         projectList = projectEntityManager.
             getProjectsByStatus(selectedTabOutcome,
@@ -216,8 +296,9 @@ public class ProjectData implements Serializable {
     /**
      * Gets the list of all projects by filter in the database
      * that are assigned to the specified Project Manager.
+     *
      * @param selectedTab the selected filter tab
-     * @param i the current active index
+     * @param i           the current active index
      */
     public void filterProjectList(String selectedTab, int i) {
         setActiveIndex(i);
@@ -229,35 +310,26 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Gets the current active filter tab index.
-     * @return the active filter tab index
+     * Renders the edit project modal dialog on click of
+     * the edit button for the specified project.
+     *
+     * @param p the selected project
      */
-    public int getActiveIndex() {
-        return activeIndex;
+    public void showEditProjectModalDialog(Project p) {
+        PrimeFaces.current().executeScript("PF('editProjectDialog').show();");
+        setCurrentProject(p);
     }
 
     /**
-     * Sets the current active filter tab index.
-     * @param activeIndex to set
+     * Opens the "Assign Employees" Dialog on the ProjectList View.
+     *
+     * @param p the Project to open the dialog for.
      */
-    public void setActiveIndex(int activeIndex) {
-        this.activeIndex = activeIndex;
-    }
-
-    /**
-     * The project selected.
-     * @return the current project to display the view
-     */
-    public Project getCurrentProject() {
-        return currentProject;
-    }
-
-    /**
-     * Sets the selected project.
-     * @param currentProject to set
-     */
-    public void setCurrentProject(Project currentProject) {
-        this.currentProject = currentProject;
+    public void showAssignEmployeesDialog(Project p) {
+        PrimeFaces.current().executeScript(
+            "PF('assignEmployeesDialog').show();");
+        // Trigger the action method
+        setCurrentProject(p);
     }
 
     /**
@@ -273,11 +345,90 @@ public class ProjectData implements Serializable {
 
     /**
      * Checks to see if a project exists with the current project id.
+     *
      * @param pid the project id as a string.
      * @return true if pid is taken, false otherwise.
      */
     public boolean doesProjectExist(String pid) {
         Project result = projectEntityManager.find(pid);
         return !(result == null);
+    }
+
+    /**
+     * Gets the Employees assigned to the current project.
+     *
+     * @return List of Employees assigned to current project.
+     */
+    public List<Employee> getAssignedEmployees() {
+        return projectEntityManager.getEmployeesByProject(
+            currentProject.getProjectId());
+    }
+
+    /**
+     * Gets the Project Manager of the current project.
+     *
+     * @return Employee that is managing the current project
+     */
+    public Employee getProjectManager() {
+        return projectEntityManager.getManagerByProject(
+            currentProject.getProjectId());
+    }
+
+    /**
+     * Assign the given employee id to the current project.
+     *
+     * @param employeeId employeeId of the Employee to assign to the current
+     *                   project.
+     */
+    public void assignEmployee(int employeeId) {
+        try {
+            projectEntityManager.assignEmployee(currentProject.getProjectId(),
+                employeeId, false);
+        } catch (PersistenceException p) {
+            System.out.println(p.getMessage());
+        }
+    }
+
+    /**
+     * Remove all currently "ASSIGNED" Employees from the current project.
+     */
+    public void resetAssignedEmployees() {
+        projectEntityManager.removeAllEmployeesFromProject(
+            currentProject.getProjectId());
+    }
+
+    /**
+     * Getter for employeeProjects.
+     * @return employeeProjects
+     */
+    public List<Project> getEmployeeProjects() {
+        return employeeProjects;
+    }
+
+    /**
+     * Setter for employeeProjects.
+     * @param employeeProjects to set
+     */
+    public void setEmployeeProjects(
+        List<Project> employeeProjects) {
+        this.employeeProjects = employeeProjects;
+    }
+
+    /**
+     * Initializes the list of the logged in Employee's projects.
+     */
+    public void initializeList() {
+
+        employeeProjects = projectEntityManager.
+            getProjectsByEmployeeId(currentEmployee.getEmployeeId());
+
+        /*
+        Manually add the Time-off special project that is not associated with
+        any employee (common to all employees)
+         */
+        Project timeOffProject = projectEntityManager.find("010");
+        if (timeOffProject != null) {
+            employeeProjects.add(timeOffProject);
+        }
     }
 }

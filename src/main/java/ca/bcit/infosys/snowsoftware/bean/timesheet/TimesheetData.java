@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
+import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
@@ -7,6 +8,7 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -15,15 +17,19 @@ import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.*;
+import java.time.DayOfWeek;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
  * It provides methods to manage timesheet data, such as adding, editing,
  * and saving Timesheets.
  *
- * @author Amedeo Romano
- * @author Stanley Chow
+ * @author Amedeo Romano, Stanley Chow, Betty Nguyen
  * @version 2.0
  */
 @Named("TimesheetData")
@@ -45,7 +51,9 @@ public class TimesheetData implements Serializable {
         statusItems.put("Denied", Timesheet.ApprovalStatus.DENIED);
     }
 
-    /** Represents the number of hours in a day. */
+    /**
+     * Represents the number of hours in a day.
+     */
     private static final float HOURS_IN_DAY = 24.00f;
 
     /**
@@ -55,6 +63,14 @@ public class TimesheetData implements Serializable {
      */
     @Inject
     private TimesheetEntityManager timesheetEntityManager;
+
+    /**
+     * The workPackageEntityManager variable is an instance of the
+     * WorkPackageEntityManager class. It is used to manage workPackage data,
+     * such as adding, editing, deleting, and saving workPackages.
+     */
+    @Inject
+    private WorkPackageEntityManager workPackageEntityManager;
 
     /**
      * The timesheetRowEntityManager variable is an instance of the
@@ -68,7 +84,8 @@ public class TimesheetData implements Serializable {
      * EmployeeData used to get the current employee
      * who is logged into the system.
      */
-    @Inject private EmployeeData employeeData;
+    @Inject
+    private EmployeeData employeeData;
 
     /**
      * The timesheetList variable holds instances of the Timesheet class.
@@ -95,7 +112,7 @@ public class TimesheetData implements Serializable {
     /**
      * The current active filter tab for filtering time sheets.
      */
-    private int activeIndex = 0;
+    private int activeIndex;
 
     /**
      * The selected filter tab for filtering time sheets by status.
@@ -122,6 +139,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Getter for the editMode.
+     *
      * @return editMode
      */
     public boolean isEditMode() {
@@ -130,11 +148,11 @@ public class TimesheetData implements Serializable {
 
     /**
      * Setter for the editMode.
-     * @param editMode to set
+     * @param mode to set
      * @return string for navigation
      */
-    public String setEditMode(boolean editMode) {
-        this.editMode = editMode;
+    public String setEditMode(boolean mode) {
+        this.editMode = mode;
         return "timesheet?faces-redirect=true";
     }
 
@@ -142,8 +160,8 @@ public class TimesheetData implements Serializable {
      * Creates a new instance of currentTimesheet and returns a navigation
      * string. This method is called when an employee clicks "Create Timesheet".
      * Functionality for persisting the currentTimesheet is in submit().
-     * @param employee that owns the Timesheet
      *
+     * @param employee that owns the Timesheet
      * @return A string to navigate to the createTimesheet.xhtml page
      */
     public String addTimesheet(Employee employee) {
@@ -168,7 +186,6 @@ public class TimesheetData implements Serializable {
      * Functionality for persisting the edited Timesheet is in save().
      *
      * @param timesheet to edit
-     *
      * @return A string to navigate to the editTimesheet.xhtml page
      */
     @Transactional
@@ -204,29 +221,11 @@ public class TimesheetData implements Serializable {
             temp.add(row.getTimesheetRow());
         }
 
-        // EM retrieves all Timesheets belonging to this employee
-//        Timesheet[] timesheets = timesheetEntityManager.getAll(
-//            currentTimesheet.getEmployeeId()
-//        );
+        // Calls helper method to validate
+        if (validateInputs() == null) {
+            return null;
+        }
 
-        /*
-        Check to ensure that the edits to the Timesheet do not introduce a
-        duplicate end date compared to all other Timesheets owned by this
-        employee.
-         */
-//        for (Timesheet t : timesheets) {
-//            if (t.getEndDate().
-//                equals(this.currentTimesheet.getEndDate())
-//            ) {
-//                FacesContext context = FacesContext.getCurrentInstance();
-//                context.addMessage("date", new FacesMessage(
-//                    FacesMessage.SEVERITY_ERROR,
-//                    "Timesheet with end date already exists",
-//                    null)
-//                );
-//                return null;
-//            }
-//        }
         float newSum = 0;
         for (EditableTimesheetRow eRow : editableTimesheetRows) {
             newSum += eRow.getTimesheetRow().calculateRowTotalHours();
@@ -234,6 +233,20 @@ public class TimesheetData implements Serializable {
 
         currentTimesheet.setTotalHours(newSum);
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
+        currentTimesheet.setFlextime(currentTimesheet.
+            calculateFlexHours(calculateEditableRowsTotalHours()));
+
+        /*
+         * TODO: After flexTime accrued in the currentTimesheet has been set,
+         * convert to flexDays and add to currentEmployees flexDays.
+         *
+         * !IMPORTANT!: if timesheet version is greater than 1 (ie: you are
+         * editing an old timesheet rather than creating a new one)
+         * make sure you revert/subtract the previously held flexHours from that
+         * Employee's accrued flexDays before adding the new one such that you
+         * are not simply continually adding flexDays every time you click
+         * SAVE!
+         */
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
@@ -242,58 +255,47 @@ public class TimesheetData implements Serializable {
         }
 
         timesheetEntityManager.getEntityManager().flush();
-
         initializeList(currentTimesheet.getEmployeeId());
         refreshList();
         refreshRows();
 
-
         // After saving, switches back to not editable
         editMode = false;
-
         return "timesheetList?faces-redirect=true";
     }
 
     /**
-     * Submits the current timesheet in the process of creation.
-     *
-     * @return A string indicating the result of the submission.
+     * Helper method to validate Timesheet inputs before persisting to database.
+     * @return validated if checks pass, null otherwise
      */
-    @Transactional
-    public String submit() {
+    private String validateInputs() {
+        FacesContext context = FacesContext.getCurrentInstance();
 
-
-        //TODO: will not be used in implementation but logic may be useful
-
-
-        /*
-        For each day in every TimesheetRow of currentTimesheet, check to make
-        sure that hours worked in that day does not exceed 24 hours.
-         */
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
-
-            float[] weeklyHours = {row.getMonHours(), row.getTueHours(),
-                row.getWedHours(), row.getThuHours(), row.getFriHours(),
-                row.getSatHours(), row.getSunHours()};
-            for (float hour : weeklyHours) {
-                if (hour > HOURS_IN_DAY) {
-                    FacesContext context = FacesContext.getCurrentInstance();
-                    context.addMessage(null, new FacesMessage(
-                        FacesMessage.SEVERITY_ERROR,
-                        "Cannot exceed 24 hours worked in 1 day",
-                        null)
-                    );
-                    return "";
-                }
-            }
+        if (currentTimesheet.getEndDate().getDayOfWeek() != DayOfWeek.FRIDAY) {
+            context.addMessage("date", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "Timesheet end date must be Friday.",
+                null)
+            );
+            return null;
         }
 
-        for (Timesheet t : timesheetList) {
-            if (t.getEndDate().equals(
-                this.currentTimesheet.getEndDate()
-            )) {
-                FacesContext context = FacesContext.getCurrentInstance();
-                context.addMessage(null, new FacesMessage(
+        // EM retrieves all Timesheets belonging to this employee
+        Timesheet[] timesheets = timesheetEntityManager.getAll(
+            currentTimesheet.getEmployeeId()
+        );
+
+        /*
+        Check to ensure that the edits to the Timesheet do not introduce a
+        duplicate end date compared to all other Timesheets owned by this
+        employee.
+         */
+        for (Timesheet t : timesheets) {
+            if ((t.getEndDate().
+                equals(this.currentTimesheet.getEndDate())
+                && (t.getTimesheetId() != currentTimesheet.getTimesheetId()))
+            ) {
+                context.addMessage("date", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "Timesheet with end date already exists",
                     null)
@@ -302,14 +304,63 @@ public class TimesheetData implements Serializable {
             }
         }
 
-        // If the above checks pass, persist the currentTimesheet and its rows
-        timesheetEntityManager.persist(currentTimesheet);
-        for (TimesheetRow row : currentTimesheet.getTimesheetRows()) {
-            timesheetRowEntityManager.persist(row);
+        // Validates that dropdown select wp belongs to its parent project
+        List<TimesheetRow> temp = new ArrayList<>();
+        for (EditableTimesheetRow eRow : editableTimesheetRows) {
+            temp.add(eRow.getTimesheetRow());
         }
 
-        refreshList();
-        return "success";
+        for (TimesheetRow row : temp) {
+            WorkPackage wp = workPackageEntityManager.
+                find(row.getWorkPackageId());
+
+            if (!row.getProjectId().equals(wp.getProjectId())) {
+
+                context.addMessage("wp", new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Selected work package does not belong to the"
+                       + " selected project",
+                    null)
+                );
+                return null;
+            }
+        }
+
+        /*
+        A timesheet can only have overtime hours if the total hours worked
+        is greater than 40.
+        */
+        if (currentTimesheet.getOvertime() > 0.0f
+            && calculateEditableRowsTotalHours() <= Timesheet.
+            MAX_REGULAR_HOURS) {
+            context.addMessage("overtime", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "You must work over 40 hours in a week to log"
+                    + " overtime hours",
+                null)
+            );
+            return null;
+        }
+
+        /*
+        Ensures that the upper bound for overtime hours inputted is always
+        less than (totalHours - 40).
+         */
+        if (currentTimesheet.getOvertime() > 0.0f
+            && (calculateEditableRowsTotalHours() - currentTimesheet.
+            getOvertime()) < Timesheet.MAX_REGULAR_HOURS) {
+            context.addMessage("overtime", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "If you are working "
+                    + calculateEditableRowsTotalHours() + " hours, the maximum "
+                    + "overtime hours you can input is "
+                    + (calculateEditableRowsTotalHours()
+                    - Timesheet.MAX_REGULAR_HOURS),
+                null)
+            );
+            return null;
+        }
+        return "validated";
     }
 
     /**
@@ -322,7 +373,6 @@ public class TimesheetData implements Serializable {
      */
     public void refreshList() {
         int id = currentTimesheet.getEmployee().getEmployeeId();
-
 
         Timesheet[] timesheets = timesheetEntityManager.getAll(id);
         timesheetList = new ArrayList<>();
@@ -413,27 +463,34 @@ public class TimesheetData implements Serializable {
 
     /**
      * Initializes list of Timesheets belonging to an employee.
-     * @param id of the employee
      *
+     * @param id of the employee
      */
     public void initializeList(int id) {
-
         Timesheet[] timesheets = timesheetEntityManager.getAll(id);
         timesheetList = new ArrayList<>();
 
         for (Timesheet timesheet : timesheets) {
             timesheetList.add(timesheet);
         }
+    }
 
+    /**
+     * Adds a new editable timesheet row to the timesheet data table
+     * while in edit mode.
+     */
+    public void addNewRow() {
+        TimesheetRow row = new TimesheetRow(currentTimesheet);
+        editableTimesheetRows.add(new EditableTimesheetRow(row));
     }
 
     /**
      * Deletes a Timesheet.
+     *
      * @param timesheet to delete
      * @return navigation string
      */
     public String deleteTimesheet(Timesheet timesheet) {
-
         timesheetList.remove(timesheet);
         timesheetEntityManager.remove(timesheet);
 
@@ -442,28 +499,37 @@ public class TimesheetData implements Serializable {
 
     /**
      * Deletes a row in the process of editing a timesheet.
+     *
      * @param row to delete
      * @return navigation string
      */
     public String deleteEditableRow(EditableTimesheetRow row) {
+        if (row.getTimesheetRow().getProjectId() == null
+            || row.getTimesheetRow().getWorkPackageId() == null) {
+            editableTimesheetRows.remove(row);
+        } else {
 
-        System.out.println("ID: " + row.getTimesheetRow().getTimesheetRowId());
+            /*
+            Checks that the row is in the persistence context before calling
+            remove()
+             */
+            if (timesheetRowEntityManager.find(row.getTimesheetRow().
+                getTimesheetRowId()) != null) {
+                timesheetRowEntityManager.remove(row.getTimesheetRow());
+            }
 
-        editableTimesheetRows.remove(row);
-        currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
-        timesheetRowEntityManager.remove(row.getTimesheetRow());
-
-//        refreshRows();
-//        refreshList();
-
-        return null;
+            currentTimesheet.getTimesheetRows().remove(row.getTimesheetRow());
+            editableTimesheetRows.remove(row);
+        }
+        return "timesheet?faces-redirect=true";
     }
 
     /**
      * Gets the list of all time sheets by filter of status
      * in the database that belong to the Employee who is logged in.
+     *
      * @param selectedTab the selected filter tab
-     * @param i the current active index
+     * @param i           the current active index
      */
     public void filterTimesheetList(String selectedTab, int i) {
         setActiveIndex(i);
@@ -476,6 +542,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Gets the current active filter tab index.
+     *
      * @return the active filter tab index
      */
     public int getActiveIndex() {
@@ -484,6 +551,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Sets the current active filter tab index.
+     *
      * @param activeIndex to set
      */
     public void setActiveIndex(int activeIndex) {
@@ -491,13 +559,18 @@ public class TimesheetData implements Serializable {
     }
 
     /**
-     * Adds a new editable timesheet row to the timesheet data table
-     * while in edit mode.
+     * Helper method to calculate the totalHours across all
+     * editableTimesheetRows belonging to the currentTimesheet. Refers
+     * to rows in the process of being edited that have yet to be persisted
+     * to the database.
+     *
+     * @return sum of hours in all editableTimesheetRows
      */
-    public void addNewRow() {
-        TimesheetRow row = new TimesheetRow(currentTimesheet);
-
-        editableTimesheetRows.add(new EditableTimesheetRow(row));
-
+    private float calculateEditableRowsTotalHours() {
+        float sum = 0;
+        for (EditableTimesheetRow row : editableTimesheetRows) {
+            sum += row.getTimesheetRow().calculateRowTotalHours();
+        }
+        return sum;
     }
 }

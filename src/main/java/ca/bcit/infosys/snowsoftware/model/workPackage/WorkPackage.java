@@ -38,6 +38,12 @@ public class WorkPackage implements Serializable {
     private String workPackageId;
 
     /**
+     * The description of the work package.
+     */
+    @Column(name = "workPackageDescription")
+    private String workPackageDescription;
+
+    /**
      * The creation date.
     */
     @Column(name = "createdDate")
@@ -93,6 +99,22 @@ public class WorkPackage implements Serializable {
     */
     public void setWorkPackageId(String workPackageId) {
         this.workPackageId = workPackageId;
+    }
+
+    /**
+     * Getter for the wp description.
+     * @return wp description
+    */
+    public String getWorkPackageDescription() {
+        return workPackageDescription;
+    }
+
+    /**
+     * Setter for the wp description.
+     * @param workPackageDescription the wp description
+    */
+    public void setWorkPackageDescription(String workPackageDescription) {
+        this.workPackageDescription = workPackageDescription;
     }
 
     /**
@@ -222,6 +244,8 @@ public class WorkPackage implements Serializable {
         }
         WorkPackage that = (WorkPackage) o;
         return Objects.equals(workPackageId, that.workPackageId)
+                && Objects.equals(workPackageDescription, 
+                that.workPackageDescription)
                 && Objects.equals(createdDate, that.createdDate)
                 && Objects.equals(modifiedDate, that.modifiedDate)
                 && Objects.equals(projectId, that.projectId)
@@ -238,7 +262,7 @@ public class WorkPackage implements Serializable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(workPackageId, createdDate,
-                modifiedDate, projectId, parentWorkPackageId);
+        return Objects.hash(workPackageId, workPackageDescription,
+            createdDate, modifiedDate, projectId, parentWorkPackageId);
     }
 }
