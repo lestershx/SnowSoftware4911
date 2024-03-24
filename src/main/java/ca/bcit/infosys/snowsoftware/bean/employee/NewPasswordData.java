@@ -178,8 +178,7 @@ public class NewPasswordData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "currentPasswordIncorrect"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("changePasswordForm:currentPasswordInputField",
-                    message);
+            context.addMessage(null, message);
             return;
         }
 
@@ -187,8 +186,7 @@ public class NewPasswordData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "passwordMismatch"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("changePasswordForm:newPasswordInputField",
-                    message);
+            context.addMessage(null, message);
             return;
         }
 
@@ -211,6 +209,37 @@ public class NewPasswordData implements Serializable {
                     "successPasswordChanged"));
             message.setSeverity(FacesMessage.SEVERITY_INFO);
             context.addMessage(null, message);
+            passwordChangedSuccessfully = true;
         }
     }
+
+    /**
+     * Confirm that password changed successful
+     */
+    private boolean passwordChangedSuccessfully;
+    /**
+     * Hides the success dialog when the user clicks on the "OK" button.
+     */
+    public void hideSuccessDialog() {
+        passwordChangedSuccessfully = false;
+    }
+
+    /**
+     * Sets the status of password change success.
+     *
+     * @param passwordChangedSuccessfully The status of password change success.
+     */
+    public void setPasswordChangedSuccessfully(boolean passwordChangedSuccessfully) {
+        this.passwordChangedSuccessfully = passwordChangedSuccessfully;
+    }
+
+    /**
+     * Retrieves the status of password change success.
+     *
+     * @return The status of password change success.
+     */
+    public boolean isPasswordChangedSuccessfully() {
+        return passwordChangedSuccessfully;
+    }
+
 }

@@ -9,6 +9,10 @@ body {
   color: var(--text-color);
 }
 
+body > * {
+  max-width: 100%;
+}
+
 .heading-form {
   margin: -10px 0 0 10px;
   padding-bottom: calc(8px + 16px);
