@@ -1,41 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html
-        xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:h="http://xmlns.jcp.org/jsf/html"
-        xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-        xmlns:f="http://xmlns.jcp.org/jsf/core"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
 >
-<h:head>
+  <h:head>
     <title>IGNORED</title>
-</h:head>
-<h:body>
+  </h:head>
+  <h:body>
     <ui:composition template="/template/masterTemplate.xhtml">
-        <ui:define name="windowTitle"> #{msgs.empListPageTitle} </ui:define>
-        <ui:define name="navigation">
-            <ui:include src="/component/navigationBar/navigationBar.xhtml" />
-        </ui:define>
-        <ui:define name="content">
-            <div class="container justify-content-start w-full">
-
-                <h2 >#{msgs.account.toUpperCase()}</h2>
-                <div class="flex flex-row">
-                    <!-- Leave List-->
-                    <div class="left-panel w-5">
-                        <ui:include src="/component/dataTable/settings/leaveList.xhtml"/>
-                        <br/>
-                        <!-- Edit Leave Form -->
-                        <ui:include class="edit-leave-form" src="/component/form/editLeaveForm.xhtml" />
-                    </div>
-
-                    <!-- Profile -->
-                    <div class="right-panel w-7">
-                        <ui:include src="/component/dataTable/settings/profile.xhtml"/>
-                    </div>
-                </div>
+      <ui:define name="windowTitle"> #{msgs.empListPageTitle} </ui:define>
+      <ui:define name="navigation">
+        <ui:include src="/component/navigationBar/navigationBar.xhtml" />
+      </ui:define>
+      <ui:define name="content">
+        <div class="container justify-content-start w-full">
+          <h2>#{msgs.account.toUpperCase()}</h2>
+          <div class="flex flex-row">
+            <!-- Leave List-->
+            <div class="left-panel w-5">
+              <ui:include src="/component/dataTable/settings/leaveList.xhtml" />
+              <br />
             </div>
-            <!-- </div> -->
-        </ui:define>
+
+            <!-- Profile -->
+            <div class="right-panel w-7">
+              <ui:include src="/component/dataTable/settings/profile.xhtml" />
+            </div>
+          </div>
+        </div>
+        <!-- </div> -->
+      </ui:define>
     </ui:composition>
-</h:body>
+  </h:body>
 </html>
