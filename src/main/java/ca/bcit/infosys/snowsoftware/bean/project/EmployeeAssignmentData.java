@@ -3,7 +3,6 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
@@ -12,15 +11,13 @@ import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * EmployeeAssignmentData acts as the backing bean for the Assign Employees
- * Dialog in ProjectList.
+ * Dialog in ProjectList and Assign Employees WP Dialog in WorkPackageList.
  *
- * @author Lester Shun
+ * @author Lester Shun, Betty Nguyen
  * @version 1.0
  */
 @Named
@@ -33,6 +30,7 @@ public class EmployeeAssignmentData implements Serializable {
     @Inject
     private EmployeeEntityManager employeeEntityManager;
 
+    /** Injected WorkPackageEntityManager to get employee data.*/
     @Inject
     private WorkPackageEntityManager workPackageEntityManager;
 
@@ -40,12 +38,17 @@ public class EmployeeAssignmentData implements Serializable {
     @Inject
     private ProjectData projectData;
 
+    /** Injected WorkPackageData to get work package data.*/
     @Inject
     private WorkPackageData workPackageData;
 
     /** DualListModel for Employees used for Primefaces PickList.*/
     private DualListModel<Employee> employees;
 
+    /**
+     * DualListModel for Employees assigned to the work package
+     * used for Primefaces PickList.
+     */
     private DualListModel<Employee> wpEmployees;
 
     /**
@@ -62,13 +65,18 @@ public class EmployeeAssignmentData implements Serializable {
             employeeEntityManager.getAllEmployees();
         List<Employee> employeesTarget = projectData.getAssignedEmployees();
 
+        List<Employee> wpEmployeesSource =
+            workPackageData.getEmployeesNotAssignedToWorkPackage();
+        List<Employee> wpEmployeesTarget = workPackageData.getEmployeesAssignedToWorkPackage();
+
         Employee projectManager = projectData.getProjectManager();
         employeesSource.remove(projectManager);
         employeesSource.removeAll(employeesTarget);
 
+        wpEmployeesSource.removeAll(wpEmployeesTarget);
+
         employees = new DualListModel<>(employeesSource, employeesTarget);
-        wpEmployees = new DualListModel<>(workPackageData.getEmployeesNotAssignedToWorkPackage(),
-            workPackageData.getEmployeesAssignedToWorkPackage());
+        wpEmployees = new DualListModel<>(wpEmployeesSource, wpEmployeesTarget);
     }
 
     /**
@@ -80,10 +88,6 @@ public class EmployeeAssignmentData implements Serializable {
         return employees;
     }
 
-    public DualListModel<Employee> getWPEmployees() {
-        return wpEmployees;
-    }
-
     /**
      * Setter for the Employees DualListModel.
      *
@@ -91,6 +95,24 @@ public class EmployeeAssignmentData implements Serializable {
      */
     public void setEmployees(DualListModel<Employee> employees) {
         this.employees = employees;
+    }
+
+    /**
+     * Getter for the work package Employees DualListModel.
+     *
+     * @return DualListModel of Employees assigned to the WP.
+     */
+    public DualListModel<Employee> getWPEmployees() {
+        return wpEmployees;
+    }
+
+    /**
+     * Setter for the work pacakge Employees DualListModel.
+     *
+     * @param wpe DualListModel of Employees to assign to the WP.
+     */
+    public void setWPEmployees(DualListModel<Employee> wpe) {
+        this.wpEmployees = wpe;
     }
 
     /**
@@ -105,6 +127,10 @@ public class EmployeeAssignmentData implements Serializable {
         }
     }
 
+    /**
+     * Reassign the employees in the work pacakge from the
+     * employees currently in the target list in the DualListModel.
+     */
     public void assignEmployeesWP() {
         workPackageData.resetAssignedEmployees();
         List<Employee> employeesToAdd = wpEmployees.getTarget();

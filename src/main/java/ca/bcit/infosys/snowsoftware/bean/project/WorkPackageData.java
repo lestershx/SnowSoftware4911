@@ -5,10 +5,7 @@ import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
-import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -19,7 +16,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultTreeNode;
@@ -55,13 +51,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private static final int PAGE_SIZE = 10;
 
     /**
-     * The ProjectData class that stores Project related
-     * information.
-     */
-    @Inject
-    private ProjectData projectData;
-
-    /**
      * The WorkPackageEntityManager class is responsible for managing work
      * package entities. It provides methods to perform operations on work
      * package entities, such as adding, editing, and deleting work packages.
@@ -85,6 +74,31 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private EmployeeEntityManager employeeEntityManager;
 
     /**
+     * The ProjectData class that stores Project related
+     * information.
+     */
+    @Inject
+    private ProjectData projectData;
+
+    /**
+     * The root node of the tree created from the list
+     * of work packages.
+     */
+    private TreeNode<WorkPackage> workPackageNode;
+
+    /**
+     * The list of work packages that are a part
+     * of the selected project.
+     */
+    private List<WorkPackage> workPackageList;
+
+    /**
+     * The list of all WorkPackages that are associated with the currently
+     * logged in Employee.
+     */
+    private List<WorkPackage> employeeWorkPackageList;
+
+    /**
      * The currentWorkPackage variable represents the currently selected
      * work package.
      */
@@ -103,31 +117,12 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private WorkPackage newWorkPackage;
 
     /**
-     * The list of work packages that are a part
-     * of the selected project.
-     */
-    private List<WorkPackage> workPackageList;
-
-    /**
-     * The root node of the tree created from the list
-     * of work packages.
-     */
-    private TreeNode<WorkPackage> workPackageNode;
-
-    /**
-     * Post construct method that initializes the list of work packages.
-     * The list of all WorkPackages that are associated with the currently
-     * logged in Employee.
-     */
-    private List<WorkPackage> employeeWorkPackageList;
-
-    /**
      * Post construct method that initializes the lists of work packages.
      */
     @PostConstruct
     public void init() {
         workPackageList = new ArrayList<>();
-        workPackageNode = new DefaultTreeNode<WorkPackage>();
+        workPackageNode = new DefaultTreeNode<>();
         employeeWorkPackageList = new ArrayList<>();
     }
 
@@ -188,6 +183,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * Adds the person day to the work package.
+     *
      * A person day is the financial resources allocated to the work package.
      *
      * @return A string representing the status of the operation.
@@ -198,10 +194,10 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * Edits the person day of a given work package.
-     *
      * This method updates the budget information of the specified work package.
      *
-     * @param personDay person day object representing the updated budget information.
+     * @param personDay person day object representing
+     *                  the updated budget information.
      * @return A string representing the status of the operation.
      */
     public String editPersonDay(PersonDay personDay) {
@@ -227,26 +223,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     }
 
     /**
-     * Retrieves the list of work packages that belong to the
-     * specified project identified by project ID.
-     *
-     * @return The list of work packages in the project.
-     */
-    public List<WorkPackage> getWorkPackageList() {
-        workPackageList = load(FIRST_INDEX, PAGE_SIZE, null, null);
-        return workPackageList;
-    }
-
-    /**
-     * Sets the list of work packages.
-     *
-     * @param workPackageList to set
-     */
-    public void setWorkPackageList(List<WorkPackage> workPackageList) {
-        this.workPackageList = workPackageList;
-    }
-
-    /**
      * Retrieves a new work package.
      *
      * @return The new work package.
@@ -267,40 +243,23 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     }
 
     /**
-     * Override count method returns the number of entries in the
-     * work package dataset.
+     * Retrieves the list of work packages that belong to the
+     * specified project identified by project ID.
      *
-     * @param map A map containing filter metadata (not used in this method).
-     * @return The total number of work packages in the project.
+     * @return The list of work packages in the project.
      */
-    @Override
-    public int count(Map<String, FilterMeta> map) {
-        return workPackageEntityManager.countWorkPackagesInProject();
+    public List<WorkPackage> getWorkPackageList() {
+        workPackageList = load(FIRST_INDEX, PAGE_SIZE, null, null);
+        return workPackageList;
     }
 
     /**
-     * Loads a list of work packages based on pagination
-     * settings, sorting, and filtering criteria.
+     * Sets the list of work packages.
      *
-     * @param first     The index of the first record to load.
-     * @param pageSize  The maximum number of records to load.
-     * @param map       A map containing sorting metadata
-     *                  (not used in this method).
-     * @param map1      A map containing filter metadata
-     *                  (not used in this method).
-     * @return A list of work packages loaded according to the
-     *         specified pagination settings.
+     * @param workPackageList to set
      */
-    @Override
-    public List<WorkPackage> load(
-        int first, int pageSize, Map<String, SortMeta> map,
-        Map<String, FilterMeta> map1) {
-        List<WorkPackage> workPackages = workPackageEntityManager.
-            getWorkPackagesInProject(
-                projectData.getCurrentProject().getProjectId(), first, pageSize
-            );
-        setRowCount(workPackageEntityManager.countWorkPackagesInProject());
-        return workPackages;
+    public void setWorkPackageList(List<WorkPackage> workPackageList) {
+        this.workPackageList = workPackageList;
     }
 
     /**
@@ -394,7 +353,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param eid the employee id
      */
     public void unassign(String wpid, int eid) {
-        workPackageEntityManager.unassign(wpid, eid);
+        workPackageEntityManager.unassignEmployee(wpid, eid);
     }
 
     /**
@@ -412,7 +371,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      *
      * @param workPackageNode the root node of the work package tree
      */
-    public void setworkPackageNode(TreeNode<WorkPackage> workPackageNode) {
+    public void setWorkPackageNode(TreeNode<WorkPackage> workPackageNode) {
         this.workPackageNode = workPackageNode;
     }
 
@@ -489,8 +448,15 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             currentWorkPackage.getWorkPackageId());
     }
 
+    /**
+     * Gets the list of employees assigned to the specified
+     * work package.
+     *
+     * @return the list of employees assigned to the specified WP
+     */
     public List<Employee> getEmployeesAssignedToWorkPackage() {
         List<Employee> employees = new ArrayList<>();
+
         if (currentWorkPackage != null) {
             employees = workPackageEntityManager.getEmployeesByWorkPackage(
                 currentWorkPackage.getWorkPackageId());
@@ -498,19 +464,64 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         return employees;
     }
 
+    /**
+     * Gets the list of employees that are not assigned to the specified
+     * work package.
+     *
+     * @return the list of employees not assigned to the specified WP
+     */
     public List<Employee> getEmployeesNotAssignedToWorkPackage() {
-
         List<Employee> nonWorkPackageEmployees = new ArrayList<>();
 
         for (Employee pe : projectData.getAssignedEmployees()) {
+            boolean isAssigned = false;
             for (Employee wpe : getEmployeesAssignedToWorkPackage()) {
-                if (!pe.equals(wpe)) {
-                    nonWorkPackageEmployees.add(pe);
-                } else {
+                if (pe.equals(wpe)) {
+                    isAssigned = true;
                     break;
                 }
             }
+            if (!isAssigned) {
+                nonWorkPackageEmployees.add(pe);
+            }
         }
         return nonWorkPackageEmployees;
+    }
+
+    /**
+     * Override count method returns the number of entries in the
+     * work package dataset.
+     *
+     * @param map A map containing filter metadata (not used in this method).
+     * @return The total number of work packages in the project.
+     */
+    @Override
+    public int count(Map<String, FilterMeta> map) {
+        return workPackageEntityManager.countWorkPackagesInProject();
+    }
+
+    /**
+     * Loads a list of work packages based on pagination
+     * settings, sorting, and filtering criteria.
+     *
+     * @param first     The index of the first record to load.
+     * @param pageSize  The maximum number of records to load.
+     * @param map       A map containing sorting metadata
+     *                  (not used in this method).
+     * @param map1      A map containing filter metadata
+     *                  (not used in this method).
+     * @return A list of work packages loaded according to the
+     *         specified pagination settings.
+     */
+    @Override
+    public List<WorkPackage> load(
+        int first, int pageSize, Map<String, SortMeta> map,
+        Map<String, FilterMeta> map1) {
+        List<WorkPackage> workPackages = workPackageEntityManager.
+            getWorkPackagesInProject(
+                projectData.getCurrentProject().getProjectId(), first, pageSize
+            );
+        setRowCount(workPackageEntityManager.countWorkPackagesInProject());
+        return workPackages;
     }
 }

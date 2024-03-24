@@ -6,6 +6,7 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.NonUniqueResultException;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -119,13 +120,17 @@ public class WorkPackageEntityManager implements Serializable {
     public int getPersonDayIdByWorkPackage(String wpid) {
         try {
             return entityManager.createQuery(
-                "SELECT wb.personDayId FROM WorkPackage w"
-                    + " INNER JOIN WorkPackageBudget wb ON"
-                    + " w.workPackageId = wb.workPackageId WHERE"
-                    + " w.workPackageId = :workPackageId", Integer.class).
-            setParameter("workPackageId", wpid).getSingleResult();
-        } catch (Exception e) {
+                    "SELECT wb.personDayId FROM WorkPackage w"
+                        + " INNER JOIN WorkPackageBudget wb ON"
+                        + " w.workPackageId = wb.workPackageId WHERE"
+                        + " w.workPackageId = :workPackageId", Integer.class).
+                setParameter("workPackageId", wpid).getSingleResult();
+        } catch (NoResultException e) {
+            //TODO: Handle case where no result is found
             return -1;
+        } catch (NonUniqueResultException e) {
+            //TODO: Handle case where multiple results are found
+            return -2;
         }
     }
 
@@ -145,8 +150,12 @@ public class WorkPackageEntityManager implements Serializable {
                 Integer.class).
             setParameter("workPackageId", wpid).
             getSingleResult();
-        } catch (Exception e) {
+        } catch (NoResultException e) {
+            //TODO: Handle case where no result is found
             return -1;
+        } catch (NonUniqueResultException e) {
+            //TODO: Handle case where multiple results are found
+            return -2;
         }
     }
 
@@ -184,26 +193,6 @@ public class WorkPackageEntityManager implements Serializable {
      * @param wpid the work package id.
      * @param eid the employee id.
      */
-    public void assignEmployee(String wpid, int eid) {
-        WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
-        compositeId.setEmployeeId(eid);
-        compositeId.setWorkPackageId(wpid);
-
-        WorkPackageEmployee we = new WorkPackageEmployee(compositeId);
-        we.setEmployeeId(eid);
-        we.setWorkPackageId(wpid);
-        we.setAssociatedType("ASSIGNED");
-        
-        entityManager.merge(we);
-    }
-
-    /**
-     * Assigns an Employee to a WorkPackage who
-     * manages the specified work package.
-     *
-     * @param wpid the work package id.
-     * @param eid the employee id.
-     */
     public void assignResponsibleEngineer(String wpid, int eid) {
         //sets all the employees in this work package to ASSIGNED
         String query1 = "UPDATE WorkPackageEmployee w SET w.associatedType = "
@@ -225,14 +214,34 @@ public class WorkPackageEntityManager implements Serializable {
         
         entityManager.merge(we);
     }
-    
+
     /**
-     * Unassigns an Employee from a workpackage.
+     * Assigns an Employee to a WorkPackage who
+     * manages the specified work package.
+     *
+     * @param wpid the work package id.
+     * @param eid the employee id.
+     */
+    public void assignEmployee(String wpid, int eid) {
+        WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
+        compositeId.setEmployeeId(eid);
+        compositeId.setWorkPackageId(wpid);
+
+        WorkPackageEmployee we = new WorkPackageEmployee(compositeId);
+        we.setEmployeeId(eid);
+        we.setWorkPackageId(wpid);
+        we.setAssociatedType("ASSIGNED");
+
+        entityManager.merge(we);
+    }
+
+    /**
+     * Unassigns an Employee from a work package.
      * 
      * @param wpid the work package id.
      * @param eid the employee id.
      */
-    public void unassign(String wpid, int eid) {
+    public void unassignEmployee(String wpid, int eid) {
         WorkPackageEmployeeId compositeId = new WorkPackageEmployeeId();
         compositeId.setEmployeeId(eid);
         compositeId.setWorkPackageId(wpid);
@@ -269,9 +278,16 @@ public class WorkPackageEntityManager implements Serializable {
         return wps;
     }
 
+    /**
+     * Gets all the employees assigned to the specified work package.
+     *
+     * @param wpid the specified work package id
+     * @return a list of Employees assigned to the specified work package
+     */
     public List<Employee> getEmployeesByWorkPackage(String wpid) {
         try {
-            String queryString = "SELECT e FROM Employee e JOIN WorkPackageEmployee wpe "
+            String queryString = "SELECT e FROM Employee e "
+                + "JOIN WorkPackageEmployee wpe "
                 + "ON e.employeeId = wpe.compositeId.employeeId "
                 + "WHERE wpe.compositeId.workPackageId = :workPackageId "
                 + "AND wpe.associatedType = 'ASSIGNED'";
@@ -287,8 +303,8 @@ public class WorkPackageEntityManager implements Serializable {
     /**
      * Remove all "ASSIGNED" Employees from the given Work Package.
      *
-     * @param wpid the work package id that you want to remove Employees
-     *            from.
+     * @param wpid the work package id that you want to remove
+     *             Employees from.
      */
     public void removeAllEmployeesFromWP(String wpid) {
         entityManager.createQuery("DELETE FROM WorkPackageEmployee wpe "
