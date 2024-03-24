@@ -44,13 +44,17 @@ import java.util.Objects;
 public class Timesheet implements Serializable {
 
     /**
-     * Week fields of week ending on Friday.
+     * The maximum amount of regular hours worked in a Timesheet/week.
      */
+    public static final float MAX_REGULAR_HOURS = 40.0f;
+
+    /** Week fields of week ending on Friday. */
     public static final WeekFields FRIDAY_END
-            = WeekFields.of(DayOfWeek.SATURDAY, 1);
+        = WeekFields.of(DayOfWeek.SATURDAY, 1);
 
     @Serial
     private static final long serialVersionUID = 1L;
+
 
     /**
      * The id of the Timesheet.
@@ -243,11 +247,11 @@ public class Timesheet implements Serializable {
      */
     public void setWeekNumber(final int weekNo, final int weekYear) {
         final LocalDate weekByNumber =
-                LocalDate.of(weekYear, 1, 1).
-                        with(FRIDAY_END.weekOfWeekBasedYear(), weekNo);
+            LocalDate.of(weekYear, 1, 1).
+                with(FRIDAY_END.weekOfWeekBasedYear(), weekNo);
 
         final TemporalAdjuster adjuster =
-                TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY);
+            TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY);
     }
 
     /**
@@ -627,6 +631,30 @@ public class Timesheet implements Serializable {
     }
 
     /**
+     * Calculates the flex hours added for this Timesheet as a function
+     * of the number of hours worked over 40 subtracted by OT hours logged.
+     *
+     * @param hours is total Timesheet hours in the currentTimesheet derived
+     *              from the editableRows rather than Timesheet.totalHours which
+     *              at this point of execution has not passed validation and
+     *              been updated
+     * @return calculated flexHours
+     */
+    public float calculateFlexHours(float hours) {
+        float total = calculateTotalHours();
+        float flex = 0;
+        if (total >= MAX_REGULAR_HOURS) {
+            flex = hours - MAX_REGULAR_HOURS - overtime;
+        }
+
+        if (flex >= 0) {
+            return flex;
+        } else {
+            return 0;
+        }
+    }
+
+    /**
      * Checks if this Timesheet object is equal to another object.
      * Two Timesheet objects are considered equal
      * if they have the same timesheetId, employeeId,
@@ -644,11 +672,7 @@ public class Timesheet implements Serializable {
             return false;
         }
         Timesheet timesheet = (Timesheet) o;
-        return timesheetId == timesheet.timesheetId
-                && employeeId == timesheet.employeeId
-                && Objects.equals(employee, timesheet.employee)
-                && Objects.equals(createdDate, timesheet.createdDate)
-                && Objects.equals(modifiedDate, timesheet.modifiedDate);
+        return timesheetId == timesheet.timesheetId;
     }
 
     /**

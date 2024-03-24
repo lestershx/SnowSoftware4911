@@ -38,6 +38,11 @@
                           widgetVar="editProjectDialog" modal="true">
                     <ui:include src="/component/form/project/editProjectForm.xhtml"/>
                 </p:dialog>
+                <!--Assign Employees to Project Modal Dialog-->
+                <p:dialog header="#{msgs.assignEmployees} #{ProjectData.currentProject.projectId}"
+                          id="assignEmployeesDialog" widgetVar="assignEmployeesDialog" modal="true">
+                    <ui:include src="/component/form/project/assignEmployeeToProject.xhtml"/>
+                </p:dialog>
                 <h:panelGroup id="projectListContent">
                     <ui:include src="/component/dataTable/projectList/projectList.xhtml"/>
                 </h:panelGroup>

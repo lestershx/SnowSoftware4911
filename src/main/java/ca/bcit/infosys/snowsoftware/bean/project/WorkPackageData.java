@@ -1,12 +1,12 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
-import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.PersonDaysEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -14,12 +14,16 @@ import jakarta.inject.Named;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.primefaces.PrimeFaces;
+import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
+import org.primefaces.model.TreeNode;
 
 /**
  * The WorkPackageData class represents the data related to work packages.
@@ -29,7 +33,7 @@ import org.primefaces.model.SortMeta;
  * This class extends Prime Faces Lazy Data Model to lazy load data into the
  * data tables.
  *
- * @author Amedeo Romano, Betty Nguye
+ * @author Amedeo Romano, Betty Nguyen
  * @version 1.0
  */
 @Named("WorkPackageData")
@@ -48,13 +52,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private static final int PAGE_SIZE = 10;
 
     /**
-     * The ProjectData class that stores Project related
-     * information.
-     */
-    @Inject
-    private ProjectData projectData;
-
-    /**
      * The WorkPackageEntityManager class is responsible for managing work
      * package entities. It provides methods to perform operations on work
      * package entities, such as adding, editing, and deleting work packages.
@@ -68,7 +65,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * It provides methods to add, edit, and retrieve budget information.
      */
     @Inject
-    private BudgetEntityManager budgetEntityManager;
+    private PersonDaysEntityManager personDaysEntityManager;
 
     /**
      * The EmployeeEntityManager that handles CRUD operations
@@ -76,6 +73,31 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
+
+    /**
+     * The ProjectData class that stores Project related
+     * information.
+     */
+    @Inject
+    private ProjectData projectData;
+
+    /**
+     * The root node of the tree created from the list
+     * of work packages.
+     */
+    private TreeNode<WorkPackage> workPackageNode;
+
+    /**
+     * The list of work packages that are a part
+     * of the selected project.
+     */
+    private List<WorkPackage> workPackageList;
+
+    /**
+     * The list of all WorkPackages that are associated with the currently
+     * logged in Employee.
+     */
+    private List<WorkPackage> employeeWorkPackageList;
 
     /**
      * The currentWorkPackage variable represents the currently selected
@@ -96,17 +118,13 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private WorkPackage newWorkPackage;
 
     /**
-     * The list of work packages that are a part
-     * of the selected projet.
-     */
-    private List<WorkPackage> workPackageList;
-
-    /**
-     * Post construct method that initializes the list of work packages.
+     * Post construct method that initializes the lists of work packages.
      */
     @PostConstruct
     public void init() {
         workPackageList = new ArrayList<>();
+        workPackageNode = new DefaultTreeNode<>();
+        employeeWorkPackageList = new ArrayList<>();
     }
 
     /**
@@ -165,24 +183,25 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     }
 
     /**
-     * Adds the budget to the work package.
-     * A budget is the financial resources allocated to the work package.
+     * Adds the person day to the work package.
+     *
+     * A person day is the financial resources allocated to the work package.
      *
      * @return A string representing the status of the operation.
      */
-    public String addBudget() {
+    public String addPersonDay() {
         return null;
     }
 
     /**
-     * Edits the budget of a given work package.
-     *
+     * Edits the person day of a given work package.
      * This method updates the budget information of the specified work package.
      *
-     * @param budget budget object representing the updated budget information.
+     * @param personDay person day object representing
+     *                  the updated budget information.
      * @return A string representing the status of the operation.
      */
-    public String editBudget(PersonDay personDay) {
+    public String editPersonDay(PersonDay personDay) {
         return null;
     }
 
@@ -202,6 +221,26 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public void setCurrentWorkPackage(WorkPackage currentWorkPackage) {
         this.currentWorkPackage = currentWorkPackage;
+    }
+
+    /**
+     * Retrieves a new work package.
+     *
+     * @return The new work package.
+     */
+    public WorkPackage getNewWorkPackage() {
+        return newWorkPackage;
+    }
+
+    /**
+     * Sets a new work package.
+     *
+     * This method sets the provided work package as the new work package.
+     *
+     * @param newWorkPackage The work package object to be set.
+     */
+    public void setNewWorkPackage(WorkPackage newWorkPackage) {
+        this.newWorkPackage = newWorkPackage;
     }
 
     /**
@@ -225,23 +264,250 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     }
 
     /**
-     * Retrieves a new work package.
+     * Gets the budget id from the join table WorkPackageBudget.
      *
-     * @return The new work package.
+     * @param wpid the work package id.
+     * @return the budget id linked to the work package.
      */
-    public WorkPackage getNewWorkPackage() {
-        return newWorkPackage;
+    public int getWorkPackagePersonDayId(String wpid) {
+        return workPackageEntityManager.getPersonDayIdByWorkPackage(wpid);
     }
 
     /**
-     * Sets a new work package.
+     * Gets the estimated budget id from the join table WorkPackageEstimate.
      *
-     * This method sets the provided work package as the new work package.
-     *
-     * @param newWorkPackage The work package object to be set.
+     * @param wpid the work package id.
+     * @return the estimate budget id linked to the work package.
      */
-    public void setNewWorkPackage(WorkPackage newWorkPackage) {
-        this.newWorkPackage = newWorkPackage;
+    public int getWorkPackageEstimatedBudgetId(String wpid) {
+        return workPackageEntityManager.getEstimatedBudgetIdByWorkPackage(wpid);
+    }
+
+    /**
+     * Gets the Responsible Engineer's name who manages the work
+     * package for the project.
+     *
+     * @param wpid the work package id
+     * @return the name of the Responsible Engineer managing the
+     *         work package, otherwise returns a message stating
+     *         no assigned Responsible Engineer for work package
+     */
+    public String getWorkPackageResponsibleEngineer(String wpid) {
+        int responsibleEngineerId = workPackageEntityManager.
+            getResponsibleEngineerId(wpid);
+        if (responsibleEngineerId == -1) {
+            return "None assigned";
+        } else {
+            Employee re = getResponsibleEngineer(responsibleEngineerId);
+            return re.getFirstName();
+        }
+    }
+
+    /**
+     * Get the Responsible Engineer who is an Employee
+     * by Employee ID.
+     *
+     * @param reid the employee id of the Responsible Engineer.
+     * @return the Employee who manages the work package.
+     */
+    public Employee getResponsibleEngineer(int reid) {
+        return employeeEntityManager.find(reid);
+    }
+
+    /**
+     * Assigns an employee to the a work package.
+     *
+     * @param wpid the work package id
+     * @param eid the employee id
+     */
+    public void assignEmployee(String wpid, int eid) {
+        workPackageEntityManager.assignEmployee(wpid, eid);
+    }
+
+    /**
+     * Opens the "Assign Employees" Dialog on the WorkPackageList View.
+     *
+     * @param wp the Work Package to open the dialog for.
+     */
+    public void showAssignEmployeesWPDialog(WorkPackage wp) {
+        PrimeFaces.current().executeScript(
+            "PF('assignEmployeesWPDialog').show();");
+        // Trigger the action method
+        setCurrentWorkPackage(wp);
+    }
+
+    /**
+     * Assigns a responsible engineer to the a work package
+     * Replaces current responsible engineer if there is one.
+     *
+     * @param wpid the work package id
+     * @param eid the employee id
+     */
+    public void assignResponsibleEngineer(String wpid, int eid) {
+        workPackageEntityManager.assignResponsibleEngineer(wpid, eid);
+    }
+    
+    /**
+     * Unassigns an employee from a work package.
+     *
+     * @param wpid the work package id
+     * @param eid the employee id
+     */
+    public void unassign(String wpid, int eid) {
+        workPackageEntityManager.unassignEmployee(wpid, eid);
+    }
+
+    /**
+     * Gets the work package root node for the PrimeFaces TreeTable.
+     *
+     * @return the root node of the work package tree
+     */
+    public TreeNode<WorkPackage> getWorkPackageNode() {
+        workPackageNode = createWorkPackageNodes();
+        return workPackageNode;
+    }
+
+    /**
+     * Sets the work package root node for the PrimeFaces TreeTable.
+     *
+     * @param workPackageNode the root node of the work package tree
+     */
+    public void setWorkPackageNode(TreeNode<WorkPackage> workPackageNode) {
+        this.workPackageNode = workPackageNode;
+    }
+
+    /**
+     * Creates a PrimeFaces TreeTable of work packages
+     * using the work package list.
+     *
+     * @return the root node containing the work package tree
+     */
+    public TreeNode<WorkPackage> createWorkPackageNodes() {
+        workPackageList = getWorkPackageList();
+        workPackageNode = new DefaultTreeNode<>();
+        Map<String, TreeNode<WorkPackage>> allNodes = new HashMap<>();
+
+        // Create nodes for each work package
+        for (WorkPackage wp : workPackageList) {
+            TreeNode<WorkPackage> node = new DefaultTreeNode<>(wp, null);
+            allNodes.put(wp.getWorkPackageId(), node);
+        }
+
+        // Build the tree structure using the nodes
+        for (WorkPackage wp : workPackageList) {
+            String wpid = wp.getWorkPackageId();
+            String parentWpid = wp.getParentWorkPackageId();
+
+            // If a work package's parentWorkPackageId is null, empty, or
+            // refers to its own workPackageId, add it to the root node
+            if (parentWpid == null || parentWpid.isEmpty()
+                || parentWpid.equals(wp.getWorkPackageId())) {
+
+                workPackageNode.getChildren().add(allNodes.get(wpid));
+            } else {
+                // Add the work package node to an existing node as a child
+                TreeNode<WorkPackage> parentNode = allNodes.get(parentWpid);
+                if (parentNode != null) {
+                    parentNode.getChildren().add(allNodes.get(wpid));
+                }
+            }
+        }
+        return workPackageNode;
+    }
+
+    /**
+     * Getter for the employeeWorkPackageList.
+     * @return employeeWorkPackageList
+     */
+    public List<WorkPackage> getEmployeeWorkPackageList() {
+        return employeeWorkPackageList;
+    }
+
+    /**
+     * Setter for the employeeWorkPackageList.
+     * @param employeeWorkPackageList to set
+     */
+    public void setEmployeeWorkPackageList(
+        List<WorkPackage> employeeWorkPackageList) {
+        this.employeeWorkPackageList = employeeWorkPackageList;
+    }
+
+    /**
+     * Retrieves all workPackages belonging to an Employee from the database.
+     * @param employeeId of the employee
+     */
+    public void getEmployeeWorkPackages(int employeeId) {
+        employeeWorkPackageList = workPackageEntityManager.
+            getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE);
+
+        /*
+        Manually add the Time-off special wps that are not associated with
+        any employee (common to all employees)
+         */
+        WorkPackage flex = workPackageEntityManager.find("FLEX");
+        if (flex != null) {
+            employeeWorkPackageList.add(flex);
+        }
+        WorkPackage stat = workPackageEntityManager.find("STAT");
+        if (stat != null) {
+            employeeWorkPackageList.add(stat);
+        }
+        WorkPackage vacn = workPackageEntityManager.find("VACN");
+        if (vacn != null) {
+            employeeWorkPackageList.add(vacn);
+        }
+        WorkPackage sick = workPackageEntityManager.find("SICK");
+        if (sick != null) {
+            employeeWorkPackageList.add(sick);
+        }
+    }
+
+    /**
+     * Remove all currently "ASSIGNED" Employees from the current project.
+     */
+    public void resetAssignedEmployees() {
+        workPackageEntityManager.removeAllEmployeesFromWP(
+            currentWorkPackage.getWorkPackageId());
+    }
+
+    /**
+     * Gets the list of employees assigned to the specified
+     * work package.
+     *
+     * @return the list of employees assigned to the specified WP
+     */
+    public List<Employee> getEmployeesAssignedToWorkPackage() {
+        List<Employee> employees = new ArrayList<>();
+
+        if (currentWorkPackage != null) {
+            employees = workPackageEntityManager.getEmployeesByWorkPackage(
+                currentWorkPackage.getWorkPackageId());
+        }
+        return employees;
+    }
+
+    /**
+     * Gets the list of employees that are not assigned to the specified
+     * work package.
+     *
+     * @return the list of employees not assigned to the specified WP
+     */
+    public List<Employee> getEmployeesNotAssignedToWorkPackage() {
+        List<Employee> nonWorkPackageEmployees = new ArrayList<>();
+
+        for (Employee pe : projectData.getAssignedEmployees()) {
+            boolean isAssigned = false;
+            for (Employee wpe : getEmployeesAssignedToWorkPackage()) {
+                if (pe.equals(wpe)) {
+                    isAssigned = true;
+                    break;
+                }
+            }
+            if (!isAssigned) {
+                nonWorkPackageEmployees.add(pe);
+            }
+        }
+        return nonWorkPackageEmployees;
     }
 
     /**
@@ -279,87 +545,5 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             );
         setRowCount(workPackageEntityManager.countWorkPackagesInProject());
         return workPackages;
-    }
-
-    /**
-     * Gets the budget id from the join table WorkPackageBudget.
-     *
-     * @param wpid the work package id.
-     * @return the budget id linked to the work package.
-     */
-    public int getWorkPackageBudgetId(String wpid) {
-        return workPackageEntityManager.getBudgetIdByWorkPackage(wpid);
-    }
-
-    /**
-     * Gets the estimated budget id from the join table WorkPackageEstimate.
-     *
-     * @param wpid the work package id.
-     * @return the estimate budget id linked to the work package.
-     */
-    public int getWorkPackageEstimatedBudgetId(String wpid) {
-        return workPackageEntityManager.getEstimatedBudgetIdByWorkPackage(wpid);
-    }
-
-    /**
-     * Gets the Responsible Engineer's name who manages the work
-     * package for the project.
-     *
-     * @param wpid the work package id
-     * @return the name of the Responsible Engineer managing the
-     *         work package, otherwise returns a message stating
-     *         no assigned Responsible Engineer for work package
-     */
-    public String getWorkPackageResponsibleEngineer(String wpid) {
-        int responsibleEngineerId = workPackageEntityManager.
-            getResponsibleEngineerId(wpid);
-        if (responsibleEngineerId == -1) {
-            return "No assigned Responsible Engineer";
-        } else {
-            Employee re = getResponsibleEngineer(responsibleEngineerId);
-            return re.getFirstName();
-        }
-    }
-
-    /**
-     * Get the Responsible Engineer who is an Employee
-     * by Employee ID.
-     *
-     * @param reid the employee id of the Responsible Engineer.
-     * @return the Employee who manages the work package.
-     */
-    public Employee getResponsibleEngineer(int reid) {
-        return employeeEntityManager.find(reid);
-    }
-
-    /**
-     * Assigns an employee to the a work package.
-     *
-     * @param wpid the work package id
-     * @param eid the employee id
-     */
-    public void assignEmployee(String wpid, int eid) {
-        workPackageEntityManager.assignEmployee(wpid, eid);
-    }
-
-    /**
-     * Assigns a responsible engineer to the a work package
-     * Replaces current responsible engineer if there is one.
-     *
-     * @param wpid the work package id
-     * @param eid the employee id
-     */
-    public void assignResponsibleEngineer(String wpid, int eid) {
-        workPackageEntityManager.assignResponsibleEngineer(wpid, eid);
-    }
-    
-    /**
-     * Unassigns an employee from a work package.
-     *
-     * @param wpid the work package id
-     * @param eid the employee id
-     */
-    public void unassign(String wpid, int eid) {
-        workPackageEntityManager.unassign(wpid, eid);
     }
 }
