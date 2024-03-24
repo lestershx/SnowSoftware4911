@@ -13,7 +13,7 @@
             <h:outputStylesheet library="css" name="projectForm.css"/>
         </h:head>
         <!--register form-->
-        <h:form id="assignEmployeeForm">
+        <h:form id="assignEmployeeForm" styleClass="assignEmployeeForm">
             <div class="formInputs">
                 <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
                             itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"

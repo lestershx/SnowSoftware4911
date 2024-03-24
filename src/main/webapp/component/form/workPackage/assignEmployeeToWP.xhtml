@@ -13,7 +13,7 @@
             <h:outputStylesheet library="css" name="projectForm.css"/>
         </h:head>
         <!--Add Employees in Project to WPs-->
-        <h:form id="assignEmployeesWPForm">
+        <h:form id="assignEmployeesWPForm" styleClass="assignEmployeeForm">
             <div class="formInputs">
                 <p:pickList id="wpEmployeePickList" value="#{employeeAssignmentData.WPEmployees}"
                             var="employee" itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
