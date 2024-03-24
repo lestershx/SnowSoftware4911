@@ -13,7 +13,7 @@
             <h:outputStylesheet library="css" name="projectForm.css"/>
         </h:head>
         <!--register form-->
-        <h:form id="assignEmployeeForm">
+        <h:form id="assignEmployeeForm" styleClass="assignEmployeeForm">
             <div class="formInputs">
                 <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
                             itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
@@ -21,7 +21,7 @@
                             showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
             </div>
             <div>
-                <p:commandButton style="margin-right: 10px" value="#{msgs.assign}" action="#{employeeAssignmentData.assignEmployees()}"/>
+                <p:commandButton styleClass="edit-button" value="#{msgs.assign}" action="#{employeeAssignmentData.assignEmployees()}"/>
             </div>
         </h:form>
     </ui:composition>
