@@ -31,3 +31,7 @@
     width: 300px;
     height: 350px;
 }
+
+.form-button {
+  margin-right: 10px; !important;
+}
