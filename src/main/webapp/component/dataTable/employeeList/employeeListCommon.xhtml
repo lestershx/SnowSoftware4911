@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:util="jakarta.faces.composite/util"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <h:form id="employeeListHeaderForm">
+      <p:growl id="employeeListHeaderForm-msgs" showDetail="true" />
+      <!-- Page title -->
+      <h2>#{msgs.empListPageTitle}</h2>
+
+      <!-- Search bar -->
+      <div class="ui-inputgroup">
+        <span class="ui-inputgroup-addon">
+          <util:primeFacesIcon icon="search" />
+        </span>
+        <p:inputText id="employeeListSearch" onkeyup="" placeholder="Search" />
+      </div>
+
+      <!-- Role dropdown menu -->
+      <p:selectOneMenu id="employeeListHeaderForm-role" value="placeholder">
+        <!-- The following line is intentionally commented. Uncomment when JavaBean EmployeeData is implemented. -->
+        <!-- <p:ajax listener="#{EmployeeData.onRoleChange}" update="employeeListHRSAForm" /> -->
+        <f:selectItem
+          itemLabel="#{msgs.employeeListRole1}"
+          itemValue=""
+          noSelectionOption="true"
+        />
+        <f:selectItem
+          itemLabel="#{msgs.employeeListRole2}"
+          itemValue=""
+          noSelectionOption="true"
+        />
+      </p:selectOneMenu>
+    </h:form>
+  </h:body>
+</html>

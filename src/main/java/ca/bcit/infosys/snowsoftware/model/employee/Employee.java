@@ -27,7 +27,7 @@ import java.util.Set;
  * It has the following children classes: EmployeeManager,ProjectManager,
  * SystemAdmin, HumanResource, ResponsibleEngineer to indicate a role hierarchy.
  *
- * @author Brandon Chan, Betty Nguyen
+ * @author Brandon Chan, Betty Nguyen, Amedeo Romano
  * @version 1.0
  */
 @Dependent
@@ -117,6 +117,21 @@ public class Employee implements Serializable {
          */
         P6
     }
+
+    /**
+     * Represents the encrypted private key of an Employee.
+     */
+    @Column(name = "EncryptedPrivateKey")
+    private String encryptedPrivateKey;
+
+    /**
+     * Represents the salt of an Employee.
+     *
+     * The salt is a random value added to the password before hashing it.
+     * This adds an additional layer of security by preventing precomputed hash attacks.
+     */
+    @Column(name = "Salt")
+    private String salt;
 
     /**
      * The labour grade id of the Employee.
@@ -385,6 +400,42 @@ public class Employee implements Serializable {
      */
     public void setSystemAdmin(boolean systemAdmin) {
         isSystemAdmin = systemAdmin;
+    }
+
+    /**
+     * Retrieves the encrypted private encrypted key of the employee.
+     *
+     * @return The encrypted private encrypted key of the employee as a string.
+     */
+    public String getEncryptedPrivateKey() {
+        return encryptedPrivateKey;
+    }
+
+    /**
+     * Sets the private encrypted key of the employee.
+     *
+     * @param encryptedPrivateKey The encrypted private key to set.
+     */
+    public void setEncryptedPrivateKey(String encryptedPrivateKey) {
+        this.encryptedPrivateKey = encryptedPrivateKey;
+    }
+
+    /**
+     * Retrieves the salt value associated with the Employee object.
+     *
+     * @return The salt value as an integer.
+     */
+    public String getSalt() {
+        return salt;
+    }
+
+    /**
+     * Sets the salt value associated with the Employee object.
+     *
+     * @param salt The salt value to set.
+     */
+    public void setSalt(String salt) {
+        this.salt = salt;
     }
 
     /**
