@@ -1,53 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html
-    xmlns="http://www.w3.org/1999/xhtml"
-    xmlns:ui="jakarta.faces.facelets"
-    xmlns:h="http://xmlns.jcp.org/jsf/html"
-    xmlns:p="http://primefaces.org/ui"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:p="http://primefaces.org/ui"
 >
-<h:head>
+  <h:head>
     <title>IGNORED</title>
-</h:head>
-<h:body>
+  </h:head>
+  <h:body>
     <ui:composition template="/template/masterTemplate.xhtml">
-        <ui:define name="windowTitle">
-            #{msgs.empListPageTitle}
-        </ui:define>
-        <ui:define name="navigation">
-            <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
-        </ui:define>
-        <ui:define name="content">
-            <h:form id="dialogs">
-                <div class="flex flex-row justify-content-between">
-                    <!-- Page title -->
-                    <h1>#{msgs.empListPageTitle}</h1>
+      <ui:define name="windowTitle"> #{msgs.empListPageTitle} </ui:define>
+      <ui:define name="navigation">
+        <ui:include src="/component/navigationBar/navigationBar.xhtml" />
+      </ui:define>
+      <ui:define name="content">
+        <h:form id="employeeListDialogs">
+          <div class="flex flex-row justify-content-between">
+            <!-- Page title -->
+            <h1>#{msgs.empListPageTitle}</h1>
 
-                    <!-- Register Employee Button -->
-                    <div class="align-self-center">
-                        <p:commandButton
-                            icon="pi pi-plus-circle"
-                            styleClass="white-icon"
-                            value="#{msgs.newEmployee}"
-                            type="button"
-                            onclick="PF('dlg1').show();">
-                            <p:resetInput target="dialogs:add-employee-content"/>
-                        </p:commandButton>
-                    </div>
-                </div>
-                <!-- Add Employee Dialog -->
-                <ui:include src="/component/form/employee/addEmployeeForm.xhtml"/>
-            </h:form>
+            <!-- Register Employee Button -->
+            <div class="align-self-center">
+              <p:commandButton
+                icon="pi pi-plus-circle"
+                styleClass="white-icon"
+                value="#{msgs.newEmployee}"
+                type="button"
+                onclick="PF('dlg1').show();"
+              >
+                <p:resetInput target="dialogs:add-employee-content" />
+              </p:commandButton>
+            </div>
+          </div>
+        </h:form>
 
-            <!-- Delete Employee dialog -->
-            <ui:include src="/component/form/employee/deleteEmployeeForm.xhtml"/>
+        <!-- Add Employee Dialog -->
+        <ui:include src="/component/form/employee/addEmployeeForm.xhtml" />
+        <!-- Delete Employee dialog -->
+        <ui:include src="/component/form/employee/deleteEmployeeForm.xhtml" />
 
-            <!-- Edit Employee Dialog -->
-            <ui:include src="/component/form/employee/editEmployeeForm.xhtml"/>
+        <!-- Edit Employee Dialog -->
+        <ui:include src="/component/form/employee/editEmployeeForm.xhtml" />
 
-            <!-- Employee Datatable-->
-            <ui:include src="/component/dataTable/employeeList/employeeList.xhtml"/>
-        </ui:define>
+        <!-- Change Employee Supervisor dialog -->
+        <ui:include
+          src="/component/form/employee/changeEmployeeSupervisor.xhtml"
+        />
+
+        <!-- Employee Datatable-->
+        <ui:include
+          src="/component/dataTable/employeeList/employeeList.xhtml"
+        />
+      </ui:define>
     </ui:composition>
-</h:body>
+  </h:body>
 </html>

@@ -20,7 +20,7 @@
   margin-right: 10px;
 }
 
-#assignEmployeeForm {
+.assignEmployeeForm {
     display: flex;
     flex-direction: column;
     gap: 6px;

@@ -5,38 +5,49 @@
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui">
 <h:head>
-  <title>IGNORED</title>
+    <title>IGNORED</title>
 </h:head>
 <h:body>
-  <ui:composition template="/template/masterTemplate.xhtml">
-    <ui:define name="windowTitle">
-      #{msgs.projectPageTitle}
-    </ui:define>
-    <ui:define name="navigation">
-      <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
-    </ui:define>
-    <ui:define name="content">
-      <div id="table-content">
-        <div class="card pb-3">
-          <h:form>
-            <p:breadCrumb>
-              <!-- need to decide where home will take the user-->
-              <p:menuitem value=""/>
-              <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
-              <p:menuitem value="#{ProjectData.currentProject.projectId}"/>
-            </p:breadCrumb>
-            <div class="flex flex-row w-full justify-content-between">
-              <h1>#{ProjectData.currentProject.projectName}</h1>
-              <div class="flex align-items-center">
-                <!-- add action to button-->
-                <p:commandButton value="#{msgs.addNewWP}" icon="pi pi-plus-circle" styleClass="white-icon"/>
-              </div>
+    <ui:composition template="/template/masterTemplate.xhtml">
+        <ui:define name="windowTitle">
+            #{msgs.projectPageTitle}
+        </ui:define>
+        <ui:define name="navigation">
+            <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
+        </ui:define>
+        <ui:define name="content">
+            <div id="table-content">
+                <div class="card pb-3">
+                    <h:form>
+                        <p:breadCrumb>
+                            <!-- need to decide where home will take the user-->
+                            <p:menuitem value=""/>
+                            <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
+                            <p:menuitem value="#{ProjectData.currentProject.projectId}"/>
+                        </p:breadCrumb>
+                        <div class="flex flex-row w-full justify-content-between">
+                            <h1>#{ProjectData.currentProject.projectName}</h1>
+                            <div class="flex align-items-center">
+                                <!-- add action to button-->
+                                <p:commandButton value="#{msgs.addNewWP}" icon="pi pi-plus-circle"
+                                                 styleClass="white-icon"/>
+                            </div>
+                        </div>
+                    </h:form>
+                </div>
+                <!--Assign Employees to WP Modal Dialog-->
+                <p:dialog header="#{msgs.assignEmployees} #{WorkPackageData.currentWorkPackage.workPackageId}"
+                          id="assignEmployeesWPDialog" widgetVar="assignEmployeesWPDialog" modal="true">
+                    <ui:include src="/component/form/workPackage/assignEmployeeToWP.xhtml"/>
+                </p:dialog>
+                <h:panelGroup id="projectListContent">
+                    <ui:include src="/component/dataTable/workPackageList.xhtml"/>
+                </h:panelGroup>
             </div>
-          </h:form>
-        </div>
-        <ui:include src="/component/dataTable/workPackageList.xhtml"/>
-      </div>
-    </ui:define>
-  </ui:composition>
+        </ui:define>
+        <ui:define name="footer">
+            <ui:include src="/component/footer/footer.xhtml"/>
+        </ui:define>
+    </ui:composition>
 </h:body>
 </html>

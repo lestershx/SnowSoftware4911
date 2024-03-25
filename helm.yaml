@@ -1,0 +1,20 @@
+build:
+  uri: https://gitlab.infoteach.ca/chanb/4911snowsoftware.git
+  mode: s2i
+  ref: deploy-using-docker-kubernetes
+  sourceSecret: shunl-secret
+  s2i:
+    version: latest
+    builderImage: quay.io/wildfly/wildfly-s2i-jdk17
+    runtimeImage: quay.io/wildfly/wildfly-runtime-jdk17
+deploy:
+  replicas: 1
+  env:
+    - name: MYSQL_DATABASE
+      value: snowsoftware
+    - name: MYSQL_USER
+      value: time
+    - name: MYSQL_PASSWORD
+      value: sheet
+    - name: MYSQL_DATASOURCE
+      value: snowsoftware
