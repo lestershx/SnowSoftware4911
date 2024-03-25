@@ -1,5 +1,5 @@
 build:
-  uri: https://gitlab.infoteach.ca/chanb/4911snowsoftware.git
+  uri: https://gitlab.infoteach.ca/shunl/4911snowsoftware.git
   mode: s2i
   ref: deploy-using-docker-kubernetes
   sourceSecret: shunl-secret
