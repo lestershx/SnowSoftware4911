@@ -1,6 +1,10 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.html.HtmlForm;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
@@ -11,6 +15,10 @@ import org.primefaces.PrimeFaces;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
+import java.util.ResourceBundle;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * The EmployeeData class represents the data related to Employees that will
@@ -27,42 +35,42 @@ public class EmployeeData implements Serializable {
     /**
      * Represents the Junior Manager pay grade level.
      */
-    public static final int JS = 0;
+    public static final int JS = 1;
 
     /**
      * Represents the Director Manager pay grade level.
      */
-    public static final int DS = 1;
+    public static final int DS = 2;
 
     /**
      * Represents the pay grade level 1.
      */
-    public static final int P1 = 2;
+    public static final int P1 = 3;
 
     /**
      * Represents the pay grade level 2.
      */
-    public static final int P2 = 3;
+    public static final int P2 = 4;
 
     /**
      * Represents the pay grade level 3.
      */
-    public static final int P3 = 4;
+    public static final int P3 = 5;
 
     /**
      * Represents the pay grade level 4.
      */
-    public static final int P4 = 5;
+    public static final int P4 = 6;
 
     /**
      * Represents the pay grade level 5.
      */
-    public static final int P5 = 6;
+    public static final int P5 = 7;
 
     /**
      * Represents the pay grade level 6.
      */
-    public static final int P6 = 7;
+    public static final int P6 = 8;
 
     /**
      * The employeeEntityManager variable is an instance of the
@@ -92,6 +100,12 @@ public class EmployeeData implements Serializable {
      * They can be HR or SA or none.
      */
     private String employeeToEditSelectedRole;
+
+    /**
+     * The string value of what a user selects in
+     * the supervisor search bar.
+     */
+    private String searchSupervisorText;
 
     /**
      * Represents a list of employees visible for certain roles and pages, such
@@ -168,6 +182,24 @@ public class EmployeeData implements Serializable {
         this.employeeToEditSelectedRole = employeeToEditSelectedRole;
     }
 
+    /**
+     * Getter for searchSupervisorText.
+     *
+     * @return searchSupervisorText
+     */
+    public String getSearchSupervisorText() {
+        return searchSupervisorText;
+    }
+
+    /**
+     * Setter for searchSupervisorText.
+     *
+     * @param searchSupervisorText as a string
+     */
+    public void setSearchSupervisorText(String searchSupervisorText) {
+        this.searchSupervisorText = searchSupervisorText;
+    }
+
     /* TODO: this method should refresh list based on your role.
         ie if you are a PM, employeeList should only show employees associated
         with the projects you are managing.
@@ -187,6 +219,14 @@ public class EmployeeData implements Serializable {
      * @return a string for navigation
      */
     public String editEmployee() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+            context.getViewRoot().getLocale());
+        checkUsernameAlreadyExists(context, bundle, employeeToEdit.getUsername());
+        if (context.isValidationFailed()) {
+            return "failure";
+        }
+
         employeeToEdit.setHumanResource(Objects.
             equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
         employeeToEdit.setSystemAdmin(Objects.
@@ -206,10 +246,14 @@ public class EmployeeData implements Serializable {
         }
 
         // do a try-catch to handle issues with merging to db
-        employeeEntityManager.merge(employeeToEdit);
+        try {
+            employeeEntityManager.merge(employeeToEdit);
+        } catch (Exception e) {
+            return "failure";
+        }
         refreshList();
         PrimeFaces.current().executeScript("PF('manageProductDialog').hide()");
-        return "success";
+        return "employeeList.xhtml";
     }
 
     /**
@@ -275,7 +319,7 @@ public class EmployeeData implements Serializable {
      * @return the labour grade enum code
      */
     public Employee.LabourGrade getLabourGradeEnum(int labourGrade) {
-        return Employee.LabourGrade.values()[labourGrade];
+        return Employee.LabourGrade.values()[labourGrade - 1];
     }
     
     /**
@@ -354,5 +398,151 @@ public class EmployeeData implements Serializable {
     public void unassignAllTimesheetApprovers(int employeeId) {
         employeeEntityManager.unassignAllTimesheetApprovers(employeeId);
     }
-    
+
+    /**
+     * Extracts the user id from the select supervisor dropdown menu.
+     *
+     * @param input as a string
+     * @return the extracted employee id
+     */
+    public int extractIdFromDropDownString(String input) {
+        Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
+
+        Matcher matcher = pattern.matcher(input);
+
+        if (matcher.find()) {
+            String idString = matcher.group(1);
+            return Integer.parseInt(idString);
+        } else {
+            throw new IllegalArgumentException(
+                "ID not found in the input string."
+            );
+        }
+    }
+
+    /**
+     * Gets a list of supervisors for the Supervisor search bar.
+     *
+     * @param supervisorName as the supervisor they are looking up.
+     * @return a supervisor employee
+     */
+    public List<String> completeSearchSupervisorText(String supervisorName) {
+        String queryLowerCase = supervisorName.toLowerCase();
+        List<Employee> employees = employeeEntityManager.getAllEmployees();
+
+        // This is to change the output of the list to be:
+        // 1 - firstName lastName
+        return employees.stream().
+            filter(employee -> employee.getFirstName().
+                toLowerCase().startsWith(queryLowerCase)).
+            map(employee -> String.format(
+                "%d - %s %s", employee.getEmployeeId(),
+                employee.getFirstName(), employee.getLastName())).
+            collect(Collectors.toList());
+    }
+
+    /**
+     * Concats the employees supervisors firstName and lastName
+     * to get the supervisor's full name.
+     *
+     * @param employee as the employee whose supervisor we want
+     * @return the full name of the supervisor
+     */
+    public String getSupervisorFullName(Employee employee) {
+        if (employee != null && employee.getSupervisor() != null) {
+            return employee.getSupervisor().getFirstName()
+                + " " + employee.getSupervisor().getLastName();
+        } else {
+            return "no Supervisor";
+        }
+    }
+
+    /**
+     * Changes an employee's supervisor.
+     *
+     * @return path to page we want to navigate too
+     */
+    public String changeEmployeeSupervisor() {
+
+        if (employeeToEdit.getSupervisor() != null) {
+            employeeEntityManager.unassignSupervisor(
+                employeeToEdit.getEmployeeId());
+        }
+
+        int supervisorId = extractIdFromDropDownString(searchSupervisorText);
+        employeeEntityManager.assignSupervisor(
+            supervisorId, employeeToEdit.getEmployeeId());
+
+        searchSupervisorText = "";
+        refreshList();
+
+        return "employeeList.xhtml";
+    }
+
+    /**
+     * Adds error message to context if username already exists.
+     *
+     * @param context the current context
+     * @param bundle the resource bundle
+     * @param username the username to check
+     */
+    public void checkUsernameAlreadyExists(FacesContext context,
+                                           ResourceBundle bundle, 
+                                           String username) {
+        // Get the current component and check if it is the Edit Employee form.
+        UIComponent component = UIComponent.getCurrentComponent(context);
+        while (component != null && !(component instanceof HtmlForm)) {
+            component = component.getParent();
+        }
+        boolean isEditing = component != null 
+            && "editEmployee".equals(component.getId());
+
+        FacesMessage message = new FacesMessage(
+            bundle.getString("usernameAlreadyExists"));
+        message.setSeverity(FacesMessage.SEVERITY_ERROR);
+
+        // Check if the username exists in the database when adding a new employee.
+        if (usernameAlreadyExists(username) && !isEditing) {
+            context.addMessage("addEmployeeForm:usernameRegisterInputField", 
+                message);
+            
+            context.validationFailed();
+        }
+        
+        // Check if the username exists in the database when editing an employee.
+        if (usernameAlreadyExists(username, employeeToEdit.getEmployeeId()) 
+            && isEditing) {
+            context.addMessage("editEmployee:usernameEditInputField", message);
+            
+            context.validationFailed();
+        }
+    }
+
+
+    /**
+     * Checks if a given username already exists in the employee database.
+     *
+     * @param inputUsername The username to check.
+     * @return true if the username already exists , false otherwise.
+     */
+    public boolean usernameAlreadyExists(String inputUsername) {
+        Employee employee = employeeEntityManager.findByUsername(inputUsername);
+        
+        return employee != null;
+    }
+
+    /**
+     * Checks if a given username already exists in the employee database 
+     *      and is not the employee being edited. 
+     * 
+     * @param inputUsername The username to check.
+     * @param employeeId The id of the employee being edited.
+     * @return true if the username already exists and is not the employee 
+     *      being edited, false otherwise.
+    */
+    public boolean usernameAlreadyExists(String inputUsername, int employeeId) {
+        Employee employee = employeeEntityManager.findByUsername(inputUsername);
+        
+        return employee != null && employee.getEmployeeId() != employeeId;
+    }    
 }
