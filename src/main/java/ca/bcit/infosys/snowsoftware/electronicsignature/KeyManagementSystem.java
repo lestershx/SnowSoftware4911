@@ -217,11 +217,6 @@ public class KeyManagementSystem {
 
         // Persist the PublicKeyInfo object in the database
         publicKeyInfoEntityManager.persist(publicKeyInfo);
-
-        // DEBUG PRINTING - DO NOT USE IN PRODUCTION
-        System.out.println("Public Key: " + publicKeyString);
-        System.out.println("Encrypted Private Key: " + encryptedPrivateKey);
-        System.out.println("Salt: " + Base64.getEncoder().encodeToString(salt));
     }
 
     /**
