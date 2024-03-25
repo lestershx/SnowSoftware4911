@@ -1,6 +1,9 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -9,6 +12,7 @@ import jakarta.inject.Named;
 
 import java.io.Serializable;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * The WorkPackageForm class represents the form data for the work package.
@@ -22,6 +26,30 @@ import java.util.Arrays;
 @SessionScoped
 public class NewWorkPackageData implements Serializable {
     private static final long serialVersionUID = 1L;
+
+    /**
+     * The budgetTable variable represents a budget table.
+     */
+    @Inject
+    private BudgetData budgetData;
+
+    /**
+     * The WorkPackageData class that stores WorkPackage related information.
+     */
+    @Inject
+    private WorkPackageData workPackageData;
+
+    /**
+     * The ProjectData class that stores Project related information.
+     */
+    @Inject
+    private ProjectData projectData;
+
+    /**
+     * The EmployeeEntityManager class that stores Employee related information.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
 
     /**
      * The work package ID.
@@ -52,25 +80,7 @@ public class NewWorkPackageData implements Serializable {
     /**
      * The engineers variable represents a list of engineers.
      */
-    private String[] engineers;
-
-    /**
-     * The budgetTable variable represents a budget table.
-     */
-    @Inject
-    private BudgetData budgetData;
-
-    /**
-     * The WorkPackageData class that stores WorkPackage related information.
-     */
-    @Inject
-    private WorkPackageData workPackageData;
-
-    /**
-     * The ProjectData class that stores Project related information.
-     */
-    @Inject
-    private ProjectData projectData;
+    private List<Employee> engineers;
 
     /**
      * Initializes the form data.
@@ -79,7 +89,19 @@ public class NewWorkPackageData implements Serializable {
     public void init() {
         projectId = "";
         selectedEngineer = "";
-        engineers = new String[]{"John Doe", "Jane Smith", "Bob Johnson"};
+        workPackageId = "";
+        parentWorkPackageId = "";
+        // TODO: change to responsible engineers
+        engineers = employeeEntityManager.getAllEmployees();
+        budgetData.init();
+    }
+
+    /**
+     * Refreshes the form data.
+     */
+    public void refresh() {
+        projectId = "";
+        selectedEngineer = "";
         workPackageId = "";
         parentWorkPackageId = "";
         budgetData.init();
@@ -89,7 +111,7 @@ public class NewWorkPackageData implements Serializable {
      * Loads the data required for to create a new work package.
      */
     public void loadCreateData() {
-        init();
+        refresh();
         loadCurrentProjectData();
     }
 
@@ -97,7 +119,7 @@ public class NewWorkPackageData implements Serializable {
      * Loads the data required for to edit a work package.
      */
     public void loadCurrentProjectData() {
-        init();
+        refresh();
         if (projectData.getCurrentProject() != null) {
             projectId = projectData.getCurrentProject().getProjectId();
             projectName = projectData.getCurrentProject().getProjectName();
@@ -106,12 +128,15 @@ public class NewWorkPackageData implements Serializable {
 
     /**
      * Loads the current data from ProjectData and WorkPackageData.
+     *
+     * @param workPackage the work package to load
      */
-    public void loadCurrentData() {
+    public void loadCurrentData(WorkPackage workPackage) {
         if (projectData.getCurrentProject() != null) {
             projectId = projectData.getCurrentProject().getProjectId();
             projectName = projectData.getCurrentProject().getProjectName();
         }
+        workPackageData.setCurrentWorkPackage(workPackage);
         if (workPackageData.getCurrentWorkPackage() != null) {
             workPackageId =
                     workPackageData.getCurrentWorkPackage().getWorkPackageId();
@@ -120,6 +145,7 @@ public class NewWorkPackageData implements Serializable {
             selectedEngineer =
                     workPackageData.getWorkPackageResponsibleEngineer(workPackageId);
         }
+        budgetData.init();
     }
 
     /**
@@ -146,6 +172,7 @@ public class NewWorkPackageData implements Serializable {
         // get error message if any
         // close the modal
         // open the next modal
+        // TODO: call save, then close this modal, then call next modal
         System.out.println("nextAction");
         return "";
     }
@@ -153,6 +180,7 @@ public class NewWorkPackageData implements Serializable {
     /**
      * Saves the form data and returns the next page. Used if the form is an
      * Edit Work Package form.
+     * TODO: add saveAction to WorkPackageData
      *
      * @return the next page
      */
@@ -160,6 +188,7 @@ public class NewWorkPackageData implements Serializable {
         // Save the work package data
         // Save the budget data
         // get error message if any
+        System.out.println("saveAction");
         System.out.println(this);
         return "";
     }
@@ -170,7 +199,7 @@ public class NewWorkPackageData implements Serializable {
      * @return the current page
      */
     public String cancelAction() {
-        init();
+        refresh();
         return "";
     }
 
@@ -249,9 +278,9 @@ public class NewWorkPackageData implements Serializable {
     /**
      * Gets the list of engineers.
      *
-     * @return the array of engineers
+     * @return the list of engineers
      */
-    public String[] getEngineers() {
+    public List<Employee> getEngineers() {
         return engineers;
     }
 
@@ -260,7 +289,7 @@ public class NewWorkPackageData implements Serializable {
      *
      * @param engineers the list of engineers
      */
-    public void setEngineers(String[] engineers) {
+    public void setEngineers(List<Employee> engineers) {
         this.engineers = engineers;
     }
 
@@ -308,7 +337,7 @@ public class NewWorkPackageData implements Serializable {
                 + ", projectName='" + projectName + '\''
                 + ", parentWorkPackageId='" + parentWorkPackageId + '\''
                 + ", selectedEngineer='" + selectedEngineer + '\''
-                + ", engineers=" + Arrays.toString(engineers)
+                + ", engineers=" + engineers
                 + ", budgetData=" + budgetData
                 + '}';
     }

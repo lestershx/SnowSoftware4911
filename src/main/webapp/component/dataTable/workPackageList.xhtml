@@ -9,7 +9,8 @@
 <h:body>
     <ui:composition>
         <h:form>
-            <p:treeTable id="workPackageList" value="#{WorkPackageData.workPackageNode}"
+            <p:treeTable id="workPackageList"
+                         value="#{WorkPackageData.workPackageNode}"
                          widgetVar="wp" var="wp"
                          editable="true" showGridlines="true"
                          paginator="true" rows="10"
@@ -18,24 +19,32 @@
                    {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                          paginatorPosition="bottom" lazy="false">
                 <!-- WP ID -->
-                <p:column headerText="#{msgs.wpID}" styleClass="column-bordered" width="100">
+                <p:column headerText="#{msgs.wpID}" styleClass="column-bordered"
+                          width="100">
                     <h:outputText value="#{wp.workPackageId}"/>
                 </p:column>
                 <!-- Budget ID -->
-                <p:column headerText="#{msgs.budgetID}" styleClass="column-bordered" width="100">
-                    <h:outputText value="#{WorkPackageData.getWorkPackagePersonDayId(wp.workPackageId)}"/>
+                <p:column headerText="#{msgs.budgetID}"
+                          styleClass="column-bordered" width="100">
+                    <h:outputText
+                            value="#{WorkPackageData.getWorkPackagePersonDayId(wp.workPackageId)}"/>
                 </p:column>
                 <!-- Estimated Budget ID -->
-                <p:column headerText="#{msgs.estimatedBudgetID}" styleClass="column-bordered" width="100">
-                    <h:outputText value="#{WorkPackageData.getWorkPackageEstimatedBudgetId(wp.workPackageId)}"/>
+                <p:column headerText="#{msgs.estimatedBudgetID}"
+                          styleClass="column-bordered" width="100">
+                    <h:outputText
+                            value="#{WorkPackageData.getWorkPackageEstimatedBudgetId(wp.workPackageId)}"/>
                 </p:column>
                 <!-- Date Created-->
-                <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" width="100">
+                <p:column headerText="#{msgs.dateCreated}"
+                          styleClass="column-bordered" width="100">
                     <h:outputText value="#{wp.createdDate}"/>
                 </p:column>
                 <!-- Engineer -->
-                <p:column headerText="#{msgs.engineer}" styleClass="column-bordered" width="100">
-                    <h:outputText value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
+                <p:column headerText="#{msgs.engineer}"
+                          styleClass="column-bordered" width="100">
+                    <h:outputText
+                            value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
                 </p:column>
                 <!-- Add Employees To Work Package -->
                 <p:column width="20" rendered="#{true}">
@@ -47,7 +56,7 @@
                 <!-- Edit Work Package-->
                 <p:column width="20">
                     <p:commandButton icon="pi pi-pencil bold-icon"
-                                     action="#{WorkPackageData.editWorkPackage(wp)}"
+                                     action="#{workPackageForm.loadCurrentData(wp)}"
                                      update="@form :editWorkPackageForm:workPackageContent"
                                      styleClass="ui-button-link"
                                      onclick="PF('editWorkPackageForm').show();"/>
@@ -68,7 +77,7 @@
                       modal="true" minHeight="100"
                       width="580" form="workPackageForm">
                 <p:ajax event="close"
-                        listener="#{workPackageForm.loadCurrentData()}"
+                        listener="#{workPackageForm.loadCurrentData(wp)}"
                         update=":editWorkPackageForm"/>
                 <ui:include src="/component/form/createWorkPackageForm.xhtml">
                     <ui:param name="dialogName" value="editWorkPackageForm"/>

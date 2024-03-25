@@ -31,7 +31,9 @@
             </p:column>
             <!-- Column: Cost ($) -->
             <p:column headerText="#{msgs.cost}">
-                <h:outputText value="#{row.cost}"/>
+                <h:outputText value="#{row.cost}">
+                    <f:convertNumber pattern="#0.00"/>
+                </h:outputText>
             </p:column>
             <!-- Footer with totals -->
             <p:columnGroup type="footer" id="totalFooter">
@@ -42,6 +44,7 @@
                         <f:facet name="footer">
                             <p:outputLabel id="totalPersonDays"
                                            value="#{budgetData.totalPersonDays}">
+                                <f:convertNumber pattern="#0.00"/>
                             </p:outputLabel>
                         </f:facet>
                     </p:column>
