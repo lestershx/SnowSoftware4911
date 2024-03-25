@@ -55,7 +55,6 @@ CREATE TABLE Timesheet
     PRIMARY KEY(timesheetId)
 );
 
-
 -- CREATE TABLE TIMESHEET_ROW
 DROP TABLE IF EXISTS TimesheetRow;
 CREATE TABLE TimesheetRow
