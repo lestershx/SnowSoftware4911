@@ -14,6 +14,8 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.security.NoSuchAlgorithmException;
+import java.util.*;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +27,7 @@ import org.primefaces.PrimeFaces;
 /**
  * The RegisterEmployee class represents a new employee being registered.
  *
- * @author Izabelle Datayan
+ * @author Izabelle Datayan, Amedeo Romano
  * @version 1.0
  */
 @Named("RegisterEmployee")
@@ -227,6 +229,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Getter for isHumanResource.
+     *
      * @return isHumanResource
      */
     public boolean isHumanResource() {
@@ -235,6 +238,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Setter for isHumanResource.
+     *
      * @param humanResource boolean
      */
     public void setHumanResource(boolean humanResource) {
@@ -243,6 +247,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Getter for isSystemAdmin.
+     *
      * @return isSystemAdmin
      */
     public boolean isSystemAdmin() {
@@ -251,6 +256,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Setter for isSystemAdmin.
+     *
      * @param systemAdmin boolean
      */
     public void setSystemAdmin(boolean systemAdmin) {
@@ -259,6 +265,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Getter for selectedRole.
+     *
      * @return selectedRole
      */
     public String getSelectedRole() {
@@ -267,6 +274,7 @@ public class NewEmployeeData implements Serializable {
 
     /**
      * Setter for selectedRole.
+     *
      * @param selectedRole as a string
      */
     public void setSelectedRole(String selectedRole) {
@@ -295,11 +303,11 @@ public class NewEmployeeData implements Serializable {
      * Adds a new employee to the system.
      *
      * @return A string indicating the outcome of the add operation. Possible
-     *      values are "success" if the employee was added
-     *      successfully, and "failure" if the employee's username already
-     *      exists in the database.
+     * values are "success" if the employee was added
+     * successfully, and "failure" if the employee's username already
+     * exists in the database.
      */
-    public String addEmployee() {
+    public String addEmployee() throws NoSuchAlgorithmException {
 
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
