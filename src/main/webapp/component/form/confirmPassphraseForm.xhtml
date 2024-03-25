@@ -22,7 +22,7 @@
         <div class="field w-full py-2">
             <span class="ui-float-label">
               <p:password id="passphraseInputField" class="w-full h-3rem" 
-                           value="#{bean.passphrase}" required="true" toggleMask="true"
+                           value="" required="true" toggleMask="true"
                            redisplay="true" requiredMessage="#{msgs.fieldRequired}"/>
               <p:outputLabel for="@previous" value="#{msgs.passphrase}"/>
             </span>
@@ -34,7 +34,7 @@
         <div class="field w-full py-2">
             <span class="ui-float-label">
               <p:password id="confirmPassphraseInputField" class="h-3rem"
-                          value="#{bean.confirmPassphrase}" required="true" toggleMask="true"
+                          value="" required="true" toggleMask="true"
                           redisplay="true" requiredMessage="#{msgs.fieldRequired}"/>
               <p:outputLabel for="@previous" value="#{msgs.confirmPassphrase}"/>
             </span>
@@ -45,9 +45,9 @@
         <!-- TODO: UPDATE PLACEHOLDER VALUES -->
         <!--submit and cancel button-->
         <div class="flex gap-3 justify-content-end">
-          <p:commandButton class="ui-button primary-button" value="#{msgs.submit}" action="timesheet" ajax="false"/>
+          <p:commandButton class="ui-button primary-button" value="#{msgs.submit}" action="#" ajax="false"/>
           <!-- redirect to login page if user doesn't confirm -->
-          <p:commandButton class="ui-button secondary-button" value="#{msgs.cancel}" action="logout" ajax="false"/>
+          <p:commandButton class="ui-button secondary-button" value="#{msgs.cancel}" action="#{Login.logout}" ajax="false" immediate="true"/>
         </div>
       </h:form>
     </p:card>
