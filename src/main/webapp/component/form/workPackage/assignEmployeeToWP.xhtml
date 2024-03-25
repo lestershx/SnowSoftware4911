@@ -19,10 +19,25 @@
                             var="employee" itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                             itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
                             showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
+                <!-- Message dialog for successful creation of employee -->
+                <p:dialog header="#{msgs.success}" widgetVar="successAddWPEmployeeDialog">
+                    <div class="text-center">
+                        <p>#{msgs.successEmployeeAdded}</p>
+                        <p:commandButton
+                            value="#{msgs.ok}" type="button"
+                            styleClass="ui-button-secondary"
+                            icon="pi pi-check" onclick="location.reload();"/>
+                    </div>
+                </p:dialog>
             </div>
             <div>
-                <p:commandButton styleClass="edit-button" value="#{msgs.assign}"
-                                 action="#{employeeAssignmentData.assignEmployeesWP()}"/>
+                <p:commandButton styleClass="edit-button"
+                                 value="#{msgs.assign}"
+                                 action="#{employeeAssignmentData.assignEmployeesWP()}">
+                    <p:ajax update="assignEmployeesWPForm"
+                            oncomplete="PF('successAddWPEmployeeDialog').show()"
+                            process="@form"/>
+                </p:commandButton>
             </div>
         </h:form>
     </ui:composition>
