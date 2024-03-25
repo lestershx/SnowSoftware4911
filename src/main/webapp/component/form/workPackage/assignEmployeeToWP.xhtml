@@ -9,6 +9,7 @@
 </h:head>
 <h:body>
     <ui:composition>
+        <!-- This must be here for the styles to be applied -->
         <h:head>
             <h:outputStylesheet library="css" name="projectForm.css"/>
         </h:head>
@@ -31,7 +32,7 @@
                 </p:dialog>
             </div>
             <div>
-                <p:commandButton styleClass="edit-button"
+                <p:commandButton styleClass="form-button"
                                  value="#{msgs.assign}"
                                  action="#{employeeAssignmentData.assignEmployeesWP()}">
                     <p:ajax update="assignEmployeesWPForm"
