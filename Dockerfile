@@ -5,7 +5,7 @@ FROM mysql:latest AS builder
 COPY ./my-custom-config.cnf /etc/mysql/conf.d/
 
 # Add sql script to create and populate the database
-COPY ./init.sql /docker-entrypoint-initdb.d/
+COPY src/main/resources/init.sql /docker-entrypoint-initdb.d/
 
 # Use official wildfly image
 FROM quay.io/wildfly/wildfly-runtime-jdk17:latest
