@@ -1,5 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -79,19 +81,27 @@ public class NewWorkPackageData implements Serializable {
         selectedEngineer = "";
         engineers = new String[]{"John Doe", "Jane Smith", "Bob Johnson"};
         workPackageId = "";
+        parentWorkPackageId = "";
         budgetData.init();
     }
 
     /**
-     * Resets the form data.
+     * Loads the data required for to create a new work package.
      */
-    public void reset() {
-        projectId = "";
-        projectName = "";
-        selectedEngineer = "";
-        workPackageId = "";
-        parentWorkPackageId = "";
-        budgetData.init();
+    public void loadCreateData() {
+        init();
+        loadCurrentProjectData();
+    }
+
+    /**
+     * Loads the data required for to edit a work package.
+     */
+    public void loadCurrentProjectData() {
+        init();
+        if (projectData.getCurrentProject() != null) {
+            projectId = projectData.getCurrentProject().getProjectId();
+            projectName = projectData.getCurrentProject().getProjectName();
+        }
     }
 
     /**
@@ -110,6 +120,58 @@ public class NewWorkPackageData implements Serializable {
             selectedEngineer =
                     workPackageData.getWorkPackageResponsibleEngineer(workPackageId);
         }
+    }
+
+    /**
+     * Gets the stored data as a WorkPackage object.
+     *
+     * @return the WorkPackage object
+     */
+    public WorkPackage getWorkPackage() {
+        var workPackage = new WorkPackage();
+        workPackage.setWorkPackageId(workPackageId);
+        workPackage.setProjectId(projectId);
+        workPackage.setParentWorkPackageId(parentWorkPackageId);
+        return workPackage;
+    }
+
+    /**
+     * Navigates to the next modal. Used if the form is a New Work Package form.
+     *
+     * @return the next page
+     */
+    public String nextAction() {
+        // Save the work package data
+        // Save the budget data
+        // get error message if any
+        // close the modal
+        // open the next modal
+        System.out.println("nextAction");
+        return "";
+    }
+
+    /**
+     * Saves the form data and returns the next page. Used if the form is an
+     * Edit Work Package form.
+     *
+     * @return the next page
+     */
+    public String saveAction() {
+        // Save the work package data
+        // Save the budget data
+        // get error message if any
+        System.out.println(this);
+        return "";
+    }
+
+    /**
+     * Cancels the form data.
+     *
+     * @return the current page
+     */
+    public String cancelAction() {
+        init();
+        return "";
     }
 
     /**
@@ -236,36 +298,6 @@ public class NewWorkPackageData implements Serializable {
      */
     public void setBudgetTable(BudgetData budgetData) {
         this.budgetData = budgetData;
-    }
-
-    /**
-     * Navigates to the next modal. Used if the form is a New Work Package form.
-     *
-     * @return the next page
-     */
-    public String nextAction() {
-        System.out.println("nextAction");
-        return "";
-    }
-
-    /**
-     * Saves the form data and returns the next page. Used if the form is an
-     * Edit Work Package form.
-     *
-     * @return the next page
-     */
-    public String saveAction() {
-        System.out.println(this);
-        return "";
-    }
-
-    /**
-     * Cancels the form data.
-     *
-     * @return the current page
-     */
-    public String cancelAction() {
-        return "";
     }
 
     @Override

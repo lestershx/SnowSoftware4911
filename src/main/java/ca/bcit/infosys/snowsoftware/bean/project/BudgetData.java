@@ -36,7 +36,7 @@ public class BudgetData implements Serializable {
     /**
      * The budget record for the project.
      */
-    private PersonDay personDay;
+    private PersonDay currentPersonDay;
 
     /**
      * The budget entity manager to access the budget records.
@@ -81,17 +81,31 @@ public class BudgetData implements Serializable {
         labourGrades = Arrays.asList("JS", "DS", "P1", "P2", "P3", "P4", "P5",
                 "P6");
         for (String labourGrade : labourGrades) {
-            rows.add(new BudgetRow(labourGrade, 0.0f,
+            rows.add(new BudgetRow(labourGrade, 1.0f,
                     0.0f));
         }
         calculateTotals();
     }
 
-
     public void save() {
-        personDay.setModifiedDate(LocalDate.now());
-//        personDay.setModifiedBy(EmployeeData.getEmployee().getEmployeeId());
-        budgetEntityManager.merge(personDay);
+        for (int i = 0; i < labourGrades.size(); i++) {
+            currentPersonDay.setJSPersonDays(rows.get(i).getPersonDays());
+            currentPersonDay.setDSPersonDays(rows.get(i).getPersonDays());
+            currentPersonDay.setP1PersonDays(rows.get(i).getPersonDays());
+            currentPersonDay.setP2PersonDays(rows.get(i).getPersonDays());
+            currentPersonDay.setP3PersonDays(rows.get(i).getPersonDays());
+            currentPersonDay.setP4PersonDays(rows.get(i).getPersonDays());
+            currentPersonDay.setP5PersonDays(rows.get(i).getPersonDays());
+            currentPersonDay.setP6PersonDays(rows.get(i).getPersonDays());
+        }
+    }
+
+    public PersonDay getCurrentPersonDay() {
+        return this.currentPersonDay;
+    }
+
+    public void setCurrentPersonDay(PersonDay pd) {
+        currentPersonDay = pd;
     }
 
     /**
@@ -100,10 +114,10 @@ public class BudgetData implements Serializable {
      * @param personDayId the primary key of the budget record
      */
     public void load(int personDayId) {
-        personDay = budgetEntityManager.find(personDayId);
-        if (personDay == null) {
-            personDay = new PersonDay();
-        }
+//        personDay = budgetEntityManager.find(personDayId);
+//        if (personDay == null) {
+//            personDay = new PersonDay();
+//        }
     }
 
     /**
@@ -158,14 +172,6 @@ public class BudgetData implements Serializable {
      */
     public void setTotalCosts(float totalCosts) {
         this.totalCosts = totalCosts;
-    }
-
-    public PersonDay personDay() {
-        return personDay;
-    }
-
-    public void setPersonDay(PersonDay personDay) {
-        this.personDay = personDay;
     }
 
     /**

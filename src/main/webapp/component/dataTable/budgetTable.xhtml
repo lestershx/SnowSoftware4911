@@ -23,10 +23,10 @@
             <!-- Column: Person-Days -->
             <p:column headerText="#{msgs.personDays}">
                 <p:inputText value="#{row.personDays}"
-                             styleClass="editableColumni w-full">
+                             styleClass="editableColumn w-full">
                     <p:ajax event="change"
                             listener="#{budgetData.calculateTotals()}"
-                            update="@form"/>
+                            update="budgetData" process="@this"/>
                 </p:inputText>
             </p:column>
             <!-- Column: Cost ($) -->

@@ -35,16 +35,27 @@
                                                  icon="pi pi-plus-circle"
                                                  styleClass="white-icon"
                                                  onclick="PF('createWorkPackageForm').show();"
-                                                 action="#{workPackageForm.loadCurrentData()}"
-                                                 update="workPackageForm"/>
+                                                 action="#{workPackageForm.loadCreateData()}"
+                                                 update=":createWorkPackageForm:workPackageContent"/>
                             </div>
                         </div>
                     </h:form>
                 </div>
                 <ui:include src="/component/dataTable/workPackageList.xhtml"/>
             </div>
-            <!-- Create WorkPackage dialog -->
-            <ui:include src="/component/form/createWorkPackageForm.xhtml"/>
+            <!-- Create Work Package dialog -->
+            <h:form id="createWorkPackageForm">
+                <p:dialog widgetVar="createWorkPackageForm"
+                          header="#{msgs.newWorkPackage}"
+                          modal="true" minHeight="100"
+                          width="580">
+                    <ui:include
+                            src="/component/form/createWorkPackageForm.xhtml">
+                        <ui:param name="dialogName"
+                                  value="createWorkPackageForm"/>
+                    </ui:include>
+                </p:dialog>
+            </h:form>
         </ui:define>
     </ui:composition>
 </h:body>
