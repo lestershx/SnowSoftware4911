@@ -4,6 +4,8 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.UIViewRoot;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -17,6 +19,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
+
+import org.primefaces.PrimeFaces;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
@@ -297,12 +301,13 @@ public class NewEmployeeData implements Serializable {
      */
     public String addEmployee() {
 
-        //TODO: fix the error messaging for employee username
-        // being used and employee labourgrade
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());
-        checkUsernameAlreadyExists(context, bundle);
+        employeeData.checkUsernameAlreadyExists(context, bundle, username);
+        if (context.isValidationFailed()) {
+            return "failure";
+        }
 
         isHumanResource = Objects.equals(selectedRole, "HUMAN_RESOURCES");
 
@@ -356,27 +361,16 @@ public class NewEmployeeData implements Serializable {
 
         employeeEntityManager.persist(employee);
 
+        int supervisorId = employeeData.
+            extractIdFromDropDownString(searchSupervisorText);
+
+        employeeEntityManager.
+            assignSupervisor(supervisorId, employee.getEmployeeId());
+
         resetEmployeeFields();
 
         employeeData.refreshList();
         return "employeeList.xhtml";
-    }
-
-    /**
-     * Adds error message to context if username already exists.
-     *
-     * @param context the current context
-     * @param bundle the reource bundle
-     */
-    public void checkUsernameAlreadyExists(FacesContext context,
-                                           ResourceBundle bundle) {
-        if (usernameAlreadyExists(username)) {
-            FacesMessage message = new FacesMessage(bundle.getString(
-                "usernameAlreadyExists"));
-            message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("registerForm:usernameRegisterInputField",
-                message);
-        }
     }
 
     /**
@@ -390,39 +384,6 @@ public class NewEmployeeData implements Serializable {
         labourGrade = Employee.LabourGrade.P1;
         isHumanResource = false;
         isSystemAdmin = false;
-    }
-
-    /**
-     * Checks if a given username already exists in the employee database.
-     *
-     * @param inputUsername The username to check.
-     * @return true if the username already exists, false otherwise.
-     */
-    public boolean usernameAlreadyExists(String inputUsername) {
-        Employee employee = employeeEntityManager.findByUsername(inputUsername);
-        return employee != null;
-    }
-
-    /**
-     * Gets a list of supervisors for the Supervisor search bar.
-     *
-     * @param supervisorName as the supervisor they are looking up.
-     * @return a supervisor employee
-     */
-    public List<Employee> completeSearchSupervisorText(String supervisorName) {
-        // TODO: add the function to grab the list of employees
-        //  that are supervisors
-        // TODO: below is code from prime faces on how they
-        //  got a list on countries in case you want an example
-//        String queryLowerCase = supervisorName.toLowerCase();
-//        List<String> countryList = new ArrayList<>();
-//        List<Country> countries = countryService.getCountries();
-//        for (Country country : countries) {
-//            countryList.add(country.getName());
-//        }
-//
-//        return countryList.stream().filter(t -> t.toLowerCase().startsWith(queryLowerCase)).collect(Collectors.toList());
-        return null;
     }
 
 }
