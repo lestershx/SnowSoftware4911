@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:ui="jakarta.faces.facelets"
-      xmlns:h="jakarta.faces.html">
-<h:head>
-  <title>
-    <ui:insert name="windowTitle"/>
-  </title>
-  <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css"/>
-  <h:outputStylesheet library="css" name="styles.css"/>
-  <h:outputStylesheet library="css" name="loginForm.css"/>
-  <h:outputStylesheet library="css" name="registerForm.css"/>
-  <h:outputStylesheet library="css" name="navigationBar.css"/>
-  <h:outputStylesheet library="css" name="settings.css"/>
-  <!-- JS script -->
-  <h:outputScript library="js" name="settings.js" />
-</h:head>
-<h:body>
-  <div id="bodyContainer" class="flex">
-    <div id="navigation" class="fixed top-0 left-0 z-5">
-      <ui:insert name="navigation">
-        <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
-      </ui:insert>
-    </div>
-    <div id="contentContainer" class="flex py-3 px-5 ml-8 mr-4 w-full">
-      <div id="content" class="w-full">
-        <ui:insert name="content"/>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:h="jakarta.faces.html"
+>
+  <h:head>
+    <title><ui:insert name="windowTitle"/></title>
+    <h:outputStylesheet
+      library="webjars"
+      name="primeflex/3.3.1/primeflex.min.css"
+    />
+    <h:outputStylesheet library="css" name="styles.css" />
+    <h:outputStylesheet library="css" name="loginForm.css" />
+    <h:outputStylesheet library="css" name="registerForm.css" />
+    <h:outputStylesheet library="css" name="navigationBar.css" />
+    <h:outputStylesheet library="css" name="settings.css" />
+  </h:head>
+  <h:body>
+    <div id="bodyContainer" class="flex">
+      <div id="navigation" class="fixed top-0 left-0 z-5">
+        <ui:insert name="navigation">
+          <ui:include src="/component/navigationBar/navigationBar.xhtml" />
+        </ui:insert>
+      </div>
+      <div id="contentContainer" class="flex py-3 px-5 ml-8 mr-4 w-full">
+        <div id="content" class="w-full">
+          <ui:insert name="content" />
+        </div>
       </div>
     </div>
-  </div>
-  <ui:debug />
-</h:body>
+    <ui:debug />
+  </h:body>
 </html>

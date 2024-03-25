@@ -2,13 +2,11 @@ package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.enterprise.context.RequestScoped;
-import jakarta.faces.application.ViewHandler;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.application.FacesMessage;
 
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -113,11 +111,6 @@ public class NewPasswordData implements Serializable {
     }
 
     /**
-     * Confirm that password changed successful
-     */
-    private boolean passwordChangedSuccessfully;
-
-    /**
      * Checks if a password meets the required complexity criteria.
      *
      * @param password The password to validate.
@@ -185,8 +178,7 @@ public class NewPasswordData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "currentPasswordIncorrect"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("changePasswordForm:currentPasswordInputField",
-                    message);
+            context.addMessage(null, message);
             return;
         }
 
@@ -194,8 +186,7 @@ public class NewPasswordData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "passwordMismatch"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("changePasswordForm:newPasswordInputField",
-                    message);
+            context.addMessage(null, message);
             return;
         }
 
@@ -218,10 +209,14 @@ public class NewPasswordData implements Serializable {
                     "successPasswordChanged"));
             message.setSeverity(FacesMessage.SEVERITY_INFO);
             context.addMessage(null, message);
-
             passwordChangedSuccessfully = true;
         }
     }
+
+    /**
+     * Confirm that password changed successful
+     */
+    private boolean passwordChangedSuccessfully;
     /**
      * Hides the success dialog when the user clicks on the "OK" button.
      */
@@ -246,4 +241,5 @@ public class NewPasswordData implements Serializable {
     public boolean isPasswordChangedSuccessfully() {
         return passwordChangedSuccessfully;
     }
+
 }

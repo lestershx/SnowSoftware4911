@@ -31,7 +31,8 @@ body {
 
 .settings-info td {
   padding: 25px;
-  text-align: left;
+  text-align: center;
+
 }
 
 .settings-info th {
@@ -78,3 +79,5 @@ body {
 #editLeaveForm {
   display: none;
 }
+
+
