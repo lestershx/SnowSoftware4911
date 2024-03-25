@@ -142,15 +142,6 @@ CREATE TABLE PersonDay
     PRIMARY KEY(personDayId)
 );
 
--- CREATE TABLE WORK_PACKAGE_ESTIMATE
-DROP TABLE IF EXISTS WorkPackageEstimate;
-CREATE TABLE WorkPackageEstimate
-(
-    workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    personDayId INT NOT NULL,
-    PRIMARY KEY(workPackageId)
-);
-
 -- CREATE TABLE WORK_PACKAGE
 DROP TABLE IF EXISTS WorkPackage;
 CREATE TABLE WorkPackage
@@ -181,6 +172,15 @@ CREATE TABLE WorkPackageInitialEstimate
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
     expenditureId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE WORK_PACKAGE_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageEstimate;
+CREATE TABLE WorkPackageEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    personDayId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
 

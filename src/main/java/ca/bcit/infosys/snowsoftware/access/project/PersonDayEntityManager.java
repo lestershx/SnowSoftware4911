@@ -19,7 +19,7 @@ import java.util.List;
  */
 @Dependent
 @Stateless
-public class BudgetEntityManager implements Serializable {
+public class PersonDayEntityManager implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;

@@ -1,7 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
-import ca.bcit.infosys.snowsoftware.access.project.BudgetEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
@@ -65,12 +65,12 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private WorkPackageEntityManager workPackageEntityManager;
 
     /**
-     * The BudgetEntityManager class is responsible for managing budgets
+     * The PersonDayEntityManager class is responsible for managing budgets
      * for work packages.
      * It provides methods to add, edit, and retrieve budget information.
      */
     @Inject
-    private BudgetEntityManager budgetEntityManager;
+    private PersonDayEntityManager personDayEntityManager;
 
     /**
      * The EmployeeEntityManager that handles CRUD operations
@@ -196,7 +196,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      *
      * This method updates the budget information of the specified work package.
      *
-     * @param budget budget object representing the updated budget information.
+     * @param personDay budget object representing the updated budget information.
      * @return A string representing the status of the operation.
      */
     public String editBudget(PersonDay personDay) {
