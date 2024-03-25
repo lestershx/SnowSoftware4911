@@ -13,6 +13,8 @@ FROM quay.io/wildfly/wildfly-runtime-jdk17:latest
 # Copy application files to JBoss home directory with specified ownership
 COPY --chown=jboss:root target/server $JBOSS_HOME
 
+COPY ./standalone.xml /opt/wildfly/standalone/configuration/standalone.xml
+
 # Set environment variables for MySQL
 ENV DATASOURCE_NAME snowsoftware
 ENV MYSQL_ROOT_PASSWORD=root
