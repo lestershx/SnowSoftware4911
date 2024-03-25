@@ -1,10 +1,14 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.model.project.ProjectEmployee;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEmployee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -82,6 +86,8 @@ public class ProjectData implements Serializable {
      */
     private List<Project> employeeProjects;
 
+    private List<Employee> employeesAssignedToProject;
+
     /**
      * The selected filter tab for filtering projects by status.
      */
@@ -106,6 +112,7 @@ public class ProjectData implements Serializable {
     public void init() {
         currentProject = new Project();
         projectList = new ArrayList<>();
+        employeesAssignedToProject = new ArrayList<>();
         selectedTabOutcome = "ALL";
         currentEmployee = employeeData.getCurrentEmployee();
     }
@@ -318,7 +325,7 @@ public class ProjectData implements Serializable {
      *
      * @param p the Project to open the dialog for.
      */
-    public void showAssignEmployeesDialogue(Project p) {
+    public void showAssignEmployeesDialog(Project p) {
         PrimeFaces.current().executeScript(
             "PF('assignEmployeesDialog').show();");
         // Trigger the action method
@@ -411,7 +418,17 @@ public class ProjectData implements Serializable {
      * Initializes the list of the logged in Employee's projects.
      */
     public void initializeList() {
+
         employeeProjects = projectEntityManager.
             getProjectsByEmployeeId(currentEmployee.getEmployeeId());
+
+        /*
+        Manually add the Time-off special project that is not associated with
+        any employee (common to all employees)
+         */
+        Project timeOffProject = projectEntityManager.find("010");
+        if (timeOffProject != null) {
+            employeeProjects.add(timeOffProject);
+        }
     }
 }

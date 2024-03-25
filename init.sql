@@ -282,14 +282,14 @@ INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) 
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
-   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 5, 2, 40, 1),
-   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 0, 40, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 3, 40, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 1, 4, 55, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 2, 6, 65, 1),
-   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 2, 6, 65, 1),
-   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 5, 2, 40, 1),
-   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 5, 2, 40, 1);
+   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
+   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 22, 72, 1),
+   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
+   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
+   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
 
 
 -- Populating TimesheetRow data
@@ -298,15 +298,15 @@ INSERT INTO TimesheetRow (timesheetId, projectId, workPackageId, monHours,
 VALUES
     -- Timesheet for employee 1
     (1, 'A1', 'A1', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (2, 'B', 'B8', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
+    (2, 'B', 'B1', 8, 8, 8, 0, 0, 0, 0, 'Regular working hours'),
 
     -- Timesheet for employee 2
-    (2, 'C', 'C3', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (2, 'D', 'D4', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
+    (2, 'C', 'C2', 0, 0, 0, 8, 8, 0, 0, 'Regular working hours'),
+    (2, 'E', 'E2', 0, 0, 0, 0, 4, 4, 0, 'Regular working hours'),
 
     -- Timesheet for employee 3
-    (3, 'E', 'E5', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (3, 'F', 'F6', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
+    (3, 'D', 'D2', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
+    (3, 'F', 'F2', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
 
 -- Populating Project data
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
@@ -336,7 +336,8 @@ VALUES
     ('A17', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA17', 'This is database requirement', 'ARCHIVED', 7000400),
     ('A18', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA18', 'This is database requirement', 'ARCHIVED', 20240000),
     ('A19', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA19', 'This is database requirement', 'CLOSED', 3403000),
-    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400);
+    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400),
+    ('010', '2020-01-01', NULL, 'SA SA', 'SA SA', 'Time-off', 'This project is dedicated to the allocation of time-off for a TimesheetRow', 'OPEN', NULL);
 
 
 -- Populating ProjectEmployee data
@@ -348,7 +349,7 @@ VALUES
     ('D', 8, 'CREATED'),
     ('E', 9, 'CREATED'),
     ('F', 9, 'CREATED'),
-    ('A1', 2, 'ASSIGNED'),
+    ('A2', 2, 'ASSIGNED'),
     ('B', 3, 'ASSIGNED'),
     ('C', 2, 'ASSIGNED'),
     ('D', 3, 'ASSIGNED'),
@@ -372,7 +373,10 @@ VALUES
     ('A17', 1, 'CREATED'),
     ('A18', 1, 'CREATED'),
     ('A19', 1, 'CREATED'),
-    ('A20', 1, 'CREATED');
+    ('A20', 1, 'CREATED'),
+    ('A1', 9, 'ASSIGNED'),
+    ('A1', 10, 'ASSIGNED'),
+    ('A1', 11, 'ASSIGNED');
 
 -- Populating Budget data
 INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
@@ -422,7 +426,10 @@ VALUES
     (42, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (43, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (44, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
-    (45, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100);
+    (45, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (46, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (47, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (48, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100);
 
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, workPackageDescription, createdDate, modifiedDate, createdBy, modifiedBy,
@@ -434,15 +441,20 @@ VALUES
     ('D1', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
     ('E1', 'Description of work pacakge E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
     ('F1', 'Dscription of work pacakge F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
-    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
+    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A2', 'A2'),
     ('B2', 'Description of work pacakge B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
     ('C2', 'Description of work pacakge C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
     ('D2', 'Description of work pacakge D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
     ('E2', 'Description of work pacakge E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
     ('F2', 'Description of work pacakge F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2'),
-    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
-    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
-    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A3');
+    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A3', 'A3'),
+    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A4', 'A4'),
+    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
+    ('A55', 'Description of work pacakge A55', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
+    ('FLEX', 'Flex time-off', '2020-01-01', NULL, NULL, NULL, '010', 'FLEX'),
+    ('STAT', 'Stat holiday time-off', '2020-01-01', NULL, NULL, NULL, '010', 'STAT'),
+    ('VACN', 'Vacation time-off', '2020-01-01', NULL, NULL, NULL, '010', 'VACN'),
+    ('SICK', 'Sick time-off', '2020-01-01', NULL, NULL, NULL, '010', 'SICK');
 
 -- Populating WorkPackageEmployee data
 INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
@@ -461,7 +473,10 @@ VALUES
     ('F2', 3, 'ASSIGNED'),
     ('A3', 1, 'ASSIGNED'),
     ('A4', 1, 'ASSIGNED'),
-    ('A5', 1, 'ASSIGNED');
+    ('A5', 1, 'ASSIGNED'),
+    ('A55', 1, 'ASSIGNED'),
+    ('A1', 9, 'ASSIGNED');
+    
 
 
 -- Populating WorkPackageEstimate data
@@ -481,7 +496,8 @@ VALUES
     ('F2', 12),
     ('A3', 37),
     ('A4', 38),
-    ('A5', 39);
+    ('A5', 39),
+    ('A55', 46);
 
 -- Populating WorkPackageBudget data
 INSERT INTO WorkPackageBudget (workPackageId, personDayId)
@@ -500,7 +516,9 @@ VALUES
     ('F2', 24),
     ('A3', 40),
     ('A4', 41),
-    ('A5', 42);
+    ('A5', 42),
+    ('A55', 47);
+
 
 -- Populating WorkPackageInitialEstimate data
 INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
@@ -519,4 +537,5 @@ VALUES
     ('F2', 36),
     ('A3', 43),
     ('A4', 44),
-    ('A5', 45);
+    ('A5', 45),
+    ('A55', 48);

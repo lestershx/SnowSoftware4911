@@ -19,6 +19,7 @@
         <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
           <p:inputText id="overtimeHours"
                        value="#{TimesheetData.currentTimesheet.overtime}">
+            <f:validateDoubleRange minimum = "0" maximum = "128.0" />
             <f:ajax event="change"
                     listener="#{Bean.handleOvertimeChange}"
                     execute="@this"
