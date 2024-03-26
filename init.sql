@@ -13,20 +13,22 @@ USE snowsoftware;
 DROP TABLE IF EXISTS Employee;
 CREATE TABLE Employee
 (
-    employeeId INT NOT NULL UNIQUE AUTO_INCREMENT,
-    firstName VARCHAR(30) NOT NULL,
-    lastName VARCHAR(30) NOT NULL,
-    username VARCHAR(30) NOT NULL UNIQUE,
-    password VARCHAR(30) NOT NULL,
-    labourGradeId INT NOT NULL,
-    sickDays INT,
-    flexDays FLOAT,
-    vacationDays FLOAT,
-    isHumanResource BOOLEAN,
-    isSystemAdmin BOOLEAN,
+    employeeId          INT         NOT NULL UNIQUE AUTO_INCREMENT,
+    firstName           VARCHAR(30) NOT NULL,
+    lastName            VARCHAR(30) NOT NULL,
+    username            VARCHAR(30) NOT NULL UNIQUE,
+    password            VARCHAR(30) NOT NULL,
+    labourGradeId       INT         NOT NULL,
+    sickDays            INT,
+    flexDays            FLOAT,
+    vacationDays        FLOAT,
+    isHumanResource     BOOLEAN,
+    isSystemAdmin       BOOLEAN,
     supervisorId INT,
+    encryptedPrivateKey TEXT,
+    salt                TEXT,
     FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId),
-    PRIMARY KEY(employeeId)
+    PRIMARY KEY (employeeId)
 );
 
 -- CREATE TABLE TIMESHEET_APPROVER_EMPLOYEE
@@ -42,35 +44,36 @@ CREATE TABLE TimesheetApproverEmployee
 DROP TABLE IF EXISTS Timesheet;
 CREATE TABLE Timesheet
 (
-    timesheetId INT NOT NULL UNIQUE AUTO_INCREMENT,
-    employeeId INT NOT NULL,
-    createdDate DATE NOT NULL,
-    modifiedDate DATE,
-    endDate DATE NOT NULL,
-    approvalStatus ENUM('TENTATIVE', 'APPROVED', 'DENIED') NOT NULL,
-    overtime FLOAT,
-    flextime FLOAT,
-    totalHours FLOAT,
-    versionId INT,
-    PRIMARY KEY(timesheetId)
+    timesheetId     INT                                      NOT NULL UNIQUE AUTO_INCREMENT,
+    employeeId      INT                                      NOT NULL,
+    createdDate     DATE                                     NOT NULL,
+    modifiedDate    DATE,
+    endDate         DATE                                     NOT NULL,
+    approvalStatus  ENUM ('TENTATIVE', 'APPROVED', 'DENIED') NOT NULL,
+    overtime        FLOAT,
+    flextime        FLOAT,
+    totalHours      FLOAT,
+    versionId       INT,
+    electronicSignature   TEXT,
+    PRIMARY KEY (timesheetId)
 );
 
 -- CREATE TABLE TIMESHEET_ROW
 DROP TABLE IF EXISTS TimesheetRow;
 CREATE TABLE TimesheetRow
 (
-    timesheetRowId INT NOT NULL UNIQUE AUTO_INCREMENT,
-    timesheetId INT NOT NULL,
-    projectId VARCHAR(30) NOT NULL,
-    workPackageId VARCHAR(30) NOT NULL,
-    monHours FLOAT,
-    tueHours FLOAT,
-    wedHours FLOAT,
-    thuHours FLOAT,
-    friHours FLOAT,
-    satHours FLOAT,
-    sunHours FLOAT,
-    notes VARCHAR(100),
+    timesheetRowId INT         NOT NULL UNIQUE AUTO_INCREMENT,
+    timesheetId    INT         NOT NULL,
+    projectId      VARCHAR(30) NOT NULL,
+    workPackageId  VARCHAR(30) NOT NULL,
+    monHours       FLOAT,
+    tueHours       FLOAT,
+    wedHours       FLOAT,
+    thuHours       FLOAT,
+    friHours       FLOAT,
+    satHours       FLOAT,
+    sunHours       FLOAT,
+    notes          VARCHAR(100),
     PRIMARY KEY (timesheetRowId)
 );
 
@@ -78,9 +81,9 @@ CREATE TABLE TimesheetRow
 DROP TABLE IF EXISTS LabourGradeRate;
 CREATE TABLE LabourGradeRate
 (
-    labourGradeId INT NOT NULL,
-    labourGrade ENUM('JS', 'DS', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6') NOT NULL,
-    rate INT NOT NULL,
+    labourGradeId INT                                                   NOT NULL,
+    labourGrade   ENUM ('JS', 'DS', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6') NOT NULL,
+    rate          INT                                                   NOT NULL,
     PRIMARY KEY (labourGradeId)
 );
 
@@ -88,9 +91,9 @@ CREATE TABLE LabourGradeRate
 DROP TABLE IF EXISTS ProjectEmployee;
 CREATE TABLE ProjectEmployee
 (
-    projectId VARCHAR(30) NOT NULL,
-    employeeId INT NOT NULL,
-    associatedType VARCHAR(8) NOT NULL,
+    projectId      VARCHAR(30) NOT NULL,
+    employeeId     INT         NOT NULL,
+    associatedType VARCHAR(8)  NOT NULL,
     PRIMARY KEY (projectId, employeeId)
 );
 -- associatedType can be ASSIGNED or CREATED
@@ -99,9 +102,9 @@ CREATE TABLE ProjectEmployee
 DROP TABLE IF EXISTS WorkPackageEmployee;
 CREATE TABLE WorkPackageEmployee
 (
-    workPackageId VARCHAR(30) NOT NULL,
-    employeeId INT NOT NULL,
-    associatedType VARCHAR(8) NOT NULL,
+    workPackageId  VARCHAR(30) NOT NULL,
+    employeeId     INT         NOT NULL,
+    associatedType VARCHAR(8)  NOT NULL,
     PRIMARY KEY (workPackageId, employeeId)
 );
 -- associatedType can be ASSIGNED or MANAGED
@@ -110,16 +113,16 @@ CREATE TABLE WorkPackageEmployee
 DROP TABLE IF EXISTS Project;
 CREATE TABLE Project
 (
-    projectId VARCHAR(30) NOT NULL UNIQUE,
-    createdDate DATE,
-    modifiedDate DATE,
-    createdBy VARCHAR(50),
-    modifiedBy VARCHAR(50),
-    projectName VARCHAR(50),
+    projectId          VARCHAR(30) NOT NULL UNIQUE,
+    createdDate        DATE,
+    modifiedDate       DATE,
+    createdBy          VARCHAR(50),
+    modifiedBy         VARCHAR(50),
+    projectName        VARCHAR(50),
     projectDescription VARCHAR(100),
-    projectStatus ENUM('OPEN', 'CLOSED', 'ARCHIVED'),
-    budget DECIMAL,
-    PRIMARY KEY(projectId)
+    projectStatus      ENUM ('OPEN', 'CLOSED', 'ARCHIVED'),
+    budget             DECIMAL,
+    PRIMARY KEY (projectId)
 );
 
 -- CREATE TABLE PersonDay
@@ -140,6 +143,15 @@ CREATE TABLE PersonDay
     P5PersonDays FLOAT,
     P6PersonDays FLOAT,
     PRIMARY KEY(personDayId)
+);
+
+-- CREATE TABLE WORK_PACKAGE_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageEstimate;
+CREATE TABLE WorkPackageEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
 );
 
 -- CREATE TABLE WORK_PACKAGE
@@ -184,6 +196,20 @@ CREATE TABLE WorkPackageEstimate
     PRIMARY KEY(workPackageId)
 );
 
+-- CREATE TABLE PUBLIC_KEY_INFO --
+DROP TABLE IF EXISTS PublicKeyInfo;
+CREATE TABLE PublicKeyInfo
+(
+    employeeId INT NOT NULL,
+    publicKey  TEXT NOT NULL,
+    timestamp  TIMESTAMP NOT NULL,
+    PRIMARY KEY (employeeId),
+    CONSTRAINT fk_employee
+        FOREIGN KEY (employeeId)
+            REFERENCES Employee(employeeId)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE
+);
 
 -- Adding foreign keys
 ALTER TABLE Employee
@@ -238,31 +264,33 @@ ALTER TABLE WorkPackageBudget
 
 -- Populating labourGradeRate data
 INSERT INTO LabourGradeRate (labourGradeId, labourGrade, rate)
-VALUES
-    (1, 'JS', 80),
-    (2, 'DS', 97),
-    (3, 'P1', 115),
-    (4, 'P2', 147),
-    (5, 'P3', 179),
-    (6, 'P4', 210),
-    (7, 'P5', 266),
-    (8, 'P6', 266);
+VALUES (1, 'JS', 80),
+       (2, 'DS', 97),
+       (3, 'P1', 115),
+       (4, 'P2', 147),
+       (5, 'P3', 179),
+       (6, 'P4', 210),
+       (7, 'P5', 266),
+       (8, 'P6', 266);
 
 -- Populating employee data
 INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
-                      flexDays, vacationDays, isHumanResource, isSystemAdmin, supervisorId)
+                      flexDays, vacationDays, isHumanResource, isSystemAdmin,
+                      supervisorId, encryptedPrivateKey, salt)
 VALUES
-    ('Betty', 'Nguyen', 'uwu', 'password', 7, 1, 3.0, 14.3, false, false, NULL),
-    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, NULL),
-    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL),
-    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL),
-    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL),
-    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL),
-    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL),
-    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL),
-    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL),
-    ('HR', 'HR', 'HR', 'test', 1, 1, 5.3, 11.1, true, false, NULL),
-    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL);
+    ('Betty', 'Nguyen', 'uwu', 'password', 7, 1, 3.0, 14.3, false, false,
+     NULL, NULL, NULL),
+    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false,
+     NULL, NULL, NULL),
+    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL, NULL, NULL),
+    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL, NULL, NULL),
+    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL, NULL, NULL),
+    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL, NULL, NULL),
+    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL, NULL, NULL),
+    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL, NULL, NULL),
+    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL, NULL, NULL),
+    ('HR', 'HR', 'HR', 'test', 1, 1, 5.3, 11.1, true, false, NULL, NULL, NULL),
+    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL, NULL, NULL);
 
 -- Setting all employee's supervisor to be 'HR'
 UPDATE Employee
@@ -282,14 +310,14 @@ INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) 
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
-   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 5, 2, 40, 1),
-   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 0, 40, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 3, 40, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 1, 4, 55, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 2, 6, 65, 1),
-   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 2, 6, 65, 1),
-   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 5, 2, 40, 1),
-   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 5, 2, 40, 1);
+   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
+   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 22, 72, 1),
+   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
+   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
+   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
 
 
 -- Populating TimesheetRow data
@@ -298,15 +326,15 @@ INSERT INTO TimesheetRow (timesheetId, projectId, workPackageId, monHours,
 VALUES
     -- Timesheet for employee 1
     (1, 'A1', 'A1', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (2, 'B', 'B8', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
+    (2, 'B', 'B1', 8, 8, 8, 0, 0, 0, 0, 'Regular working hours'),
 
     -- Timesheet for employee 2
-    (2, 'C', 'C3', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (2, 'D', 'D4', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
+    (2, 'C', 'C2', 0, 0, 0, 8, 8, 0, 0, 'Regular working hours'),
+    (2, 'E', 'E2', 0, 0, 0, 0, 4, 4, 0, 'Regular working hours'),
 
     -- Timesheet for employee 3
-    (3, 'E', 'E5', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (3, 'F', 'F6', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
+    (3, 'D', 'D2', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
+    (3, 'F', 'F2', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
 
 -- Populating Project data
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
@@ -336,7 +364,8 @@ VALUES
     ('A17', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA17', 'This is database requirement', 'ARCHIVED', 7000400),
     ('A18', '2021-08-09', '2021-12-23', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA18', 'This is database requirement', 'ARCHIVED', 20240000),
     ('A19', '2019-02-18', '2019-03-11', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA19', 'This is database requirement', 'CLOSED', 3403000),
-    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400);
+    ('A20', '2020-06-18', '2022-11-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA20', 'This is database requirement', 'OPEN', 7000400),
+    ('010', '2020-01-01', NULL, 'SA SA', 'SA SA', 'Time-off', 'This project is dedicated to the allocation of time-off for a TimesheetRow', 'OPEN', NULL);
 
 
 -- Populating ProjectEmployee data
@@ -348,7 +377,7 @@ VALUES
     ('D', 8, 'CREATED'),
     ('E', 9, 'CREATED'),
     ('F', 9, 'CREATED'),
-    ('A1', 2, 'ASSIGNED'),
+    ('A2', 2, 'ASSIGNED'),
     ('B', 3, 'ASSIGNED'),
     ('C', 2, 'ASSIGNED'),
     ('D', 3, 'ASSIGNED'),
@@ -372,7 +401,10 @@ VALUES
     ('A17', 1, 'CREATED'),
     ('A18', 1, 'CREATED'),
     ('A19', 1, 'CREATED'),
-    ('A20', 1, 'CREATED');
+    ('A20', 1, 'CREATED'),
+    ('A1', 9, 'ASSIGNED'),
+    ('A1', 10, 'ASSIGNED'),
+    ('A1', 11, 'ASSIGNED');
 
 -- Populating Budget data
 INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
@@ -422,7 +454,10 @@ VALUES
     (42, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (43, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (44, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
-    (45, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100);
+    (45, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (46, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (47, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
+    (48, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100);
 
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, workPackageDescription, createdDate, modifiedDate, createdBy, modifiedBy,
@@ -434,15 +469,20 @@ VALUES
     ('D1', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
     ('E1', 'Description of work pacakge E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
     ('F1', 'Dscription of work pacakge F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
-    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A2'),
+    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A2', 'A2'),
     ('B2', 'Description of work pacakge B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
     ('C2', 'Description of work pacakge C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
     ('D2', 'Description of work pacakge D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
     ('E2', 'Description of work pacakge E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
     ('F2', 'Description of work pacakge F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2'),
-    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
-    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A1'),
-    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A1', 'A3');
+    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A3', 'A3'),
+    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A4', 'A4'),
+    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
+    ('A55', 'Description of work pacakge A55', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
+    ('FLEX', 'Flex time-off', '2020-01-01', NULL, NULL, NULL, '010', 'FLEX'),
+    ('STAT', 'Stat holiday time-off', '2020-01-01', NULL, NULL, NULL, '010', 'STAT'),
+    ('VACN', 'Vacation time-off', '2020-01-01', NULL, NULL, NULL, '010', 'VACN'),
+    ('SICK', 'Sick time-off', '2020-01-01', NULL, NULL, NULL, '010', 'SICK');
 
 -- Populating WorkPackageEmployee data
 INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)
@@ -461,7 +501,10 @@ VALUES
     ('F2', 3, 'ASSIGNED'),
     ('A3', 1, 'ASSIGNED'),
     ('A4', 1, 'ASSIGNED'),
-    ('A5', 1, 'ASSIGNED');
+    ('A5', 1, 'ASSIGNED'),
+    ('A55', 1, 'ASSIGNED'),
+    ('A1', 9, 'ASSIGNED');
+
 
 
 -- Populating WorkPackageEstimate data
@@ -481,7 +524,8 @@ VALUES
     ('F2', 12),
     ('A3', 37),
     ('A4', 38),
-    ('A5', 39);
+    ('A5', 39),
+    ('A55', 46);
 
 -- Populating WorkPackageBudget data
 INSERT INTO WorkPackageBudget (workPackageId, personDayId)
@@ -500,7 +544,9 @@ VALUES
     ('F2', 24),
     ('A3', 40),
     ('A4', 41),
-    ('A5', 42);
+    ('A5', 42),
+    ('A55', 47);
+
 
 -- Populating WorkPackageInitialEstimate data
 INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
@@ -519,4 +565,5 @@ VALUES
     ('F2', 36),
     ('A3', 43),
     ('A4', 44),
-    ('A5', 45);
+    ('A5', 45),
+    ('A55', 48);

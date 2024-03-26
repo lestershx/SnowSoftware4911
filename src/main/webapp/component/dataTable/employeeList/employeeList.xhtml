@@ -76,7 +76,17 @@
                         headerText="#{msgs.supervisor.toUpperCase()}"
                         styleClass="data-table-cell-text">
                     <!--          filterBy="#{employee.supervisors}"-->
-                    <util:primeFacesIcon icon="user-plus" />
+                    <h:outputText value="#{EmployeeData.getSupervisorFullName(employee)}" />
+                </p:column>
+
+                <!-- Re-assign employee supervisor -->
+                <p:column exportable="false" width="65">
+                    <p:commandButton icon="pi pi-user-plus" update="changeEmployeeSupervisor"
+                                     oncomplete="PF('changeEmployeeSupervisorDialog').show()"
+                                     styleClass="ui-button-link bold-icon" process="@this">
+                        <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}" />
+                        <p:resetInput target="changeEmployeeSupervisor" />
+                    </p:commandButton>
                 </p:column>
 
                 <!-- Edit employee -->

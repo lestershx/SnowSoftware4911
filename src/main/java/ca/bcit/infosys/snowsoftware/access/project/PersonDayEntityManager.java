@@ -11,6 +11,8 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
+import javax.management.Query;
+
 /**
  * Handles CRUD operations for the Budget class.
  *
@@ -19,7 +21,7 @@ import java.util.List;
  */
 @Dependent
 @Stateless
-public class PersonDayEntityManager implements Serializable {
+public class PersonDaysEntityManager implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -79,5 +81,20 @@ public class PersonDayEntityManager implements Serializable {
         TypedQuery<PersonDay> query = entityManager.
             createQuery(queryString, PersonDay.class);
         return query.getResultList();
+    }
+    
+    /**
+     * Get all labour grade rates from the database.
+     * 
+     * @return a list of objects with the labour grade and associated rate.
+     */
+    public List<Object[]> getLabourGradeRates() {
+        
+        String query = "SELECT labourGrade, rate FROM LabourGradeRate";
+        @SuppressWarnings("unchecked")
+        List<Object[]> result = entityManager.createNativeQuery(query)
+        .getResultList();
+                
+        return result;
     }
 }

@@ -43,13 +43,17 @@ import java.util.Objects;
 @Table(name = "Timesheet")
 public class Timesheet implements Serializable {
 
+    /**
+     * The maximum amount of regular hours worked in a Timesheet/week.
+     */
+    public static final float MAX_REGULAR_HOURS = 40.0f;
+
     /** Week fields of week ending on Friday. */
     public static final WeekFields FRIDAY_END
         = WeekFields.of(DayOfWeek.SATURDAY, 1);
 
     @Serial
     private static final long serialVersionUID = 1L;
-
 
 
     /**
@@ -134,6 +138,13 @@ public class Timesheet implements Serializable {
     @Column(name = "modifiedDate")
     @Temporal(TemporalType.DATE)
     private LocalDate modifiedDate;
+
+
+    /**
+     * The encrypted hash of the Timesheet.
+     */
+    @Column(name = "electronicSignature")
+    private String electronicSignature;
 
     /**
      * Enumerated type for a Timesheet's ApprovalStatus.
@@ -221,6 +232,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculate the week number of the timesheet.
+     *
      * @return the calculated week number
      */
     public int getWeekNumber() {
@@ -230,7 +242,7 @@ public class Timesheet implements Serializable {
     /**
      * Sets the end of week based on the week number.
      *
-     * @param weekNo the week number of the timesheet week
+     * @param weekNo   the week number of the timesheet week
      * @param weekYear the year of the timesheet
      */
     public void setWeekNumber(final int weekNo, final int weekYear) {
@@ -470,12 +482,30 @@ public class Timesheet implements Serializable {
         } else {
             FacesContext context = FacesContext.getCurrentInstance();
             context.addMessage(null, new FacesMessage(
-                    FacesMessage.SEVERITY_ERROR,
-                    "Timesheet must have at least one row",
-                    null
+                            FacesMessage.SEVERITY_ERROR,
+                            "Timesheet must have at least one row",
+                            null
                     )
             );
         }
+    }
+
+    /**
+     * Getter for electronicSignature.
+     *
+     * @return electronicSignature
+     */
+    public String getElectronicSignature() {
+        return electronicSignature;
+    }
+
+    /**
+     * Setter for electronicSignature.
+     *
+     * @param electronicSignature to set
+     */
+    public void setElectronicSignature(String electronicSignature) {
+        this.electronicSignature = electronicSignature;
     }
 
     /**
@@ -490,6 +520,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked in this Timesheet.
+     *
      * @return total worked hours as a float
      */
     public float calculateTotalHours() {
@@ -503,6 +534,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked on Monday in this Timesheet.
+     *
      * @return total hours worked on Monday as a float
      */
     public float calculateMonHours() {
@@ -516,6 +548,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked on Tuesday in this Timesheet.
+     *
      * @return total hours worked on Tuesday as a float
      */
     public float calculateTueHours() {
@@ -529,6 +562,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked on Wednesday in this Timesheet.
+     *
      * @return total hours worked on Wednesday as a float
      */
     public float calculateWedHours() {
@@ -542,6 +576,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked on Thursday in this Timesheet.
+     *
      * @return total hours worked on Thursday as a float
      */
     public float calculateThuHours() {
@@ -555,6 +590,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked on Friday in this Timesheet.
+     *
      * @return total hours worked on Friday as a float
      */
     public float calculateFriHours() {
@@ -568,6 +604,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked on Saturday in this Timesheet.
+     *
      * @return total hours worked on Saturday as a float
      */
     public float calculateSatHours() {
@@ -581,6 +618,7 @@ public class Timesheet implements Serializable {
 
     /**
      * Calculates the total hours worked on Sunday in this Timesheet.
+     *
      * @return total hours worked on Sunday as a float
      */
     public float calculateSunHours() {
@@ -590,6 +628,30 @@ public class Timesheet implements Serializable {
             sum += row.getSunHours();
         }
         return sum;
+    }
+
+    /**
+     * Calculates the flex hours added for this Timesheet as a function
+     * of the number of hours worked over 40 subtracted by OT hours logged.
+     *
+     * @param hours is total Timesheet hours in the currentTimesheet derived
+     *              from the editableRows rather than Timesheet.totalHours which
+     *              at this point of execution has not passed validation and
+     *              been updated
+     * @return calculated flexHours
+     */
+    public float calculateFlexHours(float hours) {
+        float total = calculateTotalHours();
+        float flex = 0;
+        if (total >= MAX_REGULAR_HOURS) {
+            flex = hours - MAX_REGULAR_HOURS - overtime;
+        }
+
+        if (flex >= 0) {
+            return flex;
+        } else {
+            return 0;
+        }
     }
 
     /**
