@@ -1,50 +1,45 @@
 package ca.bcit.infosys.snowsoftware.model.workPackage;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.util.Objects;
 
 /**
- * The WorkPackageEstimate class represents the estimate for a work package.
- * It is associated with a specific work package and budget.
+ * The WorkPackageBudget class represents the budget assigned to a specific
+ * work package.
  *
  * @author Amedeo Romano
  * @version 1.0
  */
 @Entity
-@Table(name = "WorkPackageEstimate")
-public class WorkPackageEstimatedBudget implements Serializable {
+@Table(name = "WorkPackageInitialEstimate")
+public class WorkPackageInitialEstimate implements Serializable {
 
     /**
      * The workPackageId variable represents the identifier of a work package.
-     * It is a unique string that identifies a specific work package.
      */
     @Id
     @Column(name = "workPackageId")
     private String workPackageId;
 
     /**
-     * The workPackage variable represents a work package associated with a
-     * WorkPackageEstimate.
+     * The workPackage variable represents the work package associated with a
+     * WorkPackageBudget object.
      */
     @OneToOne
     @JoinColumn(name = "workPackageId", referencedColumnName = "workPackageId")
     private WorkPackage workPackage;
 
     /**
-     * The personDayId variable represents the identifier of a personDay.
+     * The personDayId variable represents the identifier of a personDay assigned
+     * to a Work Package.
      */
     @Column(name = "personDayId")
     private int personDayId;
 
     /**
-     * Retrieves the identifier of the work package.
+     * Retrieves the identifier of a work package.
      *
      * @return The identifier of the work package.
      */
@@ -53,7 +48,7 @@ public class WorkPackageEstimatedBudget implements Serializable {
     }
 
     /**
-     * Sets the identifier of the work package.
+     * Sets the work package identifier for this WorkPackageBudget object.
      *
      * @param workPackageId The identifier of the work package.
      */
@@ -62,49 +57,48 @@ public class WorkPackageEstimatedBudget implements Serializable {
     }
 
     /**
-     * Retrieves the WorkPackage associated with this WorkPackageEstimate.
+     * Retrieves the work package associated with this WorkPackageBudget object.
      *
-     * @return The WorkPackage associated with this WorkPackageEstimate.
+     * @return The work package associated with this WorkPackageBudget object.
      */
     public WorkPackage getWorkPackage() {
         return workPackage;
     }
 
     /**
-     * Sets the WorkPackage associated with this WorkPackageEstimate.
+     * Sets the work package associated with this WorkPackageBudget object.
      *
-     * @param workPackage The WorkPackage to be set.
+     * @param workPackage The work package to be set.
      */
     public void setWorkPackage(WorkPackage workPackage) {
         this.workPackage = workPackage;
     }
 
     /**
-     * Retrieves the identifier of the personDay associated with this
-     * WorkPackageEstimate.
+     * Retrieves the identifier of the personDay assigned to a work package.
      *
-     * @return The identifier of the personDay.
+     * @return The identifier of the personDay assigned to a work package.
      */
     public int getPersonDayId() {
         return personDayId;
     }
 
     /**
-     * Sets the personDay identifier for the WorkPackageEstimate.
+     * Sets the identifier of the personDay assigned to a work package.
      *
-     * @param personDayId The identifier of the budget.
+     * @param personDayId The identifier of the personDay assigned to a work package.
      */
     public void setPersonDayId(int personDayId) {
         this.personDayId = personDayId;
     }
 
     /**
-     * Compares this WorkPackageEstimatedBudget object
-     * with another object for equality.
-     * Two WorkPackageEstimatedBudget objects are considered equal
-     * if they have the same personDayId, workPackageId, and workPackage.
+     * Compares this WorkPackageBudget object with another object for equality.
+     * Two WorkPackageBudget objects are considered equal
+     * if they have the same personDayId,
+     * workPackageId, and workPackage.
      *
-     * @param o the object to compare with this WorkPackageEstimatedBudget
+     * @param o the object to compare with this WorkPackageBudget
      * @return true if the objects are equal, false otherwise
      */
     @Override
@@ -115,17 +109,17 @@ public class WorkPackageEstimatedBudget implements Serializable {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        WorkPackageEstimatedBudget that = (WorkPackageEstimatedBudget) o;
+        WorkPackageInitialEstimate that = (WorkPackageInitialEstimate) o;
         return personDayId == that.personDayId
                 && Objects.equals(workPackageId, that.workPackageId)
                 && Objects.equals(workPackage, that.workPackage);
     }
 
     /**
-     * Generates a hash code for this WorkPackageEstimatedBudget object.
+     * Generates a hash code for this WorkPackageBudget object.
      * The hash code is based on workPackageId, workPackage, and personDayId.
      *
-     * @return a hash code value for this WorkPackageEstimatedBudget object
+     * @return a hash code value for this WorkPackageBudget object
      */
     @Override
     public int hashCode() {
@@ -133,16 +127,15 @@ public class WorkPackageEstimatedBudget implements Serializable {
     }
 
     /**
-     * Returns a string representation of this
-     * WorkPackageEstimatedBudget object.
-     * The string contains the values of
-     * workPackageId, workPackage, and personDayId.
+     * Returns a string representation of this WorkPackageBudget object.
+     * The string contains the values of workPackageId,
+     * workPackage, and personDayId.
      *
-     * @return a string representation of this WorkPackageEstimatedBudget object
+     * @return a string representation of this WorkPackageBudget object
      */
     @Override
     public String toString() {
-        return "WorkPackageEstimatedBudget{"
+        return "WorkPackageBudget{"
                 + "workPackageId='" + workPackageId + '\''
                 + ", workPackage=" + workPackage
                 + ", personDayId=" + personDayId + '}';

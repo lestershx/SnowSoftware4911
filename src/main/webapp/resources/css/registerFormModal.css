@@ -1,0 +1,47 @@
+.select-menu {
+    width: 100px;
+}
+
+body .ui-dialog .ui-dialog-titlebar .ui-dialog-title {
+    margin-left: 40px !important;
+    float: none !important;
+    font-size: 25px !important;
+}
+
+body .ui-dialog .ui-dialog-titlebar {
+    padding-bottom: 10px !important;
+    padding-top: 25px !important;
+}
+
+.registerDropDownDiv{
+    width: 238px !important;
+}
+
+.registerFormLeftInputPadding {
+    padding-right: 32px !important;
+}
+
+.registerFormRightInputPadding {
+    padding-left: 32px !important;
+}
+
+.ui-selectonemenu{
+    width: 100% !important;
+}
+.ui-selectonemenu-label{
+    width: 100% !important;
+}
+
+#registerForm {
+    padding-top: 10px !important;
+    padding-bottom: 5px !important;
+}
+
+.registerFormInputContainer {
+    padding-bottom: 9px;
+}
+
+.registerFormRadioButtons {
+    display: flex;
+    flex-direction: column;
+}

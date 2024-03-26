@@ -13,20 +13,22 @@ USE snowsoftware;
 DROP TABLE IF EXISTS Employee;
 CREATE TABLE Employee
 (
-    employeeId INT NOT NULL UNIQUE AUTO_INCREMENT,
-    firstName VARCHAR(30) NOT NULL,
-    lastName VARCHAR(30) NOT NULL,
-    username VARCHAR(30) NOT NULL UNIQUE,
-    password VARCHAR(30) NOT NULL,
-    labourGradeId INT NOT NULL,
-    sickDays INT,
-    flexDays FLOAT,
-    vacationDays FLOAT,
-    isHumanResource BOOLEAN,
-    isSystemAdmin BOOLEAN,
+    employeeId          INT         NOT NULL UNIQUE AUTO_INCREMENT,
+    firstName           VARCHAR(30) NOT NULL,
+    lastName            VARCHAR(30) NOT NULL,
+    username            VARCHAR(30) NOT NULL UNIQUE,
+    password            VARCHAR(30) NOT NULL,
+    labourGradeId       INT         NOT NULL,
+    sickDays            INT,
+    flexDays            FLOAT,
+    vacationDays        FLOAT,
+    isHumanResource     BOOLEAN,
+    isSystemAdmin       BOOLEAN,
     supervisorId INT,
+    encryptedPrivateKey TEXT,
+    salt                TEXT,
     FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId),
-    PRIMARY KEY(employeeId)
+    PRIMARY KEY (employeeId)
 );
 
 -- CREATE TABLE TIMESHEET_APPROVER_EMPLOYEE
@@ -42,35 +44,36 @@ CREATE TABLE TimesheetApproverEmployee
 DROP TABLE IF EXISTS Timesheet;
 CREATE TABLE Timesheet
 (
-    timesheetId INT NOT NULL UNIQUE AUTO_INCREMENT,
-    employeeId INT NOT NULL,
-    createdDate DATE NOT NULL,
-    modifiedDate DATE,
-    endDate DATE NOT NULL,
-    approvalStatus ENUM('TENTATIVE', 'APPROVED', 'DENIED') NOT NULL,
-    overtime FLOAT,
-    flextime FLOAT,
-    totalHours FLOAT,
-    versionId INT,
-    PRIMARY KEY(timesheetId)
+    timesheetId     INT                                      NOT NULL UNIQUE AUTO_INCREMENT,
+    employeeId      INT                                      NOT NULL,
+    createdDate     DATE                                     NOT NULL,
+    modifiedDate    DATE,
+    endDate         DATE                                     NOT NULL,
+    approvalStatus  ENUM ('TENTATIVE', 'APPROVED', 'DENIED') NOT NULL,
+    overtime        FLOAT,
+    flextime        FLOAT,
+    totalHours      FLOAT,
+    versionId       INT,
+    electronicSignature   TEXT,
+    PRIMARY KEY (timesheetId)
 );
 
 -- CREATE TABLE TIMESHEET_ROW
 DROP TABLE IF EXISTS TimesheetRow;
 CREATE TABLE TimesheetRow
 (
-    timesheetRowId INT NOT NULL UNIQUE AUTO_INCREMENT,
-    timesheetId INT NOT NULL,
-    projectId VARCHAR(30) NOT NULL,
-    workPackageId VARCHAR(30) NOT NULL,
-    monHours FLOAT,
-    tueHours FLOAT,
-    wedHours FLOAT,
-    thuHours FLOAT,
-    friHours FLOAT,
-    satHours FLOAT,
-    sunHours FLOAT,
-    notes VARCHAR(100),
+    timesheetRowId INT         NOT NULL UNIQUE AUTO_INCREMENT,
+    timesheetId    INT         NOT NULL,
+    projectId      VARCHAR(30) NOT NULL,
+    workPackageId  VARCHAR(30) NOT NULL,
+    monHours       FLOAT,
+    tueHours       FLOAT,
+    wedHours       FLOAT,
+    thuHours       FLOAT,
+    friHours       FLOAT,
+    satHours       FLOAT,
+    sunHours       FLOAT,
+    notes          VARCHAR(100),
     PRIMARY KEY (timesheetRowId)
 );
 
@@ -78,9 +81,9 @@ CREATE TABLE TimesheetRow
 DROP TABLE IF EXISTS LabourGradeRate;
 CREATE TABLE LabourGradeRate
 (
-    labourGradeId INT NOT NULL,
-    labourGrade ENUM('JS', 'DS', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6') NOT NULL,
-    rate INT NOT NULL,
+    labourGradeId INT                                                   NOT NULL,
+    labourGrade   ENUM ('JS', 'DS', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6') NOT NULL,
+    rate          INT                                                   NOT NULL,
     PRIMARY KEY (labourGradeId)
 );
 
@@ -88,9 +91,9 @@ CREATE TABLE LabourGradeRate
 DROP TABLE IF EXISTS ProjectEmployee;
 CREATE TABLE ProjectEmployee
 (
-    projectId VARCHAR(30) NOT NULL,
-    employeeId INT NOT NULL,
-    associatedType VARCHAR(8) NOT NULL,
+    projectId      VARCHAR(30) NOT NULL,
+    employeeId     INT         NOT NULL,
+    associatedType VARCHAR(8)  NOT NULL,
     PRIMARY KEY (projectId, employeeId)
 );
 -- associatedType can be ASSIGNED or CREATED
@@ -99,9 +102,9 @@ CREATE TABLE ProjectEmployee
 DROP TABLE IF EXISTS WorkPackageEmployee;
 CREATE TABLE WorkPackageEmployee
 (
-    workPackageId VARCHAR(30) NOT NULL,
-    employeeId INT NOT NULL,
-    associatedType VARCHAR(8) NOT NULL,
+    workPackageId  VARCHAR(30) NOT NULL,
+    employeeId     INT         NOT NULL,
+    associatedType VARCHAR(8)  NOT NULL,
     PRIMARY KEY (workPackageId, employeeId)
 );
 -- associatedType can be ASSIGNED or MANAGED
@@ -110,16 +113,16 @@ CREATE TABLE WorkPackageEmployee
 DROP TABLE IF EXISTS Project;
 CREATE TABLE Project
 (
-    projectId VARCHAR(30) NOT NULL UNIQUE,
-    createdDate DATE,
-    modifiedDate DATE,
-    createdBy VARCHAR(50),
-    modifiedBy VARCHAR(50),
-    projectName VARCHAR(50),
+    projectId          VARCHAR(30) NOT NULL UNIQUE,
+    createdDate        DATE,
+    modifiedDate       DATE,
+    createdBy          VARCHAR(50),
+    modifiedBy         VARCHAR(50),
+    projectName        VARCHAR(50),
     projectDescription VARCHAR(100),
-    projectStatus ENUM('OPEN', 'CLOSED', 'ARCHIVED'),
-    budget DECIMAL,
-    PRIMARY KEY(projectId)
+    projectStatus      ENUM ('OPEN', 'CLOSED', 'ARCHIVED'),
+    budget             DECIMAL,
+    PRIMARY KEY (projectId)
 );
 
 -- CREATE TABLE PersonDay
@@ -180,10 +183,33 @@ DROP TABLE IF EXISTS WorkPackageInitialEstimate;
 CREATE TABLE WorkPackageInitialEstimate
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    expenditureId INT NOT NULL,
+    personDayId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
 
+-- CREATE TABLE WORK_PACKAGE_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageEstimate;
+CREATE TABLE WorkPackageEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE PUBLIC_KEY_INFO --
+DROP TABLE IF EXISTS PublicKeyInfo;
+CREATE TABLE PublicKeyInfo
+(
+    employeeId INT NOT NULL,
+    publicKey  TEXT NOT NULL,
+    timestamp  TIMESTAMP NOT NULL,
+    PRIMARY KEY (employeeId),
+    CONSTRAINT fk_employee
+        FOREIGN KEY (employeeId)
+            REFERENCES Employee(employeeId)
+            ON DELETE CASCADE
+            ON UPDATE CASCADE
+);
 
 -- Adding foreign keys
 ALTER TABLE Employee
@@ -225,7 +251,7 @@ ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
 
 ALTER TABLE WorkPackageInitialEstimate
     ADD CONSTRAINT fk_WorkPackageInitialEstimate_PersonDay
-        FOREIGN KEY (expenditureId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackageInitialEstimate_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
@@ -238,31 +264,33 @@ ALTER TABLE WorkPackageBudget
 
 -- Populating labourGradeRate data
 INSERT INTO LabourGradeRate (labourGradeId, labourGrade, rate)
-VALUES
-    (1, 'JS', 80),
-    (2, 'DS', 97),
-    (3, 'P1', 115),
-    (4, 'P2', 147),
-    (5, 'P3', 179),
-    (6, 'P4', 210),
-    (7, 'P5', 266),
-    (8, 'P6', 266);
+VALUES (1, 'JS', 80),
+       (2, 'DS', 97),
+       (3, 'P1', 115),
+       (4, 'P2', 147),
+       (5, 'P3', 179),
+       (6, 'P4', 210),
+       (7, 'P5', 266),
+       (8, 'P6', 266);
 
 -- Populating employee data
 INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
-                      flexDays, vacationDays, isHumanResource, isSystemAdmin, supervisorId)
+                      flexDays, vacationDays, isHumanResource, isSystemAdmin,
+                      supervisorId, encryptedPrivateKey, salt)
 VALUES
-    ('Betty', 'Nguyen', 'uwu', 'password', 7, 1, 3.0, 14.3, false, false, NULL),
-    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false, NULL),
-    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL),
-    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL),
-    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL),
-    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL),
-    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL),
-    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL),
-    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL),
-    ('HR', 'HR', 'HR', 'test', 1, 1, 5.3, 11.1, true, false, NULL),
-    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL);
+    ('Betty', 'Nguyen', 'uwu', 'password', 7, 1, 3.0, 14.3, false, false,
+     NULL, NULL, NULL),
+    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false,
+     NULL, NULL, NULL),
+    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL, NULL, NULL),
+    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL, NULL, NULL),
+    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL, NULL, NULL),
+    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL, NULL, NULL),
+    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL, NULL, NULL),
+    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL, NULL, NULL),
+    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL, NULL, NULL),
+    ('HR', 'HR', 'HR', 'test', 1, 1, 5.3, 11.1, true, false, NULL, NULL, NULL),
+    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL, NULL, NULL);
 
 -- Setting all employee's supervisor to be 'HR'
 UPDATE Employee
@@ -373,7 +401,10 @@ VALUES
     ('A17', 1, 'CREATED'),
     ('A18', 1, 'CREATED'),
     ('A19', 1, 'CREATED'),
-    ('A20', 1, 'CREATED');
+    ('A20', 1, 'CREATED'),
+    ('A1', 9, 'ASSIGNED'),
+    ('A1', 10, 'ASSIGNED'),
+    ('A1', 11, 'ASSIGNED');
 
 -- Populating Budget data
 INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
@@ -471,8 +502,9 @@ VALUES
     ('A3', 1, 'ASSIGNED'),
     ('A4', 1, 'ASSIGNED'),
     ('A5', 1, 'ASSIGNED'),
-    ('A55', 1, 'ASSIGNED');
-    
+    ('A55', 1, 'ASSIGNED'),
+    ('A1', 9, 'ASSIGNED');
+
 
 
 -- Populating WorkPackageEstimate data
@@ -517,7 +549,7 @@ VALUES
 
 
 -- Populating WorkPackageInitialEstimate data
-INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
+INSERT INTO WorkPackageInitialEstimate (workPackageId, personDayId)
 VALUES
     ('A1', 25),
     ('B1', 26),

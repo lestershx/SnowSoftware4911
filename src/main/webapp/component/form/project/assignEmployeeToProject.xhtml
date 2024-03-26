@@ -9,19 +9,36 @@
 </h:head>
 <h:body>
     <ui:composition>
+        <!-- This must be here for the styles to be applied -->
         <h:head>
-            <h:outputStylesheet library="css" name="projectForm.css"/>
+            <h:outputStylesheet library="css" name="form.css"/>
         </h:head>
         <!--register form-->
-        <h:form id="assignEmployeeForm">
+        <h:form id="assignEmployeeForm" styleClass="assignEmployeeForm">
             <div class="formInputs">
                 <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
                             itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                             itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
                             showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
+                <!-- Message dialog for successful creation of employee -->
+                <p:dialog header="#{msgs.success}" widgetVar="successAddProjectEmployeeDialog">
+                    <div class="text-center">
+                        <p>#{msgs.successEmployeeAdded}</p>
+                        <p:commandButton
+                            value="#{msgs.ok}" type="button"
+                            styleClass="ui-button-secondary"
+                            icon="pi pi-check" onclick="location.reload();"/>
+                    </div>
+                </p:dialog>
             </div>
-            <div>
-                <p:commandButton style="margin-right: 10px" value="#{msgs.assign}" action="#{employeeAssignmentData.assignEmployees()}"/>
+            <div class="form-button">
+                <p:commandButton value="#{msgs.assign}"
+                                 action="#{employeeAssignmentData.assignEmployees()}"
+                >
+                    <p:ajax update="assignEmployeeForm"
+                            oncomplete="PF('successAddProjectEmployeeDialog').show()"
+                            process="@form"/>
+                </p:commandButton>
             </div>
         </h:form>
     </ui:composition>

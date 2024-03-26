@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+  <title>IGNORED</title>
+</h:head>
+<h:body>
+  <ui:composition>
+    <!--confirm passphrase form-->
+    <p:card class="flex justify-content-center w-30rem">
+      <h:form id="confirmPassphraseForm" class="w-full p-5">
+        <h1 class="heading-form">#{msgs.confirmPassphrase}</h1>
+        <!-- description of passphrase -->
+        <p>#{msgs.confirmPassphraseSubtitle}</p>
+        <p class="note">#{msgs.confirmPassphraseDescription}</p>
+
+        <!-- TODO: UPDATE PLACEHOLDER VALUE -->
+        <!--passphrase input field-->
+        <div class="field w-full py-2">
+            <span class="ui-float-label">
+              <p:password id="passphraseInputField" class="w-full h-3rem" 
+                           value="" required="true" toggleMask="true"
+                           redisplay="true" requiredMessage="#{msgs.fieldRequired}"/>
+              <p:outputLabel for="@previous" value="#{msgs.passphrase}"/>
+            </span>
+            <h:message for="passphraseInputField" styleClass="message"/>
+        </div>
+
+        <!-- TODO: UPDATE PLACEHOLDER VALUE -->
+        <!--confirm passphrase input field-->
+        <div class="field w-full py-2">
+            <span class="ui-float-label">
+              <p:password id="confirmPassphraseInputField" class="h-3rem"
+                          value="" required="true" toggleMask="true"
+                          redisplay="true" requiredMessage="#{msgs.fieldRequired}"/>
+              <p:outputLabel for="@previous" value="#{msgs.confirmPassphrase}"/>
+            </span>
+            <h:message for="confirmPassphraseInputField" styleClass="message"/>
+        </div>
+        <p:message for="confirmPassphraseForm"/>
+
+        <!-- TODO: UPDATE PLACEHOLDER VALUES -->
+        <!--submit and cancel button-->
+        <div class="flex gap-3 justify-content-end">
+          <p:commandButton class="ui-button primary-button" value="#{msgs.submit}" action="#" ajax="false"/>
+          <!-- redirect to login page if user doesn't confirm -->
+          <p:commandButton class="ui-button secondary-button" value="#{msgs.cancel}" action="#{Login.logout}" ajax="false" immediate="true"/>
+        </div>
+      </h:form>
+    </p:card>
+  </ui:composition>
+</h:body>
+</html>

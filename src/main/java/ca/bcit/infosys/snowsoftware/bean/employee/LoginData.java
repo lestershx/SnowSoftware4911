@@ -1,6 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
+import ca.bcit.infosys.snowsoftware.electronicsignature.KeyManagementSystem;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
@@ -11,7 +12,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.Serial;
 import java.io.Serializable;
-
 
 /**
  * The Login class represents a login session for the user.
@@ -27,11 +27,17 @@ public class LoginData implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * An injected instance of the EmployeeEntityManager to query the databae.
+     * An injected instance of the EmployeeEntityManager to query the database.
      */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
-    
+
+    /**
+     * This class is responsible for managing cryptographic keys and related
+     * operations.
+     */
+    @Inject KeyManagementSystem keyManagementSystem;
+
     /**
      * Represents the username inputted in the login page from the frontend.
      */
@@ -56,6 +62,7 @@ public class LoginData implements Serializable {
 
     /**
      * Getter for the username.
+     *
      * @return username
      */
     public String getUsername() {
@@ -64,6 +71,7 @@ public class LoginData implements Serializable {
 
     /**
      * Setter for the username.
+     *
      * @param username to be set
      */
     public void setUsername(String username) {
@@ -72,6 +80,7 @@ public class LoginData implements Serializable {
 
     /**
      * Getter for the password.
+     *
      * @return password
      */
     public String getPassword() {
@@ -80,6 +89,7 @@ public class LoginData implements Serializable {
 
     /**
      * Setter for the password.
+     *
      * @param password to be set
      */
     public void setPassword(String password) {
@@ -89,9 +99,10 @@ public class LoginData implements Serializable {
     /**
      * Takes username and password entered in frontend, and verifies with
      * records in the database.
+     *
      * @return String for navigation in the frontend
      */
-    public String login() {
+    public String login() throws Exception {
         if (this.username.isBlank()) {
             return null;
         }
@@ -99,16 +110,31 @@ public class LoginData implements Serializable {
         if (employee != null && employee.getPassword().equals(this.password)) {
             loggedIn = true;
             employeeData.setCurrentEmployee(employee);
+
+            // Key pair generation
+            // If the encrypted private key is null, it has never been
+            // generated before
+            if (loggedIn && employee.getEncryptedPrivateKey() == null) {
+                // TODO:
+                // Prompt user to enter a passphrase to generate a key pair
+                // Do not let the user access the system until they have done so
+
+                // HARDCODED PASSPHRASE FOR TESTING PURPOSES
+                keyManagementSystem.createUserCryptoMaterials(employee,
+                        "password");
+            }
+
             return "success";
         } else {
             Message.getMessage("loginForm",
-                "messages", "loginError", null);
+                    "messages", "loginError", null);
             return null;
         }
     }
 
     /**
      * Checks is a user is logged in for access to restricted pages.
+     *
      * @return String for navigation in the frontend
      */
     public String loginCheck() {
@@ -121,6 +147,7 @@ public class LoginData implements Serializable {
 
     /**
      * Logs out the user.
+     *
      * @return String for navigation in the frontend
      */
     public String logout() {
@@ -128,9 +155,9 @@ public class LoginData implements Serializable {
         employeeData.clearEmployeeList();
         loggedIn = false;
         HttpSession session = (HttpSession) FacesContext.
-            getCurrentInstance().
-            getExternalContext().
-            getSession(false);
+                getCurrentInstance().
+                getExternalContext().
+                getSession(false);
         if (session != null) {
             session.invalidate();
         }
