@@ -21,7 +21,7 @@ import javax.management.Query;
  */
 @Dependent
 @Stateless
-public class PersonDaysEntityManager implements Serializable {
+public class PersonDayEntityManager implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
