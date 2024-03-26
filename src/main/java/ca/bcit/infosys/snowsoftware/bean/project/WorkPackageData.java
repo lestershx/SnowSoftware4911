@@ -5,7 +5,6 @@ import ca.bcit.infosys.snowsoftware.access.project.PersonDaysEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -60,7 +59,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private WorkPackageEntityManager workPackageEntityManager;
 
     /**
-     * The BudgetEntityManager class is responsible for managing budgets
+     * The PersonDayEntityManager class is responsible for managing budgets
      * for work packages.
      * It provides methods to add, edit, and retrieve budget information.
      */

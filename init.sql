@@ -187,6 +187,15 @@ CREATE TABLE WorkPackageInitialEstimate
     PRIMARY KEY(workPackageId)
 );
 
+-- CREATE TABLE WORK_PACKAGE_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageEstimate;
+CREATE TABLE WorkPackageEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
+);
+
 -- CREATE TABLE PUBLIC_KEY_INFO --
 DROP TABLE IF EXISTS PublicKeyInfo;
 CREATE TABLE PublicKeyInfo
@@ -495,7 +504,7 @@ VALUES
     ('A5', 1, 'ASSIGNED'),
     ('A55', 1, 'ASSIGNED'),
     ('A1', 9, 'ASSIGNED');
-    
+
 
 
 -- Populating WorkPackageEstimate data
