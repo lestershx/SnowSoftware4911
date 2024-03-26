@@ -76,15 +76,23 @@ public class WorkPackage implements Serializable {
     private String parentWorkPackageId;
 
     @OneToOne
-    @JoinColumn(name = "workPackageId")
+    @JoinTable(name = "WorkPackageBudget",
+            joinColumns = @JoinColumn(name = "workPackageId"),
+            inverseJoinColumns = @JoinColumn(name = "personDayId"))
     private PersonDay budget;
 
     @OneToOne
-    @JoinColumn(name = "workPackageId")
+    @JoinTable(
+            name = "WorkPackageInitialEstimate",
+            joinColumns = @JoinColumn(name = "workPackageId"),
+            inverseJoinColumns = @JoinColumn(name = "personDayId"))
     private PersonDay initialEstimate;
 
     @OneToMany
-    @JoinColumn(name = "workPackageId")
+    @JoinTable(
+            name = "WorkPackageEstimate",
+            joinColumns = @JoinColumn(name = "workPackageId"),
+            inverseJoinColumns = @JoinColumn(name = "personDayId"))
     private List<PersonDay> estimates;
     
     /**

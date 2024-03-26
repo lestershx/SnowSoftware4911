@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.util.List;
 
-import ca.bcit.infosys.snowsoftware.access.project.PersonDaysEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -28,7 +28,7 @@ public class LabourGradeRatesData implements Serializable {
      * Entity manager used to retrieve labour rates data.
      */
     @Inject
-    private PersonDaysEntityManager personDaysEntityManager;
+    private PersonDayEntityManager personDaysEntityManager;
     
     /**
      * Labour grade rate for the DS grade.
