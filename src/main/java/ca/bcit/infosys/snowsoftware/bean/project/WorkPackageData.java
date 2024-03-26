@@ -3,9 +3,11 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.PersonDaysEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
+import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -13,10 +15,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultTreeNode;
@@ -58,6 +57,14 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     @Inject
     private WorkPackageEntityManager workPackageEntityManager;
+
+    /**
+     * The TimesheetRowEntityManager class is responsible for managing
+     * TimesheetRow entities. It provides methods to perform operations on
+     * timesheeetRows, such as adding, editing, and deleting timesheetRows.
+     */
+    @Inject
+    private TimesheetRowEntityManager timesheetRowEntityManager;
 
     /**
      * The BudgetEntityManager class is responsible for managing budgets
@@ -545,5 +552,11 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             );
         setRowCount(workPackageEntityManager.countWorkPackagesInProject());
         return workPackages;
+    }
+
+    public PersonDay calculateExpense(WorkPackage workPackage) {
+        TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
+                findByWorkPackageId(workPackage.getWorkPackageId());
+        return new PersonDay();
     }
 }
