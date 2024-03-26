@@ -3,16 +3,12 @@ package ca.bcit.infosys.snowsoftware.model.workPackage;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.Column;
-import jakarta.persistence.GenerationType;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 /**
  * This class represents a work package (WP) in the Snow Software Solutions
@@ -78,6 +74,18 @@ public class WorkPackage implements Serializable {
     */
     @Column(name = "parentWorkPackageId")
     private String parentWorkPackageId;
+
+    @OneToOne
+    @JoinColumn(name = "workPackageId")
+    private PersonDay budget;
+
+    @OneToOne
+    @JoinColumn(name = "workPackageId")
+    private PersonDay initialEstimate;
+
+    @OneToMany
+    @JoinColumn(name = "workPackageId")
+    private List<PersonDay> estimates;
     
     /**
      * Constructor for the WorkPackage class.
@@ -212,7 +220,62 @@ public class WorkPackage implements Serializable {
     public void setParentWorkPackageId(String parentWorkPackageId) {
         this.parentWorkPackageId = parentWorkPackageId;
     }
-    
+
+    /**
+     * Returns the budget for this WorkPackage.
+     *
+     * @return the budget for this WorkPackage
+     */
+    public PersonDay getBudget() {
+        return budget;
+    }
+
+    /**
+     * Sets the budget for this WorkPackage.
+     *
+     * @param budget the budget to be set for this WorkPackage
+     */
+    public void setBudget(PersonDay budget) {
+        this.budget = budget;
+    }
+
+    /**
+     * Returns the initial estimate for this WorkPackage.
+     *
+     * @return the initial estimate for this WorkPackage
+     */
+    public PersonDay getInitialEstimate() {
+        return initialEstimate;
+    }
+
+    /**
+     * Sets the initial estimate for this WorkPackage.
+     *
+     * @param initialEstimate the initial estimate to be set for this WorkPackage
+     */
+    public void setInitialEstimate(PersonDay initialEstimate) {
+        this.initialEstimate = initialEstimate;
+    }
+
+    /**
+     * Returns the list of estimates for this WorkPackage.
+     *
+     * @return the list of estimates for this WorkPackage
+     */
+    public List<PersonDay> getEstimates() {
+        return estimates;
+    }
+
+    /**
+     * Sets the list of estimates for this WorkPackage.
+     *
+     * @param estimates the list of estimates to be set for this WorkPackage
+     */
+    public void setEstimates(List<PersonDay> estimates) {
+        this.estimates = estimates;
+    }
+
+
     /**
      * Returns the work package info as a string.
      * @return work package info as a string
