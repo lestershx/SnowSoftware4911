@@ -2,6 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
       xmlns:p="http://primefaces.org/ui"
       xmlns:util="jakarta.faces.composite/util"
 >
@@ -13,7 +14,6 @@
   <ui:composition>
     <h:form id="approvalTimesheet-form">
         <p:growl id="msgs" showdetail="true"/>
-        <h2>#{msgs.approvalTs}</h2>
         <p:dataTable id="approvalTimesheet" var="appTs"
                      value="placeholder"
                      styleClass="column-bordered"
@@ -23,11 +23,11 @@
                 <h:outputText value="placeholder"/>
             </p:column>
             <!-- Created Date -->
-            <p:column headerText="#{msgs.created}" styleClass="column-bordered" >
+            <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" >
                 <h:outputText value="placeholder"/>
             </p:column>
             <!-- End Date -->
-            <p:column headerText="#{msgs.end}" styleClass="column-bordered" >
+            <p:column headerText="#{msgs.endDate}" styleClass="column-bordered" >
                 <h:outputText value="placeholder"/>
             </p:column>
             <!-- Overtime Hours-->
@@ -43,16 +43,20 @@
                 <h:outputText value="placeholder"/>
             </p:column>
             <!-- View Approve Timesheet -->
+            <!-- Add Employees -->
             <p:column width="20">
-                <util:primeFacesIcon icon="file"/>
+                <p:commandButton icon="pi pi-file bold-icon"
+                                 styleClass="ui-button-link"/>
             </p:column>
             <!-- Approve Timesheet-->
             <p:column width="20">
-                <util:primeFacesIcon icon="check"/>
+                <p:commandButton icon="pi pi-check bold-icon"
+                                 styleClass="ui-button-link"/>
             </p:column>
             <!-- Reject Timesheet-->
             <p:column width="20">
-                <util:primeFacesIcon icon="times"/>
+                <p:commandButton icon="pi pi-times bold-icon"
+                                 styleClass="ui-button-link"/>
             </p:column>
         </p:dataTable>
     </h:form>

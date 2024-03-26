@@ -15,7 +15,7 @@
     <div class="timesheet-footer-container pt-4">
       <!-- Overtime Hours -->
       <div>
-        <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
+        <h:outputLabel for="overtimeHours" value="#{msgs.overtime}#{msgs.semicolon}"/>
         <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
           <p:inputText id="overtimeHours"
                        value="#{TimesheetData.currentTimesheet.overtime}">
@@ -48,12 +48,12 @@
       </div>
       <!-- Flextime Hours -->
       <div>
-        <h:outputLabel value="#{msgs.flex}"/>
+        <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
         <h:outputText value="#{TimesheetData.currentTimesheet.flextime}"/>
       </div>
       <!-- Approval Status -->
       <div>
-        <h:outputLabel value="#{msgs.appStatus}"/>
+        <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
         <h:outputText value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
       </div>
     </div>

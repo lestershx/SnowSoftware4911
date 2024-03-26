@@ -68,14 +68,14 @@
           </p:column>
 
           <!-- Created Date Column -->
-          <p:column headerText="#{msgs.created}"
+          <p:column headerText="#{msgs.dateCreated}"
                     sortBy="#{tsl.createdDate}"
                     filterBy="#{tsl.createdDate}">
             <h:outputText value="#{tsl.createdDate}"/>
           </p:column>
 
           <!-- End Date Column -->
-          <p:column headerText="#{msgs.end}"
+          <p:column headerText="#{msgs.endDate}"
                     sortBy="#{tsl.endDate}"
                     filterBy="#{tsl.endDate}"
                     styleClass="column-bordered">
@@ -91,7 +91,7 @@
           </p:column>
 
           <!-- Approval Status Column -->
-          <p:column headerText="#{msgs.appStatus}"
+          <p:column headerText="#{msgs.approvalStatus}"
                     sortBy="#{tsl.approvalStatus}"
                     filterBy="#{tsl.approvalStatus}"
                     styleClass="column-bordered">
