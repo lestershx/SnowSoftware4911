@@ -210,10 +210,6 @@ public class NewPasswordData implements Serializable {
 
         boolean success = employeeData.changePassword(newPassword);
         if (success) {
-//            FacesMessage message = new FacesMessage(bundle.getString(
-//                    "successPasswordChanged"));
-//            message.setSeverity(FacesMessage.SEVERITY_INFO);
-//            context.addMessage(null, message);
             passwordChangedSuccessfully = true;
             PrimeFaces.current().executeScript("PF('changePasswordDialog').hide()");
             PrimeFaces.current().executeScript("PF('successDialog').show()");
