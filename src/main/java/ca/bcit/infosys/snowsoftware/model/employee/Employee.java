@@ -76,37 +76,6 @@ public class Employee implements Serializable {
      * Should be reviewed and changed later.
      */
     public enum LabourGrade {
-
-        /**
-         * Pay grade level 6.
-         */
-        P6,
-
-        /**
-         * Pay grade level 5.
-         */
-        P5,
-
-        /**
-         * Pay grade level 4.
-         */
-        P4,
-
-        /**
-         * Pay grade level 3.
-         */
-        P3,
-
-        /**
-         * Pay grade level 2.
-         */
-        P2,
-
-        /**
-         * Pay grade level 1.
-         */
-        P1,
-
         /**
          * Pay grade Junior Manager.
          */
@@ -115,7 +84,37 @@ public class Employee implements Serializable {
         /**
          * Pay grade Director Manager.
          */
-        DS
+        DS,
+
+        /**
+         * Pay grade level 1.
+         */
+        P1,
+
+        /**
+         * Pay grade level 2.
+         */
+        P2,
+
+        /**
+         * Pay grade level 3.
+         */
+        P3,
+
+        /**
+         * Pay grade level 4.
+         */
+        P4,
+
+        /**
+         * Pay grade level 5.
+         */
+        P5,
+
+        /**
+         * Pay grade level 6.
+         */
+        P6
     }
 
     /**

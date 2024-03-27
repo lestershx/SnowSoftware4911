@@ -6,7 +6,6 @@ import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
@@ -46,9 +45,49 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private static final int FIRST_INDEX = 0;
 
     /**
+     * The number 1.
+     */
+    private static final int ONE = 1;
+
+    /**
+     * The number 2.
+     */
+    private static final int TWO = 2;
+
+    /**
+     * The number 3.
+     */
+    private static final int THREE = 3;
+
+    /**
+     * The number 4.
+     */
+    private static final int FOUR = 4;
+
+    /**
+     * The number 5.
+     */
+    private static final int FIVE = 5;
+
+    /**
+     * The number 6.
+     */
+    private static final int SIX = 6;
+
+    /**
+     * The number 7.
+     */
+    private static final int SEVEN = 7;
+
+    /**
      * The number of set pages for pagination.
      */
     private static final int PAGE_SIZE = 10;
+
+    /**
+     * The number of labour grades. Used to initialize an array.
+     */
+    private static final int NUM_LABOUR_GRADES = 8;
 
     /**
      * The WorkPackageEntityManager class is responsible for managing work
@@ -562,11 +601,64 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     public PersonDay calculateExpense(WorkPackage workPackage) {
         TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
                 findByWorkPackageId(workPackage.getWorkPackageId());
-        // hashamp timesheetrows to employee
-        // sort the hashmap
-        // sum the hrs in the timesheet row per day
-        // do not worry about ot, flex, just raw hour numbers
 
-        return new PersonDay();
+        /*
+        Integer array of size 8. Initialized to 0. Follows same order that is in
+        the LabourGradeRate table. element 0 == LabourGradeId 1 (JS),
+        element 1 == LabourGradeId 2 (DS) etc.
+        */
+        float[] hoursPerLGrade = new float[NUM_LABOUR_GRADES];
+        for (TimesheetRow tsRow : associatedTSRows) {
+
+            // grade is based on the IDs of the LabourGradeRate table.
+            int grade = tsRow.getTimesheet().getEmployee().getLabourGradeId();
+            switch (grade) {
+                // represents JS
+                case ONE:
+                    hoursPerLGrade[0] = tsRow.calculateRowTotalHours();
+                    break;
+                // represents DS
+                case TWO:
+                    hoursPerLGrade[ONE] = tsRow.calculateRowTotalHours();
+                    break;
+                // represents P1
+                case THREE:
+                    hoursPerLGrade[TWO] = tsRow.calculateRowTotalHours();
+                    break;
+                // represents P2
+                case FOUR:
+                    hoursPerLGrade[THREE] = tsRow.calculateRowTotalHours();
+                    break;
+                // represents P3
+                case FIVE:
+                    hoursPerLGrade[FOUR] = tsRow.calculateRowTotalHours();
+                    break;
+                // represents P4
+                case SIX:
+                    hoursPerLGrade[FIVE] = tsRow.calculateRowTotalHours();
+                    break;
+                // represents P5
+                case SEVEN:
+                    hoursPerLGrade[SIX] = tsRow.calculateRowTotalHours();
+                    break;
+                // represents P6
+                case NUM_LABOUR_GRADES:
+                    hoursPerLGrade[SEVEN] = tsRow.calculateRowTotalHours();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // convert hours to days (8 hours per day)
+        for (int i = 0; i < hoursPerLGrade.length; i++) {
+            hoursPerLGrade[i] /= NUM_LABOUR_GRADES;
+        }
+
+        return new PersonDay(
+                hoursPerLGrade[0], hoursPerLGrade[ONE], hoursPerLGrade[TWO],
+                hoursPerLGrade[THREE], hoursPerLGrade[FOUR],
+                hoursPerLGrade[FIVE], hoursPerLGrade[SIX], hoursPerLGrade[SEVEN]
+        );
     }
 }
