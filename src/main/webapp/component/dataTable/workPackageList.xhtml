@@ -82,6 +82,11 @@
                 <ui:include src="/component/form/createWorkPackageForm.xhtml">
                     <ui:param name="dialogName" value="editWorkPackageForm"/>
                 </ui:include>
+
+                <p:commandButton value="savemychanges"
+                                 action="#{workPackageForm.saveAction()}"
+                                 update=":editWorkPackageForm:workPackageContent"
+                />
             </p:dialog>
         </h:form>
     </ui:composition>

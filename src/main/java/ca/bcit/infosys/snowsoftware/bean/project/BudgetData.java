@@ -78,15 +78,7 @@ public class BudgetData implements Serializable {
     @PostConstruct
     public void init() {
         // TODO: replace with actual data from the database
-        currentPersonDay = new PersonDay();
-        currentPersonDay.setJSPersonDays(1.0f);
-        currentPersonDay.setDSPersonDays(1.0f);
-        currentPersonDay.setP1PersonDays(1.0f);
-        currentPersonDay.setP2PersonDays(1.0f);
-        currentPersonDay.setP3PersonDays(1.0f);
-        currentPersonDay.setP4PersonDays(1.0f);
-        currentPersonDay.setP5PersonDays(1.0f);
-        currentPersonDay.setP6PersonDays(1.0f);
+        initPersonDay();
 
         rows = new ArrayList<>();
         rows.add(new BudgetRow("JS", labourGradeRatesData.getJS(),
@@ -110,6 +102,30 @@ public class BudgetData implements Serializable {
     }
 
     /**
+     * The initPersonDay method initializes the current person day.
+     */
+    private void initPersonDay() {
+        currentPersonDay = new PersonDay();
+        currentPersonDay.setJSPersonDays(0.0f);
+        currentPersonDay.setDSPersonDays(0.0f);
+        currentPersonDay.setP1PersonDays(0.0f);
+        currentPersonDay.setP2PersonDays(0.0f);
+        currentPersonDay.setP3PersonDays(0.0f);
+        currentPersonDay.setP4PersonDays(0.0f);
+        currentPersonDay.setP5PersonDays(0.0f);
+        currentPersonDay.setP6PersonDays(0.0f);
+
+        System.out.println("init: " + "\n" + "JS: " + currentPersonDay.getJSPersonDays() + "\n" +
+                "DS: " + currentPersonDay.getDSPersonDays() + "\n" +
+                "P1: " + currentPersonDay.getP1PersonDays() + "\n" +
+                "P2: " + currentPersonDay.getP2PersonDays() + "\n" +
+                "P3: " + currentPersonDay.getP3PersonDays() + "\n" +
+                "P4: " + currentPersonDay.getP4PersonDays() + "\n" +
+                "P5: " + currentPersonDay.getP5PersonDays() + "\n" +
+                "P6: " + currentPersonDay.getP6PersonDays() + "\n");
+    }
+
+    /**
      * The save method saves the budget record to the database.
      */
     public void save() {
@@ -122,7 +138,17 @@ public class BudgetData implements Serializable {
         currentPersonDay.setP4PersonDays(rows.get(5).getPersonDays());
         currentPersonDay.setP5PersonDays(rows.get(6).getPersonDays());
         currentPersonDay.setP6PersonDays(rows.get(7).getPersonDays());
-        personDayEntityManager.persist(currentPersonDay);
+
+        System.out.println("save: " + "\n" + "JS: " + currentPersonDay.getJSPersonDays() + "\n" +
+                "DS: " + currentPersonDay.getDSPersonDays() + "\n" +
+                "P1: " + currentPersonDay.getP1PersonDays() + "\n" +
+                "P2: " + currentPersonDay.getP2PersonDays() + "\n" +
+                "P3: " + currentPersonDay.getP3PersonDays() + "\n" +
+                "P4: " + currentPersonDay.getP4PersonDays() + "\n" +
+                "P5: " + currentPersonDay.getP5PersonDays() + "\n" +
+                "P6: " + currentPersonDay.getP6PersonDays() + "\n");
+
+//        personDayEntityManager.persist(currentPersonDay);
     }
 
 
@@ -132,7 +158,7 @@ public class BudgetData implements Serializable {
      * @param personDayId the primary key of the budget record
      */
     public void load(int personDayId) {
-//        personDay = budgetEntityManager.find(personDayId);
+        personDayEntityManager.find(personDayId);
 //        if (personDay == null) {
 //            personDay = new PersonDay();
 //        }

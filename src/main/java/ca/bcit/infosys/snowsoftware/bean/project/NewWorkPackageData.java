@@ -1,9 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
-import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -11,7 +9,6 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -87,6 +84,9 @@ public class NewWorkPackageData implements Serializable {
      */
     @PostConstruct
     public void init() {
+        // TODO: remove
+        System.out.println("NewWorkPackageData.init()");
+
         projectId = "";
         selectedEngineer = "";
         workPackageId = "";
@@ -100,6 +100,9 @@ public class NewWorkPackageData implements Serializable {
      * Refreshes the form data.
      */
     public void refresh() {
+        // todo: remove print
+        System.out.println("NewWorkPackageData.refresh()");
+
         projectId = "";
         selectedEngineer = "";
         workPackageId = "";
@@ -170,7 +173,8 @@ public class NewWorkPackageData implements Serializable {
      */
     public String nextAction() {
         // navigate to the next modal
-        System.out.println("nextAction");
+        System.out.println("-- nextAction");
+        System.out.println(this);
         return "";
     }
 
@@ -185,10 +189,10 @@ public class NewWorkPackageData implements Serializable {
 //        workPackageData.editWorkPackage();
 
         // Save the budget data
-        // budgetData.save();
+//        budgetData.save();
 
         // get error message if any
-        System.out.println("saveAction");
+        System.out.println(" -- saveAction -- ");
         System.out.println(this);
         return "";
     }
@@ -199,6 +203,7 @@ public class NewWorkPackageData implements Serializable {
      * @return the current page
      */
     public String cancelAction() {
+        System.out.println(" -- cancelAction -- ");
         refresh();
         return "";
     }
