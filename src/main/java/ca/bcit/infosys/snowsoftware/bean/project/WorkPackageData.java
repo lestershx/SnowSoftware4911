@@ -615,35 +615,35 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             switch (grade) {
                 // represents JS
                 case ONE:
-                    hoursPerLGrade[0] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[0] += tsRow.calculateRowTotalHours();
                     break;
                 // represents DS
                 case TWO:
-                    hoursPerLGrade[ONE] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[ONE] += tsRow.calculateRowTotalHours();
                     break;
                 // represents P1
                 case THREE:
-                    hoursPerLGrade[TWO] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[TWO] += tsRow.calculateRowTotalHours();
                     break;
                 // represents P2
                 case FOUR:
-                    hoursPerLGrade[THREE] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[THREE] += tsRow.calculateRowTotalHours();
                     break;
                 // represents P3
                 case FIVE:
-                    hoursPerLGrade[FOUR] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[FOUR] += tsRow.calculateRowTotalHours();
                     break;
                 // represents P4
                 case SIX:
-                    hoursPerLGrade[FIVE] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[FIVE] += tsRow.calculateRowTotalHours();
                     break;
                 // represents P5
                 case SEVEN:
-                    hoursPerLGrade[SIX] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[SIX] += tsRow.calculateRowTotalHours();
                     break;
                 // represents P6
                 case NUM_LABOUR_GRADES:
-                    hoursPerLGrade[SEVEN] = tsRow.calculateRowTotalHours();
+                    hoursPerLGrade[SEVEN] += tsRow.calculateRowTotalHours();
                     break;
                 default:
                     break;
