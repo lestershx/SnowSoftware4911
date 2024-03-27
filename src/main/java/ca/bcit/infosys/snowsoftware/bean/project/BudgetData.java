@@ -1,6 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
-import ca.bcit.infosys.snowsoftware.access.project.PersonDaysEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.BudgetRow;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import jakarta.annotation.PostConstruct;
@@ -42,7 +42,7 @@ public class BudgetData implements Serializable {
      * The budget entity manager to access the budget records.
      */
     @Inject
-    private PersonDaysEntityManager personDaysEntityManager;
+    private PersonDayEntityManager personDayEntityManager;
 
     /**
      * The budget record for the project.
@@ -113,6 +113,7 @@ public class BudgetData implements Serializable {
      * The save method saves the budget record to the database.
      */
     public void save() {
+        // TODO: check if working correctly
         currentPersonDay.setJSPersonDays(rows.get(0).getPersonDays());
         currentPersonDay.setDSPersonDays(rows.get(1).getPersonDays());
         currentPersonDay.setP1PersonDays(rows.get(2).getPersonDays());
@@ -121,7 +122,7 @@ public class BudgetData implements Serializable {
         currentPersonDay.setP4PersonDays(rows.get(5).getPersonDays());
         currentPersonDay.setP5PersonDays(rows.get(6).getPersonDays());
         currentPersonDay.setP6PersonDays(rows.get(7).getPersonDays());
-        personDaysEntityManager.persist(currentPersonDay);
+        personDayEntityManager.persist(currentPersonDay);
     }
 
 
