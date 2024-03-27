@@ -12,7 +12,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -55,10 +54,6 @@ public class BudgetData implements Serializable {
      */
     private List<BudgetRow> rows;
 
-    private List<Float> personDays;
-    private List<String> labourGrades;
-    private List<Float> labourRates;
-
     /**
      * Represents a total amount of person days for all labour grades.
      */
@@ -82,6 +77,7 @@ public class BudgetData implements Serializable {
      */
     @PostConstruct
     public void init() {
+        // TODO: replace with actual data from the database
         currentPersonDay = new PersonDay();
         currentPersonDay.setJSPersonDays(1.0f);
         currentPersonDay.setDSPersonDays(1.0f);
@@ -128,13 +124,6 @@ public class BudgetData implements Serializable {
         personDaysEntityManager.persist(currentPersonDay);
     }
 
-    public PersonDay getCurrentPersonDay() {
-        return this.currentPersonDay;
-    }
-
-    public void setCurrentPersonDay(PersonDay pd) {
-        currentPersonDay = pd;
-    }
 
     /**
      * The load method loads the budget record from the database.
@@ -200,6 +189,24 @@ public class BudgetData implements Serializable {
      */
     public void setTotalCosts(BigDecimal totalCosts) {
         this.totalCosts = totalCosts;
+    }
+
+    /**
+     * Returns the current person day.
+     *
+     * @return the current person day
+     */
+    public PersonDay getCurrentPersonDay() {
+        return this.currentPersonDay;
+    }
+
+    /**
+     * Sets the current person day.
+     *
+     * @param pd the current person day
+     */
+    public void setCurrentPersonDay(PersonDay pd) {
+        currentPersonDay = pd;
     }
 
     /**

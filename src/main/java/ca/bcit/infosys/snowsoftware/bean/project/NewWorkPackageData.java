@@ -136,7 +136,9 @@ public class NewWorkPackageData implements Serializable {
             projectId = projectData.getCurrentProject().getProjectId();
             projectName = projectData.getCurrentProject().getProjectName();
         }
-        workPackageData.setCurrentWorkPackage(workPackage);
+        if (workPackage != null) {
+            workPackageData.setCurrentWorkPackage(workPackage);
+        }
         if (workPackageData.getCurrentWorkPackage() != null) {
             workPackageId =
                     workPackageData.getCurrentWorkPackage().getWorkPackageId();
@@ -167,12 +169,7 @@ public class NewWorkPackageData implements Serializable {
      * @return the next page
      */
     public String nextAction() {
-        // Save the work package data
-        // Save the budget data
-        // get error message if any
-        // close the modal
-        // open the next modal
-        // TODO: call save, then close this modal, then call next modal
+        // navigate to the next modal
         System.out.println("nextAction");
         return "";
     }
@@ -180,13 +177,16 @@ public class NewWorkPackageData implements Serializable {
     /**
      * Saves the form data and returns the next page. Used if the form is an
      * Edit Work Package form.
-     * TODO: add saveAction to WorkPackageData
      *
-     * @return the next page
+     * @return outcome, empty string.
      */
     public String saveAction() {
         // Save the work package data
+//        workPackageData.editWorkPackage();
+
         // Save the budget data
+        // budgetData.save();
+
         // get error message if any
         System.out.println("saveAction");
         System.out.println(this);
@@ -201,6 +201,18 @@ public class NewWorkPackageData implements Serializable {
     public String cancelAction() {
         refresh();
         return "";
+    }
+
+    /**
+     * Creates a new work package and PersonDay. Used if the form is a New
+     * Work Package form. Can be called in another method.
+     */
+    public void save() {
+        // Save the work package data
+//        workPackageData.addWorkPackage();
+
+        // Save the budget data
+//        budgetData.save();
     }
 
     /**
