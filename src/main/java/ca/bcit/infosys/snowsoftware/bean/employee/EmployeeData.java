@@ -581,6 +581,7 @@ public class EmployeeData implements Serializable {
             // Set flag indicating successful change
             usernameChangedSuccessfully = true;
             // Show success dialog
+
             PrimeFaces.current().executeScript("PF('successUserNameDialog').show()");
         } else {
             // Display error message if username change failed
