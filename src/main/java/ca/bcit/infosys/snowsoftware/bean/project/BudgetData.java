@@ -1,30 +1,17 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
-import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.access.project.PersonDaysEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.BudgetRow;
-import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
-import ca.bcit.infosys.snowsoftware.util.Message;
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.component.UIComponent;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.validator.ValidatorException;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import jakarta.transaction.Transactional;
-import org.primefaces.PrimeFaces;
-import org.primefaces.component.datatable.DataTable;
-import org.primefaces.event.CellEditEvent;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -35,10 +22,32 @@ import java.util.List;
  * @author Greg Song
  * @version 1.0
  */
-@Named("budgetTable")
+@Named("budgetData")
 @SessionScoped
 public class BudgetData implements Serializable {
+
+    /**
+     * The serial version UID.
+     */
+    @Serial
     private static final long serialVersionUID = 1L;
+
+    /**
+     * The labour grade rates data to access the labour grade rates.
+     */
+    @Inject
+    private LabourGradeRatesData labourGradeRatesData;
+
+    /**
+     * The budget entity manager to access the budget records.
+     */
+    @Inject
+    private PersonDaysEntityManager personDaysEntityManager;
+
+    /**
+     * The budget record for the project.
+     */
+    private PersonDay currentPersonDay;
 
     /**
      * The rows variable represents a list of budget table rows.
@@ -54,13 +63,12 @@ public class BudgetData implements Serializable {
      * Represents a total cost for all labour grades. Calculated as the sum
      * of costs for all labour grades.
      */
-    private float totalCosts;
+    private BigDecimal totalCosts;
 
     /**
      * The BudgetTable constructor initializes the budget table data.
      */
     public BudgetData() {
-
     }
 
     /**
@@ -69,17 +77,69 @@ public class BudgetData implements Serializable {
      */
     @PostConstruct
     public void init() {
+        // TODO: replace with actual data from the database
+        currentPersonDay = new PersonDay();
+        currentPersonDay.setJSPersonDays(1.0f);
+        currentPersonDay.setDSPersonDays(1.0f);
+        currentPersonDay.setP1PersonDays(1.0f);
+        currentPersonDay.setP2PersonDays(1.0f);
+        currentPersonDay.setP3PersonDays(1.0f);
+        currentPersonDay.setP4PersonDays(1.0f);
+        currentPersonDay.setP5PersonDays(1.0f);
+        currentPersonDay.setP6PersonDays(1.0f);
+
         rows = new ArrayList<>();
-        // Initialize items with default values
-        for (String labourGrade : Arrays.asList("JS", "DS", "P1", "P2", "P3",
-                "P4", "P5", "P6")) {
-            rows.add(new BudgetRow(labourGrade, 0.0f, 0.0f));
-        }
+        rows.add(new BudgetRow("JS", labourGradeRatesData.getJS(),
+                currentPersonDay.getJSPersonDays()));
+        rows.add(new BudgetRow("DS", labourGradeRatesData.getDS(),
+                currentPersonDay.getDSPersonDays()));
+        rows.add(new BudgetRow("P1", labourGradeRatesData.getP1(),
+                currentPersonDay.getP1PersonDays()));
+        rows.add(new BudgetRow("P2", labourGradeRatesData.getP2(),
+                currentPersonDay.getP2PersonDays()));
+        rows.add(new BudgetRow("P3", labourGradeRatesData.getP3(),
+                currentPersonDay.getP3PersonDays()));
+        rows.add(new BudgetRow("P4", labourGradeRatesData.getP4(),
+                currentPersonDay.getP4PersonDays()));
+        rows.add(new BudgetRow("P5", labourGradeRatesData.getP5(),
+                currentPersonDay.getP5PersonDays()));
+        rows.add(new BudgetRow("P6", labourGradeRatesData.getP6(),
+                currentPersonDay.getP6PersonDays()));
+
         calculateTotals();
     }
 
     /**
+     * The save method saves the budget record to the database.
+     */
+    public void save() {
+        currentPersonDay.setJSPersonDays(rows.get(0).getPersonDays());
+        currentPersonDay.setDSPersonDays(rows.get(1).getPersonDays());
+        currentPersonDay.setP1PersonDays(rows.get(2).getPersonDays());
+        currentPersonDay.setP2PersonDays(rows.get(3).getPersonDays());
+        currentPersonDay.setP3PersonDays(rows.get(4).getPersonDays());
+        currentPersonDay.setP4PersonDays(rows.get(5).getPersonDays());
+        currentPersonDay.setP5PersonDays(rows.get(6).getPersonDays());
+        currentPersonDay.setP6PersonDays(rows.get(7).getPersonDays());
+        personDaysEntityManager.persist(currentPersonDay);
+    }
+
+
+    /**
+     * The load method loads the budget record from the database.
+     *
+     * @param personDayId the primary key of the budget record
+     */
+    public void load(int personDayId) {
+//        personDay = budgetEntityManager.find(personDayId);
+//        if (personDay == null) {
+//            personDay = new PersonDay();
+//        }
+    }
+
+    /**
      * Gets the rows of the budget table.
+     *
      * @return a list of budget table rows
      */
     public List<BudgetRow> getRows() {
@@ -88,6 +148,7 @@ public class BudgetData implements Serializable {
 
     /**
      * Sets the rows of the budget table.
+     *
      * @param rows a list of budget table rows.
      */
     public void setRows(List<BudgetRow> rows) {
@@ -96,6 +157,7 @@ public class BudgetData implements Serializable {
 
     /**
      * Returns a total amount of person days for all rows.
+     *
      * @return a total amount of person days for all rows.
      */
     public float getTotalPersonDays() {
@@ -104,6 +166,7 @@ public class BudgetData implements Serializable {
 
     /**
      * Sets a total amount of person days for all rows.
+     *
      * @param totalPersonDays a total amount of person days for all rows.
      */
     public void setTotalPersonDays(float totalPersonDays) {
@@ -112,63 +175,50 @@ public class BudgetData implements Serializable {
 
     /**
      * Returns a total cost for all rows.
+     *
      * @return a total cost for all rows.
      */
-    public float getTotalCosts() {
+    public BigDecimal getTotalCosts() {
         return totalCosts;
     }
 
     /**
      * Sets a total cost for all rows.
+     *
      * @param totalCosts a total cost for all rows.
      */
-    public void setTotalCosts(float totalCosts) {
+    public void setTotalCosts(BigDecimal totalCosts) {
         this.totalCosts = totalCosts;
     }
 
-    //    public void onCellEdit(CellEditEvent event) {
-    //        Object oldValue = event.getOldValue();
-    //        Object newValue = event.getNewValue();
-    //
-    //        if (newValue != null && !newValue.equals(oldValue)) {
-    //            FacesMessage msg =
-    //            new FacesMessage(FacesMessage.SEVERITY_INFO,
-    //            "Cell Changed", "Old: " + oldValue + ", New:" + newValue);
-    //            FacesContext.getCurrentInstance().addMessage(null, msg);
-    //        }
-    //        calculateTotals();
-    //    }
+    /**
+     * Returns the current person day.
+     *
+     * @return the current person day
+     */
+    public PersonDay getCurrentPersonDay() {
+        return this.currentPersonDay;
+    }
 
     /**
-     * The onCellEdit method is called when a cell is edited in
-     * the budget table.
-     * TODO: currently not triggering updates in the browser.
-     * @param event a cell edit event.
+     * Sets the current person day.
+     *
+     * @param pd the current person day
      */
-    public void onCellEdit(CellEditEvent event) {
-        DataTable dataTable = (DataTable) event.getSource();
-        BudgetRow editedRow = (BudgetRow) dataTable.getRowData();
-        // Recalculate the cost
-        editedRow.calculateCost();
-        // Update the edited row in the browser
-        // RequestContext.getCurrentInstance().update("budgetTable:" +
-        // dataTable.getRowIndex());
-        // Recalculate totals
-        calculateTotals();
-        // Update the totals in the browser
-        // PrimeFaces.current().ajax().update(":budgetTable:totals");
+    public void setCurrentPersonDay(PersonDay pd) {
+        currentPersonDay = pd;
     }
 
     /**
      * Calculates the total amount of person days and the total cost for
      * all rows.
      */
-    private void calculateTotals() {
+    public void calculateTotals() {
         this.totalPersonDays = 0.0f;
-        this.totalCosts = 0.0f;
+        this.totalCosts = new BigDecimal("0.0");
         for (BudgetRow row : rows) {
             this.totalPersonDays += row.getPersonDays();
-            this.totalCosts += row.getCost();
+            this.totalCosts = this.totalCosts.add(row.getCost());
         }
     }
 }
