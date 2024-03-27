@@ -554,9 +554,19 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         return workPackages;
     }
 
+    /**
+     * Calculates the amount of PersonDays for a Work Package.
+     * @param workPackage to convert to PersonDays
+     * @return PersonDay object for the Work Package
+     */
     public PersonDay calculateExpense(WorkPackage workPackage) {
         TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
                 findByWorkPackageId(workPackage.getWorkPackageId());
+        // hashamp timesheetrows to employee
+        // sort the hashmap
+        // sum the hrs in the timesheet row per day
+        // do not worry about ot, flex, just raw hour numbers
+
         return new PersonDay();
     }
 }
