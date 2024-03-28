@@ -1,6 +1,7 @@
 package ca.bcit.infosys.snowsoftware.model.budget;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Objects;
 
 /**
@@ -20,7 +21,7 @@ public class BudgetRow implements Serializable {
     /**
      * Represents a labour rate, in $/day for each labour grade.
      */
-    private float labourRate;
+    private BigDecimal labourRate;
 
     /**
      * Represents an amount of person days for each labour grade.
@@ -31,7 +32,7 @@ public class BudgetRow implements Serializable {
      * Represents a cost for each labour grade. Calculated as personDays *
      * labourRate.
      */
-    private float cost;
+    private BigDecimal cost;
 
     /**
      * The BudgetTableRow constructor initializes the budget table data.
@@ -46,10 +47,10 @@ public class BudgetRow implements Serializable {
      * calculated as personDays * labourRate.
      *
      * @param labourGrade the labour grade.
-     * @param labourRate the labour rate of the labour grade.
-     * @param personDays the amount of person days for the labour grade.
+     * @param labourRate  the labour rate of the labour grade.
+     * @param personDays  the amount of person days for the labour grade.
      */
-    public BudgetRow(String labourGrade, float labourRate,
+    public BudgetRow(String labourGrade, BigDecimal labourRate,
                      float personDays) {
         this.labourGrade = labourGrade;
         this.labourRate = labourRate;
@@ -80,7 +81,7 @@ public class BudgetRow implements Serializable {
      *
      * @return labourRate
      */
-    public float getLabourRate() {
+    public BigDecimal getLabourRate() {
         return labourRate;
     }
 
@@ -89,7 +90,7 @@ public class BudgetRow implements Serializable {
      *
      * @param labourRate the labour rate.
      */
-    public void setLabourRate(float labourRate) {
+    public void setLabourRate(BigDecimal labourRate) {
         this.labourRate = labourRate;
         calculateCost();
     }
@@ -118,15 +119,16 @@ public class BudgetRow implements Serializable {
      *
      * @return cost
      */
-    public float getCost() {
+    public BigDecimal getCost() {
         return cost;
     }
 
     /**
      * The setCost method sets the cost.
+     *
      * @param cost the cost.
      */
-    public void setCost(float cost) {
+    public void setCost(BigDecimal cost) {
         this.cost = cost;
     }
 
@@ -135,11 +137,12 @@ public class BudgetRow implements Serializable {
      * Helper method to calculate the cost for each labour grade.
      */
     public void calculateCost() {
-        this.cost = this.personDays * this.labourRate;
+        this.cost = labourRate.multiply(BigDecimal.valueOf(personDays));
     }
 
     /**
      * The equals method compares two BudgetTableRow objects.
+     *
      * @param o the object to compare.
      * @return true if the objects are equal, false otherwise.
      */
@@ -151,15 +154,16 @@ public class BudgetRow implements Serializable {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        BudgetRow that = (BudgetRow) o;
-        return Float.compare(labourRate, that.labourRate) == 0
-                && Float.compare(personDays, that.personDays) == 0
-                && Float.compare(cost, that.cost) == 0
-                && Objects.equals(labourGrade, that.labourGrade);
+        BudgetRow budgetRow = (BudgetRow) o;
+        return Float.compare(personDays, budgetRow.personDays) == 0
+                && Objects.equals(labourGrade, budgetRow.labourGrade)
+                && Objects.equals(labourRate, budgetRow.labourRate)
+                && Objects.equals(cost, budgetRow.cost);
     }
 
     /**
      * The hashCode method returns the hash code of the BudgetTableRow object.
+     *
      * @return the hash code of the BudgetTableRow object.
      */
     @Override
@@ -170,6 +174,7 @@ public class BudgetRow implements Serializable {
     /**
      * The toString method returns the string representation of the
      * BudgetTableRow object.
+     *
      * @return the string representation of the BudgetTableRow object.
      */
     @Override
