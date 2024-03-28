@@ -599,6 +599,8 @@ public class EmployeeData implements Serializable {
             return employee.getLabourGradeId() == P6;
         }
 
+        // TODO: add this line for employeeId once employeeId gets updated to string
+        // employee.getEmployeeId().contains(filterText)
         return employee.getFirstName().toLowerCase().contains(filterText)
             || employee.getLastName().toLowerCase().contains(filterText)
             || employee.getSupervisor().getFirstName().toLowerCase().
