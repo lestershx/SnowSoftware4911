@@ -14,9 +14,6 @@
         <h:form id="employeeListHRSAForm">
             <p:growl id="employeeListHRSAForm-msgs" showDetail="true" />
 
-            <!--    Employee Datatable    -->
-            <!-- TODO: Need to add filter bars to datatable -->
-
             <p:dataTable id="empListHRSAtable"
                          widgetVar="empListHRSAtable"
                          var="employee"
@@ -36,22 +33,19 @@
             >
                 <f:facet name="header">
                     <div class="flex justify-content-end">
-                        <p:inputText id="globalFilter" onkeyup="PF('empListHRSAtable').filter()" style="width:300px"
+                        <p:inputText id="globalEmployeeFilter" onkeyup="PF('empListHRSAtable').filter()"
                                      placeholder="#{msgs.searchEmployees}" />
                     </div>
                 </f:facet>
                 <!-- Employee ID-->
                 <p:column headerText="#{msgs.employeeListEmployeeID}" styleClass="data-table-cell-text">
-                    <!-- filterBy="#{employee.employeeID}"-->
                     <h:outputText value="#{employee.employeeId}" />
                 </p:column>
 
                 <!-- First Name-->
                 <p:column headerText="#{msgs.employeeListFirstName}"
                           styleClass="data-table-cell-text">
-                    <!--                          width="100" -->
-                    <!--                          filterBy="#{employee.firstName}"-->
-                    <!--                  >-->
+                    <!--      sortBy="#{employee.firstName}"-->
                     <h:outputText value="#{employee.firstName}" />
                 </p:column>
 
@@ -59,15 +53,14 @@
                 <p:column
                         headerText="#{msgs.employeeListLastName}"
                         styleClass="data-table-cell-text">
-                    <!--                          filterBy="#{employee.lastName}"-->
-                    <!--                    >-->
+                        <!-- sortBy="#{employee.lastName}"-->
                     <h:outputText value="#{employee.lastName}" />
                 </p:column>
 
                 <!-- Labour Grade -->
                 <p:column headerText="#{msgs.employeeListLabourGrade}"
                           styleClass="data-table-cell-text">
-                    <!--          filterBy="#{employee.labourGrade}"-->
+                    <!--          sortBy="#{employee.labourGradeId}"-->
                     <h:outputText value="#{EmployeeData.getLabourGradeEnum(employee.labourGradeId)}" />
                 </p:column>
 
@@ -75,7 +68,7 @@
                 <p:column
                         headerText="#{msgs.supervisor.toUpperCase()}"
                         styleClass="data-table-cell-text">
-                    <!--          filterBy="#{employee.supervisors}"-->
+                    <!--          sortBy="#{EmployeeData.getSupervisorFullName(employee)}"-->
                     <h:outputText value="#{EmployeeData.getSupervisorFullName(employee)}" />
                 </p:column>
 
