@@ -40,11 +40,6 @@ public class NavigationData implements Serializable {
     public static final String PROJECT_OUTCOME = "projectList";
 
     /**
-     * Represents the outcome for the work package list page.
-     */
-    public static final String WORK_PACKAGE_OUTCOME = "workPackageList";
-
-    /**
      * Represents the outcome for the approve timesheet list page.
      */
     public static final String APPROVE_TIMESHEET_OUTCOME =
@@ -102,12 +97,6 @@ public class NavigationData implements Serializable {
     private boolean isProjectListVisible;
 
     /**
-     * Represents the visibility of the work package list tab.
-     * FIXME: This is in some of the wireframes, but unused.
-     */
-    private boolean isWorkPackageListVisible;
-
-    /**
      * Represents the visibility of the approve timesheet list tab.
      */
     private boolean isApproveTimesheetListVisible;
@@ -158,7 +147,6 @@ public class NavigationData implements Serializable {
         this.isListVisible = false;
         this.isEmployeeListVisible = false;
         this.isProjectListVisible = false;
-        this.isWorkPackageListVisible = false;
         this.isApproveTimesheetListVisible = false;
         this.isReportVisible = false;
         this.isWeeklyReportVisible = false;
@@ -174,17 +162,9 @@ public class NavigationData implements Serializable {
             }
         }
 
-        System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " + isProjectListVisible + " " + isWorkPackageListVisible + " " + isApproveTimesheetListVisible + " " + isReportVisible + " " + isWeeklyReportVisible + " " + isMonthlyReportVisible + " " + isStatusReportVisible);
+        System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " + isProjectListVisible + " " + isApproveTimesheetListVisible + " " + isReportVisible + " " + isWeeklyReportVisible + " " + isMonthlyReportVisible + " " + isStatusReportVisible);
     }
 
-    /**
-     * Toggles the Navigation Bar settings for the employee manager.
-     */
-    private void toggleEmployeeManagerView() {
-        this.isListVisible = true;
-        this.isEmployeeListVisible = true;
-        this.isProjectListVisible = true;
-    }
 
     /**
      * Toggles the Navigation Bar settings for the project manager.
@@ -205,7 +185,6 @@ public class NavigationData implements Serializable {
         this.isListVisible = true;
         this.isEmployeeListVisible = true;
         this.isProjectListVisible = true;
-        this.isWorkPackageListVisible = true;
         this.isApproveTimesheetListVisible = true;
         this.isReportVisible = true;
         this.isWeeklyReportVisible = true;
@@ -219,7 +198,6 @@ public class NavigationData implements Serializable {
     private void toggleHumanResourceView() {
         this.isListVisible = true;
         this.isEmployeeListVisible = true;
-        this.isWorkPackageListVisible = true;
     }
 
     /**
@@ -275,15 +253,6 @@ public class NavigationData implements Serializable {
      */
     public boolean isProjectListVisible() {
         return isProjectListVisible;
-    }
-
-    /**
-     * Returns the visibility of the work package list tab.
-     *
-     * @return boolean
-     */
-    public boolean isWorkPackageListVisible() {
-        return isWorkPackageListVisible;
     }
 
     /**
@@ -350,15 +319,6 @@ public class NavigationData implements Serializable {
     }
 
     /**
-     * Navigate to the work package list page.
-     *
-     * @return String outcome
-     */
-    public String workPackageListAction() {
-        return WORK_PACKAGE_OUTCOME;
-    }
-
-    /**
      * Navigates to the timesheet approval page.
      *
      * @return String outcome
@@ -419,5 +379,13 @@ public class NavigationData implements Serializable {
      */
     public String accessDeniedAction() {
         return ACCESS_DENIED_OUTCOME;
+    }
+
+    public String loginCheck() {
+        if (!login.loginCheck().equals(LOGIN_OUTCOME)) {
+            return LOGIN_OUTCOME;
+        } else {
+            return null;
+        }
     }
 }
