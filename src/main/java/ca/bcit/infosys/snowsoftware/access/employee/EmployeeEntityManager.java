@@ -129,7 +129,47 @@ public class EmployeeEntityManager implements Serializable {
 
     // getHREmployee()
 
-    // getAllProjectManagers()
+    /**
+     * Get all Employee records from the database who have created a project.
+     *
+     * @return a list of all "project manager" Employee Records.
+     */
+    public List<Employee> getAllProjectManagers() {
+        try {
+            String queryString = "SELECT DISTINCT e FROM Employee e "
+                + "JOIN ProjectEmployee pe "
+                + "ON e.employeeId = pe.compositeId.employeeId "
+                + "WHERE pe.associatedType = 'CREATED'";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+                return query.getResultList();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
+    }
+
+    public boolean checkIfProjectManager(int employeeId) {
+        try {
+            String queryString = "SELECT DISTINCT e FROM Employee e "
+            + "JOIN ProjectEmployee pe "
+            + "ON e.employeeId = pe.compositeId.employeeId "
+            + "WHERE pe.compositeId.employeeId = :employeeId "
+            + "AND pe.associatedType = 'CREATED'";
+        TypedQuery<Employee> query = entityManager.createQuery(
+            queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            // if the query returns a result, then the employee is a project manager
+            return query.getResultList() != null;
+        } catch (NoResultException e) {
+            // No result means the employee is not a project manager
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+
     
     /**
      * Sets a supervisor to an employee.

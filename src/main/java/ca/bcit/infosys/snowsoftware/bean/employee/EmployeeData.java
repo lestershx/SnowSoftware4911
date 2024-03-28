@@ -215,6 +215,28 @@ public class EmployeeData implements Serializable {
     }
 
     /**
+     * Returns all employees who are project managers.
+     * That means that the employees have created projects.
+     * 
+     * @return List of Employees
+     */
+    public List<Employee> getAllProjectManagers() {
+        return employeeEntityManager.getAllProjectManagers();
+    }
+
+    /**
+     * Checks if the current employee is a project manager.
+     * A project manager is an employee who has created projects.
+     * 
+     * @return true if the current employee is a project manager, false otherwise
+     */
+    public boolean isCurrentEmployeeProjectManager() {
+        System.out.println("Getting current employee is a project manager? " 
+            + employeeEntityManager.checkIfProjectManager(currentEmployee.getEmployeeId()));
+        return employeeEntityManager.checkIfProjectManager(currentEmployee.getEmployeeId());
+    }
+
+    /**
      * Edits an Employee record in the database.
      * @return a string for navigation
      */

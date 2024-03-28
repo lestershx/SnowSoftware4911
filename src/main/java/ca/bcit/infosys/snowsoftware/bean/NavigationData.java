@@ -1,7 +1,9 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.employee.LoginData;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -128,6 +130,13 @@ public class NavigationData implements Serializable {
     private LoginData login;
 
     /**
+     * The EmployeeEntityManager that handles CRUD operations
+     * for the Employee table.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
+
+    /**
      * Represents the employee data. Used to get the current employee.
      */
     @Inject
@@ -157,12 +166,16 @@ public class NavigationData implements Serializable {
             if (employeeData.getCurrentEmployee().isSystemAdmin()) {
                 toggleAdminView();
             }
-            if (employeeData.getCurrentEmployee().isHumanResource()) {
+            else if (employeeData.getCurrentEmployee().isHumanResource()) {
                 toggleHumanResourceView();
             }
+            else if (employeeData.isCurrentEmployeeProjectManager()) {
+                toggleProjectManagerView();
+            }
         }
-
-        System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " + isProjectListVisible + " " + isApproveTimesheetListVisible + " " + isReportVisible + " " + isWeeklyReportVisible + " " + isMonthlyReportVisible + " " + isStatusReportVisible);
+        System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " 
+            + isProjectListVisible + " " + isApproveTimesheetListVisible + " " + isReportVisible + " " 
+            + isWeeklyReportVisible + " " + isMonthlyReportVisible + " " + isStatusReportVisible);
     }
 
 
@@ -381,11 +394,4 @@ public class NavigationData implements Serializable {
         return ACCESS_DENIED_OUTCOME;
     }
 
-    public String loginCheck() {
-        if (!login.loginCheck().equals(LOGIN_OUTCOME)) {
-            return LOGIN_OUTCOME;
-        } else {
-            return null;
-        }
-    }
 }
