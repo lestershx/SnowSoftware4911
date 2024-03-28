@@ -116,9 +116,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     private WorkPackage newWorkPackage;
 
-    @Inject
-    private NewWorkPackageData newWorkPackageData;
-
     /**
      * Post construct method that initializes the lists of work packages.
      */
@@ -139,6 +136,15 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String addWorkPackage() {
+        System.out.println("Adding work package");
+        System.out.println("New work package: " + newWorkPackage);
+        System.out.println("New work package parent: "
+                + newWorkPackage.getParentWorkPackageId());
+
+        System.out.println("Current project: "
+                + projectData.getCurrentProject().getProjectId());
+        System.out.println("Current work package: " + currentWorkPackage);
+
         return null;
     }
 
