@@ -13,16 +13,6 @@
     <ui:composition>
         <h:form id="employeeListHRSAForm">
             <p:growl id="employeeListHRSAForm-msgs" showDetail="true" />
-            <div class="employeePageHeader">
-                <!-- TODO: implement search bar -->
-                <!-- Search bar -->
-                <!--            <div class="ui-inputgroup employeeListSearchBar">-->
-                <!--                <span class="ui-inputgroup-addon">-->
-                <!--                    <util:primeFacesIcon icon="search" />-->
-                <!--                </span>-->
-                <!--                <p:inputText id="employeeListSearch" onkeyup="" placeholder="Search" size="30"/>-->
-                <!--            </div>-->
-            </div>
 
             <!--    Employee Datatable    -->
             <!-- TODO: Need to add filter bars to datatable -->
@@ -39,7 +29,17 @@
                          rowSelectMode="add"
                          paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"
                          currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
-                         rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}">
+                         rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"
+                         emptyMessage="#{msgs.noEmployeesFound}"
+                         filteredValue="#{EmployeeData.filteredEmployeeList}"
+                         globalFilterFunction="#{EmployeeData.globalFilterFunction}"
+            >
+                <f:facet name="header">
+                    <div class="flex justify-content-end">
+                        <p:inputText id="globalFilter" onkeyup="PF('empListHRSAtable').filter()" style="width:300px"
+                                     placeholder="#{msgs.searchEmployees}" />
+                    </div>
+                </f:facet>
                 <!-- Employee ID-->
                 <p:column headerText="#{msgs.employeeListEmployeeID}" styleClass="data-table-cell-text">
                     <!-- filterBy="#{employee.employeeID}"-->

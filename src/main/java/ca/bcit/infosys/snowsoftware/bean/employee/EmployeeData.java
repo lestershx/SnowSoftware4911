@@ -11,9 +11,11 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
 import org.primefaces.PrimeFaces;
+import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
 import java.util.regex.Matcher;
@@ -108,10 +110,15 @@ public class EmployeeData implements Serializable {
     private String searchSupervisorText;
 
     /**
-     * Represents a list of employees visible for certain roles and pages, such
-     * as Employee Manager, Human Resources, etc.
+     * Represents a list of employees visible for Human Resources
+     * and System Admin Users.
      */
     private List<Employee> employeeList;
+
+    /**
+     * Represents a list of employees that have gotten filtered by the search.
+     */
+    private List<Employee> filteredEmployeeList;
 
     /**
      * Getter for the currentEmployee.
@@ -199,11 +206,6 @@ public class EmployeeData implements Serializable {
     public void setSearchSupervisorText(String searchSupervisorText) {
         this.searchSupervisorText = searchSupervisorText;
     }
-
-    /* TODO: this method should refresh list based on your role.
-        ie if you are a PM, employeeList should only show employees associated
-        with the projects you are managing.
-     */
 
     /**
      * Returns all employees required in view based on role.
@@ -544,5 +546,65 @@ public class EmployeeData implements Serializable {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
         
         return employee != null && employee.getEmployeeId() != employeeId;
-    }    
+    }
+
+    /**
+     * Getter for filtered Employee List.
+     *
+     * @return the filtered employee List
+     */
+    public List<Employee> getFilteredEmployeeList() {
+        return filteredEmployeeList;
+    }
+
+    /**
+     * Setter for filtered Employee List.
+     *
+     * @param filteredEmployeeList the list that we want the filtered list to be
+     */
+    public void setFilteredEmployeeList(
+        List<Employee> filteredEmployeeList) {
+        this.filteredEmployeeList = filteredEmployeeList;
+    }
+
+    /**
+     *
+     * @param value
+     * @param filter
+     * @return
+     */
+    public boolean globalFilterFunction(Object value, Object filter, Locale locale) {
+        String filterText = (filter == null) ? null : filter.toString().trim().toLowerCase();
+        if (LangUtils.isBlank(filterText)) {
+            return true;
+        }
+
+        Employee employee = (Employee) value;
+
+        if (filterText.equalsIgnoreCase("js")) {
+            return employee.getLabourGradeId() == JS;
+        } else if (filterText.equalsIgnoreCase("ds")) {
+            return employee.getLabourGradeId() == DS;
+        } else if (filterText.equalsIgnoreCase("p1")) {
+            return employee.getLabourGradeId() == P1;
+        } else if (filterText.equalsIgnoreCase("p2")) {
+            return employee.getLabourGradeId() == P2;
+        } else if (filterText.equalsIgnoreCase("p3")) {
+            return employee.getLabourGradeId() == P3;
+        } else if (filterText.equalsIgnoreCase("p4")) {
+            return employee.getLabourGradeId() == P4;
+        } else if (filterText.equalsIgnoreCase("p5")) {
+            return employee.getLabourGradeId() == P5;
+        } else if (filterText.equalsIgnoreCase("p6")) {
+            return employee.getLabourGradeId() == P6;
+        }
+
+        return employee.getFirstName().toLowerCase().contains(filterText)
+            || employee.getLastName().toLowerCase().contains(filterText)
+            || employee.getSupervisor().getFirstName().toLowerCase().
+            contains(filterText)
+            || employee.getSupervisor().getLastName().toLowerCase().
+            contains(filterText);
+    }
+
 }
