@@ -115,20 +115,22 @@ public class BudgetData implements Serializable {
         currentPersonDay.setP5PersonDays(0.0f);
         currentPersonDay.setP6PersonDays(0.0f);
 
-        System.out.println("init: " + "\n" + "JS: " + currentPersonDay.getJSPersonDays() + "\n" +
-                "DS: " + currentPersonDay.getDSPersonDays() + "\n" +
-                "P1: " + currentPersonDay.getP1PersonDays() + "\n" +
-                "P2: " + currentPersonDay.getP2PersonDays() + "\n" +
-                "P3: " + currentPersonDay.getP3PersonDays() + "\n" +
-                "P4: " + currentPersonDay.getP4PersonDays() + "\n" +
-                "P5: " + currentPersonDay.getP5PersonDays() + "\n" +
-                "P6: " + currentPersonDay.getP6PersonDays() + "\n");
+//        System.out.println("init: " + "\n" + "JS: " + currentPersonDay
+//        .getJSPersonDays() + "\n" +
+//                "DS: " + currentPersonDay.getDSPersonDays() + "\n" +
+//                "P1: " + currentPersonDay.getP1PersonDays() + "\n" +
+//                "P2: " + currentPersonDay.getP2PersonDays() + "\n" +
+//                "P3: " + currentPersonDay.getP3PersonDays() + "\n" +
+//                "P4: " + currentPersonDay.getP4PersonDays() + "\n" +
+//                "P5: " + currentPersonDay.getP5PersonDays() + "\n" +
+//                "P6: " + currentPersonDay.getP6PersonDays() + "\n");
     }
 
     /**
      * The save method saves the budget record to the database.
      */
     public void save() {
+        System.out.println("-- BudgetData: save --");
         // TODO: check if working correctly
         currentPersonDay.setJSPersonDays(rows.get(0).getPersonDays());
         currentPersonDay.setDSPersonDays(rows.get(1).getPersonDays());
@@ -147,8 +149,11 @@ public class BudgetData implements Serializable {
                 "P4: " + currentPersonDay.getP4PersonDays() + "\n" +
                 "P5: " + currentPersonDay.getP5PersonDays() + "\n" +
                 "P6: " + currentPersonDay.getP6PersonDays() + "\n");
-
-//        personDayEntityManager.persist(currentPersonDay);
+        try {
+            personDayEntityManager.merge(currentPersonDay);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 

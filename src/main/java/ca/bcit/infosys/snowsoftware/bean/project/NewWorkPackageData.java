@@ -1,6 +1,7 @@
 package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
@@ -9,6 +10,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -47,6 +49,9 @@ public class NewWorkPackageData implements Serializable {
      */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
+
+    @Inject
+    private WorkPackageEntityManager workPackageEntityManager;
 
     /**
      * The work package ID.
@@ -159,10 +164,46 @@ public class NewWorkPackageData implements Serializable {
      * @return the WorkPackage object
      */
     public WorkPackage getWorkPackage() {
+        // if workPackageId already exists it is editing so just upating
+        // the work package
+        // else create a new work package
+        if (workPackageId != null && !workPackageId.isEmpty()) {
+            return updateWorkPackage();
+        } else {
+            return createWorkPackage();
+        }
+//        var workPackage = new WorkPackage();
+//        workPackage.setWorkPackageId(workPackageId);
+//        workPackage.setProjectId(projectId);
+//        workPackage.setParentWorkPackageId(parentWorkPackageId);
+//        return workPackage;
+    }
+
+    /**
+     * Creates a new work package.
+     *
+     * @return the new work package
+     */
+    private WorkPackage createWorkPackage() {
+        // set all required fields
         var workPackage = new WorkPackage();
-        workPackage.setWorkPackageId(workPackageId);
         workPackage.setProjectId(projectId);
         workPackage.setParentWorkPackageId(parentWorkPackageId);
+        workPackage.setCreatedDate(LocalDate.now());
+        workPackage.setInitialEstimate(budgetData.getCurrentPersonDay());
+        return workPackage;
+    }
+
+    /**
+     * Updates the work package.
+     *
+     * @return the updated work package
+     */
+    private WorkPackage updateWorkPackage() {
+        var workPackage = workPackageData.getCurrentWorkPackage();
+//        workPackage.setProjectId(projectId);
+//        workPackage.setParentWorkPackageId(parentWorkPackageId);
+        // todo fix
         return workPackage;
     }
 
@@ -172,9 +213,26 @@ public class NewWorkPackageData implements Serializable {
      * @return the next page
      */
     public String nextAction() {
-        // navigate to the next modal
-        System.out.println("-- nextAction");
-        System.out.println(this);
+        // todo: remove prints
+        System.out.println("-- NewWorkPackageData: nextAction --");
+        System.out.println(getWorkPackage());
+        // save the work package data
+        try {
+            System.out.println("\t NewWorkPackageData: Saving work package");
+            WorkPackage workPackage = getWorkPackage();
+            workPackage.setCreatedDate(LocalDate.now());
+        } catch (Exception e) {
+            System.out.println("\t NewWorkPackageData: Error saving work " +
+                    "package");
+            e.printStackTrace();
+        }
+        // call budgetData.save() to save the budget data
+
+        // if successful show the Assign Employees dialog
+        // else show an error message
+        workPackageData.showAssignEmployeesWPDialog(getWorkPackage());
+        // close the current dialog
+//        System.out.println(this);
         return "";
     }
 
@@ -189,11 +247,12 @@ public class NewWorkPackageData implements Serializable {
 //        workPackageData.editWorkPackage();
 
         // Save the budget data
-//        budgetData.save();
-
+        budgetData.save();
+        System.out.println("budgetData" + budgetData.getCurrentPersonDay().getPersonDayId()
+        );
         // get error message if any
         System.out.println(" -- saveAction -- ");
-        System.out.println(this);
+//        System.out.println(this);
         return "";
     }
 
