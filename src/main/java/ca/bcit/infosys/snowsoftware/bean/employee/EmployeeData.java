@@ -568,10 +568,11 @@ public class EmployeeData implements Serializable {
     }
 
     /**
+     * Filter function used to return whether an employee matches the text in the input box.
      *
-     * @param value
-     * @param filter
-     * @return
+     * @param value text for employee to match
+     * @param filter Employees that match
+     * @return boolean if employee matches the text value
      */
     public boolean globalFilterFunction(Object value, Object filter, Locale locale) {
         String filterText = (filter == null) ? null : filter.toString().trim().toLowerCase();
@@ -581,32 +582,39 @@ public class EmployeeData implements Serializable {
 
         Employee employee = (Employee) value;
 
-        if (filterText.equalsIgnoreCase("js")) {
-            return employee.getLabourGradeId() == JS;
-        } else if (filterText.equalsIgnoreCase("ds")) {
-            return employee.getLabourGradeId() == DS;
-        } else if (filterText.equalsIgnoreCase("p1")) {
-            return employee.getLabourGradeId() == P1;
-        } else if (filterText.equalsIgnoreCase("p2")) {
-            return employee.getLabourGradeId() == P2;
-        } else if (filterText.equalsIgnoreCase("p3")) {
-            return employee.getLabourGradeId() == P3;
-        } else if (filterText.equalsIgnoreCase("p4")) {
-            return employee.getLabourGradeId() == P4;
-        } else if (filterText.equalsIgnoreCase("p5")) {
-            return employee.getLabourGradeId() == P5;
-        } else if (filterText.equalsIgnoreCase("p6")) {
-            return employee.getLabourGradeId() == P6;
-        }
-
-        // TODO: add this line for employeeId once employeeId gets updated to string
+        // TODO: add this line in return for employeeId once employeeId gets updated to string
         // employee.getEmployeeId().contains(filterText)
-        return employee.getFirstName().toLowerCase().contains(filterText)
+        return matchesLabourGradeId(filterText, employee.getLabourGradeId())
+            || employee.getFirstName().toLowerCase().contains(filterText)
             || employee.getLastName().toLowerCase().contains(filterText)
-            || employee.getSupervisor().getFirstName().toLowerCase().
-            contains(filterText)
-            || employee.getSupervisor().getLastName().toLowerCase().
-            contains(filterText);
+            || (employee.getFirstName() + " "
+            + employee.getLastName()).toLowerCase().contains(filterText)
+            || employee.getSupervisor().getFirstName().toLowerCase().contains(filterText)
+            || employee.getSupervisor().getLastName().toLowerCase().contains(filterText)
+            || (employee.getSupervisor().getFirstName()
+            + " " + employee.getSupervisor().getLastName()).toLowerCase().contains(filterText);
+    }
+
+    /**
+     * Helper function for globalFilterFunction to match the text for
+     * labour grade.
+     *
+     * @param filterText as the text we want to match
+     * @param labourGradeId labourGrade id of the employee to match
+     * @return boolean if the filterText matches the employee labourGradeId
+     */
+    public boolean matchesLabourGradeId(String filterText, int labourGradeId) {
+        return switch (filterText.toLowerCase()) {
+            case "js" -> labourGradeId == JS;
+            case "ds" -> labourGradeId == DS;
+            case "p1" -> labourGradeId == P1;
+            case "p2" -> labourGradeId == P2;
+            case "p3" -> labourGradeId == P3;
+            case "p4" -> labourGradeId == P4;
+            case "p5" -> labourGradeId == P5;
+            case "p6" -> labourGradeId == P6;
+            default -> false;
+        };
     }
 
 }
