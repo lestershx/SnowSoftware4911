@@ -273,7 +273,7 @@ public class EmployeeEntityManager implements Serializable {
     }
 
     @Transactional
-    public Set<Employee> getEmployeesAssignedToApprover(int approverId) {
+    public Set<Integer> getEmployeesAssignedToApprover(int approverId) {
         Query query = entityManager.createNativeQuery(
             "SELECT e.employeeId " +
                 "FROM Employee e " +

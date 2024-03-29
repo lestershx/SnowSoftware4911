@@ -13,10 +13,7 @@ import jakarta.inject.Inject;
 import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
-import java.util.List;
-import java.util.Objects;
-import java.util.ResourceBundle;
-import java.util.Set;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -548,6 +545,12 @@ public class EmployeeData implements Serializable {
     }
 
     public Set<Employee> getEmployeesAssignedToApprover() {
-        return employeeEntityManager.getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
+        Set<Employee> employees = new HashSet<>();
+        Set<Integer> employeeIds = employeeEntityManager.
+            getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
+        for (Integer eid : employeeIds) {
+            employees.add(employeeEntityManager.find(eid));
+        }
+        return employees;
     }
 }

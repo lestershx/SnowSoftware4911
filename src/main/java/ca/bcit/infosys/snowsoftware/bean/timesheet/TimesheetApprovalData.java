@@ -37,13 +37,14 @@ public class TimesheetApprovalData implements Serializable {
     }
 
     public List<Timesheet> getTimesheetsToApprove() {
-        timesheetsToApprove.clear();
         Set<Employee> employeesToApprove = employeeData.
             getEmployeesAssignedToApprover();
 
         for (Employee emp : employeesToApprove) {
-            timesheetsToApprove = Arrays.stream(timesheetEntityManager.
-                getAll(emp.getEmployeeId())).toList();
+            for (Timesheet ts : Arrays.stream(timesheetEntityManager.
+                getAll(emp.getEmployeeId())).toList()) {
+                timesheetsToApprove.add(ts);
+            }
         }
 
         return timesheetsToApprove;
