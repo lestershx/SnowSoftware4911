@@ -16,6 +16,7 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
 import java.util.ResourceBundle;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -544,5 +545,9 @@ public class EmployeeData implements Serializable {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
         
         return employee != null && employee.getEmployeeId() != employeeId;
-    }    
+    }
+
+    public Set<Employee> getEmployeesAssignedToApprover() {
+        return employeeEntityManager.getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
+    }
 }
