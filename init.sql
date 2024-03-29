@@ -312,7 +312,7 @@ INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
 VALUES
    (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
    (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 22, 72, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 10, 22, 72, 1),
    (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
    (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
    (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),

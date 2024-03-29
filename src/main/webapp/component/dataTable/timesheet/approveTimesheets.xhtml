@@ -24,29 +24,29 @@
             </p:column>
             <!-- Created Date -->
             <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" >
-                <h:outputText value="placeholder"/>
+                <h:outputText value="#{ts.createdDate}"/>
             </p:column>
             <!-- End Date -->
             <p:column headerText="#{msgs.endDate}" styleClass="column-bordered" >
-                <h:outputText value="placeholder"/>
+                <h:outputText value="#{ts.endDate}"/>
             </p:column>
             <!-- Overtime Hours-->
             <p:column headerText="#{msgs.overtime}" styleClass="column-bordered" >
-                <h:outputText value="placeholder"/>
+                <h:outputText value="#{ts.overtime}"/>
             </p:column>
             <!-- Overtime Hours-->
             <p:column headerText="#{msgs.flex}" styleClass="column-bordered" >
-                <h:outputText value="placeholder"/>
+                <h:outputText value="#{ts.flextime}"/>
             </p:column>
             <!-- Total Hours -->
             <p:column headerText="#{msgs.totalHours}" styleClass="column-bordered" >
-                <h:outputText value="placeholder"/>
+                <h:outputText value="#{ts.totalHours}"/>
             </p:column>
-            <!-- View Approve Timesheet -->
-            <!-- Add Employees -->
+            <!-- View Timesheet -->
             <p:column width="20">
-                <p:commandButton icon="pi pi-file bold-icon"
-                                 styleClass="ui-button-link"/>
+                <p:commandLink action="#{TimesheetData.viewTimesheet(tsl)}">
+                    <i class="pi pi-file-o"/>
+                </p:commandLink>
             </p:column>
             <!-- Approve Timesheet-->
             <p:column width="20">

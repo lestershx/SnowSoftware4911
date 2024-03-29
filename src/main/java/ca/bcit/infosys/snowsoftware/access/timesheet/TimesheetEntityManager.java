@@ -84,6 +84,22 @@ public class TimesheetEntityManager implements Serializable {
                     + " t.employeeId = :eid",
                 Timesheet.class);
         query.setParameter("eid", id);
+        return getTimesheets(query);
+    }
+
+    public Timesheet[] filterTentativeTimesheets(int id) {
+        TypedQuery<Timesheet> query =
+            entityManager.createQuery("select t from Timesheet t WHERE"
+                    + " t.employeeId = :eid AND t.approvalStatus = :status",
+                Timesheet.class);
+        query.setParameter("eid", id);
+        query.setParameter("status",
+                Timesheet.ApprovalStatus.TENTATIVE);
+
+        return getTimesheets(query);
+    }
+
+    private Timesheet[] getTimesheets(TypedQuery<Timesheet> query) {
         List<Timesheet> timesheets = query.getResultList();
         Timesheet[] timesheetArray = new Timesheet[timesheets.size()];
         for (int i = 0; i < timesheetArray.length; i++) {

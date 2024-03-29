@@ -37,12 +37,13 @@ public class TimesheetApprovalData implements Serializable {
     }
 
     public List<Timesheet> getTimesheetsToApprove() {
+        timesheetsToApprove.clear();
         Set<Employee> employeesToApprove = employeeData.
             getEmployeesAssignedToApprover();
 
         for (Employee emp : employeesToApprove) {
             for (Timesheet ts : Arrays.stream(timesheetEntityManager.
-                getAll(emp.getEmployeeId())).toList()) {
+                filterTentativeTimesheets(emp.getEmployeeId())).toList()) {
                 timesheetsToApprove.add(ts);
             }
         }
@@ -53,4 +54,10 @@ public class TimesheetApprovalData implements Serializable {
     public void setTimesheetsToApprove(List<Timesheet> timesheetsToApprove) {
         this.timesheetsToApprove = timesheetsToApprove;
     }
+
+    public String viewTimesheet(Timesheet timesheet) {
+//        currentTimesheet = timesheet;
+        return "timesheet?faces-redirect=true";
+    }
+
 }
