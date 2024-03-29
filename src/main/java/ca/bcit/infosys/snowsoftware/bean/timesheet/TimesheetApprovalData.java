@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
-import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
@@ -12,8 +11,10 @@ import jakarta.inject.Named;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.Arrays;
 
 @Named("TimesheetApprovalData")
 @SessionScoped
@@ -37,10 +38,12 @@ public class TimesheetApprovalData implements Serializable {
 
     public List<Timesheet> getTimesheetsToApprove() {
         timesheetsToApprove.clear();
-        Set<Employee> employeesToApprove = employeeData.getEmployeesAssignedToApprover();
+        Set<Employee> employeesToApprove = employeeData.
+            getEmployeesAssignedToApprover();
 
         for (Employee emp : employeesToApprove) {
-            timesheetsToApprove = Arrays.stream(timesheetEntityManager.getAll(emp.getEmployeeId())).toList();
+            timesheetsToApprove = Arrays.stream(timesheetEntityManager.
+                getAll(emp.getEmployeeId())).toList();
         }
 
         return timesheetsToApprove;
