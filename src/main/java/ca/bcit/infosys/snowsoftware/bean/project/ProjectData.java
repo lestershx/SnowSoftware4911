@@ -271,10 +271,8 @@ public class ProjectData implements Serializable {
      * @return the formatted budget
      */
     public String formatBudget(BigDecimal budget) {
-        // TODO: add back in
-        return "";
-//        DecimalFormat df = new DecimalFormat("#,###");
-//        return df.format(new BigDecimal(String.valueOf(budget)));
+        DecimalFormat df = new DecimalFormat("#,###");
+        return df.format(new BigDecimal(String.valueOf(budget)));
     }
 
     /**
