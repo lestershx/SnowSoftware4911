@@ -224,7 +224,8 @@ public class EmployeeData implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());
-        checkUsernameAlreadyExists(context, bundle, employeeToEdit.getUsername());
+        checkUsernameAlreadyExists(
+            context, bundle, employeeToEdit.getUsername());
         if (context.isValidationFailed()) {
             return "failure";
         }
@@ -503,7 +504,8 @@ public class EmployeeData implements Serializable {
             bundle.getString("usernameAlreadyExists"));
         message.setSeverity(FacesMessage.SEVERITY_ERROR);
 
-        // Check if the username exists in the database when adding a new employee.
+        // Check if the username exists in the
+        // database when adding a new employee.
         if (usernameAlreadyExists(username) && !isEditing) {
             context.addMessage("addEmployeeForm:usernameRegisterInputField", 
                 message);
@@ -511,8 +513,10 @@ public class EmployeeData implements Serializable {
             context.validationFailed();
         }
         
-        // Check if the username exists in the database when editing an employee.
-        if (usernameAlreadyExists(username, employeeToEdit.getEmployeeId()) 
+        // Check if the username exists in the
+        // database when editing an employee.
+        if (usernameAlreadyExists(
+            username, employeeToEdit.getEmployeeId())
             && isEditing) {
             context.addMessage("editEmployee:usernameEditInputField", message);
             
@@ -568,31 +572,39 @@ public class EmployeeData implements Serializable {
     }
 
     /**
-     * Filter function used to return whether an employee matches the text in the input box.
+     * Filter function used to return whether an
+     * employee matches the text in the input box.
      *
      * @param value text for employee to match
      * @param filter Employees that match
+     * @param locale locale if we need to specify
      * @return boolean if employee matches the text value
      */
-    public boolean globalFilterFunction(Object value, Object filter, Locale locale) {
-        String filterText = (filter == null) ? null : filter.toString().trim().toLowerCase();
+    public boolean globalFilterFunction(Object value,
+                                        Object filter, Locale locale) {
+        String filterText = (filter == null) ? null
+            : filter.toString().trim().toLowerCase();
         if (LangUtils.isBlank(filterText)) {
             return true;
         }
 
         Employee employee = (Employee) value;
 
-        // TODO: add this line in return for employeeId once employeeId gets updated to string
+        // TODO: add this line in return for employeeId
+        //  once employeeId gets updated to string
         // employee.getEmployeeId().contains(filterText)
         return matchesLabourGradeId(filterText, employee.getLabourGradeId())
             || employee.getFirstName().toLowerCase().contains(filterText)
             || employee.getLastName().toLowerCase().contains(filterText)
             || (employee.getFirstName() + " "
             + employee.getLastName()).toLowerCase().contains(filterText)
-            || employee.getSupervisor().getFirstName().toLowerCase().contains(filterText)
-            || employee.getSupervisor().getLastName().toLowerCase().contains(filterText)
+            || employee.getSupervisor().getFirstName().
+            toLowerCase().contains(filterText)
+            || employee.getSupervisor().getLastName().
+            toLowerCase().contains(filterText)
             || (employee.getSupervisor().getFirstName()
-            + " " + employee.getSupervisor().getLastName()).toLowerCase().contains(filterText);
+            + " " + employee.getSupervisor().getLastName()).
+            toLowerCase().contains(filterText);
     }
 
     /**
