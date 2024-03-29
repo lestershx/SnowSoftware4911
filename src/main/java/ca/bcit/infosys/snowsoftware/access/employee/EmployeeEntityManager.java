@@ -3,15 +3,14 @@ package ca.bcit.infosys.snowsoftware.access.employee;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.NoResultException;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
+import jakarta.persistence.*;
 import jakarta.transaction.Transactional;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Handles CRUD operations for the Employee class.
@@ -271,5 +270,17 @@ public class EmployeeEntityManager implements Serializable {
         } catch (NoResultException e) {
             return;
         }
+    }
+
+    @Transactional
+    public Set<Employee> getEmployeesAssignedToApprover(int approverId) {
+        Query query = entityManager.createNativeQuery(
+            "SELECT e.employeeId " +
+                "FROM Employee e " +
+                "JOIN TimesheetApproverEmployee tae ON e.employeeId = tae.employeeId " +
+                "WHERE tae.timesheetApproverEmployeeId = ?1"
+        );
+        query.setParameter(1, approverId);
+        return new HashSet<>(query.getResultList());
     }
 }

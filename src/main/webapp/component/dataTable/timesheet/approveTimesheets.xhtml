@@ -14,13 +14,13 @@
   <ui:composition>
     <h:form id="approvalTimesheet-form">
         <p:growl id="msgs" showdetail="true"/>
-        <p:dataTable id="approvalTimesheet" var="appTs"
-                     value="placeholder"
+        <p:dataTable id="approvalTimesheet" var="ts"
+                     value="#{TimesheetApprovalData.timesheetsToApprove}"
                      styleClass="column-bordered"
                      showGridlines="true" border="1">
             <!-- Employee -->
             <p:column headerText="#{msgs.empName}" styleClass="column-bordered">
-                <h:outputText value="placeholder"/>
+                <h:outputText value="#{ts.employee.firstName} #{ts.employee.lastName}"/>
             </p:column>
             <!-- Created Date -->
             <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" >
