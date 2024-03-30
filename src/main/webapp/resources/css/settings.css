@@ -93,6 +93,17 @@ body {
     margin-left: -14px !important;
 }
 
+#changePasswordDialog .ui-dialog-content {
+    transform: scale(0.6);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
 
 
 
