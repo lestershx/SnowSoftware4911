@@ -65,6 +65,7 @@ body {
   /* display: flex;
   align-items: center; */
   margin-right: 30px;
+  align-items: center;
 }
 
 .flex-item:last-child {
@@ -74,10 +75,25 @@ body {
 .flex-item .input-container {
   display: flex;
   align-items: center;
+  margin-left: 0px;
 }
 
 #editLeaveForm {
   display: none;
 }
+
+.p-inputtext input {
+    border: none;
+}
+.uppercase-bold {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.username-input {
+    margin-left: -14px !important;
+}
+
+
+
 
 

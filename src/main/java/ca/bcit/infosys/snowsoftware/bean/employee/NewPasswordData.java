@@ -189,7 +189,7 @@ public class NewPasswordData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "passwordMismatch"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("changePasswordForm:newPasswordInputField",
+            context.addMessage("changePasswordForm:confirmNewPasswordInputField",
                     message);
 
             return;
