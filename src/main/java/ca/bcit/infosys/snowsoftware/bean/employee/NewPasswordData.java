@@ -195,6 +195,17 @@ public class NewPasswordData implements Serializable {
             return;
         }
 
+        // Check if the new password is the same as the current password
+        if (newPassword.equals(currentPassword)) {
+            FacesMessage message = new FacesMessage(bundle.getString(
+                    "passwordSameAsCurrent"));
+            message.setSeverity(FacesMessage.SEVERITY_ERROR);
+            context.addMessage("changePasswordForm:newPasswordInputField",
+                    message);
+
+            return;
+        }
+
         List<String> complexityErrors = isValidPassword(newPassword);
 
         if (!complexityErrors.isEmpty()) {
