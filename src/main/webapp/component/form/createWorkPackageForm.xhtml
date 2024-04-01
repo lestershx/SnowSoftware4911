@@ -10,71 +10,90 @@
 </h:head>
 <h:body>
     <ui:composition>
-        <h:form id="workPackageForm">
-            <p:card styleClass="card">
-                <!-- Title -->
-                <f:facet name="title">
-                    <!-- New Work Package Title -->
-                    <h:outputText value="#{msgs.newWorkPackage}" styleClass="card-title" rendered="#{empty workPackageForm.workPackageId}" />
-                    <!-- Edit Work Package Edit -->
-                    <h:outputText value="#{msgs.editWorkPackage}" styleClass="card-title" rendered="#{not empty workPackageForm.workPackageId}"/>
-                </f:facet>
-                <p:panelGrid columns="2">
-                    <h:panelGroup>
-                        <!-- Work Package ID -->
-                        <div class="flex justify-content-between align-items-center">
-                            <p:outputLabel for="workPackageId" value="#{msgs.workPackageID}" styleClass="text-center" />
-                            <p:inputText id="workPackageId"  value="#{workPackageForm.workPackageId}"/>
-                        </div>
-                        <!-- Work Package Name -->
-                        <div class="flex justify-content-between align-items-center">
-                            <p:outputLabel for="projectId" value="#{msgs.projectID}" />
-                            <p:inputText id="projectId" value="#{workPackageForm.projectId}"/>
-                        </div>
-                        <!-- Project Name -->
-                        <div class="flex justify-content-between align-items-center">
-                            <p:outputLabel for="projectName" value="#{msgs.wpProjectName}" />
-                            <p:inputText id="projectName" value="#{workPackageForm.projectName}"/>
-                        </div>
-                        <!-- Parent Work Package Name -->
-                        <div class="flex justify-content-between align-items-center">
-                            <p:outputLabel for="parentWorkPackageId" value="#{msgs.parentWPID}" />
-                            <p:inputText id="parentWorkPackageId" value="#{workPackageForm.parentWorkPackageId}"/>
-                        </div>
-                        <!-- Responsible Engineer Select -->
-                        <div class="flex justify-content-between align-items-center">
-                            <p:outputLabel for="engineerSelect" value="#{msgs.engineer}" />
-                            <p:selectOneMenu id="engineerSelect" value="#{workPackageForm.selectedEngineer}">
-                                <f:selectItems value="#{workPackageForm.engineers}" var="engineer" itemValue="#{engineer}" itemLabel="#{engineer}" />
-                            </p:selectOneMenu>
-                        </div>
-                    </h:panelGroup>
-                    <h:panelGroup>
-                        <!-- BudgetTable -->
-                        <ui:include src="/component/dataTable/budgetTable.xhtml"/>
-                    </h:panelGroup>
-                    <!-- buttons -->
-                    <f:facet name="footer">
-                        <div class="flex justify-content-between">
-                            <!-- Left buttons -->
-                            <div>
-                                <p:commandButton value="#{msgs.deleteWP}" rendered="#{workPackageForm.workPackageId}"/>
-                            </div>
-                            <!-- Right buttons -->
-                            <div>
-                                <!-- Next button -->
-                                <p:commandButton value="#{msgs.next}" update="@form" action="#{workPackageForm.nextAction()}" rendered="#{empty workPackageForm.workPackageId}"/>
-                                <!-- Save button -->
-                                <p:commandButton value="#{msgs.save}" update="@form" action="#{workPackageForm.saveAction()}" rendered="#{not empty workPackageForm.workPackageId}"/>
-                                <span style="margin-right: 5px;"/>
-                                <!-- Cancel button -->
-                                <p:commandButton value="#{msgs.cancel}" styleClass="" />
-                            </div>
-                        </div>
-                    </f:facet>
-                </p:panelGrid>
-            </p:card>
-        </h:form>
+        <p:panelGrid columns="2" id="workPackageContent">
+            <h:panelGroup>
+                <!-- Work Package ID -->
+                <div class="flex justify-content-between align-items-center">
+                    <p:outputLabel for="workPackageId"
+                                   value="#{msgs.workPackageID}"
+                    />
+                    <p:inputText id="workPackageId"
+                                 value="#{workPackageForm.workPackageId}"
+                    />
+                </div>
+                <!-- Work Package Name -->
+                <div class="flex justify-content-between align-items-center">
+                    <p:outputLabel for="projectId"
+                                   value="#{msgs.projectID}"/>
+                    <p:inputText id="projectId"
+                                 value="#{workPackageForm.projectId}"/>
+                </div>
+                <!-- Project Name -->
+                <div class="flex justify-content-between align-items-center">
+                    <p:outputLabel for="projectName"
+                                   value="#{msgs.wpProjectName}"/>
+                    <p:inputText id="projectName"
+                                 value="#{workPackageForm.projectName}"/>
+                </div>
+                <!-- Parent Work Package Name -->
+                <div class="flex justify-content-between align-items-center">
+                    <p:outputLabel for="parentWorkPackageId"
+                                   value="#{msgs.parentWPID}"/>
+                    <p:inputText id="parentWorkPackageId"
+                                 value="#{workPackageForm.parentWorkPackageId}"/>
+                </div>
+                <!-- Responsible Engineer Select -->
+                <div class="flex justify-content-between align-items-center">
+                    <p:outputLabel for="engineerSelect"
+                                   value="#{msgs.engineer}"/>
+                    <p:selectOneMenu id="engineerSelect"
+                                     value="#{workPackageForm.selectedEngineer}">
+                        <f:selectItems
+                                value="#{workPackageForm.engineers}"
+                                var="engineer"
+                                itemValue="#{engineer}"
+                                itemLabel="#{engineer.employeeId} #{engineer.firstName} #{engineer.lastName}"/>
+                    </p:selectOneMenu>
+                </div>
+            </h:panelGroup>
+            <h:panelGroup>
+                <!-- BudgetTable -->
+                <ui:include
+                        src="/component/dataTable/budgetTable.xhtml"/>
+            </h:panelGroup>
+            <!-- buttons -->
+            <f:facet name="footer">
+                <div class="flex justify-content-between">
+                    <!-- Left buttons -->
+                    <div>
+                        <p:commandButton value="#{msgs.deleteWP}"
+                                         rendered="#{workPackageForm.workPackageId}"/>
+                    </div>
+                    <!-- Right buttons -->
+                    <div>
+                        <!-- Next button -->
+                        <!--                                TODO: change back to nextAction-->
+                        <p:commandButton value="#{msgs.next}"
+                                         update="@form"
+                                         action="#{workPackageForm.saveAction()}"
+                                         rendered="#{empty workPackageForm.workPackageId}"/>
+                        <!-- Save button -->
+                        <p:commandButton value="#{msgs.save}"
+                                         update=""
+                                         action="#{workPackageForm.saveAction()}"
+                                         rendered="#{not empty workPackageForm.workPackageId}"/>
+                        <span style="margin-right: 5px;"/>
+                        <!-- Cancel button -->
+                        <!--                        <p:commandButton value="#{msgs.cancel}"-->
+                        <!--                                         onclick="PF('createWorkPackageForm').hide()"-->
+                        <!--                                         type="button"/>-->
+                        <p:commandButton value="#{msgs.cancel}"
+                                         onclick="PF('#{dialogName}').hide()"
+                                         type="button"/>
+                    </div>
+                </div>
+            </f:facet>
+        </p:panelGrid>
     </ui:composition>
 </h:body>
 </html>

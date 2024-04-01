@@ -9,13 +9,38 @@ body {
   color: var(--text-color);
 }
 
+/* 
+  Slightly offset margins to accommodate the navbar
+*/
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  margin-left: 5rem;
+  margin-right: 1.5rem;
+  padding: 1rem 2rem;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 
+  Mainly for the login page and the confirm passphrase phase, 
+  or any page that only has a single form
+*/
+.contentContainer.centered {
+  justify-content: center;
+  margin: 0;
+  background-color: var(--surface-b);
+}
+
 .heading-form {
   margin: -10px 0 0 10px;
   padding-bottom: calc(8px + 16px);
 }
 
 .message {
+  font-size: 0.7rem;
   color: red;
+  padding-top: 1rem;
 }
 
 .icon {
@@ -24,6 +49,25 @@ body {
 }
 
 .white-icon .ui-icon {
+  color: white;
+}
+
+.note {
+  color: var(--text-color-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+
+.ui-button.primary-button {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.ui-button.secondary-button {
+  background-color: var(--text-color-secondary);
+  border-color: var(--text-color-secondary);
   color: white;
 }
 

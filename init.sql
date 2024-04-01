@@ -183,7 +183,16 @@ DROP TABLE IF EXISTS WorkPackageInitialEstimate;
 CREATE TABLE WorkPackageInitialEstimate
 (
     workPackageId VARCHAR(30) NOT NULL UNIQUE,
-    expenditureId INT NOT NULL,
+    personDayId INT NOT NULL,
+    PRIMARY KEY(workPackageId)
+);
+
+-- CREATE TABLE WORK_PACKAGE_ESTIMATE
+DROP TABLE IF EXISTS WorkPackageEstimate;
+CREATE TABLE WorkPackageEstimate
+(
+    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    personDayId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
 
@@ -242,7 +251,7 @@ ADD CONSTRAINT fk_WorkPackageEstimate_WorkPackage
 
 ALTER TABLE WorkPackageInitialEstimate
     ADD CONSTRAINT fk_WorkPackageInitialEstimate_PersonDay
-        FOREIGN KEY (expenditureId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
+        FOREIGN KEY (personDayId) REFERENCES PersonDay(personDayId) ON UPDATE CASCADE,
     ADD CONSTRAINT fk_WorkPackageInitialEstimate_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
@@ -495,7 +504,7 @@ VALUES
     ('A5', 1, 'ASSIGNED'),
     ('A55', 1, 'ASSIGNED'),
     ('A1', 9, 'ASSIGNED');
-    
+
 
 
 -- Populating WorkPackageEstimate data
@@ -540,7 +549,7 @@ VALUES
 
 
 -- Populating WorkPackageInitialEstimate data
-INSERT INTO WorkPackageInitialEstimate (workPackageId, expenditureId)
+INSERT INTO WorkPackageInitialEstimate (workPackageId, personDayId)
 VALUES
     ('A1', 25),
     ('B1', 26),

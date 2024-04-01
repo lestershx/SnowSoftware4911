@@ -144,7 +144,7 @@ public class WorkPackageEntityManager implements Serializable {
         try {
             return entityManager.createQuery(
                 "SELECT wb.personDayId FROM WorkPackage w "
-                    + "INNER JOIN WorkPackageEstimatedBudget wb ON"
+                    + "INNER JOIN WorkPackageEstimate wb ON"
                     + " w.workPackageId = wb.workPackageId "
                     + "WHERE w.workPackageId = :workPackageId",
                 Integer.class).
