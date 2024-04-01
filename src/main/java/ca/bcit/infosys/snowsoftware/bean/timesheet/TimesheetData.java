@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.publickey.PublicKeyInfoEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
@@ -71,6 +72,14 @@ public class TimesheetData implements Serializable {
     private TimesheetEntityManager timesheetEntityManager;
 
     /**
+     * The employeeEntityManager variable is an instance of the
+     * EmployeeEntityManager class. It is used to get the employee
+     * owning the timesheet.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
+
+    /**
      * The workPackageEntityManager variable is an instance of the
      * WorkPackageEntityManager class. It is used to manage workPackage data,
      * such as adding, editing, deleting, and saving workPackages.
@@ -128,6 +137,12 @@ public class TimesheetData implements Serializable {
     private boolean editMode;
 
     /**
+     * Determines whether the currentTimesheet is readonly or editable depending
+     * on ownership of the Timesheet.
+     */
+    private boolean isTimesheetOwner;
+
+    /**
      * The current active filter tab for filtering time sheets.
      */
     private int activeIndex;
@@ -176,6 +191,24 @@ public class TimesheetData implements Serializable {
     }
 
     /**
+     * Getter for the isTimesheetOwner value.
+     *
+     * @return isTimesheetOwner
+     */
+    public boolean isTimesheetOwner() {
+        return isTimesheetOwner;
+    }
+
+    /**
+     * Setter for the isTimesheetOwner value.
+     *
+     * @param timesheetOwner the timesheetOwner to be set
+     */
+    public void setTimesheetOwner(boolean timesheetOwner) {
+        isTimesheetOwner = timesheetOwner;
+    }
+
+    /**
      * Creates a new instance of currentTimesheet and returns a navigation
      * string. This method is called when an employee clicks "Create Timesheet".
      * Functionality for persisting the currentTimesheet is in submit().
@@ -205,13 +238,9 @@ public class TimesheetData implements Serializable {
      * Functionality for persisting the edited Timesheet is in save().
      *
      * @param timesheet to edit
-     * @return A string to navigate to the editTimesheet.xhtml page
      */
     @Transactional
-    public String editTimesheet(Timesheet timesheet) {
-
-        currentTimesheet = timesheet;
-
+    public void editTimesheet(Timesheet timesheet) {
         TimesheetRow[] rows = timesheetRowEntityManager.
                 findById(timesheet.getTimesheetId());
 
@@ -221,7 +250,23 @@ public class TimesheetData implements Serializable {
         for (TimesheetRow row : rows) {
             editableTimesheetRows.add(new EditableTimesheetRow(row));
         }
+    }
 
+    /**
+     * Renders the view of the details of timesheet selected.
+     *
+     * @param timesheet the selected timesheet
+     * @return the timesheet view that shows details of that timesheet
+     */
+    public String viewTimesheet(Timesheet timesheet) {
+        currentTimesheet = timesheet;
+        if (timesheet.getEmployeeId() != employeeData.
+            getCurrentEmployee().getEmployeeId()) {
+            setTimesheetOwner(false);
+        } else {
+            setTimesheetOwner(true);
+            editTimesheet(timesheet);
+        }
         return "timesheet?faces-redirect=true";
     }
 
@@ -287,8 +332,8 @@ public class TimesheetData implements Serializable {
         try {
             // Step 1: Decrypt the private key
             PrivateKey privateKey =
-                    keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, passphrase
-                            , saltBase64);
+                    keyManagementSystem.decryptPrivateKey(
+                        encryptedPrivateKeyBase64, passphrase, saltBase64);
 
             // Step 2: Sign the timesheet
             String signature = keyManagementSystem.signTimesheet(timesheet,
@@ -301,7 +346,8 @@ public class TimesheetData implements Serializable {
 
             // Retrieve the public key of the employee who owns the timesheet
             String employeePublicKey =
-                    publicKeyInfoEntityManager.find(employeeData.getCurrentEmployee().getEmployeeId()).getPublicKey();
+                    publicKeyInfoEntityManager.find(employeeData.
+                        getCurrentEmployee().getEmployeeId()).getPublicKey();
 
             // This step is currently for testing and can be moved to a
             // location where
@@ -365,7 +411,8 @@ public class TimesheetData implements Serializable {
         for (Timesheet t : timesheets) {
             if ((t.getEndDate().
                     equals(this.currentTimesheet.getEndDate())
-                    && (t.getTimesheetId() != currentTimesheet.getTimesheetId()))
+                    && (t.getTimesheetId()
+                != currentTimesheet.getTimesheetId()))
             ) {
                 context.addMessage("date", new FacesMessage(
                         FacesMessage.SEVERITY_ERROR,
@@ -424,8 +471,8 @@ public class TimesheetData implements Serializable {
             context.addMessage("overtime", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "If you are working "
-                            + calculateEditableRowsTotalHours() + " hours, " +
-                            "the maximum "
+                            + calculateEditableRowsTotalHours() + " hours, "
+                            + "the maximum "
                             + "overtime hours you can input is "
                             + (calculateEditableRowsTotalHours()
                             - Timesheet.MAX_REGULAR_HOURS),
@@ -645,5 +692,15 @@ public class TimesheetData implements Serializable {
             sum += row.getTimesheetRow().calculateRowTotalHours();
         }
         return sum;
+    }
+
+    /**
+     * Gets the owner of the timesheet.
+     *
+     * @param ts the selected timesheet
+     * @return the employee that owns the timesheet
+     */
+    public Employee getTimesheetOwner(Timesheet ts) {
+        return employeeEntityManager.find(ts.getEmployeeId());
     }
 }

@@ -52,7 +52,7 @@ public class TimesheetApprovalData implements Serializable {
 
 
     /**
-     * The timesheet to approve or reject
+     * The timesheet to approve or reject.
      */
     private Timesheet approveOrRejectTimesheet;
 
@@ -106,22 +106,12 @@ public class TimesheetApprovalData implements Serializable {
     /**
      * Set the timesheet that will be approved or rejected.
      *
-     * @param approveOrRejectTimesheet as the timesheet to be approved or rejected
+     * @param approveOrRejectTimesheet as the timesheet
+     *                                 to be approved or rejected
      */
     public void setApproveOrRejectTimesheet(
         Timesheet approveOrRejectTimesheet) {
         this.approveOrRejectTimesheet = approveOrRejectTimesheet;
-    }
-
-    /**
-     * Renders the view of the details of timesheet selected.
-     *
-     * @param timesheet the selected timesheet
-     * @return the timesheet view that shows details of that timesheet
-     */
-    public String viewTimesheet(Timesheet timesheet) {
-        //currentTimesheet = timesheet;
-        return "timesheet?faces-redirect=true";
     }
 
     /**
@@ -131,7 +121,8 @@ public class TimesheetApprovalData implements Serializable {
     public String approveTimesheet() {
         if (approveOrRejectTimesheet != null) {
             /*
-                TODO: write function that will change this timesheet status to APPROVED
+                TODO: write function that will change
+                 this timesheet status to APPROVED
                 then refresh the list of timesheets to be approved
              */
 
@@ -148,7 +139,8 @@ public class TimesheetApprovalData implements Serializable {
     public String rejectTimesheet() {
         if (approveOrRejectTimesheet != null) {
             /*
-                TODO: write function that will change this timesheet status to DENIED
+                TODO: write function that will change
+                 this timesheet status to DENIED
                 then refresh the list of timesheets to be approved
              */
 
