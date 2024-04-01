@@ -13,7 +13,11 @@ import jakarta.inject.Inject;
 import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
-import java.util.*;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.Objects;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -220,7 +224,8 @@ public class EmployeeData implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());
-        checkUsernameAlreadyExists(context, bundle, employeeToEdit.getUsername());
+        checkUsernameAlreadyExists(context, bundle,
+            employeeToEdit.getUsername());
         if (context.isValidationFailed()) {
             return "failure";
         }
@@ -246,6 +251,7 @@ public class EmployeeData implements Serializable {
         // do a try-catch to handle issues with merging to db
         try {
             employeeEntityManager.merge(employeeToEdit);
+        // catching exception violates checkstyle rule
         } catch (Exception e) {
             return "failure";
         }
@@ -499,7 +505,8 @@ public class EmployeeData implements Serializable {
             bundle.getString("usernameAlreadyExists"));
         message.setSeverity(FacesMessage.SEVERITY_ERROR);
 
-        // Check if the username exists in the database when adding a new employee.
+        // Check if the username exists in the database
+        // when adding a new employee.
         if (usernameAlreadyExists(username) && !isEditing) {
             context.addMessage("addEmployeeForm:usernameRegisterInputField", 
                 message);
@@ -507,7 +514,8 @@ public class EmployeeData implements Serializable {
             context.validationFailed();
         }
         
-        // Check if the username exists in the database when editing an employee.
+        // Check if the username exists in the database when
+        // editing an employee.
         if (usernameAlreadyExists(username, employeeToEdit.getEmployeeId()) 
             && isEditing) {
             context.addMessage("editEmployee:usernameEditInputField", message);
@@ -544,6 +552,11 @@ public class EmployeeData implements Serializable {
         return employee != null && employee.getEmployeeId() != employeeId;
     }
 
+    /**
+     * Gets employees assigned to a timesheet approver.
+     *
+     * @return the employees assigned to a timesheet approver.
+     */
     public Set<Employee> getEmployeesAssignedToApprover() {
         Set<Employee> employees = new HashSet<>();
         Set<Integer> employeeIds = employeeEntityManager.

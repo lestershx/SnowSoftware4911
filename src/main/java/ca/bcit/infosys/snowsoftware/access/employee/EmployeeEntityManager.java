@@ -3,7 +3,11 @@ package ca.bcit.infosys.snowsoftware.access.employee;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.*;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import jakarta.persistence.Query;
+import jakarta.persistence.NoResultException;
 import jakarta.transaction.Transactional;
 
 import java.io.Serial;
@@ -233,11 +237,11 @@ public class EmployeeEntityManager implements Serializable {
             }
             
             String query = "DELETE FROM TimesheetApproverEmployee WHERE "
-                + "timesheetApproverEmployeeId = :tsApId AND employeeId = :eId";
+                + "timesheetApproverEmployeeId = ?1 AND employeeId = ?2";
                 
             entityManager.createNativeQuery(query).
-                setParameter("tsApId", tsApproverId).
-                setParameter("eId", employeeId).
+                setParameter(1, tsApproverId).
+                setParameter(2, employeeId).
                 executeUpdate();
             
         } catch (NoResultException e) {
@@ -256,10 +260,10 @@ public class EmployeeEntityManager implements Serializable {
         try {
             //remove all timesheet approvers for this employee
             String query = "DELETE FROM TimesheetApproverEmployee WHERE "
-                + "employeeId = :eId";
+                + "employeeId = ?1";
                 
             entityManager.createNativeQuery(query).
-                setParameter("eId", employeeId).
+                setParameter(1, employeeId).
                 executeUpdate();
             
             //adds back the supervisor as the timesheet approver
@@ -272,13 +276,21 @@ public class EmployeeEntityManager implements Serializable {
         }
     }
 
+    /**
+     * Gets all the employees assigned to the timesheet approver
+     * with the specified employee id.
+     *
+     * @param approverId the employee id of the approver
+     * @return the list of employees assigned to the approver
+     */
     @Transactional
     public Set<Integer> getEmployeesAssignedToApprover(int approverId) {
         Query query = entityManager.createNativeQuery(
-            "SELECT e.employeeId " +
-                "FROM Employee e " +
-                "JOIN TimesheetApproverEmployee tae ON e.employeeId = tae.employeeId " +
-                "WHERE tae.timesheetApproverEmployeeId = ?1"
+            "SELECT e.employeeId "
+                + "FROM Employee e "
+                + "JOIN TimesheetApproverEmployee tae ON "
+                + "e.employeeId = tae.employeeId "
+                + "WHERE tae.timesheetApproverEmployeeId = ?1"
         );
         query.setParameter(1, approverId);
         return new HashSet<>(query.getResultList());
