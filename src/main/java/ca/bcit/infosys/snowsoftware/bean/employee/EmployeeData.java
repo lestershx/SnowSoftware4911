@@ -18,6 +18,8 @@ import java.util.ResourceBundle;
 import java.util.Objects;
 import java.util.Set;
 import java.util.HashSet;
+import java.util.Arrays;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -136,6 +138,7 @@ public class EmployeeData implements Serializable {
      * @return employeeToEdit
      */
     public Employee getEmployeeToEdit() {
+        setLabourGradeEnum(employeeToEdit.getLabourGradeId());
         return employeeToEdit;
     }
 
@@ -318,63 +321,71 @@ public class EmployeeData implements Serializable {
     /**
      * Gets the labour grade enum code from the given labour
      * grade id value.
+     *
      * @param labourGrade the integer value representing the
      *                    labour grade.
      * @return the labour grade enum code
      */
     public Employee.LabourGrade getLabourGradeEnum(int labourGrade) {
-        return Employee.LabourGrade.values()[labourGrade - 1];
+        return Arrays.stream(Employee.LabourGrade.values()).
+            filter(grade -> grade.ordinal() == labourGrade - 1).
+            findFirst().
+            orElse(null);
     }
-    
+
+    public void setLabourGradeEnum(int labourGrade) {
+        setEmployeeToEditLabourGrade(getLabourGradeEnum(labourGrade));
+    }
+
     /**
      * Assigns a supervisor to an employee.
      * New supervisor will be set as a timesheet approver.
      * Previous supervisor will be unassigned as timesheet approver.
-     * 
+     *
      * @param supervisorId id of the supervisor
      * @param employeeId id of the employee being supervised
      */
     public void assignSupervisor(int supervisorId, int employeeId) {
         employeeEntityManager.assignSupervisor(supervisorId, employeeId);
     }
-    
+
     /**
      * Assigns a supervisor to an employee - overloaded method.
      * New supervisor will be set as a timesheet approver.
      * Previous supervisor will be unassigned as timesheet approver.
-     * 
+     *
      * @param supervisor as an employee object
      * @param employee as an employee object
      */
     public void assignSupervisor(Employee supervisor, Employee employee) {
-        employeeEntityManager.assignSupervisor(supervisor.getEmployeeId(), 
+        employeeEntityManager.assignSupervisor(supervisor.getEmployeeId(),
             employee.getEmployeeId());
     }
-    
+
     /**
      * Unassigns a supervisor to an employee.
      * Supervisor will be removed as the timesheet approver.
      * Employee will be left with null supervisor.
-     * 
+     *
      * @param employeeId id of the subject employee
      */
     public void unassignSupervisor(int employeeId) {
         employeeEntityManager.unassignSupervisor(employeeId);
     }
-    
+
     /**
      * Assigns a timesheet approver to an employee.
-     * 
+     *
      * @param tsAppId id of the ts approver
      * @param employeeId id of the subject employee
      */
     public void assignTimesheetApprover(int tsAppId, int employeeId) {
         employeeEntityManager.assignTimesheetApprover(tsAppId, employeeId);
     }
-    
+
     /**
      * Assigns a timesheet approver to an employee - overloaded method.
-     * 
+     *
      * @param tsApp timesheet approver as an employee object
      * @param employee as an employee object
      */
@@ -382,21 +393,21 @@ public class EmployeeData implements Serializable {
         employeeEntityManager.assignSupervisor(tsApp.getEmployeeId(),
             employee.getEmployeeId());
     }
-    
+
     /**
      * Unsssigns a timesheet approver to an employee.
      * It will not allow the supervisor to be unassigned.
-     * 
+     *
      * @param tsAppId id of the ts approver
      * @param employeeId id of the subject employee
      */
     public void unassignTimesheetApprover(int tsAppId, int employeeId) {
         employeeEntityManager.unassignTimesheetApprover(tsAppId, employeeId);
     }
-    
+
     /**
      * Unsssigns all timesheet approvers to an employee except supervisor.
-     * 
+     *
      * @param employeeId id of the subject employee
      */
     public void unassignAllTimesheetApprovers(int employeeId) {
@@ -491,39 +502,37 @@ public class EmployeeData implements Serializable {
      * @param username the username to check
      */
     public void checkUsernameAlreadyExists(FacesContext context,
-                                           ResourceBundle bundle, 
+                                           ResourceBundle bundle,
                                            String username) {
         // Get the current component and check if it is the Edit Employee form.
         UIComponent component = UIComponent.getCurrentComponent(context);
         while (component != null && !(component instanceof HtmlForm)) {
             component = component.getParent();
         }
-        boolean isEditing = component != null 
+        boolean isEditing = component != null
             && "editEmployee".equals(component.getId());
 
         FacesMessage message = new FacesMessage(
             bundle.getString("usernameAlreadyExists"));
         message.setSeverity(FacesMessage.SEVERITY_ERROR);
-
         // Check if the username exists in the database
         // when adding a new employee.
         if (usernameAlreadyExists(username) && !isEditing) {
-            context.addMessage("addEmployeeForm:usernameRegisterInputField", 
+            context.addMessage("addEmployeeForm:usernameRegisterInputField",
                 message);
-            
+
             context.validationFailed();
         }
-        
-        // Check if the username exists in the database when
-        // editing an employee.
-        if (usernameAlreadyExists(username, employeeToEdit.getEmployeeId()) 
+
+        // Check if the username exists in the database
+        // when editing an employee.
+        if (usernameAlreadyExists(username, employeeToEdit.getEmployeeId())
             && isEditing) {
             context.addMessage("editEmployee:usernameEditInputField", message);
-            
+
             context.validationFailed();
         }
     }
-
 
     /**
      * Checks if a given username already exists in the employee database.
@@ -533,22 +542,22 @@ public class EmployeeData implements Serializable {
      */
     public boolean usernameAlreadyExists(String inputUsername) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
-        
+
         return employee != null;
     }
 
     /**
-     * Checks if a given username already exists in the employee database 
-     *      and is not the employee being edited. 
-     * 
+     * Checks if a given username already exists in the employee database
+     *      and is not the employee being edited.
+     *
      * @param inputUsername The username to check.
      * @param employeeId The id of the employee being edited.
-     * @return true if the username already exists and is not the employee 
+     * @return true if the username already exists and is not the employee
      *      being edited, false otherwise.
-    */
+     */
     public boolean usernameAlreadyExists(String inputUsername, int employeeId) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
-        
+
         return employee != null && employee.getEmployeeId() != employeeId;
     }
 
