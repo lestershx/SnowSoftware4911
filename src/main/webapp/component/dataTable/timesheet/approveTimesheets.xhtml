@@ -50,13 +50,17 @@
             </p:column>
             <!-- Approve Timesheet-->
             <p:column width="20">
-                <p:commandButton icon="pi pi-check bold-icon"
-                                 styleClass="ui-button-link"/>
+                <p:commandButton styleClass="ui-button-link" icon="pi pi-check bold-icon"
+                                 process="@this" oncomplete="PF('approveTimesheetDialog').show()">
+                    <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}" />
+                </p:commandButton>
             </p:column>
             <!-- Reject Timesheet-->
             <p:column width="20">
-                <p:commandButton icon="pi pi-times bold-icon"
-                                 styleClass="ui-button-link"/>
+                <p:commandButton styleClass="ui-button-link" icon="pi pi-times bold-icon"
+                                 process="@this" oncomplete="PF('rejectTimesheetDialog').show()">
+                    <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}" />
+                </p:commandButton>
             </p:column>
         </p:dataTable>
     </h:form>

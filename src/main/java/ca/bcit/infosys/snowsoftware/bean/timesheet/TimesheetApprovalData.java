@@ -50,6 +50,12 @@ public class TimesheetApprovalData implements Serializable {
      */
     private List<Timesheet> timesheetsToApprove;
 
+
+    /**
+     * The timesheet to approve or reject
+     */
+    private Timesheet approveOrRejectTimesheet;
+
     /**
      * Initializes the list of timesheets to approve.
      */
@@ -89,6 +95,25 @@ public class TimesheetApprovalData implements Serializable {
     }
 
     /**
+     * Get the timesheet that will be approved or rejected.
+     *
+     * @return approveOrRejectTimesheet timesheet
+     */
+    public Timesheet getApproveOrRejectTimesheet() {
+        return approveOrRejectTimesheet;
+    }
+
+    /**
+     * Set the timesheet that will be approved or rejected.
+     *
+     * @param approveOrRejectTimesheet as the timesheet to be approved or rejected
+     */
+    public void setApproveOrRejectTimesheet(
+        Timesheet approveOrRejectTimesheet) {
+        this.approveOrRejectTimesheet = approveOrRejectTimesheet;
+    }
+
+    /**
      * Renders the view of the details of timesheet selected.
      *
      * @param timesheet the selected timesheet
@@ -97,6 +122,40 @@ public class TimesheetApprovalData implements Serializable {
     public String viewTimesheet(Timesheet timesheet) {
         //currentTimesheet = timesheet;
         return "timesheet?faces-redirect=true";
+    }
+
+    /**
+     * Approves a Timesheet in the database.
+     * @return a string for navigation
+     */
+    public String approveTimesheet() {
+        if (approveOrRejectTimesheet != null) {
+            /*
+                TODO: write function that will change this timesheet status to APPROVED
+                then refresh the list of timesheets to be approved
+             */
+
+            return "success";
+        } else {
+            return null;
+        }
+    }
+
+    /**
+     * Rejects a Timesheet in the database.
+     * @return a string for navigation
+     */
+    public String rejectTimesheet() {
+        if (approveOrRejectTimesheet != null) {
+            /*
+                TODO: write function that will change this timesheet status to DENIED
+                then refresh the list of timesheets to be approved
+             */
+
+            return "success";
+        } else {
+            return null;
+        }
     }
 
 }
