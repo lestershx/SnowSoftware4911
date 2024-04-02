@@ -6,6 +6,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.application.FacesMessage;
+import org.mindrot.jbcrypt.BCrypt;
 import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
@@ -175,7 +176,7 @@ public class NewPasswordData implements Serializable {
             return;
         }
 
-        if (!currentPassword.equals(currentEmployee.getPassword())) {
+        if (!BCrypt.checkpw(currentPassword, currentEmployee.getPassword())) {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "currentPasswordIncorrect"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);

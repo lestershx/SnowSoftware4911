@@ -10,6 +10,7 @@ import jakarta.inject.Named;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
+import org.mindrot.jbcrypt.BCrypt;
 import org.primefaces.PrimeFaces;
 import org.primefaces.util.LangUtils;
 
@@ -312,7 +313,8 @@ public class EmployeeData implements Serializable {
      */
     public boolean changePassword(String newPassword) {
         if (currentEmployee != null) {
-            currentEmployee.setPassword(newPassword);
+            String hashed = BCrypt.hashpw(newPassword, BCrypt.gensalt());
+            currentEmployee.setPassword(hashed);
             employeeEntityManager.merge(currentEmployee);
             return true;
         }

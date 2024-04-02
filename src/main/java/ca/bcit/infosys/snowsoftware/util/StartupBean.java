@@ -15,6 +15,8 @@ import java.util.List;
 @Startup
 public class StartupBean {
 
+    private boolean initialized = false;
+
     /**
      * The employeeEntityManager variable is an instance of the
      * EmployeeEntityManager class.
@@ -25,13 +27,16 @@ public class StartupBean {
 
     @PostConstruct
     public void hashSeedUsersPasswords() {
-        List<Employee> employees = employeeEntityManager.getAllEmployees();
+        if (!initialized) {
+            List<Employee> employees = employeeEntityManager.getAllEmployees();
 
-        for(Employee emp : employees) {
-            String unhashed = emp.getPassword();
-            String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
-            emp.setPassword(hashed);
-            employeeEntityManager.merge(emp);
+            for(Employee emp : employees) {
+                String unhashed = emp.getPassword();
+                String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
+                emp.setPassword(hashed);
+                employeeEntityManager.merge(emp);
+                initialized = true;
+            }
         }
     }
 }
