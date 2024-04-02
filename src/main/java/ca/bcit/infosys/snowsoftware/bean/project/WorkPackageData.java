@@ -136,6 +136,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String addWorkPackage() {
+        workPackageList.add(newWorkPackage);
+        // refreshList();
         return null;
     }
 
@@ -146,6 +148,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String editWorkPackage(WorkPackage workPackage) {
+        // refreshList();
         return null;
     }
 
@@ -156,6 +159,11 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String deleteWorkPackage(String workPackageId) {
+        try {
+            workPackageEntityManager.remove(workPackageId);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return null;
     }
 
