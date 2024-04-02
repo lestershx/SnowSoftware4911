@@ -206,7 +206,7 @@ public class ProjectData implements Serializable {
      * @return A string indicating the success or failure of the operation.
      */
     @Transactional
-    public String editProject(Project project) {
+    public void editProject(Project project) {
         project.setModifiedDate(LocalDate.now());
         project.setModifiedBy(currentEmployee.getFirstName()
             + " " + currentEmployee.getLastName());
@@ -219,7 +219,6 @@ public class ProjectData implements Serializable {
         } catch (PersistenceException p) {
             System.out.println("Error in edit project.");
         }
-        return null;
     }
 
     /**
