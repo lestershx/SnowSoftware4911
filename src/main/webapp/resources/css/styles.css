@@ -9,7 +9,11 @@ body {
   color: var(--text-color);
 }
 
-/* 
+body > * {
+  max-width: 100%;
+}
+
+/*
   Slightly offset margins to accommodate the navbar
 */
 .contentContainer {
@@ -22,8 +26,8 @@ body {
   height: 100vh;
 }
 
-/* 
-  Mainly for the login page and the confirm passphrase phase, 
+/*
+  Mainly for the login page and the confirm passphrase phase,
   or any page that only has a single form
 */
 .contentContainer.centered {

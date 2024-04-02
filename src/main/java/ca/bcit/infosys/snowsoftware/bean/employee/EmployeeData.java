@@ -119,6 +119,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Getter for the currentEmployee.
+     *
      * @return currentEmployee
      */
     public Employee getCurrentEmployee() {
@@ -127,6 +128,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Setter for the currentEmployee.
+     *
      * @param currentEmployee to be set
      */
     public void setCurrentEmployee(Employee currentEmployee) {
@@ -135,6 +137,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Getter for the employeeToEdit.
+     *
      * @return employeeToEdit
      */
     public Employee getEmployeeToEdit() {
@@ -144,10 +147,11 @@ public class EmployeeData implements Serializable {
 
     /**
      * Setter for the employeeToEdit.
+     *
      * @param employeeToEdit to be set
      */
     public void setEmployeeToEdit(
-        Employee employeeToEdit) {
+            Employee employeeToEdit) {
         this.employeeToEdit = employeeToEdit;
     }
 
@@ -166,12 +170,13 @@ public class EmployeeData implements Serializable {
      * @param labourGrade to be set
      */
     public void setEmployeeToEditLabourGrade(
-        Employee.LabourGrade labourGrade) {
+            Employee.LabourGrade labourGrade) {
         this.employeeToEditLabourGrade = labourGrade;
     }
 
     /**
      * Getter for employeeToEditSelectedRole.
+     *
      * @return employeeToEditSelectedRole
      */
     public String getEmployeeToEditSelectedRole() {
@@ -180,10 +185,11 @@ public class EmployeeData implements Serializable {
 
     /**
      * Setter for employeeToEditSelectedRole.
+     *
      * @param employeeToEditSelectedRole as a string
      */
     public void setEmployeeToEditSelectedRole(
-        String employeeToEditSelectedRole) {
+            String employeeToEditSelectedRole) {
         this.employeeToEditSelectedRole = employeeToEditSelectedRole;
     }
 
@@ -212,6 +218,7 @@ public class EmployeeData implements Serializable {
 
     /**
      * Returns all employees required in view based on role.
+     *
      * @return List of Employees
      */
     public List<Employee> getAllEmployees() {
@@ -221,22 +228,23 @@ public class EmployeeData implements Serializable {
 
     /**
      * Edits an Employee record in the database.
+     *
      * @return a string for navigation
      */
     public String editEmployee() {
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
-            context.getViewRoot().getLocale());
+                context.getViewRoot().getLocale());
         checkUsernameAlreadyExists(context, bundle,
-            employeeToEdit.getUsername());
+                employeeToEdit.getUsername());
         if (context.isValidationFailed()) {
             return "failure";
         }
 
         employeeToEdit.setHumanResource(Objects.
-            equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
+                equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
         employeeToEdit.setSystemAdmin(Objects.
-            equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
+                equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
 
         // TODO: need to fix message for no labour grade selected
         switch (employeeToEditLabourGrade) {
@@ -265,13 +273,14 @@ public class EmployeeData implements Serializable {
 
     /**
      * Deletes an Employee record from the database.
+     *
      * @return a string for navigation
      */
     public String deleteEmployee() {
         if (employeeToEdit != null) {
             // Retrieve the managed entity or reattach it if detached
             Employee managedEmployee = employeeEntityManager.
-                find(employeeToEdit.getEmployeeId());
+                    find(employeeToEdit.getEmployeeId());
             // Remove the entity
             employeeEntityManager.remove(managedEmployee);
             // Clear the reference to avoid accidental use
@@ -295,9 +304,9 @@ public class EmployeeData implements Serializable {
 
     /**
      * Changes the current employee's password.
+     *
      * @param newPassword the employee's new password.
      * @return string for navigation.
-     *
      */
     public boolean changePassword(String newPassword) {
         if (currentEmployee != null) {
@@ -328,9 +337,9 @@ public class EmployeeData implements Serializable {
      */
     public Employee.LabourGrade getLabourGradeEnum(int labourGrade) {
         return Arrays.stream(Employee.LabourGrade.values()).
-            filter(grade -> grade.ordinal() == labourGrade - 1).
-            findFirst().
-            orElse(null);
+                filter(grade -> grade.ordinal() == labourGrade - 1).
+                findFirst().
+                orElse(null);
     }
 
     public void setLabourGradeEnum(int labourGrade) {
@@ -343,7 +352,7 @@ public class EmployeeData implements Serializable {
      * Previous supervisor will be unassigned as timesheet approver.
      *
      * @param supervisorId id of the supervisor
-     * @param employeeId id of the employee being supervised
+     * @param employeeId   id of the employee being supervised
      */
     public void assignSupervisor(int supervisorId, int employeeId) {
         employeeEntityManager.assignSupervisor(supervisorId, employeeId);
@@ -355,11 +364,11 @@ public class EmployeeData implements Serializable {
      * Previous supervisor will be unassigned as timesheet approver.
      *
      * @param supervisor as an employee object
-     * @param employee as an employee object
+     * @param employee   as an employee object
      */
     public void assignSupervisor(Employee supervisor, Employee employee) {
         employeeEntityManager.assignSupervisor(supervisor.getEmployeeId(),
-            employee.getEmployeeId());
+                employee.getEmployeeId());
     }
 
     /**
@@ -376,7 +385,7 @@ public class EmployeeData implements Serializable {
     /**
      * Assigns a timesheet approver to an employee.
      *
-     * @param tsAppId id of the ts approver
+     * @param tsAppId    id of the ts approver
      * @param employeeId id of the subject employee
      */
     public void assignTimesheetApprover(int tsAppId, int employeeId) {
@@ -386,19 +395,19 @@ public class EmployeeData implements Serializable {
     /**
      * Assigns a timesheet approver to an employee - overloaded method.
      *
-     * @param tsApp timesheet approver as an employee object
+     * @param tsApp    timesheet approver as an employee object
      * @param employee as an employee object
      */
     public void assignTimesheetApprover(Employee tsApp, Employee employee) {
         employeeEntityManager.assignSupervisor(tsApp.getEmployeeId(),
-            employee.getEmployeeId());
+                employee.getEmployeeId());
     }
 
     /**
      * Unsssigns a timesheet approver to an employee.
      * It will not allow the supervisor to be unassigned.
      *
-     * @param tsAppId id of the ts approver
+     * @param tsAppId    id of the ts approver
      * @param employeeId id of the subject employee
      */
     public void unassignTimesheetApprover(int tsAppId, int employeeId) {
@@ -430,7 +439,7 @@ public class EmployeeData implements Serializable {
             return Integer.parseInt(idString);
         } else {
             throw new IllegalArgumentException(
-                "ID not found in the input string."
+                    "ID not found in the input string."
             );
         }
     }
@@ -448,12 +457,12 @@ public class EmployeeData implements Serializable {
         // This is to change the output of the list to be:
         // 1 - firstName lastName
         return employees.stream().
-            filter(employee -> employee.getFirstName().
-                toLowerCase().startsWith(queryLowerCase)).
-            map(employee -> String.format(
-                "%d - %s %s", employee.getEmployeeId(),
-                employee.getFirstName(), employee.getLastName())).
-            collect(Collectors.toList());
+                filter(employee -> employee.getFirstName().
+                        toLowerCase().startsWith(queryLowerCase)).
+                map(employee -> String.format(
+                        "%d - %s %s", employee.getEmployeeId(),
+                        employee.getFirstName(), employee.getLastName())).
+                collect(Collectors.toList());
     }
 
     /**
@@ -466,7 +475,7 @@ public class EmployeeData implements Serializable {
     public String getSupervisorFullName(Employee employee) {
         if (employee != null && employee.getSupervisor() != null) {
             return employee.getSupervisor().getFirstName()
-                + " " + employee.getSupervisor().getLastName();
+                    + " " + employee.getSupervisor().getLastName();
         } else {
             return "no Supervisor";
         }
@@ -481,12 +490,12 @@ public class EmployeeData implements Serializable {
 
         if (employeeToEdit.getSupervisor() != null) {
             employeeEntityManager.unassignSupervisor(
-                employeeToEdit.getEmployeeId());
+                    employeeToEdit.getEmployeeId());
         }
 
         int supervisorId = extractIdFromDropDownString(searchSupervisorText);
         employeeEntityManager.assignSupervisor(
-            supervisorId, employeeToEdit.getEmployeeId());
+                supervisorId, employeeToEdit.getEmployeeId());
 
         searchSupervisorText = "";
         refreshList();
@@ -497,8 +506,8 @@ public class EmployeeData implements Serializable {
     /**
      * Adds error message to context if username already exists.
      *
-     * @param context the current context
-     * @param bundle the resource bundle
+     * @param context  the current context
+     * @param bundle   the resource bundle
      * @param username the username to check
      */
     public void checkUsernameAlreadyExists(FacesContext context,
@@ -510,16 +519,16 @@ public class EmployeeData implements Serializable {
             component = component.getParent();
         }
         boolean isEditing = component != null
-            && "editEmployee".equals(component.getId());
+                && "editEmployee".equals(component.getId());
 
         FacesMessage message = new FacesMessage(
-            bundle.getString("usernameAlreadyExists"));
+                bundle.getString("usernameAlreadyExists"));
         message.setSeverity(FacesMessage.SEVERITY_ERROR);
         // Check if the username exists in the database
         // when adding a new employee.
         if (usernameAlreadyExists(username) && !isEditing) {
             context.addMessage("addEmployeeForm:usernameRegisterInputField",
-                message);
+                    message);
 
             context.validationFailed();
         }
@@ -527,7 +536,7 @@ public class EmployeeData implements Serializable {
         // Check if the username exists in the database
         // when editing an employee.
         if (usernameAlreadyExists(username, employeeToEdit.getEmployeeId())
-            && isEditing) {
+                && isEditing) {
             context.addMessage("editEmployee:usernameEditInputField", message);
 
             context.validationFailed();
@@ -548,12 +557,12 @@ public class EmployeeData implements Serializable {
 
     /**
      * Checks if a given username already exists in the employee database
-     *      and is not the employee being edited.
+     * and is not the employee being edited.
      *
      * @param inputUsername The username to check.
-     * @param employeeId The id of the employee being edited.
+     * @param employeeId    The id of the employee being edited.
      * @return true if the username already exists and is not the employee
-     *      being edited, false otherwise.
+     * being edited, false otherwise.
      */
     public boolean usernameAlreadyExists(String inputUsername, int employeeId) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
