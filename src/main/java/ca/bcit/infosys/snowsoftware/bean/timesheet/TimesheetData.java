@@ -360,7 +360,7 @@ public class TimesheetData implements Serializable {
 
         /*
         Important! Make sure row merge is called after timesheet merge above
-        for the
+        for the esignature
          */
         for (TimesheetRow row : temp) {
             timesheetRowEntityManager.merge(row);
