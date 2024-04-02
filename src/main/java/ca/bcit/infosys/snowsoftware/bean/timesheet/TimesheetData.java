@@ -23,12 +23,9 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.security.PrivateKey;
 import java.security.PublicKey;
-import java.util.Map;
+import java.time.LocalDate;
+import java.util.*;
 import java.time.DayOfWeek;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -149,6 +146,29 @@ public class TimesheetData implements Serializable {
             Timesheet.ApprovalStatus.TENTATIVE;
 
     /**
+     * A private variable that represents a passphrase.
+     */
+    private String passphrase;
+
+    /**
+     * Retrieve the passphrase.
+     *
+     * @return The passphrase.
+     */
+    public String getPassphrase() {
+        return passphrase;
+    }
+
+    /**
+     * Sets the passphrase for authentication.
+     *
+     * @param passphrase The passphrase to set for authentication.
+     */
+    public void setPassphrase(String passphrase) {
+        this.passphrase = passphrase;
+    }
+
+    /**
      * Switches the edit mode for the currentTimesheet.
      */
     public void toggleEditMode() {
@@ -254,6 +274,7 @@ public class TimesheetData implements Serializable {
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
         currentTimesheet.setFlextime(currentTimesheet.
                 calculateFlexHours(calculateEditableRowsTotalHours()));
+        currentTimesheet.setModifiedDate(LocalDate.now());
 
         /*
          * TODO: After flexTime accrued in the currentTimesheet has been set,
@@ -275,55 +296,58 @@ public class TimesheetData implements Serializable {
         }
 
 
-        // Retrieve the encrypted private key that is in Base64 format
-        String encryptedPrivateKeyBase64 =
-                employeeData.getCurrentEmployee().getEncryptedPrivateKey();
-        // Hard coded passphrase for testing purposes since there is currently
-        // no passphrase entry prompt when a user logs in for the first time
-        String passphrase = "password";
-        // The salt is stored in Base64 format
-        String saltBase64 = employeeData.getCurrentEmployee().getSalt();
-
-        try {
-            // Step 1: Decrypt the private key
-            PrivateKey privateKey =
-                    keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, passphrase
-                            , saltBase64);
-
-            // Step 2: Sign the timesheet
-            String signature = keyManagementSystem.signTimesheet(timesheet,
-                    privateKey);
-            // Store the signature in the timesheet object
-            timesheet.setElectronicSignature(signature);
-
-            // Save the timesheet and its signature to the database
-            timesheetEntityManager.merge(timesheet);
-
-            // Retrieve the public key of the employee who owns the timesheet
-            String employeePublicKey =
-                    publicKeyInfoEntityManager.find(employeeData.getCurrentEmployee().getEmployeeId()).getPublicKey();
-
-            // This step is currently for testing and can be moved to a
-            // location where
-            // the signature will be verified by the timesheet approver
-            // Step 3: Immediately verify the signature to ensure the process
-            // works as expected
-            PublicKey publicKey =
-                    PublicKeyUtils.convertStringToPublicKey(employeePublicKey);
-            boolean signatureValid =
-                    keyManagementSystem.verifyTimesheetSignature(timesheet,
-                    signature, publicKey);
-            if (!signatureValid) {
-                throw new Exception("Signature verification failed.");
-            } else {
-                System.out.println("Signature verification succeeded.");
-            }
-
-        } catch (Exception e) {
-            // TODO: Handle the description and signing errors here in a
-            //  different way
-            e.printStackTrace();
-        }
+//        // Retrieve the encrypted private key that is in Base64 format
+//        String encryptedPrivateKeyBase64 =
+//                employeeData.getCurrentEmployee().getEncryptedPrivateKey();
+//        // Hard coded passphrase for testing purposes since there is currently
+//        // no passphrase entry prompt when a user logs in for the first time
+//        String passphrase = "password";
+//        // The salt is stored in Base64 format
+//        String saltBase64 = employeeData.getCurrentEmployee().getSalt();
+//
+//        try {
+//            // Step 1: Decrypt the private key
+//            PrivateKey privateKey =
+//                    keyManagementSystem.decryptPrivateKey
+//                    (encryptedPrivateKeyBase64, passphrase
+//                            , saltBase64);
+//
+//            // Step 2: Sign the timesheet
+//            String signature = keyManagementSystem.signTimesheet(timesheet,
+//                    privateKey);
+//            // Store the signature in the timesheet object
+//            timesheet.setElectronicSignature(signature);
+//
+//            // Save the timesheet and its signature to the database
+//            timesheetEntityManager.merge(timesheet);
+//
+//            // Retrieve the public key of the employee who owns the timesheet
+//            String employeePublicKey =
+//                    publicKeyInfoEntityManager.find(employeeData
+//                    .getCurrentEmployee().getEmployeeId()).getPublicKey();
+//
+//            // This step is currently for testing and can be moved to a
+//            // location where
+//            // the signature will be verified by the timesheet approver
+//            // Step 3: Immediately verify the signature to ensure the process
+//            // works as expected
+//            PublicKey publicKey =
+//                    PublicKeyUtils.convertStringToPublicKey
+//                    (employeePublicKey);
+//            boolean signatureValid =
+//                    keyManagementSystem.verifyTimesheetSignature(timesheet,
+//                    signature, publicKey);
+//            if (!signatureValid) {
+//                throw new Exception("Signature verification failed.");
+//            } else {
+//                System.out.println("Signature verification succeeded.");
+//            }
+//
+//        } catch (Exception e) {
+//            // TODO: Handle the description and signing errors here in a
+//            //  different way
+//            e.printStackTrace();
+//        }
 
         timesheetEntityManager.getEntityManager().flush();
         initializeList(currentTimesheet.getEmployeeId());
@@ -334,6 +358,50 @@ public class TimesheetData implements Serializable {
         editMode = false;
         return "timesheetList?faces-redirect=true";
     }
+
+    public String submitTimesheetForApproval(Timesheet timesheet) {
+        String encryptedPrivateKeyBase64 =
+                employeeData.getCurrentEmployee().getEncryptedPrivateKey();
+        String passphrase = this.getPassphrase();
+        String saltBase64 = employeeData.getCurrentEmployee().getSalt();
+
+        try {
+            PrivateKey privateKey =
+                    keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, passphrase, saltBase64);
+            String signature = keyManagementSystem.signTimesheet(timesheet,
+                    privateKey);
+            timesheet.setElectronicSignature(signature);
+
+            // Set the approval status before the merge
+            timesheet.setApprovalStatus(Timesheet.ApprovalStatus.TENTATIVE);
+
+            // Perform a single merge operation after all changes
+            timesheetEntityManager.merge(timesheet);
+
+        } catch (Exception e) {
+            FacesContext context = FacesContext.getCurrentInstance();
+            ResourceBundle bundle = ResourceBundle.getBundle("messages",
+                    context.getViewRoot().getLocale());
+            String errorMessage = bundle.getString("privateKeyDecryptionError");
+            context.addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
+                            errorMessage));
+
+            System.out.println("Error: Timesheet not submitted for approval.");
+
+            // Stay on the same page to show the error message
+            return null;
+        }
+
+        System.out.println("Timesheet submitted for approval.");
+
+        // For security reasons, null the passphrase after it is used because
+        // this bean is a SessionScoped bean
+        this.setPassphrase(null);
+
+        return "timesheetList?faces-redirect=true";
+    }
+
 
     /**
      * Helper method to validate Timesheet inputs before persisting to database.

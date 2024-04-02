@@ -97,6 +97,24 @@ public class LoginData implements Serializable {
     }
 
     /**
+     * Checks if a user is currently logged in.
+     *
+     * @return true if the user is logged in, false otherwise
+     */
+    public boolean isLoggedIn() {
+        return loggedIn;
+    }
+
+    /**
+     * Sets the logged in status for the user.
+     *
+     * @param loggedIn The new logged in status for the user.
+     */
+    public void setLoggedIn(boolean loggedIn) {
+        this.loggedIn = loggedIn;
+    }
+
+    /**
      * Takes username and password entered in frontend, and verifies with
      * records in the database.
      *
@@ -120,8 +138,12 @@ public class LoginData implements Serializable {
                 // Do not let the user access the system until they have done so
 
                 // HARDCODED PASSPHRASE FOR TESTING PURPOSES
-                keyManagementSystem.createUserCryptoMaterials(employee,
-                        "password");
+//                keyManagementSystem.createUserCryptoMaterials(employee,
+//                        "password");
+
+                System.out.println("Passphrase not yet set... redirecting to passphrase setup page.");
+
+                return "confirmPassphrase?faces-redirect=true";
             }
 
             return "success";
