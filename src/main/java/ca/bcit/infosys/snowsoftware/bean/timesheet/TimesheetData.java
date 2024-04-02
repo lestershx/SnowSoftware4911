@@ -64,6 +64,13 @@ public class TimesheetData implements Serializable {
     private static final float HOURS_IN_DAY = 24.00f;
 
     /**
+     * Conversion factor for an Employee's flexDays and vacationDays to a
+     * TimesheetRow's logged flexHours and vacationHours. A full work day is
+     * defined as 8 hours (e.g., 3 flexDays = 24 hours).
+     */
+    private static final float DAYS_TO_HOURS = 8.0f;
+
+    /**
      * The timesheetEntityManager variable is an instance of the
      * TimesheetEntityManager class. It is used to manage timesheet data,
      * such as adding, editing, deleting, and saving Timesheets.
@@ -480,6 +487,49 @@ public class TimesheetData implements Serializable {
             );
             return null;
         }
+
+        /*
+        Validate that FLEX/VACN hours spent in this timesheet do not exceed
+        accrued amount in the Employee's bank
+        */
+        float totalFlex = 0.0f;
+        float totalVacn = 0.0f;
+        for (EditableTimesheetRow eRow : editableTimesheetRows) {
+            if (eRow.getTimesheetRow().getWorkPackageId().equals("FLEX")) {
+                totalFlex += eRow.getTimesheetRow().calculateRowTotalHours();
+            }
+            if (eRow.getTimesheetRow().getWorkPackageId().equals("VACN")) {
+                totalVacn += eRow.getTimesheetRow().calculateRowTotalHours();
+            }
+        }
+
+        float flexDaysToHours = currentTimesheet.getEmployee().
+            getFlexDays() * DAYS_TO_HOURS;
+        if (totalFlex > flexDaysToHours) {
+            context.addMessage("flexDays", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "The inputted spent amount of FLEX hours ("
+                    + totalFlex + ") cannot exceed your total accrued FLEX "
+                    + "hours (" + flexDaysToHours + ")",
+                null)
+            );
+            return null;
+        }
+
+        float vacnDaysToHours = currentTimesheet.getEmployee().
+            getVacationDays() * DAYS_TO_HOURS;
+        if (totalVacn > vacnDaysToHours) {
+            context.addMessage("vacnDays", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "The inputted spent amount of VACN hours ("
+                    + totalVacn + ") cannot exceed your total accrued VACN "
+                    + "hours (" + vacnDaysToHours + ")",
+                null)
+            );
+            return null;
+        }
+
+
         return "validated";
     }
 
