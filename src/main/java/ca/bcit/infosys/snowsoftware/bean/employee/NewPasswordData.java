@@ -6,6 +6,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.application.FacesMessage;
+import org.primefaces.PrimeFaces;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -115,7 +116,7 @@ public class NewPasswordData implements Serializable {
      *
      * @param password The password to validate.
      * @return A list of error messages, if any. An empty list indicates that
-     *     the password is valid.
+     *         the password is valid.
      */
     private List<String> isValidPassword(String password) {
         List<String> errors = new ArrayList<>();
@@ -180,6 +181,7 @@ public class NewPasswordData implements Serializable {
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
             context.addMessage("changePasswordForm:currentPasswordInputField",
                     message);
+
             return;
         }
 
@@ -187,8 +189,20 @@ public class NewPasswordData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "passwordMismatch"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
+            context.addMessage("changePasswordForm:confirmNewPasswordInputField",
+                    message);
+
+            return;
+        }
+
+        // Check if the new password is the same as the current password
+        if (newPassword.equals(currentPassword)) {
+            FacesMessage message = new FacesMessage(bundle.getString(
+                    "passwordSameAsCurrent"));
+            message.setSeverity(FacesMessage.SEVERITY_ERROR);
             context.addMessage("changePasswordForm:newPasswordInputField",
                     message);
+
             return;
         }
 
@@ -207,10 +221,40 @@ public class NewPasswordData implements Serializable {
 
         boolean success = employeeData.changePassword(newPassword);
         if (success) {
-            FacesMessage message = new FacesMessage(bundle.getString(
-                    "successPasswordChanged"));
-            message.setSeverity(FacesMessage.SEVERITY_INFO);
-            context.addMessage(null, message);
+            passwordChangedSuccessfully = true;
+            PrimeFaces.current().executeScript("PF('changePasswordDialog').hide()");
+            PrimeFaces.current().executeScript("PF('successDialog').show()");
         }
     }
+
+    /**
+     * Confirm that password changed successful
+     */
+    private boolean passwordChangedSuccessfully;
+
+    /**
+     * Hides the success dialog when the user clicks on the "OK" button.
+     */
+    public void hideSuccessDialog() {
+        passwordChangedSuccessfully = false;
+    }
+
+    /**
+     * Sets the status of password change success.
+     *
+     * @param passwordChangedSuccessfully The status of password change success.
+     */
+    public void setPasswordChangedSuccessfully(boolean passwordChangedSuccessfully) {
+        this.passwordChangedSuccessfully = passwordChangedSuccessfully;
+    }
+
+    /**
+     * Retrieves the status of password change success.
+     *
+     * @return The status of password change success.
+     */
+    public boolean isPasswordChangedSuccessfully() {
+        return passwordChangedSuccessfully;
+    }
+
 }

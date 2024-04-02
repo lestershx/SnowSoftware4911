@@ -13,19 +13,6 @@
     <ui:composition>
         <h:form id="employeeListHRSAForm">
             <p:growl id="employeeListHRSAForm-msgs" showDetail="true" />
-            <div class="employeePageHeader">
-                <!-- TODO: implement search bar -->
-                <!-- Search bar -->
-                <!--            <div class="ui-inputgroup employeeListSearchBar">-->
-                <!--                <span class="ui-inputgroup-addon">-->
-                <!--                    <util:primeFacesIcon icon="search" />-->
-                <!--                </span>-->
-                <!--                <p:inputText id="employeeListSearch" onkeyup="" placeholder="Search" size="30"/>-->
-                <!--            </div>-->
-            </div>
-
-            <!--    Employee Datatable    -->
-            <!-- TODO: Need to add filter bars to datatable -->
 
             <p:dataTable id="empListHRSAtable"
                          widgetVar="empListHRSAtable"
@@ -39,19 +26,26 @@
                          rowSelectMode="add"
                          paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"
                          currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
-                         rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}">
+                         rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"
+                         emptyMessage="#{msgs.noEmployeesFound}"
+                         filteredValue="#{EmployeeData.filteredEmployeeList}"
+                         globalFilterFunction="#{EmployeeData.globalFilterFunction}"
+            >
+                <f:facet name="header">
+                    <div class="flex justify-content-end">
+                        <p:inputText id="globalFilter" onkeyup="PF('empListHRSAtable').filter()"
+                                     placeholder="#{msgs.searchEmployees}" />
+                    </div>
+                </f:facet>
                 <!-- Employee ID-->
                 <p:column headerText="#{msgs.employeeListEmployeeID}" styleClass="data-table-cell-text">
-                    <!-- filterBy="#{employee.employeeID}"-->
                     <h:outputText value="#{employee.employeeId}" />
                 </p:column>
 
                 <!-- First Name-->
                 <p:column headerText="#{msgs.employeeListFirstName}"
                           styleClass="data-table-cell-text">
-                    <!--                          width="100" -->
-                    <!--                          filterBy="#{employee.firstName}"-->
-                    <!--                  >-->
+                    <!--      sortBy="#{employee.firstName}"-->
                     <h:outputText value="#{employee.firstName}" />
                 </p:column>
 
@@ -59,15 +53,14 @@
                 <p:column
                         headerText="#{msgs.employeeListLastName}"
                         styleClass="data-table-cell-text">
-                    <!--                          filterBy="#{employee.lastName}"-->
-                    <!--                    >-->
+                        <!-- sortBy="#{employee.lastName}"-->
                     <h:outputText value="#{employee.lastName}" />
                 </p:column>
 
                 <!-- Labour Grade -->
                 <p:column headerText="#{msgs.employeeListLabourGrade}"
                           styleClass="data-table-cell-text">
-                    <!--          filterBy="#{employee.labourGrade}"-->
+                    <!--          sortBy="#{employee.labourGradeId}"-->
                     <h:outputText value="#{EmployeeData.getLabourGradeEnum(employee.labourGradeId)}" />
                 </p:column>
 
@@ -75,7 +68,7 @@
                 <p:column
                         headerText="#{msgs.supervisor.toUpperCase()}"
                         styleClass="data-table-cell-text">
-                    <!--          filterBy="#{employee.supervisors}"-->
+                    <!--          sortBy="#{EmployeeData.getSupervisorFullName(employee)}"-->
                     <h:outputText value="#{EmployeeData.getSupervisorFullName(employee)}" />
                 </p:column>
 
