@@ -26,12 +26,17 @@
                 for="weeklyReportProjectID"
                 value="#{msgs.projectID}"
               />
-              <p:selectOneMenu id="weeklyReportProjectID" value="test">
-                <f:selectItem
-                  itemLabel="#{msgs.select}"
-                  itemValue="#{msgs.select}"
+              <p:selectOneMenu id="weeklyReportProjectID"
+                               value="report.projectId"
+                               filter="true"
+                               filterMatchMode="contains">
+                <f:selectItem itemLabel="#{msgs.select}" itemValue=""/>
+                <f:selectItems
+                        value="#{ProjectData.getProjectListManagedByCurrentUser()}"
+                        var="project"
+                        itemLabel="#{project.projectId} - #{project.projectName}"
+                        itemValue="#{project}"
                 />
-                <f:selectItems value="#{bean.projectIdList}" />
               </p:selectOneMenu>
               <p:message for="weeklyReportProjectID" />
             </div>
