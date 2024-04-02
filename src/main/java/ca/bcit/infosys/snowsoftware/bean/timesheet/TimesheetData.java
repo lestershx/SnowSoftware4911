@@ -304,6 +304,8 @@ public class TimesheetData implements Serializable {
 
         currentTimesheet.setTotalHours(newSum);
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
+
+        // TODO: refactor so that the flex hours are calculated based on the editableRow totals (inside calculateFlexHours it currently uses the currentTimesheets' timesheetRows rather than editableTimesheetRows
         currentTimesheet.setFlextime(currentTimesheet.
                 calculateFlexHours(calculateEditableRowsTotalHours()));
         

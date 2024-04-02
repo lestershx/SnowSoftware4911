@@ -641,9 +641,10 @@ public class Timesheet implements Serializable {
      * @return calculated flexHours
      */
     public float calculateFlexHours(float hours) {
-        float total = calculateTotalHours();
+        //float total = calculateTotalHours();
+
         float flex = 0;
-        if (total >= MAX_REGULAR_HOURS) {
+        if (hours >= MAX_REGULAR_HOURS) {
             flex = hours - MAX_REGULAR_HOURS - overtime;
         }
 
