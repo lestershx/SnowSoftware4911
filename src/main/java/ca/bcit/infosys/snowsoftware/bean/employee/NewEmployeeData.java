@@ -65,7 +65,7 @@ public class NewEmployeeData implements Serializable {
      * Represents the new employee's employee ID.
      */
     @NotNull
-    private int employeeID;
+    private Integer employeeID;
 
     /**
      * Represents the new employee's first name.
@@ -132,7 +132,7 @@ public class NewEmployeeData implements Serializable {
      *
      * @return the id of the employee
      */
-    public int getEmployeeID() {
+    public Integer getEmployeeID() {
         return employeeID;
     }
 
@@ -141,7 +141,7 @@ public class NewEmployeeData implements Serializable {
      *
      * @param employeeID to be set
      */
-    public void setEmployeeID(int employeeID) {
+    public void setEmployeeID(Integer employeeID) {
         this.employeeID = employeeID;
     }
 
@@ -413,7 +413,7 @@ public class NewEmployeeData implements Serializable {
      * Resets the fields for the Employee.
      */
     public void resetEmployeeFields() {
-        employeeID = -1;
+        employeeID = null;
         firstName = "";
         lastName = "";
         username = "";
