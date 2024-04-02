@@ -26,8 +26,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import org.mindrot.jbcrypt.BCrypt;
-
 /**
  * The EmployeeData class represents the data related to Employees that will
  * be used in the frontend.

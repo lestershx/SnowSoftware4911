@@ -2,9 +2,11 @@ package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import jakarta.annotation.PostConstruct;
 import jakarta.ejb.Stateless;
 import jakarta.ejb.Schedule;
 import jakarta.inject.Inject;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.util.List;
 
