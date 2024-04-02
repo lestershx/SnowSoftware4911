@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
+import org.mindrot.jbcrypt.BCrypt;
 import org.primefaces.PrimeFaces;
 
 /**
@@ -362,7 +363,7 @@ public class NewEmployeeData implements Serializable {
         employee.setFirstName(firstName);
         employee.setLastName(lastName);
         employee.setUsername(username);
-        employee.setPassword(password);
+        employee.setPassword(BCrypt.hashpw(password,BCrypt.gensalt()));
         employee.setLabourGradeId(labourGradeId);
         employee.setHumanResource(isHumanResource);
         employee.setSystemAdmin(isSystemAdmin);

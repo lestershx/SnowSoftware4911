@@ -17,7 +17,7 @@ CREATE TABLE Employee
     firstName           VARCHAR(30) NOT NULL,
     lastName            VARCHAR(30) NOT NULL,
     username            VARCHAR(30) NOT NULL UNIQUE,
-    password            VARCHAR(30) NOT NULL,
+    password            VARCHAR(100) NOT NULL,
     labourGradeId       INT         NOT NULL,
     sickDays            INT,
     flexDays            FLOAT,
