@@ -1,17 +1,8 @@
 package ca.bcit.infosys.snowsoftware.model.employee;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
@@ -180,8 +171,8 @@ public class Employee implements Serializable {
     /**
      * The list of employees an individual employee manages.
      */
-    @OneToMany(mappedBy = "supervisor")
-    private List<Employee> subordinates = new ArrayList<>();
+    @OneToMany(mappedBy = "supervisor", fetch = FetchType.EAGER)
+    private List<Employee> subordinates = new ArrayList<Employee>();
 
     /**
      * Represents the set of employees that can approve this employee's
