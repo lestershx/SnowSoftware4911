@@ -378,6 +378,7 @@ public class NewEmployeeData implements Serializable {
 
         if (employeeData.checkEmployeeIDUnique(employeeID)) {
             Employee employee = new Employee();
+            employee.setEmployeeId(employeeID);
             employee.setFirstName(firstName);
             employee.setLastName(lastName);
             employee.setUsername(username);
@@ -398,6 +399,10 @@ public class NewEmployeeData implements Serializable {
         } else {
             Message.getMessage("addEmployeeForm:employeeIDRegisterInputField",
                 "messages", "employeeIDError", null);
+            context.validationFailed();
+            if (context.isValidationFailed()) {
+                return "failure";
+            }
         }
 
         employeeData.refreshList();
