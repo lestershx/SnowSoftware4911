@@ -138,12 +138,6 @@ public class Employee implements Serializable {
     @Column(name = "labourGradeId")
     private int labourGradeId;
 
-    /**
-     * The number of sick days the Employee has taken.
-     * Increases by 1 for each sick day the employee has taken.
-     */
-    @Column(name = "sickDays")
-    private int sickDaysTaken;
 
     /**
      * The number of flex days the Employee has.
@@ -317,21 +311,6 @@ public class Employee implements Serializable {
         this.labourGradeId = labourGradeId;
     }
 
-    /**
-     * Getter for the sickDaysTaken.
-     *
-     * @return sickDaysTaken
-     */
-    public int getSickDaysTaken() {
-        return sickDaysTaken;
-    }
-
-    /**
-     * Increments the number of sick days taken.
-     */
-    public void incrementSickDaysTaken() {
-        sickDaysTaken++;
-    }
 
     /**
      * Getter for flexDays.
