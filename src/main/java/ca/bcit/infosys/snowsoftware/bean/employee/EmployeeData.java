@@ -262,6 +262,7 @@ public class EmployeeData implements Serializable {
         // do a try-catch to handle issues with merging to db
         try {
             employeeEntityManager.merge(employeeToEdit);
+        // catching exception violates checkstyle rule
         } catch (Exception e) {
             return "failure";
         }
@@ -567,5 +568,20 @@ public class EmployeeData implements Serializable {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
 
         return employee != null && employee.getEmployeeId() != employeeId;
+    }
+
+    /**
+     * Gets employees assigned to a timesheet approver.
+     *
+     * @return the employees assigned to a timesheet approver.
+     */
+    public Set<Employee> getEmployeesAssignedToApprover() {
+        Set<Employee> employees = new HashSet<>();
+        Set<Integer> employeeIds = employeeEntityManager.
+            getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
+        for (Integer eid : employeeIds) {
+            employees.add(employeeEntityManager.find(eid));
+        }
+        return employees;
     }
 }

@@ -127,7 +127,7 @@ public class Employee implements Serializable {
      * Represents the salt of an Employee.
      *
      * The salt is a random value added to the password before hashing it.
-     * This adds an additional layer of security by preventing precomputed hash attacks.
+     * This adds a layer of security by preventing precomputed hash attacks.
      */
     @Column(name = "Salt")
     private String salt;
@@ -181,7 +181,7 @@ public class Employee implements Serializable {
      * The list of employees an individual employee manages.
      */
     @OneToMany(mappedBy = "supervisor")
-    private List<Employee> subordinates = new ArrayList<Employee>();
+    private List<Employee> subordinates = new ArrayList<>();
 
     /**
      * Represents the set of employees that can approve this employee's
@@ -195,12 +195,12 @@ public class Employee implements Serializable {
     private Set<Employee> timesheetApprovers = new HashSet<>();
 
     /**
-     * Represents the set of employees' timesheets that this employee can
-     * approve. A set is used here since an employee should only appear once
-     * in the collection.
+     * Represents the set of employees that this employee can
+     * approve timesheets for. A set is used here since an employee
+     * should only appear once in the collection.
      */
     @ManyToMany(mappedBy = "timesheetApprovers")
-    private Set<Employee> approvedBy = new HashSet<>();
+    private Set<Employee> employeesToApproveTimesheetsFor = new HashSet<>();
 
     /**
      * The no argument constructor for an Employee.
@@ -487,19 +487,22 @@ public class Employee implements Serializable {
     }
 
     /**
-     * Getter for approvedBy.
-     * @return approvedBy
+     * Gets all employees that have been delegated to this employee
+     * for them to approve those employees' timesheets.
+     *
+     * @return employeesToApproveTimesheetsFor
      */
-    public Set<Employee> getApprovedBy() {
-        return approvedBy;
+    public Set<Employee> getEmployeesToApproveTimesheetsFor() {
+        return employeesToApproveTimesheetsFor;
     }
 
     /**
-     * Setter for approvedBy.
-     * @param approvedBy to be set
+     * Sets the employees that have been delegated to this employee
+     * for them to approve those employees' timesheets.
+     * @param toApprove the employee(s) to be set
      */
-    public void setApprovedBy(Set<Employee> approvedBy) {
-        this.approvedBy = approvedBy;
+    public void setEmployeesToApproveTimesheetsFor(Set<Employee> toApprove) {
+        this.employeesToApproveTimesheetsFor = toApprove;
     }
 
     /**
