@@ -373,6 +373,15 @@ public class EmployeeData implements Serializable {
     }
 
     /**
+     * Checks to see if the current employee is a supervisor.
+     *
+     * @return true if current employee has subordinates, false otherwise.
+     */
+    public boolean isSupervisor() {
+        return !currentEmployee.getSubordinates().isEmpty();
+    }
+
+    /**
      * Assigns a timesheet approver to an employee.
      *
      * @param tsAppId id of the ts approver
