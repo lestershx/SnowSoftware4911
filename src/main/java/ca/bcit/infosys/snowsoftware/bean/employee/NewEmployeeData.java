@@ -64,7 +64,7 @@ public class NewEmployeeData implements Serializable {
     /**
      * Represents the new employee's employee ID.
      */
-    @NotBlank(message = fieldRequired)
+    @NotNull
     private int employeeID;
 
     /**
@@ -408,6 +408,7 @@ public class NewEmployeeData implements Serializable {
      * Resets the fields for the Employee.
      */
     public void resetEmployeeFields() {
+        employeeID = -1;
         firstName = "";
         lastName = "";
         username = "";
