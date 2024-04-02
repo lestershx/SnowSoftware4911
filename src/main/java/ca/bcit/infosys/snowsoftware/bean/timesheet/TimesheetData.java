@@ -318,13 +318,7 @@ public class TimesheetData implements Serializable {
          * are not simply continually adding flexDays every time you click
          * SAVE!
          */
-
-
-        timesheetEntityManager.merge(currentTimesheet);
-        // Merges and refreshes the rows
-        for (TimesheetRow row : temp) {
-            timesheetRowEntityManager.merge(row);
-        }
+        
 
 
         // Retrieve the encrypted private key that is in Base64 format
@@ -376,6 +370,10 @@ public class TimesheetData implements Serializable {
             // TODO: Handle the description and signing errors here in a
             //  different way
             e.printStackTrace();
+        }
+
+        for (TimesheetRow row : temp) {
+            timesheetRowEntityManager.merge(row);
         }
 
         timesheetEntityManager.getEntityManager().flush();
@@ -541,14 +539,19 @@ public class TimesheetData implements Serializable {
             return false;
         }
 
-        // TODO: subtract from employees bank
+        // WIP, subtracting hours should be executed on approval, not submit
+//        Employee e = employeeEntityManager.find(currentTimesheet.
+//            getEmployeeId());
+//        e.setFlexDays(e.getFlexDays() - totalFlex / DAYS_TO_HOURS);
+//        e.setVacationDays(e.getVacationDays() - totalVacn / DAYS_TO_HOURS);
+//        employeeEntityManager.merge(e);
 
         return true;
     }
 
     /**
      * Refreshes the list of Timesheets.
-     * <p>
+     *
      * The refreshList method updates the timesheetList field by retrieving
      * the latest Timesheets from the TimesheetEntityManager. It is called when
      * the list of Timesheets needs to be refreshed, such as after adding or
@@ -565,7 +568,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Refreshes the list of EditableTimesheetRows.
-     * <p>
+     *
      * The refreshRows method updates the editableTimesheetRows field by
      * retrieving the latest TimesheetsRows from the TimesheetRowEntityManager.
      * It is called when prior to rendering the edit Timesheet view, and
