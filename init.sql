@@ -296,15 +296,15 @@ VALUES
 UPDATE Employee
 SET supervisorId = 10;
 
--- Setting first 4 employee's supervisor to be 'HR2'
+-- Setting first 4 employee's supervisor to be 'Betty'
 UPDATE Employee
-SET supervisorId = 11
+SET supervisorId = 1
 WHERE employeeId < 5;
 
 -- Populating timesheet approver data
 INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
-    (11, 1), (11, 2), (11, 3), (11, 4), (10, 5), (10, 6),
-    (10, 7), (10, 8), (10, 9), (11, 10), (10,11);
+    (10, 1), (1, 2), (1, 3), (1, 4), (10, 5), (10, 6),
+    (10, 7), (10, 8), (10, 9), (10, 10), (10, 11);
 
 -- Populating Timesheet data
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
@@ -312,7 +312,7 @@ INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
 VALUES
    (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
    (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 22, 72, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 10, 22, 72, 1),
    (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
    (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
    (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
