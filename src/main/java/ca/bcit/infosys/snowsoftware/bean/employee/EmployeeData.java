@@ -11,9 +11,11 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
 import org.primefaces.PrimeFaces;
+import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Objects;
 import java.util.Set;
@@ -112,10 +114,15 @@ public class EmployeeData implements Serializable {
     private String searchSupervisorText;
 
     /**
-     * Represents a list of employees visible for certain roles and pages, such
-     * as Employee Manager, Human Resources, etc.
+     * Represents a list of employees visible for Human Resources
+     * and System Admin Users.
      */
     private List<Employee> employeeList;
+
+    /**
+     * Represents a list of employees that have gotten filtered by the search.
+     */
+    private List<Employee> filteredEmployeeList;
 
     /**
      * Getter for the currentEmployee.
@@ -210,11 +217,6 @@ public class EmployeeData implements Serializable {
     public void setSearchSupervisorText(String searchSupervisorText) {
         this.searchSupervisorText = searchSupervisorText;
     }
-
-    /* TODO: this method should refresh list based on your role.
-        ie if you are a PM, employeeList should only show employees associated
-        with the projects you are managing.
-     */
 
     /**
      * Returns all employees required in view based on role.
@@ -524,8 +526,9 @@ public class EmployeeData implements Serializable {
         FacesMessage message = new FacesMessage(
                 bundle.getString("usernameAlreadyExists"));
         message.setSeverity(FacesMessage.SEVERITY_ERROR);
-        // Check if the username exists in the database
-        // when adding a new employee.
+
+        // Check if the username exists in the
+        // database when adding a new employee.
         if (usernameAlreadyExists(username) && !isEditing) {
             context.addMessage("addEmployeeForm:usernameRegisterInputField",
                     message);
@@ -584,4 +587,82 @@ public class EmployeeData implements Serializable {
         }
         return employees;
     }
+
+    /**
+     * Getter for filtered Employee List.
+     *
+     * @return the filtered employee List
+     */
+    public List<Employee> getFilteredEmployeeList() {
+        return filteredEmployeeList;
+    }
+
+    /**
+     * Setter for filtered Employee List.
+     *
+     * @param filteredEmployeeList the list that we want the filtered list to be
+     */
+    public void setFilteredEmployeeList(
+        List<Employee> filteredEmployeeList) {
+        this.filteredEmployeeList = filteredEmployeeList;
+    }
+
+    /**
+     * Filter function used to return whether an
+     * employee matches the text in the input box.
+     *
+     * @param value text for employee to match
+     * @param filter Employees that match
+     * @param locale locale if we need to specify
+     * @return boolean if employee matches the text value
+     */
+    public boolean globalFilterFunction(Object value,
+                                        Object filter, Locale locale) {
+        String filterText = (filter == null) ? null
+            : filter.toString().trim().toLowerCase();
+        if (LangUtils.isBlank(filterText)) {
+            return true;
+        }
+
+        Employee employee = (Employee) value;
+
+        // TODO: add this line in return for employeeId
+        //  once employeeId gets updated to string
+        // employee.getEmployeeId().contains(filterText)
+        return matchesLabourGradeId(filterText, employee.getLabourGradeId())
+            || employee.getFirstName().toLowerCase().contains(filterText)
+            || employee.getLastName().toLowerCase().contains(filterText)
+            || (employee.getFirstName() + " "
+            + employee.getLastName()).toLowerCase().contains(filterText)
+            || employee.getSupervisor().getFirstName().
+            toLowerCase().contains(filterText)
+            || employee.getSupervisor().getLastName().
+            toLowerCase().contains(filterText)
+            || (employee.getSupervisor().getFirstName()
+            + " " + employee.getSupervisor().getLastName()).
+            toLowerCase().contains(filterText);
+    }
+
+    /**
+     * Helper function for globalFilterFunction to match the text for
+     * labour grade.
+     *
+     * @param filterText as the text we want to match
+     * @param labourGradeId labourGrade id of the employee to match
+     * @return boolean if the filterText matches the employee labourGradeId
+     */
+    public boolean matchesLabourGradeId(String filterText, int labourGradeId) {
+        return switch (filterText.toLowerCase()) {
+            case "js" -> labourGradeId == JS;
+            case "ds" -> labourGradeId == DS;
+            case "p1" -> labourGradeId == P1;
+            case "p2" -> labourGradeId == P2;
+            case "p3" -> labourGradeId == P3;
+            case "p4" -> labourGradeId == P4;
+            case "p5" -> labourGradeId == P5;
+            case "p6" -> labourGradeId == P6;
+            default -> false;
+        };
+    }
+
 }
