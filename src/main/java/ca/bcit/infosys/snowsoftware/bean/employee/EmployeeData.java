@@ -569,13 +569,14 @@ public class EmployeeData implements Serializable {
 
     public boolean checkEmployeeIDUnique(int eid) {
         List<Integer> employeeIDs = new ArrayList<>();
-        boolean isUnique = true;
+        boolean isUnique = false;
         for (Employee e : employeeEntityManager.getAllEmployees()) {
             employeeIDs.add(e.getEmployeeId());
         }
         for (int id : employeeIDs) {
             if (id == eid) {
-                isUnique = false;
+                isUnique = true;
+                break;
             }
         }
         return isUnique;

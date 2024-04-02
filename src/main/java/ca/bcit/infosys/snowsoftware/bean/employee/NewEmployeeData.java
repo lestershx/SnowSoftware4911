@@ -3,10 +3,8 @@ package ca.bcit.infosys.snowsoftware.bean.employee;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.util.Message;
-import jakarta.enterprise.context.SessionScoped;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
-import jakarta.faces.component.UIComponent;
-import jakarta.faces.component.UIViewRoot;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -15,15 +13,10 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.security.NoSuchAlgorithmException;
-import java.util.*;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
-
-import org.primefaces.PrimeFaces;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
@@ -32,7 +25,7 @@ import org.primefaces.PrimeFaces;
  * @version 1.0
  */
 @Named("RegisterEmployee")
-@SessionScoped
+@RequestScoped
 public class NewEmployeeData implements Serializable {
 
     /**
@@ -403,7 +396,7 @@ public class NewEmployeeData implements Serializable {
 
             resetEmployeeFields();
         } else {
-            Message.getMessage("addEmployeeForm",
+            Message.getMessage("addEmployeeForm:employeeIDRegisterInputField",
                 "messages", "employeeIDError", null);
         }
 
