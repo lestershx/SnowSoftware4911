@@ -30,6 +30,30 @@
         <h:form id="addEmployeeForm">
           <!--register form-->
           <div class="flex flex-wrap registerFormInputContainer">
+              <!--employee ID input field-->
+              <div class="field p-2 registerFormLeftInputPadding">
+              <span class="ui-float-label">
+                <p:inputText
+                    id="employeeIDRegisterInputField"
+                    class="h-3rem"
+                    value="#{RegisterEmployee.employeeID}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}"
+                >
+                  <p:ajax
+                      update="msgEmployeeIDRegisterInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"
+                  />
+                </p:inputText>
+                <p:outputLabel for="@previous" value="#{msgs.empID}#{msgs.semicolon}" />
+              </span>
+                  <p:message
+                      id="msgEmployeeIDRegisterInputField"
+                      for="employeeIDRegisterInputField"
+                  />
+              </div>
             <!--first name input field-->
             <div class="field p-2 registerFormLeftInputPadding">
               <span class="ui-float-label">

@@ -14,13 +14,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
-import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
-import java.util.Objects;
-import java.util.Set;
-import java.util.HashSet;
-import java.util.Arrays;
+import java.util.*;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -571,6 +565,20 @@ public class EmployeeData implements Serializable {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
 
         return employee != null && employee.getEmployeeId() != employeeId;
+    }
+
+    public boolean checkEmployeeIDUnique(int eid) {
+        List<Integer> employeeIDs = new ArrayList<>();
+        boolean isUnique = true;
+        for (Employee e : employeeEntityManager.getAllEmployees()) {
+            employeeIDs.add(e.getEmployeeId());
+        }
+        for (int id : employeeIDs) {
+            if (id == eid) {
+                isUnique = false;
+            }
+        }
+        return isUnique;
     }
 
     /**
