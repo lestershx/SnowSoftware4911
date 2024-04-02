@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * The ProjectData class represents the data related to projects.
@@ -431,4 +432,21 @@ public class ProjectData implements Serializable {
             employeeProjects.add(timeOffProject);
         }
     }
+
+    /**
+     * Gets the list of all projects in the database
+     * that are assigned to the specified Project Manager.
+     *
+     * @return the list of all projects under management of
+     *         the specified Project Manager
+     */
+    public List<Project> getProjectListManagedByCurrentUser() {
+        selectedTabOutcome = "ALL"; // Default to ALL projects
+        projectList.clear();
+        projectList = projectEntityManager.
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
+        return projectList;
+    }
+
 }

@@ -13,9 +13,9 @@
     <ui:composition>
       <!-- Included here so that report styles are imported for this form -->
       <h:head>
-        <h:outputStylesheet library="css" name="report.css"/>
+        <h:outputStylesheet library="css" name="report.css" />
       </h:head>
-      
+
       <p:card class="reportMenu">
         <h:form id="monthlyReportMenuForm">
           <h3>#{msgs.reportMenuTitle}</h3>
@@ -29,9 +29,16 @@
               <p:selectOneMenu
                 id="monthlyReportProjectID"
                 value="report.projectId"
+                filter="true"
+                filterMatchMode="contains"
               >
                 <f:selectItem itemLabel="#{msgs.select}" itemValue="" />
-                <f:selectItems value="#{report.projectIdList}" />
+                <f:selectItems
+                  value="#{ProjectData.getProjectListManagedByCurrentUser()}"
+                  var="project"
+                  itemLabel="#{project.projectId} - #{project.projectName}"
+                  itemValue="#{project}"
+                />
               </p:selectOneMenu>
               <p:message for="monthlyReportProjectID" />
             </div>
