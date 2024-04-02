@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
@@ -11,6 +12,7 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
 import org.primefaces.PrimeFaces;
+import org.primefaces.model.DualListModel;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
@@ -148,7 +150,9 @@ public class EmployeeData implements Serializable {
      * @return employeeToEdit
      */
     public Employee getEmployeeToEdit() {
-        setLabourGradeEnum(employeeToEdit.getLabourGradeId());
+        if (employeeToEdit != null) {
+            setLabourGradeEnum(employeeToEdit.getLabourGradeId());
+        }
         return employeeToEdit;
     }
 
@@ -382,6 +386,15 @@ public class EmployeeData implements Serializable {
      */
     public void unassignSupervisor(int employeeId) {
         employeeEntityManager.unassignSupervisor(employeeId);
+    }
+
+    /**
+     * Checks to see if the current employee is a supervisor.
+     *
+     * @return true if current employee has subordinates, false otherwise.
+     */
+    public boolean isSupervisor() {
+        return !currentEmployee.getSubordinates().isEmpty();
     }
 
     /**

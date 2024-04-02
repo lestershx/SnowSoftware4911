@@ -206,7 +206,7 @@ public class ProjectData implements Serializable {
      * @return A string indicating the success or failure of the operation.
      */
     @Transactional
-    public String editProject(Project project) {
+    public void editProject(Project project) {
         project.setModifiedDate(LocalDate.now());
         project.setModifiedBy(currentEmployee.getFirstName()
             + " " + currentEmployee.getLastName());
@@ -219,7 +219,6 @@ public class ProjectData implements Serializable {
         } catch (PersistenceException p) {
             System.out.println("Error in edit project.");
         }
-        return null;
     }
 
     /**
@@ -271,6 +270,9 @@ public class ProjectData implements Serializable {
      * @return the formatted budget
      */
     public String formatBudget(BigDecimal budget) {
+        if (budget == null) {
+            return "";
+        }
         DecimalFormat df = new DecimalFormat("#,###");
         return df.format(new BigDecimal(String.valueOf(budget)));
     }
@@ -283,13 +285,14 @@ public class ProjectData implements Serializable {
      *         the specified Project Manager
      */
     public List<Project> getProjectList() {
-        //TODO: Check if current employee is a supervisor,
-        // if they are a supervisor, projectList should be ALL projects
-        // in the system
         projectList.clear();
-        projectList = projectEntityManager.
-            getProjectsByStatus(selectedTabOutcome,
-                currentEmployee.getEmployeeId());
+        if (employeeData.isSupervisor()) {
+            projectList = projectEntityManager.getAllProjectsByStatus(selectedTabOutcome);
+        } else {
+            projectList = projectEntityManager.
+                getProjectsByStatus(selectedTabOutcome,
+                    currentEmployee.getEmployeeId());
+        }
         return projectList;
     }
 
@@ -361,7 +364,8 @@ public class ProjectData implements Serializable {
      */
     public List<Employee> getAssignedEmployees() {
         return projectEntityManager.getEmployeesByProject(
-            currentProject.getProjectId());
+            currentProject.getProjectId(),
+            employeeData.getCurrentEmployee());
     }
 
     /**
