@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
@@ -12,11 +11,17 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
 import org.primefaces.PrimeFaces;
-import org.primefaces.model.DualListModel;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
-import java.util.*;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Arrays;
+import java.util.Objects;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -26,8 +31,7 @@ import java.util.stream.Collectors;
  * The EmployeeData class represents the data related to Employees that will
  * be used in the frontend.
  *
- * @author Brandon Chan
- * @author Amedeo Romano
+ * @author Brandon Chan, Amedeo Romano, Betty Nguyen
  * @version 1.0
  */
 @Named("EmployeeData")
