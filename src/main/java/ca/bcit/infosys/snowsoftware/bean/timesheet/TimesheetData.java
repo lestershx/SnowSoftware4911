@@ -488,10 +488,22 @@ public class TimesheetData implements Serializable {
             return null;
         }
 
-        /*
-        Validate that FLEX/VACN hours spent in this timesheet do not exceed
-        accrued amount in the Employee's bank
-        */
+
+        if (!validateTimeOff()) {
+            return null;
+        }
+
+        return "validated";
+    }
+
+    /**
+     * Helper to Validate that FLEX/VACN hours spent in this Timesheet do not
+     * exceed accrued amount in the Employee's bank.
+     * @return true if validation passes, false otherwise
+     */
+    private boolean validateTimeOff() {
+
+        FacesContext context = FacesContext.getCurrentInstance();
         float totalFlex = 0.0f;
         float totalVacn = 0.0f;
         for (EditableTimesheetRow eRow : editableTimesheetRows) {
@@ -513,7 +525,7 @@ public class TimesheetData implements Serializable {
                     + "hours (" + flexDaysToHours + ")",
                 null)
             );
-            return null;
+            return false;
         }
 
         float vacnDaysToHours = currentTimesheet.getEmployee().
@@ -526,11 +538,12 @@ public class TimesheetData implements Serializable {
                     + "hours (" + vacnDaysToHours + ")",
                 null)
             );
-            return null;
+            return false;
         }
 
+        // TODO: subtract from employees bank
 
-        return "validated";
+        return true;
     }
 
     /**
