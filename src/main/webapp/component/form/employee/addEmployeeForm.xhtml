@@ -93,7 +93,7 @@
                 for="lastNameRegisterInputField"/>
           </div>
           <!--username input field-->
-          <div class="field p-2 registerFormLeftInputPadding">
+          <div class="field p-2 registerFormRightInputPadding">
               <span class="ui-float-label">
                 <p:inputText
                     id="usernameRegisterInputField"
@@ -114,7 +114,7 @@
                 for="usernameRegisterInputField"/>
           </div>
           <!--password input field-->
-          <div class="field p-2">
+          <div class="field p-2 registerFormLeftInputPadding">
               <span class="ui-float-label">
                 <p:password
                     id="passwordRegisterInputField"
@@ -135,8 +135,23 @@
                 id="msgPasswordRegisterInputField"
                 for="passwordRegisterInputField"/>
           </div>
+          <!--role checkbox field-->
+          <div class="field p-2 registerFormLeftInputPadding">
+            <p:selectOneRadio
+                id="rolesRadio"
+                styleClass="registerFormRadioButtons"
+                value="#{RegisterEmployee.selectedRole}"
+                unselectable="true">
+              <f:selectItem
+                  itemLabel="System Admin"
+                  itemValue="SYSTEM_ADMIN"/>
+              <f:selectItem
+                  itemLabel="Human Resources"
+                  itemValue="HUMAN_RESOURCES"/>
+            </p:selectOneRadio>
+          </div>
           <!--labour grade dropdown field-->
-          <div class="field p-2 registerDropDownDiv labourGradeDiv">
+          <div class="field p-2 registerDropDownDiv labourGradeDiv registerFormLeftInputPadding">
               <span class="output-label-above">
                 <p:outputLabel
                     value="${msgs.labourGrade.toUpperCase()}"
@@ -151,24 +166,9 @@
               </span>
             <p:message for="labourGradeDropDownField"/>
           </div>
-          <!--role checkbox field-->
-          <div class="field p-2 registerFormRightInputPadding">
-            <p:selectOneRadio
-                id="rolesRadio"
-                styleClass="registerFormRadioButtons"
-                value="#{RegisterEmployee.selectedRole}"
-                unselectable="true">
-              <f:selectItem
-                  itemLabel="System Admin"
-                  itemValue="SYSTEM_ADMIN"/>
-              <f:selectItem
-                  itemLabel="Human Resources"
-                  itemValue="HUMAN_RESOURCES"/>
-            </p:selectOneRadio>
-          </div>
           <!--supervisor text search field-->
 
-          <div class="field p-2 supervisorTextSearchDropDownDiv h-3rem">
+          <div class="field p-2 supervisorTextSearchDropDownDiv h-4rem registerFormLeftInputPadding">
               <span class="output-label-above">
                 <p:outputLabel
                     value="${msgs.searchSupervisor.toUpperCase()}"

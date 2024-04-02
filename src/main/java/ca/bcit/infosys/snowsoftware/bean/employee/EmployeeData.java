@@ -346,6 +346,11 @@ public class EmployeeData implements Serializable {
                 orElse(null);
     }
 
+    /**
+     * Sets the labour grade.
+     *
+     * @param labourGrade of the employee to edit
+     */
     public void setLabourGradeEnum(int labourGrade) {
         setEmployeeToEditLabourGrade(getLabourGradeEnum(labourGrade));
     }
@@ -576,7 +581,7 @@ public class EmployeeData implements Serializable {
      * @param inputUsername The username to check.
      * @param employeeId    The id of the employee being edited.
      * @return true if the username already exists and is not the employee
-     * being edited, false otherwise.
+     *         being edited, false otherwise.
      */
     public boolean usernameAlreadyExists(String inputUsername, int employeeId) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
@@ -584,6 +589,12 @@ public class EmployeeData implements Serializable {
         return employee != null && employee.getEmployeeId() != employeeId;
     }
 
+    /**
+     * Checks if the employee ID is unique for a new employee.
+     *
+     * @param eid the employee id to check for uniqueness
+     * @return true if the employee id is unique, otherwise false
+     */
     public boolean checkEmployeeIDUnique(int eid) {
         List<Integer> employeeIDs = new ArrayList<>();
         boolean isUnique = true;
