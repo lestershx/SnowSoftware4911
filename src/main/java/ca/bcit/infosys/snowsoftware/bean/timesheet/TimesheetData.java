@@ -306,21 +306,7 @@ public class TimesheetData implements Serializable {
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
         currentTimesheet.setFlextime(currentTimesheet.
                 calculateFlexHours(calculateEditableRowsTotalHours()));
-
-        /*
-         * TODO: After flexTime accrued in the currentTimesheet has been set,
-         * convert to flexDays and add to currentEmployees flexDays.
-         *
-         * !IMPORTANT!: if timesheet version is greater than 1 (ie: you are
-         * editing an old timesheet rather than creating a new one)
-         * make sure you revert/subtract the previously held flexHours from that
-         * Employee's accrued flexDays before adding the new one such that you
-         * are not simply continually adding flexDays every time you click
-         * SAVE!
-         */
         
-
-
         // Retrieve the encrypted private key that is in Base64 format
         String encryptedPrivateKeyBase64 =
                 employeeData.getCurrentEmployee().getEncryptedPrivateKey();
@@ -372,6 +358,10 @@ public class TimesheetData implements Serializable {
             e.printStackTrace();
         }
 
+        /*
+        Important! Make sure row merge is called after timesheet merge above
+        for the
+         */
         for (TimesheetRow row : temp) {
             timesheetRowEntityManager.merge(row);
         }
