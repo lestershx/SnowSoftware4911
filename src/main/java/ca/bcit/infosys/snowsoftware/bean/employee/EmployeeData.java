@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
@@ -13,17 +12,17 @@ import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.inject.Inject;
 import org.mindrot.jbcrypt.BCrypt;
 import org.primefaces.PrimeFaces;
-import org.primefaces.model.DualListModel;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
 import java.util.List;
-import java.util.Locale;
 import java.util.ResourceBundle;
-import java.util.Objects;
+import java.util.ArrayList;
 import java.util.Set;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Arrays;
+import java.util.Objects;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -33,8 +32,7 @@ import java.util.stream.Collectors;
  * The EmployeeData class represents the data related to Employees that will
  * be used in the frontend.
  *
- * @author Brandon Chan
- * @author Amedeo Romano
+ * @author Brandon Chan, Amedeo Romano, Betty Nguyen
  * @version 1.0
  */
 @Named("EmployeeData")
@@ -350,6 +348,11 @@ public class EmployeeData implements Serializable {
                 orElse(null);
     }
 
+    /**
+     * Sets the labour grade.
+     *
+     * @param labourGrade of the employee to edit
+     */
     public void setLabourGradeEnum(int labourGrade) {
         setEmployeeToEditLabourGrade(getLabourGradeEnum(labourGrade));
     }
@@ -580,12 +583,33 @@ public class EmployeeData implements Serializable {
      * @param inputUsername The username to check.
      * @param employeeId    The id of the employee being edited.
      * @return true if the username already exists and is not the employee
-     * being edited, false otherwise.
+     *         being edited, false otherwise.
      */
     public boolean usernameAlreadyExists(String inputUsername, int employeeId) {
         Employee employee = employeeEntityManager.findByUsername(inputUsername);
 
         return employee != null && employee.getEmployeeId() != employeeId;
+    }
+
+    /**
+     * Checks if the employee ID is unique for a new employee.
+     *
+     * @param eid the employee id to check for uniqueness
+     * @return true if the employee id is unique, otherwise false
+     */
+    public boolean checkEmployeeIDUnique(int eid) {
+        List<Integer> employeeIDs = new ArrayList<>();
+        boolean isUnique = true;
+        for (Employee e : employeeEntityManager.getAllEmployees()) {
+            employeeIDs.add(e.getEmployeeId());
+        }
+        for (int id : employeeIDs) {
+            if (id == eid) {
+                isUnique = false;
+                break;
+            }
+        }
+        return isUnique;
     }
 
     /**

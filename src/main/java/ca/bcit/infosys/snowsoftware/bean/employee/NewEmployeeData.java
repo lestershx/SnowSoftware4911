@@ -2,10 +2,9 @@ package ca.bcit.infosys.snowsoftware.bean.employee;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
-import jakarta.enterprise.context.SessionScoped;
+import ca.bcit.infosys.snowsoftware.util.Message;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
-import jakarta.faces.component.UIComponent;
-import jakarta.faces.component.UIViewRoot;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -14,16 +13,12 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.security.NoSuchAlgorithmException;
-import java.util.*;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
 import org.mindrot.jbcrypt.BCrypt;
-import org.primefaces.PrimeFaces;
 
 /**
  * The RegisterEmployee class represents a new employee being registered.
@@ -32,7 +27,7 @@ import org.primefaces.PrimeFaces;
  * @version 1.0
  */
 @Named("RegisterEmployee")
-@SessionScoped
+@RequestScoped
 public class NewEmployeeData implements Serializable {
 
     /**
@@ -67,6 +62,12 @@ public class NewEmployeeData implements Serializable {
      */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
+
+    /**
+     * Represents the new employee's employee ID.
+     */
+    @NotNull
+    private Integer employeeID;
 
     /**
      * Represents the new employee's first name.
@@ -127,6 +128,24 @@ public class NewEmployeeData implements Serializable {
      * A string used for input validation.
      */
     private final String fieldRequired = "This field is required";
+
+    /**
+     * Getter for the employeeID.
+     *
+     * @return the id of the employee
+     */
+    public Integer getEmployeeID() {
+        return employeeID;
+    }
+
+    /**
+     * Setter for the employeeID.
+     *
+     * @param employeeID to be set
+     */
+    public void setEmployeeID(Integer employeeID) {
+        this.employeeID = employeeID;
+    }
 
     /**
      * Getter for the firstName.
@@ -308,7 +327,7 @@ public class NewEmployeeData implements Serializable {
      * successfully, and "failure" if the employee's username already
      * exists in the database.
      */
-    public String addEmployee() throws NoSuchAlgorithmException {
+    public String addEmployee() {
 
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
@@ -359,24 +378,34 @@ public class NewEmployeeData implements Serializable {
             }
         }
 
-        Employee employee = new Employee();
-        employee.setFirstName(firstName);
-        employee.setLastName(lastName);
-        employee.setUsername(username);
-        employee.setPassword(BCrypt.hashpw(password,BCrypt.gensalt()));
-        employee.setLabourGradeId(labourGradeId);
-        employee.setHumanResource(isHumanResource);
-        employee.setSystemAdmin(isSystemAdmin);
+        if (employeeData.checkEmployeeIDUnique(employeeID)) {
+            Employee employee = new Employee();
+            employee.setEmployeeId(employeeID);
+            employee.setFirstName(firstName);
+            employee.setLastName(lastName);
+            employee.setUsername(username);
+            employee.setPassword(BCrypt.hashpw(password,BCrypt.gensalt()));
+            employee.setLabourGradeId(labourGradeId);
+            employee.setHumanResource(isHumanResource);
+            employee.setSystemAdmin(isSystemAdmin);
 
-        employeeEntityManager.persist(employee);
+            employeeEntityManager.persist(employee);
 
-        int supervisorId = employeeData.
-            extractIdFromDropDownString(searchSupervisorText);
+            int supervisorId = employeeData.
+                extractIdFromDropDownString(searchSupervisorText);
 
-        employeeEntityManager.
-            assignSupervisor(supervisorId, employee.getEmployeeId());
+            employeeEntityManager.
+                assignSupervisor(supervisorId, employee.getEmployeeId());
 
-        resetEmployeeFields();
+            resetEmployeeFields();
+        } else {
+            Message.getMessage("addEmployeeForm:employeeIDRegisterInputField",
+                "messages", "employeeIDError", null);
+            context.validationFailed();
+            if (context.isValidationFailed()) {
+                return "failure";
+            }
+        }
 
         employeeData.refreshList();
         return "employeeList.xhtml";
@@ -386,6 +415,7 @@ public class NewEmployeeData implements Serializable {
      * Resets the fields for the Employee.
      */
     public void resetEmployeeFields() {
+        employeeID = null;
         firstName = "";
         lastName = "";
         username = "";
@@ -394,5 +424,4 @@ public class NewEmployeeData implements Serializable {
         isHumanResource = false;
         isSystemAdmin = false;
     }
-
 }
