@@ -541,9 +541,11 @@ public class Employee implements Serializable {
      */
     @Override
     public String toString() {
-        return
-                "ID: " + employeeId
-                    + "\nNAME: " + firstName + " " + lastName
-                    + "\nUSERNAME: " + username;
+        return "Employee{" +
+                "employeeId=" + employeeId +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", username='" + username + '\'' +
+                '}';
     }
 }

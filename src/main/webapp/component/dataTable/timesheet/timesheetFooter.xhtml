@@ -15,6 +15,7 @@
     <div class="timesheet-footer-container pt-4">
       <!-- Overtime Hours -->
       <div>
+        <p:growl id="growl" showDetail="true" keepAlive="7000"/>
         <h:outputLabel for="overtimeHours" value="#{msgs.overtime}#{msgs.semicolon}"/>
         <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
           <p:inputText id="overtimeHours"

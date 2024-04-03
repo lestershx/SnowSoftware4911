@@ -20,44 +20,101 @@ import java.util.ResourceBundle;
 @Named("encryptionPassphraseSetup")
 @RequestScoped
 public class EncryptionPassphraseSetup {
+    /**
+     * The minimum length required for a passphrase.
+     */
+    private static final int PASSHPHRASE_MIN_LENGTH = 12;
 
+    /**
+     * The maximum length allowed for a passphrase.
+     */
+    private static final int PASSPHRASE_MAX_LENGTH = 30;
+
+    /**
+     * Represents a key management system used for managing encryption
+     * passphrases.
+     */
     @Inject
     private KeyManagementSystem keyManagementSystem;
 
+    /**
+     * Represents the employee data used for getting the current employee.
+     */
     @Inject
     private EmployeeData employeeData;
 
-    private static final int PASSWORD_MIN_LENGTH = 12;
-    private static final int PASSWORD_MAX_LENGTH = 30;
+    /**
+     * The passphrase entered by the user.
+     */
     private String passphrase;
+
+    /**
+     * The passphrase entered by the user to confirm the passphrase.
+     */
     private String confirmPassphrase;
 
-    // Getters and setters
+    /**
+     * Retrieves the passphrase used for encryption.
+     *
+     * @return The passphrase for encryption.
+     */
     public String getPassphrase() {
         return passphrase;
     }
 
+    /**
+     * Sets the passphrase used for encryption.
+     *
+     * @param passphrase The new passphrase to set.
+     */
     public void setPassphrase(String passphrase) {
         this.passphrase = passphrase;
     }
 
+    /**
+     * Retrieves the confirm passphrase.
+     *
+     * @return The confirm passphrase.
+     */
     public String getConfirmPassphrase() {
         return confirmPassphrase;
     }
 
+    /**
+     * Sets the confirm passphrase for encryption.
+     *
+     * @param confirmPassphrase The confirm passphrase to set.
+     */
     public void setConfirmPassphrase(String confirmPassphrase) {
         this.confirmPassphrase = confirmPassphrase;
     }
 
+    /**
+     * Confirms the passphrase for encryption and performs key generation if
+     * the passphrase is valid.
+     *
+     * @return The redirect page if the passphrase is confirmed successfully.
+     * @throws Exception if an error occurs during the process.
+     */
     public String confirmPassphrase() throws Exception {
-        List<String> errors = isValidPassword(passphrase);
+        List<String> errors = isValidPassphrase(passphrase);
+
+        // Retrieve the resource bundle using ResourceBundle.getBundle()
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+                FacesContext.getCurrentInstance().getViewRoot().getLocale());
+
         if (!passphrase.equals(confirmPassphrase)) {
-            errors.add(FacesContext.getCurrentInstance().getApplication().getResourceBundle(FacesContext.getCurrentInstance(), "messages").getString("passwordMismatch"));
+            String errorMessage = bundle.getString("passphraseMismatch");
+            errors.add(errorMessage);
         }
 
         if (!errors.isEmpty()) {
             // Stay on the same page and display the errors
-            errors.forEach(error -> FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", error)));
+            for (String error : errors) {
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                                "Error", error));
+            }
             return null;
         }
 
@@ -67,7 +124,14 @@ public class EncryptionPassphraseSetup {
         return "timesheetList?faces-redirect=true";
     }
 
-    private List<String> isValidPassword(String password) {
+    /**
+     * Determines if a given passphrase is valid.
+     *
+     * @param enteredPassphrase The passphrase string to be validated.
+     * @return A list of error messages indicating the invalid conditions
+     *      found in the passphrase.
+     */
+    private List<String> isValidPassphrase(String enteredPassphrase) {
         List<String> errors = new ArrayList<>();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
                 FacesContext.getCurrentInstance().getViewRoot().getLocale());
@@ -77,23 +141,23 @@ public class EncryptionPassphraseSetup {
         String numbers = "(.*[0-9].*)";
         String specialChars = "(.*[!@#$%].*)";
 
-        if (password.length() < PASSWORD_MIN_LENGTH) {
-            errors.add(bundle.getString("passwordMinLengthError"));
+        if (enteredPassphrase.length() < PASSHPHRASE_MIN_LENGTH) {
+            errors.add(bundle.getString("passphraseMinLengthError"));
         }
-        if (password.length() > PASSWORD_MAX_LENGTH) {
-            errors.add(bundle.getString("passwordMaxLengthError"));
+        if (enteredPassphrase.length() > PASSPHRASE_MAX_LENGTH) {
+            errors.add(bundle.getString("passphraseMaxLengthError"));
         }
-        if (!password.matches(upperCaseChars)) {
-            errors.add(bundle.getString("passwordUppercaseError"));
+        if (!enteredPassphrase.matches(upperCaseChars)) {
+            errors.add(bundle.getString("passphraseUppercaseError"));
         }
-        if (!password.matches(lowerCaseChars)) {
-            errors.add(bundle.getString("passwordLowercaseError"));
+        if (!enteredPassphrase.matches(lowerCaseChars)) {
+            errors.add(bundle.getString("passphraseLowercaseError"));
         }
-        if (!password.matches(numbers)) {
-            errors.add(bundle.getString("passwordNumberError"));
+        if (!enteredPassphrase.matches(numbers)) {
+            errors.add(bundle.getString("passphraseNumberError"));
         }
-        if (!password.matches(specialChars)) {
-            errors.add(bundle.getString("passwordSpecialCharacterError"));
+        if (!enteredPassphrase.matches(specialChars)) {
+            errors.add(bundle.getString("passphraseSpecialCharacterError"));
         }
 
         return errors;

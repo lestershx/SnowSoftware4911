@@ -7,7 +7,6 @@ import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.electronicsignature.KeyManagementSystem;
-import ca.bcit.infosys.snowsoftware.electronicsignature.PublicKeyUtils;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
@@ -23,14 +22,14 @@ import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
 import java.security.PrivateKey;
-import java.security.PublicKey;
 import java.time.LocalDate;
-import java.util.*;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.ResourceBundle;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -285,7 +284,7 @@ public class TimesheetData implements Serializable {
     public String viewTimesheet(Timesheet timesheet) {
         currentTimesheet = timesheet;
         if (timesheet.getEmployeeId() != employeeData.
-            getCurrentEmployee().getEmployeeId()) {
+                getCurrentEmployee().getEmployeeId()) {
             setTimesheetOwner(false);
         } else {
             setTimesheetOwner(true);
@@ -336,67 +335,11 @@ public class TimesheetData implements Serializable {
          * are not simply continually adding flexDays every time you click
          * SAVE!
          */
-
-
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
         for (TimesheetRow row : temp) {
             timesheetRowEntityManager.merge(row);
         }
-
-
-//        // Retrieve the encrypted private key that is in Base64 format
-//        String encryptedPrivateKeyBase64 =
-//                employeeData.getCurrentEmployee().getEncryptedPrivateKey();
-//        // Hard coded passphrase for testing purposes since there is currently
-//        // no passphrase entry prompt when a user logs in for the first time
-//        String passphrase = "password";
-//        // The salt is stored in Base64 format
-//        String saltBase64 = employeeData.getCurrentEmployee().getSalt();
-//
-//        try {
-//            // Step 1: Decrypt the private key
-//            PrivateKey privateKey =
-//                    keyManagementSystem.decryptPrivateKey
-//                    (encryptedPrivateKeyBase64, passphrase
-//                            , saltBase64);
-//
-//            // Step 2: Sign the timesheet
-//            String signature = keyManagementSystem.signTimesheet(timesheet,
-//                    privateKey);
-//            // Store the signature in the timesheet object
-//            timesheet.setElectronicSignature(signature);
-//
-//            // Save the timesheet and its signature to the database
-//            timesheetEntityManager.merge(timesheet);
-//
-//            // Retrieve the public key of the employee who owns the timesheet
-//            String employeePublicKey =
-//                    publicKeyInfoEntityManager.find(employeeData
-//                    .getCurrentEmployee().getEmployeeId()).getPublicKey();
-//
-//            // This step is currently for testing and can be moved to a
-//            // location where
-//            // the signature will be verified by the timesheet approver
-//            // Step 3: Immediately verify the signature to ensure the process
-//            // works as expected
-//            PublicKey publicKey =
-//                    PublicKeyUtils.convertStringToPublicKey
-//                    (employeePublicKey);
-//            boolean signatureValid =
-//                    keyManagementSystem.verifyTimesheetSignature(timesheet,
-//                    signature, publicKey);
-//            if (!signatureValid) {
-//                throw new Exception("Signature verification failed.");
-//            } else {
-//                System.out.println("Signature verification succeeded.");
-//            }
-//
-//        } catch (Exception e) {
-//            // TODO: Handle the description and signing errors here in a
-//            //  different way
-//            e.printStackTrace();
-//        }
 
         timesheetEntityManager.getEntityManager().flush();
         initializeList(currentTimesheet.getEmployeeId());
@@ -408,17 +351,29 @@ public class TimesheetData implements Serializable {
         return "timesheetList?faces-redirect=true";
     }
 
+    /**
+     * Submits a timesheet for approval.
+     *
+     * @param timesheet The timesheet to be submitted.
+     * @return A string indicating the result of the submission. If
+     *      successful, returns a navigation string to redirect to the timesheet
+     *      list page. If there is an error, returns null
+     *      and displays an error message.
+     */
     public String submitTimesheetForApproval(Timesheet timesheet) {
         String encryptedPrivateKeyBase64 =
                 employeeData.getCurrentEmployee().getEncryptedPrivateKey();
-        String passphrase = this.getPassphrase();
+        String enteredPassphrase = this.getPassphrase();
+
         String saltBase64 = employeeData.getCurrentEmployee().getSalt();
 
         try {
             PrivateKey privateKey =
-                    keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, passphrase, saltBase64);
+                    keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, enteredPassphrase, saltBase64);
+
             String signature = keyManagementSystem.signTimesheet(timesheet,
                     privateKey);
+
             timesheet.setElectronicSignature(signature);
 
             // Set the approval status before the merge
@@ -451,7 +406,6 @@ public class TimesheetData implements Serializable {
         return "timesheetList?faces-redirect=true";
     }
 
-
     /**
      * Helper method to validate Timesheet inputs before persisting to database.
      *
@@ -483,7 +437,7 @@ public class TimesheetData implements Serializable {
             if ((t.getEndDate().
                     equals(this.currentTimesheet.getEndDate())
                     && (t.getTimesheetId()
-                != currentTimesheet.getTimesheetId()))
+                    != currentTimesheet.getTimesheetId()))
             ) {
                 context.addMessage("date", new FacesMessage(
                         FacesMessage.SEVERITY_ERROR,
