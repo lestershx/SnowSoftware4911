@@ -149,6 +149,13 @@ public class EmployeeEntityManager implements Serializable {
         }
     }
 
+    /**
+     * Check if an employee is a project manager. A project manager
+     * is an employee who has createed a project.
+     * 
+     * @param employeeId employee to check
+     * @return true if the employee is a project manager, false otherwise
+     */
     public boolean checkIfProjectManager(int employeeId) {
         try {
             String queryString = "SELECT DISTINCT e FROM Employee e "

@@ -169,8 +169,17 @@ public class NavigationData implements Serializable {
             else if (employeeData.getCurrentEmployee().isHumanResource()) {
                 toggleHumanResourceView();
             }
-            else if (employeeData.isCurrentEmployeeProjectManager()) {
-                toggleProjectManagerView();
+            else {
+                // Overlapping responsibilities and views
+                //Check if project manager
+                if (employeeData.isCurrentEmployeeProjectManager()) {
+                    toggleProjectManagerView();
+                }
+                // Check if supervisor
+
+                // Check if timesheet approver
+
+                // Check if responsible engineer
             }
         }
         System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " 
@@ -188,7 +197,6 @@ public class NavigationData implements Serializable {
         this.isMonthlyReportVisible = true;
         this.isListVisible = true;
         this.isProjectListVisible = true;
-        this.isEmployeeListVisible = true;
     }
 
     /**
