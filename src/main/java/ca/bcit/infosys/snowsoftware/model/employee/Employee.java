@@ -1,17 +1,8 @@
 package ca.bcit.infosys.snowsoftware.model.employee;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
@@ -138,12 +129,6 @@ public class Employee implements Serializable {
     @Column(name = "labourGradeId")
     private int labourGradeId;
 
-    /**
-     * The number of sick days the Employee has taken.
-     * Increases by 1 for each sick day the employee has taken.
-     */
-    @Column(name = "sickDays")
-    private int sickDaysTaken;
 
     /**
      * The number of flex days the Employee has.
@@ -180,8 +165,8 @@ public class Employee implements Serializable {
     /**
      * The list of employees an individual employee manages.
      */
-    @OneToMany(mappedBy = "supervisor")
-    private List<Employee> subordinates = new ArrayList<>();
+    @OneToMany(mappedBy = "supervisor", fetch = FetchType.EAGER)
+    private List<Employee> subordinates = new ArrayList<Employee>();
 
     /**
      * Represents the set of employees that can approve this employee's
@@ -317,21 +302,6 @@ public class Employee implements Serializable {
         this.labourGradeId = labourGradeId;
     }
 
-    /**
-     * Getter for the sickDaysTaken.
-     *
-     * @return sickDaysTaken
-     */
-    public int getSickDaysTaken() {
-        return sickDaysTaken;
-    }
-
-    /**
-     * Increments the number of sick days taken.
-     */
-    public void incrementSickDaysTaken() {
-        sickDaysTaken++;
-    }
 
     /**
      * Getter for flexDays.

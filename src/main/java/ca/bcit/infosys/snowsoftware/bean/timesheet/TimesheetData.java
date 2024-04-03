@@ -12,6 +12,7 @@ import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage.WorkPackageStatus;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -62,6 +63,13 @@ public class TimesheetData implements Serializable {
      * Represents the number of hours in a day.
      */
     private static final float HOURS_IN_DAY = 24.00f;
+
+    /**
+     * Conversion factor for an Employee's flexDays and vacationDays to a
+     * TimesheetRow's logged flexHours and vacationHours. A full work day is
+     * defined as 8 hours (e.g., 3 flexDays = 24 hours).
+     */
+    private static final float DAYS_TO_HOURS = 8.0f;
 
     /**
      * The timesheetEntityManager variable is an instance of the
@@ -458,6 +466,15 @@ public class TimesheetData implements Serializable {
             WorkPackage wp = workPackageEntityManager.
                     find(row.getWorkPackageId());
 
+            if (wp.getWpStatus() == WorkPackageStatus.CLOSED) {
+                context.addMessage("wp", new FacesMessage(
+                        FacesMessage.SEVERITY_ERROR,
+                        "Selected work package is closed",
+                        null)
+                );
+                return null;
+            }
+
             if (!row.getProjectId().equals(wp.getProjectId())) {
 
                 context.addMessage("wp", new FacesMessage(
@@ -505,12 +522,75 @@ public class TimesheetData implements Serializable {
             );
             return null;
         }
+
+
+        if (!validateTimeOff()) {
+            return null;
+        }
+
         return "validated";
+
+
+    }
+
+    /**
+     * Helper to Validate that FLEX/VACN hours spent in this Timesheet do not
+     * exceed accrued amount in the Employee's bank.
+     * @return true if validation passes, false otherwise
+     */
+    private boolean validateTimeOff() {
+
+        FacesContext context = FacesContext.getCurrentInstance();
+        float totalFlex = 0.0f;
+        float totalVacn = 0.0f;
+        for (EditableTimesheetRow eRow : editableTimesheetRows) {
+            if (eRow.getTimesheetRow().getWorkPackageId().equals("FLEX")) {
+                totalFlex += eRow.getTimesheetRow().calculateRowTotalHours();
+            }
+            if (eRow.getTimesheetRow().getWorkPackageId().equals("VACN")) {
+                totalVacn += eRow.getTimesheetRow().calculateRowTotalHours();
+            }
+        }
+
+        float flexDaysToHours = currentTimesheet.getEmployee().
+            getFlexDays() * DAYS_TO_HOURS;
+        if (totalFlex > flexDaysToHours) {
+            context.addMessage("flexDays", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "The inputted spent amount of FLEX hours ("
+                    + totalFlex + ") cannot exceed your total accrued FLEX "
+                    + "hours (" + flexDaysToHours + ")",
+                null)
+            );
+            return false;
+        }
+
+        float vacnDaysToHours = currentTimesheet.getEmployee().
+            getVacationDays() * DAYS_TO_HOURS;
+        if (totalVacn > vacnDaysToHours) {
+            context.addMessage("vacnDays", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "The inputted spent amount of VACN hours ("
+                    + totalVacn + ") cannot exceed your total accrued VACN "
+                    + "hours (" + vacnDaysToHours + ")",
+                null)
+            );
+            return false;
+        }
+
+        // WIP, subtracting hours should be executed on approval, not submit
+//        Employee e = employeeEntityManager.find(currentTimesheet.
+//            getEmployeeId());
+//        e.setFlexDays(e.getFlexDays() - totalFlex / DAYS_TO_HOURS);
+//        e.setVacationDays(e.getVacationDays() - totalVacn / DAYS_TO_HOURS);
+//        employeeEntityManager.merge(e);
+
+        return true;
     }
 
     /**
      * Refreshes the list of Timesheets.
-     * <p>
+     *
      * The refreshList method updates the timesheetList field by retrieving
      * the latest Timesheets from the TimesheetEntityManager. It is called when
      * the list of Timesheets needs to be refreshed, such as after adding or
@@ -527,7 +607,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Refreshes the list of EditableTimesheetRows.
-     * <p>
+     *
      * The refreshRows method updates the editableTimesheetRows field by
      * retrieving the latest TimesheetsRows from the TimesheetRowEntityManager.
      * It is called when prior to rendering the edit Timesheet view, and

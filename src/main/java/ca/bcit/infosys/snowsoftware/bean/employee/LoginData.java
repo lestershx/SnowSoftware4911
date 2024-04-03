@@ -9,6 +9,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.HttpSession;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -36,7 +37,7 @@ public class LoginData implements Serializable {
      * This class is responsible for managing cryptographic keys and related
      * operations.
      */
-    @Inject KeyManagementSystem keyManagementSystem;
+    @Inject private KeyManagementSystem keyManagementSystem;
 
     /**
      * Represents the username inputted in the login page from the frontend.
@@ -125,7 +126,9 @@ public class LoginData implements Serializable {
             return null;
         }
         Employee employee = employeeEntityManager.findByUsername(this.username);
-        if (employee != null && employee.getPassword().equals(this.password)) {
+        if (employee != null
+                && BCrypt.checkpw(this.password, employee.getPassword())
+        ) {
             loggedIn = true;
             employeeData.setCurrentEmployee(employee);
 
