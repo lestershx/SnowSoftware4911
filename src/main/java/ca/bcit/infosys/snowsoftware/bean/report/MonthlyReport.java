@@ -77,6 +77,12 @@ public class MonthlyReport implements Serializable {
     this.reportPeriods = reportPeriods;
   }
 
+  /**
+   * Formats the given LocalDate period into a string representation.
+   *
+   * @param period the LocalDate period to format
+   * @return the formatted string representation of the period
+   */
   public String formatPeriod(LocalDate period) {
     return dateFormatter.format(period);
   }
