@@ -372,12 +372,8 @@ public class ProjectData implements Serializable {
      */
     public List<Employee> getAssignedEmployees() {
         return projectEntityManager.getEmployeesByProject(
-<<<<<<< HEAD
-                currentProject.getProjectId());
-=======
-            currentProject.getProjectId(),
-            employeeData.getCurrentEmployee());
->>>>>>> dev
+                currentProject.getProjectId(),
+                employeeData.getCurrentEmployee());
     }
 
     /**
