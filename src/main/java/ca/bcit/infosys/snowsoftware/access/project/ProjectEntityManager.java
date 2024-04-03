@@ -110,19 +110,55 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
+     * Get all Project records from the database
+     * except for the project 010.
+     *
+     * @param status the status of the project
+     * @return a list of all Projects.
+     */
+    public List<Project> getAllProjectsByStatus(String status) {
+        String queryProject = "SELECT p FROM Project p "
+            + "WHERE p.projectId != :excludedId ";
+        String queryStatus;
+        if (!status.equals("ALL")) {
+            queryStatus = "AND p.projectStatus = :projectStatus";
+            TypedQuery<Project> query = entityManager.createQuery(
+                queryProject + queryStatus, Project.class);
+            query.setParameter("excludedId", "010");
+            if (status.equals("OPEN")) {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.OPEN).getResultList();
+            } else if (status.equals("CLOSED")) {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.CLOSED).getResultList();
+            } else {
+                return query.setParameter("projectStatus",
+                    Project.ProjectStatus.ARCHIVED).getResultList();
+            }
+        } else {
+            return entityManager.createQuery(queryProject, Project.class).
+                setParameter("excludedId", "010").
+                getResultList();
+        }
+    }
+
+    /**
      * Retrieve all employees associated to a project.
      * @param projectId the id of the project
+     * @param currentEmployee the currentEmployee
      * @return a list of ProjectEmployee objects
      */
-    public List<Employee> getEmployeesByProject(String projectId) {
+    public List<Employee> getEmployeesByProject(String projectId,
+                                                Employee currentEmployee) {
         String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe "
             + "ON e.employeeId = pe.compositeId.employeeId "
             + "WHERE pe.compositeId.projectId = :projectId "
-            + "AND pe.associatedType = 'ASSIGNED'";
+            + "AND pe.associatedType = 'ASSIGNED'"
+            + "AND e.supervisor = :currentUser ";
         TypedQuery<Employee> query = entityManager.createQuery(
             queryString, Employee.class);
         query.setParameter("projectId", projectId);
-
+        query.setParameter("currentUser", currentEmployee);
         return query.getResultList();
     }
 

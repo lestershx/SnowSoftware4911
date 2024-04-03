@@ -173,8 +173,6 @@ public class NavigationData implements Serializable {
                 toggleHumanResourceView();
             }
         }
-
-        System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " + isProjectListVisible + " " + isWorkPackageListVisible + " " + isApproveTimesheetListVisible + " " + isReportVisible + " " + isWeeklyReportVisible + " " + isMonthlyReportVisible + " " + isStatusReportVisible);
     }
 
     /**

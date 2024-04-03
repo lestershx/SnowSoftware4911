@@ -73,7 +73,7 @@ public class TimesheetEntityManager implements Serializable {
     }
 
     /**
-     * Return all Timesheet instances corresponding to a Employee.
+     * Return all Timesheet instances corresponding to an Employee.
      *
      * @param id of the employee
      * @return Timesheet[] of all records in belonging to an Employee.
@@ -84,6 +84,37 @@ public class TimesheetEntityManager implements Serializable {
                     + " t.employeeId = :eid",
                 Timesheet.class);
         query.setParameter("eid", id);
+        return getTimesheets(query);
+    }
+
+    /**
+     * Filters an employee's timesheets and finds all timesheets
+     * that have the status of tentative.
+     *
+     * @param id the employee id
+     * @return an array of timesheets that are tentative
+     */
+    public Timesheet[] filterTentativeTimesheets(int id) {
+        TypedQuery<Timesheet> query =
+            entityManager.createQuery("select t from Timesheet t WHERE"
+                    + " t.employeeId = :eid AND t.approvalStatus = :status",
+                Timesheet.class);
+        query.setParameter("eid", id);
+        query.setParameter("status",
+                Timesheet.ApprovalStatus.TENTATIVE);
+
+        return getTimesheets(query);
+    }
+
+    /**
+     * Adds timesheets returned from a query, converting the
+     * result from a list to an array of Timesheet objects.
+     *
+     * @param query for timesheet table
+     * @return an array of timesheets from the database
+     *         as a result of the given query
+     */
+    private Timesheet[] getTimesheets(TypedQuery<Timesheet> query) {
         List<Timesheet> timesheets = query.getResultList();
         Timesheet[] timesheetArray = new Timesheet[timesheets.size()];
         for (int i = 0; i < timesheetArray.length; i++) {

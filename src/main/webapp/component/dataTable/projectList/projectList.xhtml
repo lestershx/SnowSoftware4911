@@ -45,7 +45,7 @@
                     <h:outputText value="#{project.projectStatus}"/>
                 </p:column>
                 <!-- Add Employees -->
-                <p:column width="20" rendered="#{true}">
+                <p:column width="20" rendered="#{EmployeeData.isSupervisor()}">
                     <p:commandButton icon="pi pi-user-plus bold-icon"
                                      action="#{ProjectData.showAssignEmployeesDialog(project)}"
                                      update="assignEmployeesDialog"
