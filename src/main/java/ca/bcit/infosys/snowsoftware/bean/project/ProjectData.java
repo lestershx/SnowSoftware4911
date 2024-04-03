@@ -493,11 +493,19 @@ public class ProjectData implements Serializable {
         // Or perform any other actions based on the selected date
     }
 
+    /**
+     * Getter for current date
+     * @return current date
+     */
     public String getCurrentDate() {
         SimpleDateFormat formatter = new SimpleDateFormat("MMM dd yyyy");
         return formatter.format(currentDate);
     }
 
+    /**
+     * Setter for current date
+     * @param currentDate
+     */
     public void setCurrentDate(Date currentDate) {
         this.currentDate = currentDate;
     }
