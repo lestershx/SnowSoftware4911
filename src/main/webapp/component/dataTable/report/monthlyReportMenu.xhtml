@@ -1,74 +1,81 @@
 <!DOCTYPE html>
 <html
-        xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:h="jakarta.faces.html"
-        xmlns:f="jakarta.faces.core"
-        xmlns:p="http://primefaces.org/ui"
-        xmlns:ui="jakarta.faces.facelets"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
 >
-<h:head>
+  <h:head>
     <title>IGNORED</title>
-</h:head>
-<h:body>
+  </h:head>
+  <h:body>
     <ui:composition>
-        <!-- Included here so that report styles are imported for this form -->
-        <h:head>
-            <h:outputStylesheet library="css" name="report.css"/>
-        </h:head>
+      <!-- Included here so that report styles are imported for this form -->
+      <h:head>
+        <h:outputStylesheet library="css" name="report.css" />
+      </h:head>
 
-        <p:card class="reportMenu">
-            <h:form id="monthlyReportMenuForm">
-                <h3>#{msgs.reportMenuTitle}</h3>
-                <div class="formgrid grid">
-                    <!-- Select a project -->
-                    <div class="field col-12 lg:col-3 md:col-3">
-                        <p:outputLabel
-                                for="monthlyReportProjectID"
-                                value="#{msgs.projectID}"
-                        />
-                        <p:selectOneMenu
-                                id="monthlyReportProjectID"
-                                value="report.projectId"
-                                filter="true"
-                                filterMatchMode="contains"
-                        >
-                            <f:selectItem itemLabel="#{msgs.select}" itemValue=""/>
-                            <f:selectItems
-                                    value="#{ProjectData.getProjectListManagedByCurrentUser()}"
-                                    var="project"
-                                    itemLabel="#{project.projectId} - #{project.projectName}"
-                                    itemValue="#{project}"
-                            />
-                        </p:selectOneMenu>
-                        <p:message for="monthlyReportProjectID"/>
-                    </div>
+      <p:card class="reportMenu">
+        <h:form id="monthlyReportMenuForm">
+          <h3>#{msgs.reportMenuTitle}</h3>
+          <div class="formgrid grid">
+            <!-- Select a project -->
+            <div class="field col-12 lg:col-3 md:col-3">
+              <p:outputLabel
+                for="monthlyReportProjectID"
+                value="#{msgs.projectID}"
+              />
+              <p:selectOneMenu
+                id="monthlyReportProjectID"
+                value="report.projectId"
+                filter="true"
+                filterMatchMode="contains"
+              >
+                <f:selectItem itemLabel="#{msgs.select}" itemValue="" />
+                <f:selectItems
+                  value="#{ProjectData.getProjectListManagedByCurrentUser()}"
+                  var="project"
+                  itemLabel="#{project.projectId} - #{project.projectName}"
+                  itemValue="#{project}"
+                />
+              </p:selectOneMenu>
+              <p:message for="monthlyReportProjectID" />
+            </div>
 
-                    <!-- Select report period -->
-                    <div class="field col-12 lg:col-3 md:col-3">
-                        <p:outputLabel for="monthlyReportReportPeriod" value="#{msgs.reportPeriod}"/>
-                        <div>
-                            <p:datePicker
-                                    id="monthlyReportReportPeriod"
-                                    view="month"
-                                    value="#{ProjectData.reportPeriod}"
-                                    pattern="MM/yyyy"
-                                    yearNavigator="true"
-                                    yearRange="2000:2030"
-                                    inputStyle="height: 50px;"
-                                    onSelect="PF('submitButton').click();"
-                            />
-                            <p:commandButton
-                                    id="submitButton"
-                                    class="mx-3"
-                                    value="#{msgs.submit}"
-                                    action="#{ProjectData.submit}"
-                            />
-                        </div>
-                        <p:message for="monthlyReportReportPeriod"/>
-                    </div>
-                </div>
-            </h:form>
-        </p:card>
+            <!-- Select report period -->
+            <div class="field col-12 lg:col-3 md:col-3">
+              <p:outputLabel
+                for="monthlyReportReportPeriod"
+                value="#{msgs.reportPeriod}"
+              />
+              <div>
+                <p:datePicker
+                  id="monthlyReportReportPeriod"
+                  view="month"
+                  value="#{ProjectData.reportPeriod}"
+                  pattern="MM/yyyy"
+                  yearNavigator="true"
+                  yearRange="2000:2030"
+                  inputStyle="height: 50px;"
+                  onSelect="PF('submitButton').click();"
+                />
+              </div>
+              <p:message for="monthlyReportReportPeriod" />
+            </div>
+
+            <!-- Submit button -->
+            <div class="field col-12 lg:col-3 md:col-3 align-content-center">
+              <p:commandButton
+                id="submitButton"
+                class="mx-3"
+                value="#{msgs.submit}"
+                action="#{ProjectData.submit}"
+              />
+            </div>
+          </div>
+        </h:form>
+      </p:card>
     </ui:composition>
-</h:body>
+  </h:body>
 </html>
