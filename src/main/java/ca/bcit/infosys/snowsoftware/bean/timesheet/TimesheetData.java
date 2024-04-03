@@ -13,6 +13,7 @@ import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage.WorkPackageStatus;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -432,6 +433,15 @@ public class TimesheetData implements Serializable {
         for (TimesheetRow row : temp) {
             WorkPackage wp = workPackageEntityManager.
                     find(row.getWorkPackageId());
+            
+            if (wp.getWpStatus() == WorkPackageStatus.CLOSED) {
+                context.addMessage("wp", new FacesMessage(
+                        FacesMessage.SEVERITY_ERROR,
+                        "Selected work package is closed",
+                        null)
+                );
+                return null;
+            }
 
             if (!row.getProjectId().equals(wp.getProjectId())) {
 
@@ -481,6 +491,8 @@ public class TimesheetData implements Serializable {
             return null;
         }
         return "validated";
+        
+        
     }
 
     /**
