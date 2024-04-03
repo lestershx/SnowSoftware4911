@@ -285,14 +285,6 @@ public class ProjectData implements Serializable {
      *         the specified Project Manager
      */
     public List<Project> getProjectList() {
-<<<<<<< HEAD
-        // TODO: Check if current employee is a supervisor,
-        // if they are a supervisor, projectList should be ALL projects
-        // in the system
-        projectList.clear();
-        projectList = projectEntityManager.getProjectsByStatus(selectedTabOutcome,
-                currentEmployee.getEmployeeId());
-=======
         projectList.clear();
         if (employeeData.isSupervisor()) {
             projectList = projectEntityManager.getAllProjectsByStatus(selectedTabOutcome);
@@ -301,7 +293,6 @@ public class ProjectData implements Serializable {
                 getProjectsByStatus(selectedTabOutcome,
                     currentEmployee.getEmployeeId());
         }
->>>>>>> dev
         return projectList;
     }
 
