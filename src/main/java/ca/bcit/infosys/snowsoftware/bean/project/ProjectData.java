@@ -447,26 +447,9 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Monthly report Period
+     * The current date used for report generation.
      */
-    private Date reportPeriod;
     private Date currentDate;
-
-    /**
-     * Getter for reportPeriod
-     * @return reportPeriod Date
-     */
-    public Date getReportPeriod() {
-        return reportPeriod;
-    }
-
-    /**
-     * Setter for reportPeriod
-     * @param reportPeriod
-     */
-    public void setReportPeriod(Date reportPeriod) {
-        this.reportPeriod = reportPeriod;
-    }
 
     /**
      * Method to handle the action of the command button
@@ -474,23 +457,6 @@ public class ProjectData implements Serializable {
     public void submit() {
         // Perform any action needed when the button is clicked
         System.out.println("Submit button clicked");
-    }
-
-    /**
-     * Handles the date selection event for the month picker.
-     *
-     * @param event The SelectEvent object containing the selected date.
-     */
-    public void onDateSelect(SelectEvent<Date> event) {
-        // Retrieve the selected date from the event
-        Date selectedDate = event.getObject();
-
-        // Convert the selected date to LocalDate if needed
-        LocalDate localDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-
-        // Now you can perform any necessary operations with the selected date
-        System.out.println("Selected Date: " + localDate);
-        // Or perform any other actions based on the selected date
     }
 
     /**
