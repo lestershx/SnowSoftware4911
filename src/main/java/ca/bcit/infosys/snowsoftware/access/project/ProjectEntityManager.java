@@ -83,7 +83,7 @@ public class ProjectEntityManager implements Serializable {
      * @param employeeId the id of the current employee
      * @return a list of all Projects assigned to the Project Manager.
      */
-    public List<Project> getProjectsByStatus(String status, int employeeId) {
+    public List<Project> getProjectsByStatusAssigned(String status, int employeeId) {
         String queryProject = "SELECT p FROM Project p JOIN Employee e ON "
             + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) "
             + "WHERE e.employeeId = :employeeId";
@@ -93,19 +93,30 @@ public class ProjectEntityManager implements Serializable {
             TypedQuery<Project> query = entityManager.createQuery(
                     queryProject + queryStatus, Project.class).
                 setParameter("employeeId", employeeId);
-            if (status.equals("OPEN")) {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.OPEN).getResultList();
-            } else if (status.equals("CLOSED")) {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.CLOSED).getResultList();
-            } else {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.ARCHIVED).getResultList();
-            }
+            return getProjectsByStatus(status, query);
         } else {
             return entityManager.createQuery(queryProject, Project.class).
                 setParameter("employeeId", employeeId).getResultList();
+        }
+    }
+
+    /**
+     * Gets all projects filtered by status.
+     *
+     * @param status the status of the project
+     * @param query the query
+     * @return
+     */
+    private List<Project> getProjectsByStatus(String status, TypedQuery<Project> query) {
+        if (status.equals("OPEN")) {
+            return query.setParameter("projectStatus",
+                Project.ProjectStatus.OPEN).getResultList();
+        } else if (status.equals("CLOSED")) {
+            return query.setParameter("projectStatus",
+                Project.ProjectStatus.CLOSED).getResultList();
+        } else {
+            return query.setParameter("projectStatus",
+                Project.ProjectStatus.ARCHIVED).getResultList();
         }
     }
 
@@ -125,16 +136,7 @@ public class ProjectEntityManager implements Serializable {
             TypedQuery<Project> query = entityManager.createQuery(
                 queryProject + queryStatus, Project.class);
             query.setParameter("excludedId", "010");
-            if (status.equals("OPEN")) {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.OPEN).getResultList();
-            } else if (status.equals("CLOSED")) {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.CLOSED).getResultList();
-            } else {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.ARCHIVED).getResultList();
-            }
+            return getProjectsByStatus(status, query);
         } else {
             return entityManager.createQuery(queryProject, Project.class).
                 setParameter("excludedId", "010").

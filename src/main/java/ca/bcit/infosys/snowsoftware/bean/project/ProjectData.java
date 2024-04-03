@@ -290,7 +290,7 @@ public class ProjectData implements Serializable {
             projectList = projectEntityManager.getAllProjectsByStatus(selectedTabOutcome);
         } else {
             projectList = projectEntityManager.
-                getProjectsByStatus(selectedTabOutcome,
+                getProjectsByStatusAssigned(selectedTabOutcome,
                     currentEmployee.getEmployeeId());
         }
         return projectList;
@@ -308,7 +308,7 @@ public class ProjectData implements Serializable {
         this.selectedTabOutcome = selectedTab;
         projectList.clear();
         projectList = projectEntityManager.
-            getProjectsByStatus(selectedTabOutcome,
+            getProjectsByStatusAssigned(selectedTabOutcome,
                 currentEmployee.getEmployeeId());
     }
 
