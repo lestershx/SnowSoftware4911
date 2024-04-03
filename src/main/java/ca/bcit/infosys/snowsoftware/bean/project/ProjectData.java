@@ -447,7 +447,7 @@ public class ProjectData implements Serializable {
         selectedTabOutcome = "ALL"; // Default to ALL projects
         projectList.clear();
         projectList = projectEntityManager.
-            getProjectsByStatus(selectedTabOutcome,
+            getProjectsByStatusAssigned(selectedTabOutcome,
                 currentEmployee.getEmployeeId());
         return projectList;
     }
