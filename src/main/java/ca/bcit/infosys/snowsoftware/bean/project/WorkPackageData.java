@@ -677,6 +677,24 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
                 hoursPerLGrade[FIVE], hoursPerLGrade[SIX], hoursPerLGrade[SEVEN]
         );
     }
+
+    /**
+     * Check if the work package can be a parent or not.
+     * @param workPackage the work package to check
+     * @return true if it can be a parent, otherwise false
+     */
+    public boolean canBeParentWorkPackage(String workPackageId) {
+        TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
+                findByWorkPackageId(workPackageId);
+
+        for (TimesheetRow tsRow : associatedTSRows) {
+            if (tsRow.calculateRowTotalHours() != 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
     
     /**
      * Sets the status of the work package to the opposite state.
