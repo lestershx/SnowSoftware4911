@@ -3,12 +3,17 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
+import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
@@ -74,6 +79,14 @@ public class NewWorkPackageData implements Serializable {
      */
     @Inject
     private PersonDayEntityManager personDayEntityManager;
+
+    /**
+     * The TimesheetRowEntityManager class is responsible for managing
+     * TimesheetRow entities. It provides methods to perform operations on
+     * timesheeetRows, such as adding, editing, and deleting timesheetRows.
+     */
+    @Inject
+    private TimesheetRowEntityManager timesheetRowEntityManager;
 
     /**
      * The EmployeeData class that stores Employee related information.
@@ -273,12 +286,28 @@ public class NewWorkPackageData implements Serializable {
      * @return the next page
      */
     public String nextAction() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        Flash flash = context.getExternalContext().getFlash();
+        flash.setKeepMessages(true);
+
         System.out.println("[NewWorkPackageData] nextAction");
         // validate the work package
-        // boolean isValid = validateWorkPackage();
-        // if (!isValid) {
-        //    return "";
-        // }
+         boolean isValid = validateWorkPackage();
+         if (!isValid) {
+             context.addMessage("workPackageId",
+                     new FacesMessage(FacesMessage.SEVERITY_WARN, "Warning",
+                             "Not a valid work package id"));
+             return "";
+         }
+
+        //validate the parent work package
+        boolean isParentValid = validateEligibleParent();
+         if (!isParentValid) {
+             context.addMessage("parentWorkPackageId",
+                     new FacesMessage(FacesMessage.SEVERITY_WARN, "Warning",
+                             "Not a valid parent work package id"));
+             return "";
+         }
 
         // save the work package data
         WorkPackage newWorkPackage = createNewWorkPackage();
@@ -291,8 +320,9 @@ public class NewWorkPackageData implements Serializable {
         // if successful show the Assign Employees dialog
         workPackageData.showAssignEmployeesWPDialog(currentWorkPackage);
         // close the current dialog
-        PrimeFaces.current().executeScript("PF('newWorkPackageDialog').hide()"
+        PrimeFaces.current().executeScript("PF('createWorkPackageForm').hide()"
                 + ";");
+        PrimeFaces.current().executeScript("PF('assignEmployeeToWP').show();");
         return "";
     }
 
@@ -305,12 +335,36 @@ public class NewWorkPackageData implements Serializable {
         if (workPackageId == null || workPackageId.isEmpty()) {
             // error message
             System.out.println("workPackageId is empty");
+
         }
 
         // validate packedWorkPackageId if it exists in database
         if (workPackageEntityManager.find(packWorkPackageId()) != null) {
             // error message
             System.out.println("workPackageId already exists");
+        }
+
+        return true;
+    }
+
+
+    /**
+     * Check if the work package can be a parent or not.
+     * @return true if it can be a parent, otherwise false
+     */
+    public boolean validateEligibleParent() {
+        //validate if parent work package id exist
+        if (workPackageEntityManager.find(parentWorkPackageId) == null) {
+            return false;
+        }
+
+        TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
+                findByWorkPackageId(workPackageId);
+
+        for (TimesheetRow tsRow : associatedTSRows) {
+            if (tsRow.calculateRowTotalHours() != 0) {
+                return false;
+            }
         }
 
         return true;
