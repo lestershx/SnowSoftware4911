@@ -130,13 +130,6 @@ public class NavigationData implements Serializable {
     private LoginData login;
 
     /**
-     * The EmployeeEntityManager that handles CRUD operations
-     * for the Employee table.
-     */
-    @Inject
-    private EmployeeEntityManager employeeEntityManager;
-
-    /**
      * Represents the employee data. Used to get the current employee.
      */
     @Inject
@@ -181,11 +174,11 @@ public class NavigationData implements Serializable {
                     toggleTimesheetApproverView();
                 }
                 // Check if responsible engineer
+                if (employeeData.isCurrentEmployeeResponsibleEngineer()) {
+                    toggleResponsibleEngineerView();
+                }
             }
         }
-        System.out.println("all visible: " + isListVisible + " " + isEmployeeListVisible + " " 
-            + isProjectListVisible + " " + isApproveTimesheetListVisible + " " + isReportVisible + " " 
-            + isWeeklyReportVisible + " " + isMonthlyReportVisible + " " + isStatusReportVisible);
     }
 
 

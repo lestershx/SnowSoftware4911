@@ -158,7 +158,7 @@ public class EmployeeEntityManager implements Serializable {
      * Check if an employee is a project manager. A project manager
      * is an employee who has createed a project.
      * 
-     * @param employeeId employee to check
+     * @param employeeId ethe id of the employee
      * @return true if the employee is a project manager, false otherwise
      */
     public boolean checkIfProjectManager(int employeeId) {
@@ -181,7 +181,7 @@ public class EmployeeEntityManager implements Serializable {
     /**
      * Check if employee is a supervisor for other employees.
      * 
-     * @param employeeId employee to check
+     * @param employeeId the id of the employee
      * @return true if the employee is a supervisor, false otherwise
      */
     public boolean checkIfSupervisor(int employeeId) {
@@ -203,7 +203,7 @@ public class EmployeeEntityManager implements Serializable {
     /**
      * Check if employee is a timesheet approver for other employees.
      * 
-     * @param employeeId employee to check
+     * @param employeeId the id of the employee
      * @return true if the employee is a timesheet approver, false otherwise
      */
     public boolean checkIfTimesheetApprover(int employeeId) {
@@ -216,6 +216,32 @@ public class EmployeeEntityManager implements Serializable {
             int result = query.getResultList().size();
             logger.info("Timesheet approver for " + result + " employee(s)");
             return result > 0;
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Check if employee is a responsible engineer for a work package.
+     * 
+     * @param employeeId the id of the employee
+     * @return true if the employee is a responsible engineer, false otherwise
+     */
+    public boolean checkIfResponsibleEngineer(int employeeId) {
+        try {
+            String queryString = "SELECT we.employee "
+                + "FROM WorkPackageEmployee we "
+                + "JOIN Employee e ON we.compositeId.employeeId = "
+                + "e.employeeId "
+                + "WHERE we.associatedType = 'MANAGED' "
+                + "AND we.compositeId.employeeId = :employeeId";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            Employee result = query.getSingleResult();
+            logger.info("Is responsible engineer? " + (result != null));
+            return result != null;
         } catch (Exception e) {
             logger.info(e.getMessage());
             return false;

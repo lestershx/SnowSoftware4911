@@ -253,6 +253,15 @@ public class EmployeeData implements Serializable {
     }
 
     /**
+     * Check if the current employee is a responsible engineer.
+     * 
+     * @return true if the current employee is a responsible engineer, false otherwise
+     */
+    public boolean isCurrentEmployeeResponsibleEngineer() {
+        return employeeEntityManager.checkIfResponsibleEngineer(currentEmployee.getEmployeeId());
+    }
+
+    /**
      * Edits an Employee record in the database.
      * @return a string for navigation
      */
