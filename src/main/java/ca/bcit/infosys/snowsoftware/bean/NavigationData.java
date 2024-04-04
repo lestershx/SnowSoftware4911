@@ -6,6 +6,8 @@ import ca.bcit.infosys.snowsoftware.bean.employee.LoginData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.ConfigurableNavigationHandler;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
@@ -142,7 +144,7 @@ public class NavigationData implements Serializable {
     }
 
     /**
-     * Initializes the role to employee.
+     * Initializes the links based on the current user's role.
      */
     @PostConstruct
     public void init() {
@@ -178,6 +180,18 @@ public class NavigationData implements Serializable {
                     toggleResponsibleEngineerView();
                 }
             }
+        }
+    }
+
+    /**
+     * Redirects to the login page if the user is not logged in.
+     */
+    public void loginCheck() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (employeeData.getCurrentEmployee() == null | !login.loginCheck().equals(LOGIN_OUTCOME)) {
+            handler.performNavigation(LOGIN_OUTCOME);
         }
     }
 
