@@ -18,6 +18,10 @@ import java.util.List;
 import java.util.Map;
 
 import org.primefaces.PrimeFaces;
+import org.primefaces.context.PrimeRequestContext;
+import org.primefaces.event.NodeExpandEvent;
+import org.primefaces.event.NodeSelectEvent;
+import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -117,6 +121,36 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private WorkPackage newWorkPackage;
 
     /**
+     * FIXME: currently can click on treetable row to select work package and
+     * then click on a button, to show edit dialog. Not sure
+     * if this will work with archive and employee
+     */
+    public TreeNode<WorkPackage> getSelectedNode() {
+        return selectedNode;
+    }
+
+    public void setSelectedNode(TreeNode<WorkPackage> selectedNode) {
+        this.selectedNode = selectedNode;
+    }
+
+    private TreeNode<WorkPackage> selectedNode;
+
+    public void onNodeSelect(NodeSelectEvent event) {
+        if (event.getTreeNode().getData() != null) {
+            WorkPackage wp = (WorkPackage) event.getTreeNode().getData();
+            setCurrentWorkPackage(wp);
+            testWorkPackageData.loadCurrentData(currentWorkPackage);
+        }
+    }
+
+    @Inject
+    NewWorkPackageData testWorkPackageData;
+    /**
+     * FIXME: end of temp code
+     */
+
+
+    /**
      * Post construct method that initializes the lists of work packages.
      */
     @PostConstruct
@@ -124,6 +158,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         workPackageList = new ArrayList<>();
         workPackageNode = new DefaultTreeNode<>();
         employeeWorkPackageList = new ArrayList<>();
+
+        selectedNode = new DefaultTreeNode<>();
     }
 
     /**
@@ -149,6 +185,12 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public String editWorkPackage(WorkPackage workPackage) {
         // refreshList();
+        System.out.println("WorkPackageData: editWorkPackage");
+        System.out.println("WorkPackageData: editWorkPackage: workPackage: "
+                + workPackage);
+
+        PrimeFaces.current().executeScript("PF" +
+                "('editWorkPackageForm').hide();");
         return null;
     }
 
@@ -159,6 +201,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String deleteWorkPackage(String workPackageId) {
+        // TODO: if remove successful remove from list
         try {
             workPackageEntityManager.remove(workPackageId);
         } catch (Exception e) {
@@ -226,6 +269,9 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param currentWorkPackage work package to set
      */
     public void setCurrentWorkPackage(WorkPackage currentWorkPackage) {
+        // todo: remove
+        System.out.println("WorkPackageData: setCurrentWorkPackage: "
+                + currentWorkPackage);
         this.currentWorkPackage = currentWorkPackage;
     }
 

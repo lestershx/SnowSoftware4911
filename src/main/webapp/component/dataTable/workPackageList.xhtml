@@ -8,16 +8,23 @@
 </h:head>
 <h:body>
     <ui:composition>
-        <h:form>
+        <h:form id="workPackageTable">
+            <!--            todo: took out editable="true"-->
             <p:treeTable id="workPackageList"
                          value="#{WorkPackageData.workPackageNode}"
                          widgetVar="wp" var="wp"
-                         editable="true" showGridlines="true"
+                         showGridlines="true"
+                         editable="true"
                          paginator="true" rows="10"
                          rowsPerPageTemplate="10,15,20"
                          paginatorTemplate="{FirstPageLink} {PreviousPageLink}
                    {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                         paginatorPosition="bottom" lazy="false">
+                         paginatorPosition="bottom" lazy="false"
+                         selectionMode="single"
+                         selection="#{WorkPackageData.selectedNode}"
+            >
+                <p:ajax event="select"
+                        listener="#{WorkPackageData.onNodeSelect}"/>
                 <!-- WP ID -->
                 <p:column headerText="#{msgs.wpID}" styleClass="column-bordered"
                           width="100">
@@ -55,12 +62,21 @@
                 </p:column>
                 <!-- Edit Work Package-->
                 <p:column width="20">
+                    <!--                    todo: add onclick back-->
                     <p:commandButton icon="pi pi-pencil bold-icon"
                                      action="#{workPackageForm.loadCurrentData(wp)}"
-                                     update="@form :editWorkPackageForm:workPackageContent"
+                                     update=" :editWorkPackageForm:workPackageContent"
                                      styleClass="ui-button-link"
-                                     onclick="PF('editWorkPackageForm').show();"/>
+                                     onclick="PF('editWorkPackageForm').show()"
+                    />
                 </p:column>
+                <!--                &lt;!&ndash; TODO:  remove - just testing treenode &ndash;&gt;-->
+                <!--                <p:column width="20">-->
+                <!--                    <p:commandButton icon="pi pi-pencil bold-icon"-->
+                <!--                                     action="#{WorkPackageData.editWorkPackage(wp)}"-->
+                <!--                                     update="editWorkPackageForm:workPackageContent"-->
+                <!--                                     styleClass="ui-button-link"/>-->
+                <!--                </p:column>-->
                 <!-- archive -->
                 <p:column width="20">
                     <p:commandButton icon="pi pi-inbox bold-icon"
