@@ -27,7 +27,7 @@
                 value="#{msgs.projectID}"
               />
               <p:selectOneMenu id="weeklyReportProjectID"
-                               value="report.projectId"
+                               value="#{WeeklyReport.selectedProjectId}"
                                filter="true"
                                filterMatchMode="contains">
                 <f:selectItem itemLabel="#{msgs.select}" itemValue=""/>
@@ -35,8 +35,9 @@
                         value="#{ProjectData.getProjectListManagedByCurrentUser()}"
                         var="project"
                         itemLabel="#{project.projectId} - #{project.projectName}"
-                        itemValue="#{project}"
+                        itemValue="#{project.projectId}"
                 />
+                <p:ajax listener="#{WeeklyReport.onProjectSelection}" update="@form" />
               </p:selectOneMenu>
               <p:message for="weeklyReportProjectID" />
             </div>
@@ -48,7 +49,7 @@
               />
               <div style="display: flex">
                 <p:selectOneMenu id="weeklyReportReportPeriod"
-                                 value="report.reportPeriod"
+                                 value="#{WeeklyReport.selectedEndDate}"
                                  filter="true"
                                  filterMatchMode="contains">
                   <f:selectItem itemLabel="#{msgs.select}" itemValue=""/>
@@ -62,7 +63,8 @@
                 <p:commandButton
                   class="mx-3"
                   value="#{msgs.submit}"
-                  action="#"
+                  action="#{WeeklyReport.generateReport()}"
+                  ajax="true"
                 />
               </div>
               <p:message for="weeklyReportReportPeriod" />
