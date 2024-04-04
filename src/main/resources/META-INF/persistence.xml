@@ -10,7 +10,7 @@
     <class>ca.bcit.infosys.snowsoftware.model.employee.Employee</class>
     <class>ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage</class>
     <class>ca.bcit.infosys.snowsoftware.model.project.Project</class>
-    <class>ca.bcit.infosys.snowsoftware.model.budget.Budget</class>
+    <class>ca.bcit.infosys.snowsoftware.model.budget.PersonDay</class>
 
     <properties>
       <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>

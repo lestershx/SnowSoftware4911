@@ -11,11 +11,12 @@
 </h:head>
 <h:body>
   <ui:composition>
-    <!-- Overtime, flex, Pin and Approval Status -->
+    <!-- Overtime, flex, passphrase, and Approval Status -->
     <div class="timesheet-footer-container pt-4">
       <!-- Overtime Hours -->
       <div>
-        <h:outputLabel for="overtimeHours" value="#{msgs.overtime}"/>
+        <p:growl id="growl" showDetail="true" keepAlive="7000"/>
+        <h:outputLabel for="overtimeHours" value="#{msgs.overtime}#{msgs.semicolon}"/>
         <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
           <p:inputText id="overtimeHours"
                        value="#{TimesheetData.currentTimesheet.overtime}">
@@ -30,30 +31,28 @@
           <h:outputText value="#{TimesheetData.currentTimesheet.overtime}"/>
         </h:panelGroup>
       </div>
-      <!-- Enter PIN to Sign -->
+      <!-- Enter Passphrase to Sign -->
       <div>
-        <h:outputLabel for="pin" value="#{msgs.enterPin}"/>
-        <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
-          <p:password id="pin" value="placeholder"
-                         disabled="#{not TimesheetData.isEditMode()}">
-            <f:ajax event="change"
-                    listener="#{Bean.handlePinChange}"
-                    execute="@this"
-                    render="@this"/>
-          </p:password>
-        </h:panelGroup>
+        <h:outputLabel for="passphrase" value="#{msgs.enterPassphrase}"/>
         <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
-          <h:outputText value="********"/>
+          <p:password id="passphrase" value="#{TimesheetData.passphrase}">
+          </p:password>
+          <p:commandButton value="#{msgs.submitTimesheet}"
+                           update="timesheetForm"
+                           form="timesheetForm"
+                           action="#{TimesheetData.submitTimesheetForApproval
+                           (TimesheetData.currentTimesheet)}"
+                           ajax="false"/>
         </h:panelGroup>
       </div>
       <!-- Flextime Hours -->
       <div>
-        <h:outputLabel value="#{msgs.flex}"/>
+        <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
         <h:outputText value="#{TimesheetData.currentTimesheet.flextime}"/>
       </div>
       <!-- Approval Status -->
       <div>
-        <h:outputLabel value="#{msgs.appStatus}"/>
+        <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
         <h:outputText value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
       </div>
     </div>

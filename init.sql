@@ -13,13 +13,12 @@ USE snowsoftware;
 DROP TABLE IF EXISTS Employee;
 CREATE TABLE Employee
 (
-    employeeId          INT         NOT NULL UNIQUE AUTO_INCREMENT,
+    employeeId          INT         NOT NULL UNIQUE,
     firstName           VARCHAR(30) NOT NULL,
     lastName            VARCHAR(30) NOT NULL,
     username            VARCHAR(30) NOT NULL UNIQUE,
-    password            VARCHAR(30) NOT NULL,
+    password            VARCHAR(100) NOT NULL,
     labourGradeId       INT         NOT NULL,
-    sickDays            INT,
     flexDays            FLOAT,
     vacationDays        FLOAT,
     isHumanResource     BOOLEAN,
@@ -166,6 +165,7 @@ CREATE TABLE WorkPackage
     modifiedBy VARCHAR(50),
     projectId VARCHAR(30),
     parentWorkPackageId VARCHAR(30),
+    wpStatus ENUM ('OPEN', 'CLOSED'),
     PRIMARY KEY(workPackageId)
 );
 
@@ -274,37 +274,37 @@ VALUES (1, 'JS', 80),
        (8, 'P6', 266);
 
 -- Populating employee data
-INSERT INTO Employee (firstName, lastName, username, password, labourGradeId, sickDays,
+INSERT INTO Employee (employeeId, firstName, lastName, username, password, labourGradeId,
                       flexDays, vacationDays, isHumanResource, isSystemAdmin,
                       supervisorId, encryptedPrivateKey, salt)
 VALUES
-    ('Betty', 'Nguyen', 'uwu', 'password', 7, 1, 3.0, 14.3, false, false,
+    (1, 'Betty', 'Nguyen', 'uwu', 'password', 7, 1.5, 2.3, false, false,
      NULL, NULL, NULL),
-    ('Jake', 'Walker', 'jake', 'password', 1, 1, 3.0, 11.0, false, false,
+    (2, 'Jake', 'Walker', 'jake', 'password', 1, 3.0, 11.0, false, false,
      NULL, NULL, NULL),
-    ('Zackery', 'Aneurin', 'zackery', 'password', 1, 3, 2.0, 12.3, false, false, NULL, NULL, NULL),
-    ('Cara', 'Walls', 'cara', 'password', 3, 4, 3.6, 13.3, false, false, NULL, NULL, NULL),
-    ('Ayla', 'Moyer', 'ayla', 'password', 4, 2, 3.5, 12.9, false, false, NULL, NULL, NULL),
-    ('Owen', 'Thomas', 'owen', 'password', 5, 3, 3.3, 13.4, false, false, NULL, NULL, NULL),
-    ('Lillian', 'Ray', 'lillian', 'password', 6, 5, 2.3, 13.2, false, false, NULL, NULL, NULL),
-    ('Richie', 'Houston', 'richie', 'password', 7, 2, 4.9, 10.2, false, false, NULL, NULL, NULL),
-    ('SA', 'SA', 'SA', 'password', 1, 1, 5.3, 11.1, false, true, NULL, NULL, NULL),
-    ('HR', 'HR', 'HR', 'test', 1, 1, 5.3, 11.1, true, false, NULL, NULL, NULL),
-    ('HR2', 'HR2', 'HR2', 'password',1, 2, 3.3, 4.4, true, false, NULL, NULL, NULL);
+    (3, 'Zackery', 'Aneurin', 'zackery', 'password', 1, 2.0, 12.3, false, false, NULL, NULL, NULL),
+    (4, 'Cara', 'Walls', 'cara', 'password', 3, 3.6, 13.3, false, false, NULL, NULL, NULL),
+    (5, 'Ayla', 'Moyer', 'ayla', 'password', 4, 3.5, 12.9, false, false, NULL, NULL, NULL),
+    (6, 'Owen', 'Thomas', 'owen', 'password', 5, 3.3, 13.4, false, false, NULL, NULL, NULL),
+    (7, 'Lillian', 'Ray', 'lillian', 'password', 6, 2.3, 13.2, false, false, NULL, NULL, NULL),
+    (8, 'Richie', 'Houston', 'richie', 'password', 7, 4.9, 10.2, false, false, NULL, NULL, NULL),
+    (9, 'SA', 'SA', 'SA', 'password', 1, 5.3, 11.1, false, true, NULL, NULL, NULL),
+    (10, 'HR', 'HR', 'HR', 'test', 1, 5.3, 11.1, true, false, NULL, NULL, NULL),
+    (11, 'HR2', 'HR2', 'HR2', 'password', 1, 3.3, 4.4, true, false, NULL, NULL, NULL);
 
 -- Setting all employee's supervisor to be 'HR'
 UPDATE Employee
 SET supervisorId = 10;
 
--- Setting first 4 employee's supervisor to be 'HR2'
+-- Setting first 4 employee's supervisor to be 'Betty'
 UPDATE Employee
-SET supervisorId = 11
+SET supervisorId = 1
 WHERE employeeId < 5;
 
 -- Populating timesheet approver data
 INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
-    (11, 1), (11, 2), (11, 3), (11, 4), (10, 5), (10, 6),
-    (10, 7), (10, 8), (10, 9), (11, 10), (10,11);
+    (10, 1), (1, 2), (1, 3), (1, 4), (10, 5), (10, 6),
+    (10, 7), (10, 8), (10, 9), (10, 10), (10, 11);
 
 -- Populating Timesheet data
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
@@ -312,7 +312,7 @@ INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
 VALUES
    (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
    (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 10, 22, 72, 1),
+   (3, 3, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 10, 22, 72, 1),
    (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
    (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
    (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
@@ -401,10 +401,7 @@ VALUES
     ('A17', 1, 'CREATED'),
     ('A18', 1, 'CREATED'),
     ('A19', 1, 'CREATED'),
-    ('A20', 1, 'CREATED'),
-    ('A1', 9, 'ASSIGNED'),
-    ('A1', 10, 'ASSIGNED'),
-    ('A1', 11, 'ASSIGNED');
+    ('A20', 1, 'CREATED');
 
 -- Populating Budget data
 INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
@@ -461,28 +458,28 @@ VALUES
 
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, workPackageDescription, createdDate, modifiedDate, createdBy, modifiedBy,
-                         projectId, parentWorkPackageId)
+                         projectId, parentWorkPackageId, wpStatus)
 VALUES
-    ('A1', 'Description of work pacakge A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, 'A1', 'A1'),
-    ('B1', 'Description of work pacakge B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1'),
-    ('C1', 'Description of work pacakge C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1'),
-    ('D1', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1'),
-    ('E1', 'Description of work pacakge E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1'),
-    ('F1', 'Dscription of work pacakge F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1'),
-    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A2', 'A2'),
-    ('B2', 'Description of work pacakge B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2'),
-    ('C2', 'Description of work pacakge C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2'),
-    ('D2', 'Description of work pacakge D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2'),
-    ('E2', 'Description of work pacakge E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2'),
-    ('F2', 'Description of work pacakge F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2'),
-    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A3', 'A3'),
-    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A4', 'A4'),
-    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
-    ('A55', 'Description of work pacakge A55', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5'),
-    ('FLEX', 'Flex time-off', '2020-01-01', NULL, NULL, NULL, '010', 'FLEX'),
-    ('STAT', 'Stat holiday time-off', '2020-01-01', NULL, NULL, NULL, '010', 'STAT'),
-    ('VACN', 'Vacation time-off', '2020-01-01', NULL, NULL, NULL, '010', 'VACN'),
-    ('SICK', 'Sick time-off', '2020-01-01', NULL, NULL, NULL, '010', 'SICK');
+    ('A1', 'Description of work pacakge A1', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, 'A1', 'A1', 'OPEN'),
+    ('B1', 'Description of work pacakge B1', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B1', 'OPEN'),
+    ('C1', 'Description of work pacakge C1', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C1', 'OPEN'),
+    ('D1', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D1', 'OPEN'),
+    ('E1', 'Description of work pacakge E1', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E1', 'OPEN'),
+    ('F1', 'Dscription of work pacakge F1', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F1', 'OPEN'),
+    ('A2', 'Description of work pacakge A2', '2021-01-01', '2021-01-01', NULL, NULL, 'A2', 'A2', 'OPEN'),
+    ('B2', 'Description of work pacakge B2', '2021-01-01', '2021-01-01', NULL, NULL, 'B', 'B2', 'OPEN'),
+    ('C2', 'Description of work pacakge C2', '2021-01-01', '2021-01-01', NULL, NULL, 'C', 'C2', 'OPEN'),
+    ('D2', 'Description of work pacakge D2', '2021-01-01', '2021-01-01', NULL, NULL, 'D', 'D2', 'OPEN'),
+    ('E2', 'Description of work pacakge E2', '2021-01-01', '2021-01-01', NULL, NULL, 'E', 'E2', 'OPEN'),
+    ('F2', 'Description of work pacakge F2', '2021-01-01', '2021-01-01', NULL, NULL, 'F', 'F2', 'OPEN'),
+    ('A3', 'Description of work pacakge A3', '2021-01-01', '2021-01-01', NULL, NULL, 'A3', 'A3', 'OPEN'),
+    ('A4', 'Description of work pacakge A4', '2021-01-01', '2021-01-01', NULL, NULL, 'A4', 'A4', 'OPEN'),
+    ('A5', 'Description of work pacakge A5', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5', 'OPEN'),
+    ('A55', 'Description of work pacakge A55', '2021-01-01', '2021-01-01', NULL, NULL, 'A5', 'A5', 'OPEN'),
+    ('FLEX', 'Flex time-off', '2020-01-01', NULL, NULL, NULL, '010', 'FLEX', 'OPEN'),
+    ('STAT', 'Stat holiday time-off', '2020-01-01', NULL, NULL, NULL, '010', 'STAT', 'OPEN'),
+    ('VACN', 'Vacation time-off', '2020-01-01', NULL, NULL, NULL, '010', 'VACN', 'OPEN'),
+    ('SICK', 'Sick time-off', '2020-01-01', NULL, NULL, NULL, '010', 'SICK', 'OPEN');
 
 -- Populating WorkPackageEmployee data
 INSERT INTO WorkPackageEmployee (workPackageId, employeeId, associatedType)

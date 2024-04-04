@@ -27,7 +27,7 @@
                          styleClass="white-icon"
                          action="#{TimesheetData.toggleEditMode()}"
                          ajax="false"
-                         rendered="#{not TimesheetData.editMode}"
+                         rendered="#{not TimesheetData.editMode and TimesheetData.timesheetOwner}"
                          update="timesheetForm"
                          process="timesheetForm"/>
         <!-- Save/Cancel Edit Buttons -->

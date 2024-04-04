@@ -46,6 +46,11 @@
                     <h:outputText
                             value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
                 </p:column>
+                <p:column headerText="#{msgs.status}"
+                          styleClass="column-bordered" width="100">
+                    <h:outputText
+                            value="#{wp.wpStatus}"/>
+                </p:column>
                 <!-- Add Employees To Work Package -->
                 <p:column width="20" rendered="#{true}">
                     <p:commandButton icon="pi pi-user-plus bold-icon"
@@ -63,8 +68,14 @@
                 </p:column>
                 <!-- archive -->
                 <p:column width="20">
-                    <p:commandButton icon="pi pi-inbox bold-icon"
+                    <p:commandButton icon="pi pi-times bold-icon"
                                      action="#{WorkPackageData.deleteWorkPackage(wp.workPackageId)}"
+                                     update="@form"
+                                     styleClass="ui-button-link"/>
+                </p:column>
+                <p:column width="20">
+                    <p:commandButton icon="pi pi-inbox bold-icon"
+                                     action="#{WorkPackageData.toggleWorkPackageStatus(wp)}"
                                      update="@form"
                                      styleClass="ui-button-link"/>
                 </p:column>

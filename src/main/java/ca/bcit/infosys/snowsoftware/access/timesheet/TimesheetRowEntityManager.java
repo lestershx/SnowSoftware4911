@@ -9,6 +9,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
+import java.util.List;
 
 /**
  * Handles CRUD operations for the TimesheetRow class.
@@ -41,7 +42,7 @@ public class TimesheetRowEntityManager implements Serializable {
 
 
     /**
-     * Persist TimesheetRow record into the database. TimesheetRow Id
+     * Persist TimesheetRow record into the database. TimesheetRow ID
      * must be unique.
      *
      * @param row is the TimesheetRow to be persisted.
@@ -90,7 +91,26 @@ public class TimesheetRowEntityManager implements Serializable {
                     + " tr.timesheet.timesheetId = :tid",
                 TimesheetRow.class);
         query.setParameter("tid", id);
-        java.util.List<TimesheetRow> rows = query.getResultList();
+        List<TimesheetRow> rows = query.getResultList();
+        TimesheetRow[] rowArray = new TimesheetRow[rows.size()];
+        for (int i = 0; i < rowArray.length; i++) {
+            rowArray[i] = rows.get(i);
+        }
+        return rowArray;
+    }
+
+    /**
+     * Return all Timesheet rows that belong to the input WorkPackage ID.
+     * @param workPackageId id of the Work Package
+     * @return TimesheetRow[] corresponding to the WorkPackage ID provided
+     */
+    public TimesheetRow[] findByWorkPackageId(String workPackageId) {
+        TypedQuery<TimesheetRow> query =
+                entityManager.createQuery("select tr from TimesheetRow tr "
+                                +  "WHERE tr.workPackageId = :workPackageId",
+                TimesheetRow.class);
+        query.setParameter("workPackageId", workPackageId);
+        List<TimesheetRow> rows = query.getResultList();
         TimesheetRow[] rowArray = new TimesheetRow[rows.size()];
         for (int i = 0; i < rowArray.length; i++) {
             rowArray[i] = rows.get(i);

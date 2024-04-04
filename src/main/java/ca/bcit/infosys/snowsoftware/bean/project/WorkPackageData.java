@@ -3,19 +3,20 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
+import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage.WorkPackageStatus;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultTreeNode;
@@ -46,9 +47,49 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private static final int FIRST_INDEX = 0;
 
     /**
+     * The number 1.
+     */
+    private static final int ONE = 1;
+
+    /**
+     * The number 2.
+     */
+    private static final int TWO = 2;
+
+    /**
+     * The number 3.
+     */
+    private static final int THREE = 3;
+
+    /**
+     * The number 4.
+     */
+    private static final int FOUR = 4;
+
+    /**
+     * The number 5.
+     */
+    private static final int FIVE = 5;
+
+    /**
+     * The number 6.
+     */
+    private static final int SIX = 6;
+
+    /**
+     * The number 7.
+     */
+    private static final int SEVEN = 7;
+
+    /**
      * The number of set pages for pagination.
      */
     private static final int PAGE_SIZE = 10;
+
+    /**
+     * The number of labour grades. Used to initialize an array.
+     */
+    private static final int NUM_LABOUR_GRADES = 8;
 
     /**
      * The WorkPackageEntityManager class is responsible for managing work
@@ -59,7 +100,15 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private WorkPackageEntityManager workPackageEntityManager;
 
     /**
-     * The PersonDayEntityManager class is responsible for managing budgets
+     * The TimesheetRowEntityManager class is responsible for managing
+     * TimesheetRow entities. It provides methods to perform operations on
+     * timesheeetRows, such as adding, editing, and deleting timesheetRows.
+     */
+    @Inject
+    private TimesheetRowEntityManager timesheetRowEntityManager;
+
+    /**
+     * The BudgetEntityManager class is responsible for managing budgets
      * for work packages.
      * It provides methods to add, edit, and retrieve budget information.
      */
@@ -442,13 +491,16 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * Retrieves all workPackages belonging to an Employee from the database.
-     *
+     * Work packages must be of open status.
+     * 
      * @param employeeId of the employee
      */
     public void getEmployeeWorkPackages(int employeeId) {
         employeeWorkPackageList = workPackageEntityManager.
-                getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE);
-
+                getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE)
+                .stream()
+                .filter(wp -> wp.getWpStatus().equals(WorkPackageStatus.OPEN))
+                .collect(Collectors.toList());
         /*
         Manually add the Time-off special wps that are not associated with
         any employee (common to all employees)
@@ -504,7 +556,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     public List<Employee> getEmployeesNotAssignedToWorkPackage() {
         List<Employee> nonWorkPackageEmployees = new ArrayList<>();
 
-        for (Employee pe : projectData.getAssignedEmployees()) {
+        for (Employee pe : projectData.getAllAssignedEmployees()) {
             boolean isAssigned = false;
             for (Employee wpe : getEmployeesAssignedToWorkPackage()) {
                 if (pe.equals(wpe)) {
@@ -555,5 +607,88 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
                 );
         setRowCount(workPackageEntityManager.countWorkPackagesInProject());
         return workPackages;
+    }
+
+    /**
+     * Calculates the amount of PersonDays for a Work Package.
+     * @param workPackage to convert to PersonDays
+     * @return PersonDay object for the Work Package
+     */
+    public PersonDay calculateExpense(WorkPackage workPackage) {
+        TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
+                findByWorkPackageId(workPackage.getWorkPackageId());
+
+        /*
+        Integer array of size 8. Initialized to 0. Follows same order that is in
+        the LabourGradeRate table. element 0 == LabourGradeId 1 (JS),
+        element 1 == LabourGradeId 2 (DS) etc.
+        */
+        float[] hoursPerLGrade = new float[NUM_LABOUR_GRADES];
+        for (TimesheetRow tsRow : associatedTSRows) {
+
+            // grade is based on the IDs of the LabourGradeRate table.
+            int grade = tsRow.getTimesheet().getEmployee().getLabourGradeId();
+            switch (grade) {
+                // represents JS
+                case ONE:
+                    hoursPerLGrade[0] += tsRow.calculateRowTotalHours();
+                    break;
+                // represents DS
+                case TWO:
+                    hoursPerLGrade[ONE] += tsRow.calculateRowTotalHours();
+                    break;
+                // represents P1
+                case THREE:
+                    hoursPerLGrade[TWO] += tsRow.calculateRowTotalHours();
+                    break;
+                // represents P2
+                case FOUR:
+                    hoursPerLGrade[THREE] += tsRow.calculateRowTotalHours();
+                    break;
+                // represents P3
+                case FIVE:
+                    hoursPerLGrade[FOUR] += tsRow.calculateRowTotalHours();
+                    break;
+                // represents P4
+                case SIX:
+                    hoursPerLGrade[FIVE] += tsRow.calculateRowTotalHours();
+                    break;
+                // represents P5
+                case SEVEN:
+                    hoursPerLGrade[SIX] += tsRow.calculateRowTotalHours();
+                    break;
+                // represents P6
+                case NUM_LABOUR_GRADES:
+                    hoursPerLGrade[SEVEN] += tsRow.calculateRowTotalHours();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // convert hours to days (8 hours per day)
+        for (int i = 0; i < hoursPerLGrade.length; i++) {
+            hoursPerLGrade[i] /= NUM_LABOUR_GRADES;
+        }
+
+        return new PersonDay(
+                hoursPerLGrade[0], hoursPerLGrade[ONE], hoursPerLGrade[TWO],
+                hoursPerLGrade[THREE], hoursPerLGrade[FOUR],
+                hoursPerLGrade[FIVE], hoursPerLGrade[SIX], hoursPerLGrade[SEVEN]
+        );
+    }
+    
+    /**
+     * Sets the status of the work package to the opposite state.
+     * @param workPackage is the item to be changed
+     */
+    public void toggleWorkPackageStatus(WorkPackage workPackage) {
+        if (workPackage.getWpStatus() == WorkPackageStatus.OPEN) {
+            workPackage.setWpStatus(WorkPackageStatus.CLOSED);
+        } else {
+            workPackage.setWpStatus(WorkPackageStatus.OPEN);
+        }
+        workPackageEntityManager.merge(workPackage);
+
     }
 }

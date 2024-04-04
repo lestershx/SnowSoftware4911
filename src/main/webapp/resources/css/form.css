@@ -35,3 +35,7 @@
 .form-button {
   margin-right: 10px; !important;
 }
+
+.error-message {
+  margin-left: 15px;
+}

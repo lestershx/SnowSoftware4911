@@ -121,6 +121,31 @@ public class PersonDay implements Serializable {
     }
 
     /**
+     * Constructor with parameters for days worked at each labour grade.
+     * @param js Days worked at Labour Grade JS
+     * @param ds Days worked at Labour Grade DS
+     * @param p1 Days worked at Labour Grade P1
+     * @param p2 Days worked at Labour Grade P2
+     * @param p3 Days worked at Labour Grade P3
+     * @param p4 Days worked at Labour Grade P4
+     * @param p5 Days worked at Labour Grade P5
+     * @param p6 Days worked at Labour Grade P6
+     */
+    public PersonDay(
+            float js, float ds, float p1, float p2,
+            float p3, float p4, float p5, float p6
+    ) {
+        this.jsPersonDays = js;
+        this.dsPersonDays = ds;
+        this.p1PersonDays = p1;
+        this.p2PersonDays = p2;
+        this.p3PersonDays = p3;
+        this.p4PersonDays = p4;
+        this.p5PersonDays = p5;
+        this.p6PersonDays = p6;
+    }
+
+    /**
      * Getter for the personDay id.
      *
      * @return personDayId
