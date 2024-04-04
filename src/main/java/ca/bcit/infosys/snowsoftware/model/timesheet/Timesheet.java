@@ -104,7 +104,7 @@ public class Timesheet implements Serializable {
     private float overtime;
 
     /**
-     * Flextime hours logged in a Timesheet.
+     * Flextime hours accrued in a Timesheet.
      */
     @Column(name = "flextime")
     private float flextime;

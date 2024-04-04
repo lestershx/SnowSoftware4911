@@ -44,6 +44,13 @@ import java.util.ResourceBundle;
 @SessionScoped
 public class TimesheetData implements Serializable {
 
+    /**
+     * Conversion factor for an Employee's flexDays and vacationDays to a
+     * TimesheetRow's logged flexHours and vacationHours. A full work day is
+     * defined as 8 hours (e.g., 3 flexDays = 24 hours).
+     */
+    public static final float DAYS_TO_HOURS = 8.0f;
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -63,13 +70,6 @@ public class TimesheetData implements Serializable {
      * Represents the number of hours in a day.
      */
     private static final float HOURS_IN_DAY = 24.00f;
-
-    /**
-     * Conversion factor for an Employee's flexDays and vacationDays to a
-     * TimesheetRow's logged flexHours and vacationHours. A full work day is
-     * defined as 8 hours (e.g., 3 flexDays = 24 hours).
-     */
-    private static final float DAYS_TO_HOURS = 8.0f;
 
     /**
      * The timesheetEntityManager variable is an instance of the
@@ -329,7 +329,6 @@ public class TimesheetData implements Serializable {
         currentTimesheet.setTotalHours(newSum);
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
 
-        // TODO: refactor so that the flex hours are calculated based on the editableRow totals (inside calculateFlexHours it currently uses the currentTimesheets' timesheetRows rather than editableTimesheetRows
         currentTimesheet.setFlextime(currentTimesheet.
                 calculateFlexHours(calculateEditableRowsTotalHours()));
         currentTimesheet.setModifiedDate(LocalDate.now());
