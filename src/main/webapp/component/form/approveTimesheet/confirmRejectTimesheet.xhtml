@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+    <h:outputStylesheet library="css" name="registerForm.css"/>
+</h:head>
+<h:body>
+    <ui:composition>
+        <h:form>
+            <p:confirmDialog widgetVar="rejectTimesheetDialog" showEffect="fade" width="350"
+                             message="#{msgs.rejectTimesheetQuestion}" header="#{msgs.rejectTimesheetHeader}" severity="warn">
+                <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
+                                 actionListener="#{TimesheetApprovalData.rejectTimesheet()}"
+                                 process="@form"
+                                 oncomplete="PF('rejectTimesheetDialog').hide()"
+                                 ajax="false"/>
+                <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
+                                 icon="pi pi-times"
+                                 onclick="PF('rejectTimesheetDialog').hide()"/>
+            </p:confirmDialog>
+        </h:form>
+    </ui:composition>
+</h:body>
+</html>

@@ -70,7 +70,7 @@
                 </div>
             </div>
         </div>
-        <p:message id="message" for="projectIdInputField"/>
+        <p:message id="message" for="projectIdInputField" styleClass="error-message"/>
         <div class="flex flex-row-reverse">
             <p:commandButton value="#{msgs.add}" action="#{ProjectBean.addProject()}"
                              update="projectIdInputField, projectNameInputField, projectDescriptionInputArea,

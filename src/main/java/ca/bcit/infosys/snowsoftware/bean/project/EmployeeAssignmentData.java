@@ -2,12 +2,12 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
+import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import org.primefaces.PrimeFaces;
 import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
@@ -39,6 +39,10 @@ public class EmployeeAssignmentData implements Serializable {
     @Inject
     private ProjectData projectData;
 
+    /** Injected EmployeeData to get current employee.*/
+    @Inject
+    private EmployeeData employeeData;
+
     /** Injected WorkPackageData to get work package data.*/
     @Inject
     private WorkPackageData workPackageData;
@@ -60,10 +64,8 @@ public class EmployeeAssignmentData implements Serializable {
      */
     @PostConstruct
     public void init() {
-        //TODO: After supervisee list, change getAllEmployees() to get
-        // employee that the current user is supervising over
         List<Employee> employeesSource =
-            employeeEntityManager.getAllEmployees();
+            employeeData.getCurrentEmployee().getSubordinates();
         List<Employee> employeesTarget = projectData.getAssignedEmployees();
 
         List<Employee> wpEmployeesSource =
