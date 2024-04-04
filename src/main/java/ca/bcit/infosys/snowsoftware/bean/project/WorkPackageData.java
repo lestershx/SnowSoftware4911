@@ -165,9 +165,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     private WorkPackage newWorkPackage;
 
-    @Inject
-    private NewWorkPackageData newWorkPackageData;
-
     /**
      * Post construct method that initializes the lists of work packages.
      */
@@ -188,6 +185,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String addWorkPackage() {
+        workPackageList.add(newWorkPackage);
+        // refreshList();
         return null;
     }
 
@@ -198,6 +197,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String editWorkPackage(WorkPackage workPackage) {
+        // refreshList();
         return null;
     }
 
@@ -208,6 +208,11 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String deleteWorkPackage(String workPackageId) {
+        try {
+            workPackageEntityManager.remove(workPackageId);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return null;
     }
 
@@ -551,7 +556,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     public List<Employee> getEmployeesNotAssignedToWorkPackage() {
         List<Employee> nonWorkPackageEmployees = new ArrayList<>();
 
-        for (Employee pe : projectData.getAssignedEmployees()) {
+        for (Employee pe : projectData.getAllAssignedEmployees()) {
             boolean isAssigned = false;
             for (Employee wpe : getEmployeesAssignedToWorkPackage()) {
                 if (pe.equals(wpe)) {

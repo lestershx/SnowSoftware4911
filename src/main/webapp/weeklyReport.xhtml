@@ -4,8 +4,14 @@
   xmlns="http://www.w3.org/1999/xhtml"
   xmlns:ui="jakarta.faces.facelets"
   xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
   xmlns:p="http://primefaces.org/ui"
 >
+
+<f:metadata>
+  <f:viewAction action="#{NavigationBar.loginCheck()}"/>
+</f:metadata>
+
   <h:head>
     <title>IGNORED</title>
   </h:head>
@@ -37,7 +43,7 @@
           <!-- Weekly Report Datatable-->
           <div>
             <h:form id="weeklyReportForm">
-              <p:growl id="weeklyReportForm-msgs" showdetail="true" />
+              <p:growl id="weeklyReportForm-msgs" showDetail="true" />
               <ui:include
                 src="/component/dataTable/report/weeklyReportList.xhtml"
               />

@@ -317,6 +317,53 @@ public class EmployeeData implements Serializable {
     }
 
     /**
+     * Returns all employees who are project managers.
+     * That means that the employees have created projects.
+     * 
+     * @return List of Employees
+     */
+    public List<Employee> getAllProjectManagers() {
+        return employeeEntityManager.getAllProjectManagers();
+    }
+
+    /**
+     * Checks if the current employee is a project manager.
+     * A project manager is an employee who has created projects.
+     * 
+     * @return true if the current employee is a project manager, false otherwise
+     */
+    public boolean isCurrentEmployeeProjectManager() {
+        return employeeEntityManager.checkIfProjectManager(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Checks if the current employee is a supervisor.
+     * 
+     * @return true if the current employee is a supervisor, false otherwise
+     */
+    public boolean isCurrentEmployeeSupervisor() {
+        return employeeEntityManager.checkIfSupervisor(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Checks if the current employee is a timesheet approver.
+     * 
+     * @return true if the current employee is a timesheet approver, false otherwise
+     */
+    public boolean isCurrentEmployeeTimesheetApprover() {
+        return employeeEntityManager.checkIfTimesheetApprover(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Check if the current employee is a responsible engineer.
+     * 
+     * @return true if the current employee is a responsible engineer, false otherwise
+     */
+    public boolean isCurrentEmployeeResponsibleEngineer() {
+        return employeeEntityManager.checkIfResponsibleEngineer(currentEmployee.getEmployeeId());
+    }
+
+    /**
      * Edits an Employee record in the database.
      *
      * @return a string for navigation

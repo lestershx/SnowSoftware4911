@@ -19,7 +19,8 @@
                 <p:pickList id="wpEmployeePickList" value="#{employeeAssignmentData.WPEmployees}"
                             var="employee" itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                             itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
-                            showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
+                            showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"
+                            showSourceFilter="true" showTargetFilter="true" filterMatchMode="contains"/>
                 <!-- Message dialog for successful creation of employee -->
                 <p:dialog header="#{msgs.success}" widgetVar="successAddWPEmployeeDialog">
                     <div class="text-center">

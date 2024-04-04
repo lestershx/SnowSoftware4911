@@ -13,7 +13,7 @@
 <h:body>
   <ui:composition>
     <h:form id="approvalTimesheet-form">
-        <p:growl id="msgs" showdetail="true"/>
+        <p:growl id="msgs" showDetail="true" autoUpdate="true" life="7000"/>
         <p:dataTable id="approvalTimesheet" var="ts"
                      value="#{TimesheetApprovalData.timesheetsToApprove}"
                      styleClass="column-bordered"

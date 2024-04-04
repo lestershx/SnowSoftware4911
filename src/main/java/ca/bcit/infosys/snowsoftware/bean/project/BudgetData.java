@@ -33,12 +33,6 @@ public class BudgetData implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * The labour grade rates data to access the labour grade rates.
-     */
-    @Inject
-    private LabourGradeRatesData labourGradeRatesData;
-
-    /**
      * The budget entity manager to access the budget records.
      */
     @Inject
@@ -77,43 +71,40 @@ public class BudgetData implements Serializable {
      */
     @PostConstruct
     public void init() {
-        // TODO: replace with actual data from the database
-        currentPersonDay = new PersonDay();
-        currentPersonDay.setJSPersonDays(1.0f);
-        currentPersonDay.setDSPersonDays(1.0f);
-        currentPersonDay.setP1PersonDays(1.0f);
-        currentPersonDay.setP2PersonDays(1.0f);
-        currentPersonDay.setP3PersonDays(1.0f);
-        currentPersonDay.setP4PersonDays(1.0f);
-        currentPersonDay.setP5PersonDays(1.0f);
-        currentPersonDay.setP6PersonDays(1.0f);
+        initPersonDay();
+        List<Object[]> labourGradeRates =
+                personDayEntityManager.getLabourGradeRates();
 
         rows = new ArrayList<>();
-        rows.add(new BudgetRow("JS", labourGradeRatesData.getJS(),
-                currentPersonDay.getJSPersonDays()));
-        rows.add(new BudgetRow("DS", labourGradeRatesData.getDS(),
-                currentPersonDay.getDSPersonDays()));
-        rows.add(new BudgetRow("P1", labourGradeRatesData.getP1(),
-                currentPersonDay.getP1PersonDays()));
-        rows.add(new BudgetRow("P2", labourGradeRatesData.getP2(),
-                currentPersonDay.getP2PersonDays()));
-        rows.add(new BudgetRow("P3", labourGradeRatesData.getP3(),
-                currentPersonDay.getP3PersonDays()));
-        rows.add(new BudgetRow("P4", labourGradeRatesData.getP4(),
-                currentPersonDay.getP4PersonDays()));
-        rows.add(new BudgetRow("P5", labourGradeRatesData.getP5(),
-                currentPersonDay.getP5PersonDays()));
-        rows.add(new BudgetRow("P6", labourGradeRatesData.getP6(),
-                currentPersonDay.getP6PersonDays()));
+        for (var labourGradeRate : labourGradeRates) {
+            String labourGrade = (String) labourGradeRate[0];
+            Integer rate = (Integer) labourGradeRate[1];
+            rows.add(new BudgetRow(labourGrade, BigDecimal.valueOf(rate),
+                    0.0f));
+        }
 
         calculateTotals();
     }
 
     /**
-     * The save method saves the budget record to the database.
+     * The initPersonDay method initializes the current person day.
+     */
+    private void initPersonDay() {
+        currentPersonDay = new PersonDay();
+        currentPersonDay.setJSPersonDays(0.0f);
+        currentPersonDay.setDSPersonDays(0.0f);
+        currentPersonDay.setP1PersonDays(0.0f);
+        currentPersonDay.setP2PersonDays(0.0f);
+        currentPersonDay.setP3PersonDays(0.0f);
+        currentPersonDay.setP4PersonDays(0.0f);
+        currentPersonDay.setP5PersonDays(0.0f);
+        currentPersonDay.setP6PersonDays(0.0f);
+    }
+
+    /**
+     * Saves the data set in the BudgetRows to the currentPersonDay object.
      */
     public void save() {
-        // TODO: check if working correctly
         currentPersonDay.setJSPersonDays(rows.get(0).getPersonDays());
         currentPersonDay.setDSPersonDays(rows.get(1).getPersonDays());
         currentPersonDay.setP1PersonDays(rows.get(2).getPersonDays());
@@ -122,20 +113,26 @@ public class BudgetData implements Serializable {
         currentPersonDay.setP4PersonDays(rows.get(5).getPersonDays());
         currentPersonDay.setP5PersonDays(rows.get(6).getPersonDays());
         currentPersonDay.setP6PersonDays(rows.get(7).getPersonDays());
-        personDayEntityManager.persist(currentPersonDay);
     }
 
 
     /**
-     * The load method loads the budget record from the database.
+     * Loads the PersonDay object into the currentPersonDay object and
+     * calculates totals for the budget table.
      *
-     * @param personDayId the primary key of the budget record
+     * @param personDay the PersonDay object to load
      */
-    public void load(int personDayId) {
-//        personDay = budgetEntityManager.find(personDayId);
-//        if (personDay == null) {
-//            personDay = new PersonDay();
-//        }
+    public void load(PersonDay personDay) {
+        currentPersonDay = personDay;
+        rows.get(0).setPersonDays(personDay.getJSPersonDays());
+        rows.get(1).setPersonDays(personDay.getDSPersonDays());
+        rows.get(2).setPersonDays(personDay.getP1PersonDays());
+        rows.get(3).setPersonDays(personDay.getP2PersonDays());
+        rows.get(4).setPersonDays(personDay.getP3PersonDays());
+        rows.get(5).setPersonDays(personDay.getP4PersonDays());
+        rows.get(6).setPersonDays(personDay.getP5PersonDays());
+        rows.get(7).setPersonDays(personDay.getP6PersonDays());
+        calculateTotals();
     }
 
     /**
@@ -193,11 +190,13 @@ public class BudgetData implements Serializable {
     }
 
     /**
-     * Returns the current person day.
+     * Saves the data in the BudgetRows to the currentPersonDay object and
+     * returns it.
      *
      * @return the current person day
      */
     public PersonDay getCurrentPersonDay() {
+        save();
         return this.currentPersonDay;
     }
 

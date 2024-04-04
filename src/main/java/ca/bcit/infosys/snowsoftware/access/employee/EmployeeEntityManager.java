@@ -16,6 +16,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 /**
  * Handles CRUD operations for the Employee class.
  *
@@ -25,6 +28,8 @@ import java.util.Set;
 @Dependent
 @Stateless
 public class EmployeeEntityManager implements Serializable {
+
+    protected static final Logger logger = LogManager.getLogger();
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -166,7 +171,120 @@ public class EmployeeEntityManager implements Serializable {
 
     // getHREmployee()
 
-    // getAllProjectManagers()
+    /**
+     * Get all Employee records from the database who have created a project.
+     *
+     * @return a list of all "project manager" Employee Records.
+     */
+    public List<Employee> getAllProjectManagers() {
+        try {
+            String queryString = "SELECT DISTINCT e FROM Employee e "
+                + "JOIN ProjectEmployee pe "
+                + "ON e.employeeId = pe.compositeId.employeeId "
+                + "WHERE pe.associatedType = 'CREATED'";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+                return query.getResultList();
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Check if an employee is a project manager. A project manager
+     * is an employee who has createed a project.
+     * 
+     * @param employeeId ethe id of the employee
+     * @return true if the employee is a project manager, false otherwise
+     */
+    public boolean checkIfProjectManager(int employeeId) {
+        try {
+            String queryString = "SELECT DISTINCT e FROM Employee e "
+                + "JOIN ProjectEmployee pe "
+                + "ON e.employeeId = pe.compositeId.employeeId "
+                + "WHERE pe.compositeId.employeeId = :employeeId "
+                + "AND pe.associatedType = 'CREATED'";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            return query.getResultList().size() > 0;
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Check if employee is a supervisor for other employees.
+     * 
+     * @param employeeId the id of the employee
+     * @return true if the employee is a supervisor, false otherwise
+     */
+    public boolean checkIfSupervisor(int employeeId) {
+        try {
+            String queryString = "SELECT e FROM Employee e "
+                + "WHERE e.supervisor.employeeId = :employeeId";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            int result = query.getResultList().size();
+            logger.info("Supervising " + result + " subordinates");
+            return result > 0;
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Check if employee is a timesheet approver for other employees.
+     * 
+     * @param employeeId the id of the employee
+     * @return true if the employee is a timesheet approver, false otherwise
+     */
+    public boolean checkIfTimesheetApprover(int employeeId) {
+        try {
+            String queryString = "SELECT e.approvedBy FROM Employee e "
+                + "WHERE e.employeeId = :employeeId";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            int result = query.getResultList().size();
+            logger.info("Timesheet approver for " + result + " employee(s)");
+            return result > 0;
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Check if employee is a responsible engineer for a work package.
+     * 
+     * @param employeeId the id of the employee
+     * @return true if the employee is a responsible engineer, false otherwise
+     */
+    public boolean checkIfResponsibleEngineer(int employeeId) {
+        try {
+            String queryString = "SELECT we.employee "
+                + "FROM WorkPackageEmployee we "
+                + "JOIN Employee e ON we.compositeId.employeeId = "
+                + "e.employeeId "
+                + "WHERE we.associatedType = 'MANAGED' "
+                + "AND we.compositeId.employeeId = :employeeId";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            Employee result = query.getSingleResult();
+            logger.info("Is responsible engineer? " + (result != null));
+            return result != null;
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return false;
+        }
+    }
+
     
     /**
      * Sets a supervisor to an employee.
