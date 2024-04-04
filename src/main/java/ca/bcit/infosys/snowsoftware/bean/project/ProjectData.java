@@ -192,7 +192,7 @@ public class ProjectData implements Serializable {
         try {
             projectEntityManager.persist(project);
             projectEntityManager.assignEmployee(project.getProjectId(),
-                    currentEmployee.getEmployeeId(), true);
+                currentEmployee.getEmployeeId(), true);
             return "success";
         } catch (PersistenceException p) {
             return "failure";
@@ -206,10 +206,10 @@ public class ProjectData implements Serializable {
      * @return A string indicating the success or failure of the operation.
      */
     @Transactional
-    public String editProject(Project project) {
+    public void editProject(Project project) {
         project.setModifiedDate(LocalDate.now());
         project.setModifiedBy(currentEmployee.getFirstName()
-                + " " + currentEmployee.getLastName());
+            + " " + currentEmployee.getLastName());
         project.setProjectName(project.getProjectName());
         project.setProjectDescription(project.getProjectDescription());
         project.setProjectStatus(project.getProjectStatus());
@@ -219,7 +219,6 @@ public class ProjectData implements Serializable {
         } catch (PersistenceException p) {
             System.out.println("Error in edit project.");
         }
-        return null;
     }
 
     /**
@@ -245,7 +244,7 @@ public class ProjectData implements Serializable {
      * Edits the budget of a project.
      *
      * @param personDay The budget object representing the new budget
-     *                  to be assigned to the project.
+     *               to be assigned to the project.
      * @return A string indicating the success or failure of the operation.
      */
     public String editBudget(PersonDay personDay) {
@@ -271,6 +270,9 @@ public class ProjectData implements Serializable {
      * @return the formatted budget
      */
     public String formatBudget(BigDecimal budget) {
+        if (budget == null) {
+            return "";
+        }
         DecimalFormat df = new DecimalFormat("#,###");
         return df.format(new BigDecimal(String.valueOf(budget)));
     }
@@ -280,16 +282,17 @@ public class ProjectData implements Serializable {
      * that are assigned to the specified Project Manager.
      *
      * @return the list of all projects under management of
-     * the specified Project Manager
+     *         the specified Project Manager
      */
     public List<Project> getProjectList() {
-        //TODO: Check if current employee is a supervisor,
-        // if they are a supervisor, projectList should be ALL projects
-        // in the system
         projectList.clear();
-        projectList = projectEntityManager.
+        if (employeeData.isSupervisor()) {
+            projectList = projectEntityManager.getAllProjectsByStatus(selectedTabOutcome);
+        } else {
+            projectList = projectEntityManager.
                 getProjectsByStatus(selectedTabOutcome,
-                        currentEmployee.getEmployeeId());
+                    currentEmployee.getEmployeeId());
+        }
         return projectList;
     }
 
@@ -305,8 +308,8 @@ public class ProjectData implements Serializable {
         this.selectedTabOutcome = selectedTab;
         projectList.clear();
         projectList = projectEntityManager.
-                getProjectsByStatus(selectedTabOutcome,
-                        currentEmployee.getEmployeeId());
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
     }
 
     /**
@@ -327,7 +330,7 @@ public class ProjectData implements Serializable {
      */
     public void showAssignEmployeesDialog(Project p) {
         PrimeFaces.current().executeScript(
-                "PF('assignEmployeesDialog').show();");
+            "PF('assignEmployeesDialog').show();");
         // Trigger the action method
         setCurrentProject(p);
     }
@@ -355,13 +358,26 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Gets the Employees assigned to the current project.
+     * Gets the Employees assigned to the current project for the
+     * current supervisor.
      *
      * @return List of Employees assigned to current project.
      */
     public List<Employee> getAssignedEmployees() {
         return projectEntityManager.getEmployeesByProject(
-                currentProject.getProjectId());
+            currentProject.getProjectId(),
+            employeeData.getCurrentEmployee());
+    }
+
+    /**
+     * Gets the all Employees assigned to the current project
+     * (not supervisor specific).
+     *
+     * @return List of Employees assigned to current project.
+     */
+    public List<Employee> getAllAssignedEmployees() {
+        return projectEntityManager.getAllEmployeesByProject(
+            currentProject.getProjectId());
     }
 
     /**
@@ -371,7 +387,7 @@ public class ProjectData implements Serializable {
      */
     public Employee getProjectManager() {
         return projectEntityManager.getManagerByProject(
-                currentProject.getProjectId());
+            currentProject.getProjectId());
     }
 
     /**
@@ -383,7 +399,7 @@ public class ProjectData implements Serializable {
     public void assignEmployee(int employeeId) {
         try {
             projectEntityManager.assignEmployee(currentProject.getProjectId(),
-                    employeeId, false);
+                employeeId, false);
         } catch (PersistenceException p) {
             System.out.println(p.getMessage());
         }
@@ -394,12 +410,11 @@ public class ProjectData implements Serializable {
      */
     public void resetAssignedEmployees() {
         projectEntityManager.removeAllEmployeesFromProject(
-                currentProject.getProjectId());
+            currentProject.getProjectId(), currentEmployee);
     }
 
     /**
      * Getter for employeeProjects.
-     *
      * @return employeeProjects
      */
     public List<Project> getEmployeeProjects() {
@@ -408,11 +423,10 @@ public class ProjectData implements Serializable {
 
     /**
      * Setter for employeeProjects.
-     *
      * @param employeeProjects to set
      */
     public void setEmployeeProjects(
-            List<Project> employeeProjects) {
+        List<Project> employeeProjects) {
         this.employeeProjects = employeeProjects;
     }
 
@@ -422,7 +436,7 @@ public class ProjectData implements Serializable {
     public void initializeList() {
 
         employeeProjects = projectEntityManager.
-                getProjectsByEmployeeId(currentEmployee.getEmployeeId());
+            getProjectsByEmployeeId(currentEmployee.getEmployeeId());
 
         /*
         Manually add the Time-off special project that is not associated with
@@ -432,5 +446,21 @@ public class ProjectData implements Serializable {
         if (timeOffProject != null) {
             employeeProjects.add(timeOffProject);
         }
+    }
+
+    /**
+     * Gets the list of all projects in the database
+     * that are assigned to the specified Project Manager.
+     *
+     * @return the list of all projects under management of
+     *         the specified Project Manager
+     */
+    public List<Project> getProjectListManagedByCurrentUser() {
+        selectedTabOutcome = "ALL"; // Default to ALL projects
+        projectList.clear();
+        projectList = projectEntityManager.
+            getProjectsByStatus(selectedTabOutcome,
+                currentEmployee.getEmployeeId());
+        return projectList;
     }
 }

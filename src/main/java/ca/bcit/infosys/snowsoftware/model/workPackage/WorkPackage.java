@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
+import ca.bcit.infosys.snowsoftware.model.project.Project.ProjectStatus;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.*;
 
@@ -74,6 +75,30 @@ public class WorkPackage implements Serializable {
      */
     @Column(name = "parentWorkPackageId")
     private String parentWorkPackageId;
+    
+    /**
+     * wpStatus represents the status of a wp.
+     */
+    public enum WorkPackageStatus {
+
+        /**
+         * The wp status is open.
+         */
+        OPEN,
+
+        /**
+         * The wp status is closed.
+         */
+        CLOSED,
+
+    }
+    
+    /**
+     * The status of the work package.
+     */
+    @Column(name = "wpStatus")
+    @Enumerated(EnumType.STRING)
+    private WorkPackageStatus wpStatus;
 
     @OneToOne
     @JoinTable(name = "WorkPackageBudget",
@@ -299,7 +324,23 @@ public class WorkPackage implements Serializable {
     public void setEstimates(List<PersonDay> estimates) {
         this.estimates = estimates;
     }
+    
+    /**
+     * Getter for the project status.
+     * @return projectStatus
+     */
+    public WorkPackageStatus getWpStatus() {
+        return wpStatus;
+    }
 
+    /**
+     * Setter for the work package status.
+     * @param wpStatus to be set
+     */
+    public void setWpStatus(WorkPackageStatus wpStatus) {
+        this.wpStatus = wpStatus;
+    }
+    
 
     /**
      * Returns the work package info as a string.
