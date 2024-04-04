@@ -357,7 +357,8 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Gets the Employees assigned to the current project.
+     * Gets the Employees assigned to the current project for the
+     * current supervisor.
      *
      * @return List of Employees assigned to current project.
      */
@@ -365,6 +366,17 @@ public class ProjectData implements Serializable {
         return projectEntityManager.getEmployeesByProject(
                 currentProject.getProjectId(),
                 employeeData.getCurrentEmployee());
+    }
+
+    /**
+     * Gets the all Employees assigned to the current project
+     * (not supervisor specific).
+     *
+     * @return List of Employees assigned to current project.
+     */
+    public List<Employee> getAllAssignedEmployees() {
+        return projectEntityManager.getAllEmployeesByProject(
+            currentProject.getProjectId());
     }
 
     /**
@@ -397,7 +409,7 @@ public class ProjectData implements Serializable {
      */
     public void resetAssignedEmployees() {
         projectEntityManager.removeAllEmployeesFromProject(
-                currentProject.getProjectId());
+            currentProject.getProjectId(), currentEmployee);
     }
 
     /**

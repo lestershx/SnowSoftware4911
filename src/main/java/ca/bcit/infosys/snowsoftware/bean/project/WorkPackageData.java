@@ -551,7 +551,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     public List<Employee> getEmployeesNotAssignedToWorkPackage() {
         List<Employee> nonWorkPackageEmployees = new ArrayList<>();
 
-        for (Employee pe : projectData.getAssignedEmployees()) {
+        for (Employee pe : projectData.getAllAssignedEmployees()) {
             boolean isAssigned = false;
             for (Employee wpe : getEmployeesAssignedToWorkPackage()) {
                 if (pe.equals(wpe)) {
