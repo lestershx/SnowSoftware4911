@@ -56,12 +56,37 @@ public class TimesheetApprovalData implements Serializable {
      */
     private Timesheet approveOrRejectTimesheet;
 
+    private List<Employee> subordinates;
+
+    private boolean showPicklist;
+
     /**
      * Initializes the list of timesheets to approve.
      */
     @PostConstruct
     public void init() {
         timesheetsToApprove = new ArrayList<>();
+        subordinates = employeeData.getCurrentEmployee().getSubordinates();
+    }
+
+    public boolean isShowPicklist() {
+        return showPicklist;
+    }
+
+    public void setShowPicklist(boolean showPicklist) {
+        this.showPicklist = showPicklist;
+    }
+
+    public void renderPicklist() {
+        showPicklist = true;
+    }
+
+    public List<Employee> getSubordinates() {
+        return subordinates;
+    }
+
+    public void setSubordinates(List<Employee> subordinates) {
+        this.subordinates = subordinates;
     }
 
     /**
@@ -149,5 +174,4 @@ public class TimesheetApprovalData implements Serializable {
             return null;
         }
     }
-
 }
