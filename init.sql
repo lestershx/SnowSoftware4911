@@ -506,8 +506,7 @@ VALUES
     ('A3', 1, 'ASSIGNED'),
     ('A4', 1, 'ASSIGNED'),
     ('A5', 1, 'ASSIGNED'),
-    ('A55', 1, 'ASSIGNED'),
-    ('A1', 9, 'ASSIGNED');
+    ('A55', 1, 'ASSIGNED');
 
 
 

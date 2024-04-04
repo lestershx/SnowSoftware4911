@@ -433,6 +433,37 @@ public class EmployeeData implements Serializable {
         }
     }
 
+    /**
+     * Archives an Employee record from the database.
+     *
+     * @return a string for navigation
+     */
+    public String archiveEmployee() {
+        if (employeeToEdit != null) {
+            // Retrieve the managed entity or reattach it if detached
+            Employee managedEmployee = employeeEntityManager.
+                find(employeeToEdit.getEmployeeId());
+            // Archive the entity
+            employeeEntityManager.archive(managedEmployee);
+
+            if (managedEmployee.getSubordinates() != null) {
+                for (Employee emp: managedEmployee.getSubordinates()) {
+                    unassignSupervisor(emp.getEmployeeId());
+                    assignSupervisor(currentEmployee.getEmployeeId(), emp.getEmployeeId());
+                }
+            }
+
+            // Clear the reference to avoid accidental use
+            employeeToEdit = null;
+            // Refresh or update any necessary data
+            refreshList();
+
+            return "success";
+        } else {
+            return null;
+        }
+    }
+
 
     /**
      * Returns all employees required in view based on role.

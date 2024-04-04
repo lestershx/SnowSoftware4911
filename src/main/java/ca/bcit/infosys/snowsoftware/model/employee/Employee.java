@@ -33,7 +33,6 @@ public class Employee implements Serializable {
      * The id of the Employee.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "employeeId")
     private int employeeId;
 

@@ -66,6 +66,10 @@ public class EmployeeAssignmentData implements Serializable {
     public void init() {
         List<Employee> employeesSource =
             employeeData.getCurrentEmployee().getSubordinates();
+        List<Employee> activeSubordinates =
+            new java.util.ArrayList<>(employeesSource.stream()
+                .filter(subordinate -> !subordinate.isArchived())
+                .toList());
         List<Employee> employeesTarget = projectData.getAssignedEmployees();
 
         List<Employee> wpEmployeesSource =
@@ -73,12 +77,12 @@ public class EmployeeAssignmentData implements Serializable {
         List<Employee> wpEmployeesTarget = workPackageData.getEmployeesAssignedToWorkPackage();
 
         Employee projectManager = projectData.getProjectManager();
-        employeesSource.remove(projectManager);
-        employeesSource.removeAll(employeesTarget);
+        activeSubordinates.remove(projectManager);
+        activeSubordinates.removeAll(employeesTarget);
 
         wpEmployeesSource.removeAll(wpEmployeesTarget);
 
-        employees = new DualListModel<>(employeesSource, employeesTarget);
+        employees = new DualListModel<>(activeSubordinates, employeesTarget);
         wpEmployees = new DualListModel<>(wpEmployeesSource, wpEmployeesTarget);
     }
 

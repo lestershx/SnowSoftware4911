@@ -409,7 +409,8 @@ public class NewEmployeeData implements Serializable {
         }
 
         employeeData.refreshList();
-        return "employeeList.xhtml";
+        employeeData.changeEmployeeList(false, 0);
+        return "";
     }
 
     /**

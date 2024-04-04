@@ -85,6 +85,21 @@ public class EmployeeEntityManager implements Serializable {
     }
 
     /**
+     * Archive the Employee record from the database.
+     *
+     * @param employee the record to be archived.
+     */
+    public void archive(Employee employee) {
+        // Check if the entity is managed
+        if (entityManager.contains(employee)) {
+            employee.setIsArchived(true);
+        } else {
+            Employee mergedEmployee = entityManager.merge(employee);
+            mergedEmployee.setIsArchived(true);
+        }
+    }
+
+    /**
      * Retrieve a single Employee record based on their username.
      * @param username the Employee's username
      * @return Employee
