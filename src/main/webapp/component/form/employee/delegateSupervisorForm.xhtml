@@ -3,7 +3,8 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
 <h:head>
   <title>IGNORED</title>
 </h:head>
@@ -13,8 +14,51 @@
     <h:head>
       <h:outputStylesheet library="css" name="form.css"/>
     </h:head>
-
-
+    <h:form class="flex">
+      <div class="flex flex-row w-full justify-content-between">
+        <div class="flex align-self-center">
+          <p:commandButton
+              icon="pi pi-user-edit"
+              styleClass="white-icon"
+              value="#{msgs.delegateSupervisor}"
+              type="button"
+              onclick="PF('delegateSupervisorDialog').show();"/>
+          <p:dialog header="#{msgs.delegateSupervisor}" id="delegateSupervisorDialog"
+                    widgetVar="delegateSupervisorDialog" modal="true">
+            <div class="w-full p-3">
+              <p>Choose an employee to delegate a supervisor for</p>
+              <p:selectOneListbox id="advancedDelegateSupervisorDialog"
+                                  value="#{TimesheetApprovalData.subordinates}" converter="#{employeeConverter}"
+                                  var="employee" filter="true" filterMatchMode="contains" filterNormalize="true">
+                <f:selectItems value="#{TimesheetApprovalData.subordinates}" var="employee"
+                               itemLabel="#{employee.firstName} #{employee.lastName}"
+                               itemValue="#{employee}"/>
+                <p:column>
+                  <h:outputText value="#{employee.firstName} #{employee.lastName}"/>
+                </p:column>
+              </p:selectOneListbox>
+            </div>
+            <p:commandButton value="#{msgs.next}"
+                             action="#{TimesheetApprovalData.renderPicklist()}"
+                             update="@form" ajax="true" process="@this"/>
+          </p:dialog>
+          <p:dialog header="#{msgs.delegateSupervisor}" id="delegateSupervisorPicklist"
+                    widgetVar="delegateSupervisorPicklist" modal="true"
+                    visible="#{TimesheetApprovalData.showPicklist}">
+            <p>Choose employee(s) to delegate as supervisor(s)</p>
+            <div class="flex flex-column">
+              <p:pickList value="#{employeeAssignmentData.employees}" var="employee"
+                          itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
+                          itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
+                          showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
+              <div class="flex flex-row-reverse pt-3 form-button">
+                <p:commandButton value="#{msgs.assign}"/>
+              </div>
+            </div>
+          </p:dialog>
+        </div>
+      </div>
+    </h:form>
   </ui:composition>
 </h:body>
 </html>

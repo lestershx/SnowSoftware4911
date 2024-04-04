@@ -20,45 +20,7 @@
       <div>
         <div class="flex flex-row w-full justify-content-between">
           <h1>#{msgs.approvalTs}</h1>
-          <h:form class="flex">
-            <div class="flex flex-row w-full justify-content-between">
-              <div class="flex align-self-center">
-                <p:commandButton
-                    icon="pi pi-user-edit"
-                    styleClass="white-icon"
-                    value="#{msgs.delegateSupervisor}"
-                    type="button"
-                    onclick="PF('delegateSupervisorDialog').show();"/>
-                <p:dialog header="#{msgs.delegateSupervisor}" id="delegateSupervisorDialog"
-                          widgetVar="delegateSupervisorDialog" modal="true">
-                  <div class="w-full p-3">
-                    <p>Choose an employee to delegate a supervisor for</p>
-                    <p:selectOneListbox id="advancedDelegateSupervisorDialog"
-                                        value="#{TimesheetApprovalData.subordinates}" converter="#{employeeConverter}"
-                                        var="employee" filter="true" filterMatchMode="contains" filterNormalize="true">
-                      <f:selectItems value="#{TimesheetApprovalData.subordinates}" var="employee"
-                                     itemLabel="#{employee.firstName} #{employee.lastName}"
-                                     itemValue="#{employee}"/>
-                      <p:column>
-                        <h:outputText value="#{employee.firstName} #{employee.lastName}"/>
-                      </p:column>
-                    </p:selectOneListbox>
-                  </div>
-                  <p:commandButton value="#{msgs.next}"
-                                   action="#{TimesheetApprovalData.renderPicklist()}"
-                                   update="@form" ajax="true" process="@this"/>
-                </p:dialog>
-                <p:dialog header="#{msgs.delegateSupervisor}" id="delegateSupervisorPicklist"
-                          widgetVar="delegateSupervisorPicklist" modal="true"
-                          visible="#{TimesheetApprovalData.showPicklist}">
-                  <p:pickList value="#{employeeAssignmentData.employees}" var="employee"
-                              itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
-                              itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
-                              showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
-                </p:dialog>
-              </div>
-            </div>
-          </h:form>
+          <ui:include src="/component/form/employee/delegateSupervisorForm.xhtml"/>
         </div>
         <h:panelGroup id="projectListContent">
           <ui:include src="/component/dataTable/timesheet/approveTimesheets.xhtml"/>
