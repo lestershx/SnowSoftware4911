@@ -8,6 +8,7 @@ import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage.WorkPackageStatus;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -15,6 +16,7 @@ import jakarta.inject.Named;
 
 import java.io.Serializable;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.DefaultTreeNode;
@@ -163,9 +165,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     private WorkPackage newWorkPackage;
 
-    @Inject
-    private NewWorkPackageData newWorkPackageData;
-
     /**
      * Post construct method that initializes the lists of work packages.
      */
@@ -186,6 +185,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String addWorkPackage() {
+        workPackageList.add(newWorkPackage);
+        // refreshList();
         return null;
     }
 
@@ -196,6 +197,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String editWorkPackage(WorkPackage workPackage) {
+        // refreshList();
         return null;
     }
 
@@ -206,6 +208,11 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String deleteWorkPackage(String workPackageId) {
+        try {
+            workPackageEntityManager.remove(workPackageId);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return null;
     }
 
@@ -484,13 +491,16 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * Retrieves all workPackages belonging to an Employee from the database.
-     *
+     * Work packages must be of open status.
+     * 
      * @param employeeId of the employee
      */
     public void getEmployeeWorkPackages(int employeeId) {
         employeeWorkPackageList = workPackageEntityManager.
-                getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE);
-
+                getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE)
+                .stream()
+                .filter(wp -> wp.getWpStatus().equals(WorkPackageStatus.OPEN))
+                .collect(Collectors.toList());
         /*
         Manually add the Time-off special wps that are not associated with
         any employee (common to all employees)
@@ -546,7 +556,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     public List<Employee> getEmployeesNotAssignedToWorkPackage() {
         List<Employee> nonWorkPackageEmployees = new ArrayList<>();
 
-        for (Employee pe : projectData.getAssignedEmployees()) {
+        for (Employee pe : projectData.getAllAssignedEmployees()) {
             boolean isAssigned = false;
             for (Employee wpe : getEmployeesAssignedToWorkPackage()) {
                 if (pe.equals(wpe)) {
@@ -666,5 +676,19 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
                 hoursPerLGrade[THREE], hoursPerLGrade[FOUR],
                 hoursPerLGrade[FIVE], hoursPerLGrade[SIX], hoursPerLGrade[SEVEN]
         );
+    }
+    
+    /**
+     * Sets the status of the work package to the opposite state.
+     * @param workPackage is the item to be changed
+     */
+    public void toggleWorkPackageStatus(WorkPackage workPackage) {
+        if (workPackage.getWpStatus() == WorkPackageStatus.OPEN) {
+            workPackage.setWpStatus(WorkPackageStatus.CLOSED);
+        } else {
+            workPackage.setWpStatus(WorkPackageStatus.OPEN);
+        }
+        workPackageEntityManager.merge(workPackage);
+
     }
 }

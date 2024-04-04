@@ -26,31 +26,45 @@
                 for="weeklyReportProjectID"
                 value="#{msgs.projectID}"
               />
-              <p:selectOneMenu id="weeklyReportProjectID" value="test">
-                <f:selectItem
-                  itemLabel="#{msgs.select}"
-                  itemValue="#{msgs.select}"
+              <p:selectOneMenu id="weeklyReportProjectID"
+                               value="#{WeeklyReport.selectedProjectId}"
+                               filter="true"
+                               filterMatchMode="contains">
+                <f:selectItem itemLabel="#{msgs.select}" itemValue=""/>
+                <f:selectItems
+                        value="#{ProjectData.getProjectListManagedByCurrentUser()}"
+                        var="project"
+                        itemLabel="#{project.projectId} - #{project.projectName}"
+                        itemValue="#{project.projectId}"
                 />
-                <f:selectItems value="#{bean.projectIdList}" />
+                <p:ajax listener="#{WeeklyReport.onProjectSelection}" update="@form" />
               </p:selectOneMenu>
               <p:message for="weeklyReportProjectID" />
             </div>
             <!-- Select report period -->
-            <div class="field col-12 lg:col-9 md:col-9">
+            <div class="field col-12 lg:col-4 md:col-4">
               <p:outputLabel
                 for="weeklyReportReportPeriod"
                 value="#{msgs.reportPeriod}"
               />
-              <div>
-                <p:calendar
-                  id="weeklyReportReportPeriod"
-                  value="bean.currentDate"
-                  showOn="button"
-                />
+              <div style="display: flex">
+                <p:selectOneMenu id="weeklyReportReportPeriod"
+                                 value="#{WeeklyReport.selectedEndDate}"
+                                 filter="true"
+                                 filterMatchMode="contains">
+                  <f:selectItem itemLabel="#{msgs.select}" itemValue=""/>
+                  <f:selectItems
+                          value="#{WeeklyReport.reportPeriods}"
+                          var="period"
+                          itemLabel="#{period.toString()}"
+                          itemValue="#{period}"
+                  />
+                </p:selectOneMenu>
                 <p:commandButton
                   class="mx-3"
                   value="#{msgs.submit}"
-                  action="#"
+                  action="#{WeeklyReport.generateReport()}"
+                  ajax="true"
                 />
               </div>
               <p:message for="weeklyReportReportPeriod" />

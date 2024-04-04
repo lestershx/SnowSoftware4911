@@ -1,7 +1,9 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.employee.LoginData;
+import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -38,11 +40,6 @@ public class NavigationData implements Serializable {
      * Represents the outcome for the project list page.
      */
     public static final String PROJECT_OUTCOME = "projectList";
-
-    /**
-     * Represents the outcome for the work package list page.
-     */
-    public static final String WORK_PACKAGE_OUTCOME = "workPackageList";
 
     /**
      * Represents the outcome for the approve timesheet list page.
@@ -102,12 +99,6 @@ public class NavigationData implements Serializable {
     private boolean isProjectListVisible;
 
     /**
-     * Represents the visibility of the work package list tab.
-     * FIXME: This is in some of the wireframes, but unused.
-     */
-    private boolean isWorkPackageListVisible;
-
-    /**
      * Represents the visibility of the approve timesheet list tab.
      */
     private boolean isApproveTimesheetListVisible;
@@ -158,7 +149,6 @@ public class NavigationData implements Serializable {
         this.isListVisible = false;
         this.isEmployeeListVisible = false;
         this.isProjectListVisible = false;
-        this.isWorkPackageListVisible = false;
         this.isApproveTimesheetListVisible = false;
         this.isReportVisible = false;
         this.isWeeklyReportVisible = false;
@@ -169,20 +159,28 @@ public class NavigationData implements Serializable {
             if (employeeData.getCurrentEmployee().isSystemAdmin()) {
                 toggleAdminView();
             }
-            if (employeeData.getCurrentEmployee().isHumanResource()) {
+            else if (employeeData.getCurrentEmployee().isHumanResource()) {
                 toggleHumanResourceView();
+            }
+            else {
+                // Overlapping responsibilities and views
+                //Check if project manager
+                if (employeeData.isCurrentEmployeeProjectManager()) {
+                    toggleProjectManagerView();
+                }
+                // Check if supervisor or timesheet approver
+                if (employeeData.isCurrentEmployeeSupervisor()||
+                employeeData.isCurrentEmployeeTimesheetApprover()) {
+                    toggleTimesheetApproverView();
+                }
+                // Check if responsible engineer
+                if (employeeData.isCurrentEmployeeResponsibleEngineer()) {
+                    toggleResponsibleEngineerView();
+                }
             }
         }
     }
 
-    /**
-     * Toggles the Navigation Bar settings for the employee manager.
-     */
-    private void toggleEmployeeManagerView() {
-        this.isListVisible = true;
-        this.isEmployeeListVisible = true;
-        this.isProjectListVisible = true;
-    }
 
     /**
      * Toggles the Navigation Bar settings for the project manager.
@@ -193,7 +191,6 @@ public class NavigationData implements Serializable {
         this.isMonthlyReportVisible = true;
         this.isListVisible = true;
         this.isProjectListVisible = true;
-        this.isEmployeeListVisible = true;
     }
 
     /**
@@ -203,7 +200,6 @@ public class NavigationData implements Serializable {
         this.isListVisible = true;
         this.isEmployeeListVisible = true;
         this.isProjectListVisible = true;
-        this.isWorkPackageListVisible = true;
         this.isApproveTimesheetListVisible = true;
         this.isReportVisible = true;
         this.isWeeklyReportVisible = true;
@@ -217,7 +213,6 @@ public class NavigationData implements Serializable {
     private void toggleHumanResourceView() {
         this.isListVisible = true;
         this.isEmployeeListVisible = true;
-        this.isWorkPackageListVisible = true;
     }
 
     /**
@@ -273,15 +268,6 @@ public class NavigationData implements Serializable {
      */
     public boolean isProjectListVisible() {
         return isProjectListVisible;
-    }
-
-    /**
-     * Returns the visibility of the work package list tab.
-     *
-     * @return boolean
-     */
-    public boolean isWorkPackageListVisible() {
-        return isWorkPackageListVisible;
     }
 
     /**
@@ -348,15 +334,6 @@ public class NavigationData implements Serializable {
     }
 
     /**
-     * Navigate to the work package list page.
-     *
-     * @return String outcome
-     */
-    public String workPackageListAction() {
-        return WORK_PACKAGE_OUTCOME;
-    }
-
-    /**
      * Navigates to the timesheet approval page.
      *
      * @return String outcome
@@ -418,4 +395,5 @@ public class NavigationData implements Serializable {
     public String accessDeniedAction() {
         return ACCESS_DENIED_OUTCOME;
     }
+
 }

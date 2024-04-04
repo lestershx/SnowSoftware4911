@@ -35,7 +35,7 @@ body .ui-dialog .ui-dialog-titlebar {
 }
 
 .registerFormRightInputPadding {
-  margin: 15px 35px !important;
+  margin-left: 25px !important;
 }
 
 .ui-selectonemenu {
@@ -61,7 +61,6 @@ body .ui-dialog .ui-dialog-titlebar {
 
 .supervisorTextSearchDropDownDiv {
   padding-top: 0 !important;
-  width: 100%;
 }
 
 body .ui-selectonemenu .ui-selectonemenu-label {
@@ -69,11 +68,11 @@ body .ui-selectonemenu .ui-selectonemenu-label {
 }
 
 body .ui-autocomplete .ui-autocomplete-dropdown {
-  height: 40px;
+  height: 48px;
 }
 
 body .ui-autocomplete .ui-autocomplete-input.ui-autocomplete-dd-input {
-  height: 40px;
+  height: 48px;
 }
 
 body .ui-dialog.ui-resizable .ui-dialog-content {

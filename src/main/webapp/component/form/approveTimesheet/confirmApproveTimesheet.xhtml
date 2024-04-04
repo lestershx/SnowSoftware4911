@@ -14,8 +14,7 @@
             <p:confirmDialog widgetVar="approveTimesheetDialog" showEffect="fade" width="350"
                              message="#{msgs.approveTimesheetQuestion}" header="#{msgs.approveTimesheetHeader}" severity="warn">
                 <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
-                                 actionListener="#{TimesheetApprovalData.approveTimesheet()}"
-                                 process="@form"
+                                 action="#{TimesheetApprovalData.approveTimesheet()}"
                                  oncomplete="PF('approveTimesheetDialog').hide()"
                                  ajax="false"/>
                 <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
