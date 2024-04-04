@@ -13,6 +13,9 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 /**
  * Handles CRUD operations for the Employee class.
  *
@@ -22,6 +25,8 @@ import java.util.List;
 @Dependent
 @Stateless
 public class EmployeeEntityManager implements Serializable {
+
+    protected static final Logger logger = LogManager.getLogger();
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -143,8 +148,8 @@ public class EmployeeEntityManager implements Serializable {
             TypedQuery<Employee> query = entityManager.createQuery(
                 queryString, Employee.class);
                 return query.getResultList();
-        } catch (NoResultException e) {
-            // returns null if nothing is found
+        } catch (Exception e) {
+            logger.info(e.getMessage());
             return null;
         }
     }
@@ -159,23 +164,63 @@ public class EmployeeEntityManager implements Serializable {
     public boolean checkIfProjectManager(int employeeId) {
         try {
             String queryString = "SELECT DISTINCT e FROM Employee e "
-            + "JOIN ProjectEmployee pe "
-            + "ON e.employeeId = pe.compositeId.employeeId "
-            + "WHERE pe.compositeId.employeeId = :employeeId "
-            + "AND pe.associatedType = 'CREATED'";
-        TypedQuery<Employee> query = entityManager.createQuery(
-            queryString, Employee.class);
+                + "JOIN ProjectEmployee pe "
+                + "ON e.employeeId = pe.compositeId.employeeId "
+                + "WHERE pe.compositeId.employeeId = :employeeId "
+                + "AND pe.associatedType = 'CREATED'";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
-            // if the query returns a result, then the employee is a project manager
-            return query.getResultList() != null;
-        } catch (NoResultException e) {
-            // No result means the employee is not a project manager
-            return false;
+            return query.getResultList().size() > 0;
         } catch (Exception e) {
+            logger.info(e.getMessage());
             return false;
         }
     }
 
+    /**
+     * Check if employee is a supervisor for other employees.
+     * 
+     * @param employeeId employee to check
+     * @return true if the employee is a supervisor, false otherwise
+     */
+    public boolean checkIfSupervisor(int employeeId) {
+        try {
+            String queryString = "SELECT e FROM Employee e "
+                + "WHERE e.supervisor.employeeId = :employeeId";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            int result = query.getResultList().size();
+            logger.info("Supervising " + result + " subordinates");
+            return result > 0;
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Check if employee is a timesheet approver for other employees.
+     * 
+     * @param employeeId employee to check
+     * @return true if the employee is a timesheet approver, false otherwise
+     */
+    public boolean checkIfTimesheetApprover(int employeeId) {
+        try {
+            String queryString = "SELECT e.approvedBy FROM Employee e "
+                + "WHERE e.employeeId = :employeeId";
+            TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class);
+            query.setParameter("employeeId", employeeId);
+            int result = query.getResultList().size();
+            logger.info("Timesheet approver for " + result + " employee(s)");
+            return result > 0;
+        } catch (Exception e) {
+            logger.info(e.getMessage());
+            return false;
+        }
+    }
 
     
     /**

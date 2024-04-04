@@ -175,10 +175,11 @@ public class NavigationData implements Serializable {
                 if (employeeData.isCurrentEmployeeProjectManager()) {
                     toggleProjectManagerView();
                 }
-                // Check if supervisor
-
-                // Check if timesheet approver
-
+                // Check if supervisor or timesheet approver
+                if (employeeData.isCurrentEmployeeSupervisor()||
+                employeeData.isCurrentEmployeeTimesheetApprover()) {
+                    toggleTimesheetApproverView();
+                }
                 // Check if responsible engineer
             }
         }

@@ -231,9 +231,25 @@ public class EmployeeData implements Serializable {
      * @return true if the current employee is a project manager, false otherwise
      */
     public boolean isCurrentEmployeeProjectManager() {
-        System.out.println("Getting current employee is a project manager? " 
-            + employeeEntityManager.checkIfProjectManager(currentEmployee.getEmployeeId()));
         return employeeEntityManager.checkIfProjectManager(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Checks if the current employee is a supervisor.
+     * 
+     * @return true if the current employee is a supervisor, false otherwise
+     */
+    public boolean isCurrentEmployeeSupervisor() {
+        return employeeEntityManager.checkIfSupervisor(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Checks if the current employee is a timesheet approver.
+     * 
+     * @return true if the current employee is a timesheet approver, false otherwise
+     */
+    public boolean isCurrentEmployeeTimesheetApprover() {
+        return employeeEntityManager.checkIfTimesheetApprover(currentEmployee.getEmployeeId());
     }
 
     /**
