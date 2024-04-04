@@ -1,20 +1,29 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
+import ca.bcit.infosys.snowsoftware.access.publickey.PublicKeyInfoEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.electronicsignature.KeyManagementSystem;
+import ca.bcit.infosys.snowsoftware.electronicsignature.PublicKeyUtils;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.security.PublicKey;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.Arrays;
+
+import static org.primefaces.component.focus.FocusBase.PropertyKeys.context;
 
 /**
  * The TimesheetApprovalData class handles data CRUD operations
@@ -37,6 +46,18 @@ public class TimesheetApprovalData implements Serializable {
      */
     @Inject
     private TimesheetEntityManager timesheetEntityManager;
+
+    /**
+     * Represents a key management system.
+     */
+    @Inject
+    private KeyManagementSystem keyManagementSystem;
+
+    /**
+     * Manages the persistence of PublicKeyInfo entities.
+     */
+    @Inject
+    private PublicKeyInfoEntityManager publicKeyInfoEntityManager;
 
     /**
      * EmployeeData used to get the Employees assigned
@@ -98,11 +119,11 @@ public class TimesheetApprovalData implements Serializable {
     public List<Timesheet> getTimesheetsToApprove() {
         timesheetsToApprove.clear();
         Set<Employee> employeesToApprove = employeeData.
-            getEmployeesAssignedToApprover();
+                getEmployeesAssignedToApprover();
 
         for (Employee emp : employeesToApprove) {
             for (Timesheet ts : Arrays.stream(timesheetEntityManager.
-                filterTentativeTimesheets(emp.getEmployeeId())).toList()) {
+                    filterTentativeTimesheets(emp.getEmployeeId())).toList()) {
                 timesheetsToApprove.add(ts);
             }
         }
@@ -135,41 +156,84 @@ public class TimesheetApprovalData implements Serializable {
      *                                 to be approved or rejected
      */
     public void setApproveOrRejectTimesheet(
-        Timesheet approveOrRejectTimesheet) {
+            Timesheet approveOrRejectTimesheet) {
         this.approveOrRejectTimesheet = approveOrRejectTimesheet;
     }
 
+
     /**
      * Approves a Timesheet in the database.
+     *
      * @return a string for navigation
      */
     public String approveTimesheet() {
-        if (approveOrRejectTimesheet != null) {
-            /*
-                TODO: write function that will change
-                 this timesheet status to APPROVED
-                then refresh the list of timesheets to be approved
-             */
+        FacesContext context = FacesContext.getCurrentInstance();
+        Flash flash = context.getExternalContext().getFlash();
+        flash.setKeepMessages(true);
 
-            return "success";
-        } else {
-            return null;
+        // Ensure there is a timesheet to approve
+        if (approveOrRejectTimesheet == null) {
+            context.addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Warning",
+                            "No timesheet selected."));
+            return "approveTimesheetList.xhtml?faces-redirect=true";
         }
+
+        // Attempt to verify the electronic signature
+        try {
+            if (approveOrRejectTimesheet.getElectronicSignature() == null) {
+                throw new Exception("Electronic signature verification failed" +
+                        ". The timesheet has been automatically denied and " +
+                        "returned to the employee with Denied status.");
+            }
+
+            // Get the public key of the employee who submitted the timesheet
+            // The employee ID is retrieved from the timesheet that is to be
+            // approved
+            String employeePublicKey =
+                    publicKeyInfoEntityManager.find(approveOrRejectTimesheet.getEmployeeId()).getPublicKey();
+
+            PublicKey publicKey =
+                    PublicKeyUtils.convertStringToPublicKey(employeePublicKey);
+
+            boolean signatureValid =
+                    keyManagementSystem.verifyTimesheetSignature(approveOrRejectTimesheet, approveOrRejectTimesheet.getElectronicSignature(), publicKey);
+
+            if (!signatureValid) {
+                throw new Exception("Electronic signature verification failed" +
+                        ". The timesheet has been automatically denied and " +
+                        "returned to the employee with Denied status.");
+            }
+
+            // Signature is valid, proceed to approve the timesheet
+            approveOrRejectTimesheet.setApprovalStatus(Timesheet.ApprovalStatus.APPROVED);
+            timesheetEntityManager.merge(approveOrRejectTimesheet);
+
+        } catch (Exception e) {
+            // Handles any failure in signature verification or other errors
+            context.addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
+                            e.getMessage()));
+            if (approveOrRejectTimesheet != null) {
+                approveOrRejectTimesheet.setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
+                timesheetEntityManager.merge(approveOrRejectTimesheet);
+            }
+        }
+
+        return "approveTimesheetList.xhtml?faces-redirect=true";
     }
+
 
     /**
      * Rejects a Timesheet in the database.
+     *
      * @return a string for navigation
      */
     public String rejectTimesheet() {
         if (approveOrRejectTimesheet != null) {
-            /*
-                TODO: write function that will change
-                 this timesheet status to DENIED
-                then refresh the list of timesheets to be approved
-             */
-
-            return "success";
+            approveOrRejectTimesheet.setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
+            timesheetEntityManager.merge(approveOrRejectTimesheet);
+            return "approveTimesheetList.xhtml?faces-redirect=true";
         } else {
             return null;
         }

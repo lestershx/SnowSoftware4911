@@ -12,7 +12,8 @@
     <ui:composition>
         <h:form>
             <p:confirmDialog widgetVar="rejectTimesheetDialog" showEffect="fade" width="350"
-                             message="#{msgs.rejectTimesheetQuestion}" header="#{msgs.rejectTimesheetHeader}" severity="warn">
+                             message="#{msgs.rejectTimesheetQuestion}"
+                             header="#{msgs.rejectTimesheetHeader}" severity="warn">
                 <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
                                  actionListener="#{TimesheetApprovalData.rejectTimesheet()}"
                                  process="@form"
