@@ -226,6 +226,12 @@ public class TimesheetApprovalData implements Serializable {
         return "approveTimesheetList.xhtml?faces-redirect=true";
     }
 
+    /**
+     *  Check to ensure that the Employee has enough accrued hours in their
+     *             bank (subtracting timeoff hours won't result in a negative float)
+     *             and performs the operations if able.
+     * @return true if timeoff hours successfully modified, false if insufficient
+     */
     public boolean modifyTimeoffHours() {
         Employee currentEmployee = employeeEntityManager.find(
             approveOrRejectTimesheet.getEmployeeId());
@@ -263,7 +269,6 @@ public class TimesheetApprovalData implements Serializable {
             - (vacnConsumed / TimesheetData.DAYS_TO_HOURS));
 
         employeeEntityManager.merge(currentEmployee);
-
 
         return true;
     }

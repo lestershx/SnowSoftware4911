@@ -333,17 +333,7 @@ public class TimesheetData implements Serializable {
                 calculateFlexHours(calculateEditableRowsTotalHours()));
         currentTimesheet.setModifiedDate(LocalDate.now());
 
-        /*
-         * TODO: After flexTime accrued in the currentTimesheet has been set,
-         * convert to flexDays and add to currentEmployees flexDays.
-         *
-         * !IMPORTANT!: if timesheet version is greater than 1 (ie: you are
-         * editing an old timesheet rather than creating a new one)
-         * make sure you revert/subtract the previously held flexHours from that
-         * Employee's accrued flexDays before adding the new one such that you
-         * are not simply continually adding flexDays every time you click
-         * SAVE!
-         */
+
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
         for (TimesheetRow row : temp) {
