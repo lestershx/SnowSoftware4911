@@ -160,7 +160,8 @@ public class LoginData implements Serializable {
      */
     public String logout() {
         employeeData.setCurrentEmployee(null);
-        employeeData.clearEmployeeList();
+        employeeData.clearActiveEmployeeList();
+        employeeData.clearUnActiveEmployeeList();
         loggedIn = false;
         HttpSession session = (HttpSession) FacesContext.
                 getCurrentInstance().

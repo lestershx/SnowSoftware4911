@@ -115,15 +115,39 @@ public class EmployeeData implements Serializable {
     private String searchSupervisorText;
 
     /**
-     * Represents a list of employees visible for Human Resources
-     * and System Admin Users.
+     * Represents a list of active employees visible for Human
+     * Resources and System Admin Users.
      */
-    private List<Employee> employeeList;
+    private List<Employee> activeEmployeeList;
 
     /**
-     * Represents a list of employees that have gotten filtered by the search.
+     * Represents a list of active employees that have
+     * gotten filtered by the search.
      */
-    private List<Employee> filteredEmployeeList;
+    private List<Employee> filteredActiveEmployeeList;
+
+    /**
+     * Represents a list of un active employees visible for Human
+     * Resources and System Admin Users.
+     */
+    private List<Employee> unActiveEmployeeList;
+
+    /**
+     * Represents a list of un active employees
+     * that have gotten filtered by the search.
+     */
+    private List<Employee> filteredUnActiveEmployeeList;
+
+    /**
+     * The current active filter tab for filtering employees.
+     */
+    private int activeIndex;
+
+    /**
+     * Used to check if should render archive employee
+     * list or not.
+     */
+    private boolean showArchiveEmployeeList;
 
     /**
      * Getter for the currentEmployee.
@@ -222,13 +246,74 @@ public class EmployeeData implements Serializable {
     }
 
     /**
-     * Returns all employees required in view based on role.
+     * Returns all active employees required in view based on role.
      *
      * @return List of Employees
      */
-    public List<Employee> getAllEmployees() {
-        this.employeeList = employeeEntityManager.getAllEmployees();
-        return employeeList;
+    public List<Employee> getAllActiveEmployees() {
+        this.activeEmployeeList = employeeEntityManager.getAllActiveEmployees();
+        return activeEmployeeList;
+    }
+
+    /**
+     * Returns all un active employees required in view based on role.
+     *
+     * @return List of Employees
+     */
+    public List<Employee> getAllUnActiveEmployees() {
+        this.unActiveEmployeeList = employeeEntityManager.
+            getAllUnActiveEmployees();
+        return unActiveEmployeeList;
+    }
+
+    /**
+     * Gets the current active filter tab index.
+     *
+     * @return the active filter tab index
+     */
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    /**
+     * Sets the current active filter tab index.
+     *
+     * @param activeIndex to set
+     */
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
+    }
+
+    /**
+     * Gets showArchiveEmployeeList value.
+     *
+     * @return boolean if to show archive employee list
+     */
+    public boolean isShowArchiveEmployeeList() {
+        return showArchiveEmployeeList;
+    }
+
+    /**
+     * Sets the showArchiveEmployeeList value.
+     *
+     * @param showArchiveEmployeeList to set
+     */
+    public void setShowArchiveEmployeeList(boolean showArchiveEmployeeList) {
+        this.showArchiveEmployeeList = showArchiveEmployeeList;
+    }
+
+    /**
+     * Used to select which employee list to view.
+     *
+     * @param showArchiveEmpList to set showArchiveEmployeeList
+     * @param activeInd as the index to set
+     * @return success string to reload the page
+     */
+    public String changeEmployeeList(
+        boolean showArchiveEmpList, int activeInd) {
+        setActiveIndex(activeInd);
+        setShowArchiveEmployeeList(showArchiveEmpList);
+        return "success";
     }
 
     /**
@@ -306,7 +391,7 @@ public class EmployeeData implements Serializable {
      * Returns all employees required in view based on role.
      */
     public void refreshList() {
-        employeeEntityManager.getAllEmployees();
+        employeeEntityManager.getAllActiveEmployees();
     }
 
     /**
@@ -326,13 +411,23 @@ public class EmployeeData implements Serializable {
     }
 
     /**
-     * Clears the list of employees.
+     * Clears the list of active employees.
      */
-    public void clearEmployeeList() {
-        if (employeeList == null) {
+    public void clearActiveEmployeeList() {
+        if (activeEmployeeList == null) {
             return;
         }
-        employeeList.clear();
+        activeEmployeeList.clear();
+    }
+
+    /**
+     * Clears the list unactive of employees.
+     */
+    public void clearUnActiveEmployeeList() {
+        if (unActiveEmployeeList == null) {
+            return;
+        }
+        unActiveEmployeeList.clear();
     }
 
     /**
@@ -474,7 +569,8 @@ public class EmployeeData implements Serializable {
      */
     public List<String> completeSearchSupervisorText(String supervisorName) {
         String queryLowerCase = supervisorName.toLowerCase();
-        List<Employee> employees = employeeEntityManager.getAllEmployees();
+        List<Employee> employees = employeeEntityManager.
+            getAllActiveEmployees();
 
         // This is to change the output of the list to be:
         // 1 - firstName lastName
@@ -602,7 +698,7 @@ public class EmployeeData implements Serializable {
     public boolean checkEmployeeIDUnique(int eid) {
         List<Integer> employeeIDs = new ArrayList<>();
         boolean isUnique = true;
-        for (Employee e : employeeEntityManager.getAllEmployees()) {
+        for (Employee e : employeeEntityManager.getAllActiveEmployees()) {
             employeeIDs.add(e.getEmployeeId());
         }
         for (int id : employeeIDs) {
@@ -634,18 +730,39 @@ public class EmployeeData implements Serializable {
      *
      * @return the filtered employee List
      */
-    public List<Employee> getFilteredEmployeeList() {
-        return filteredEmployeeList;
+    public List<Employee> getFilteredActiveEmployeeList() {
+        return filteredActiveEmployeeList;
     }
 
     /**
-     * Setter for filtered Employee List.
+     * Setter for filtered active Employee List.
      *
-     * @param filteredEmployeeList the list that we want the filtered list to be
+     * @param filteredActiveEmployeeList the list that we want
+     *                                   the filtered list to be
      */
-    public void setFilteredEmployeeList(
-        List<Employee> filteredEmployeeList) {
-        this.filteredEmployeeList = filteredEmployeeList;
+    public void setFilteredActiveEmployeeList(
+        List<Employee> filteredActiveEmployeeList) {
+        this.filteredActiveEmployeeList = filteredActiveEmployeeList;
+    }
+
+    /**
+     * Getter for filtered un active Employee List.
+     *
+     * @return the filtered employee List
+     */
+    public List<Employee> getFilteredUnActiveEmployeeList() {
+        return filteredUnActiveEmployeeList;
+    }
+
+    /**
+     * Setter for filtered un active Employee List.
+     *
+     * @param filteredUnActiveEmployeeList the list that we want
+     *                                   the filtered list to be
+     */
+    public void setFilteredUnActiveEmployeeList(
+        List<Employee> filteredUnActiveEmployeeList) {
+        this.filteredUnActiveEmployeeList = filteredUnActiveEmployeeList;
     }
 
     /**

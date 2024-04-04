@@ -112,6 +112,40 @@ public class EmployeeEntityManager implements Serializable {
             return null;
         }
     }
+
+    /**
+     * Get all Employee records who are not archived
+     * from the database.
+     *
+     * @return a list of all Employee Records.
+     */
+    public List<Employee> getAllActiveEmployees() {
+        try {
+            TypedQuery<Employee> query = entityManager.createQuery(
+                "SELECT e FROM Employee e WHERE e.isArchived = false", Employee.class);
+            return query.getResultList();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
+    }
+
+    /**
+     * Get all Employee records who are archived
+     * from the database.
+     *
+     * @return a list of all Employee Records.
+     */
+    public List<Employee> getAllUnActiveEmployees() {
+        try {
+            TypedQuery<Employee> query = entityManager.createQuery(
+                "SELECT e FROM Employee e WHERE e.isArchived = true", Employee.class);
+            return query.getResultList();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
+    }
     
     /**
      * Get all non-HR Employee records from the database.

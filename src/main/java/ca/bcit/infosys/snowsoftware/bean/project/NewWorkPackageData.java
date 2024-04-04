@@ -92,7 +92,7 @@ public class NewWorkPackageData implements Serializable {
         workPackageId = "";
         parentWorkPackageId = "";
         // TODO: change to responsible engineers
-        engineers = employeeEntityManager.getAllEmployees();
+        engineers = employeeEntityManager.getAllActiveEmployees();
         budgetData.init();
     }
 
