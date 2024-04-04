@@ -401,10 +401,7 @@ VALUES
     ('A17', 1, 'CREATED'),
     ('A18', 1, 'CREATED'),
     ('A19', 1, 'CREATED'),
-    ('A20', 1, 'CREATED'),
-    ('A1', 9, 'ASSIGNED'),
-    ('A1', 10, 'ASSIGNED'),
-    ('A1', 11, 'ASSIGNED');
+    ('A20', 1, 'CREATED');
 
 -- Populating Budget data
 INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
