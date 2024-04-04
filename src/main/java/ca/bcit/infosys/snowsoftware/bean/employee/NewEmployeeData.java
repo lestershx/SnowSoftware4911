@@ -388,6 +388,7 @@ public class NewEmployeeData implements Serializable {
             employee.setLabourGradeId(labourGradeId);
             employee.setHumanResource(isHumanResource);
             employee.setSystemAdmin(isSystemAdmin);
+            employee.setIsArchived(false);
 
             employeeEntityManager.persist(employee);
 

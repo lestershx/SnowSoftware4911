@@ -111,6 +111,11 @@ public class LoginData implements Serializable {
         if (employee != null
                 && BCrypt.checkpw(this.password, employee.getPassword())
         ) {
+            if (employee.isArchived()) {
+                Message.getMessage("loginForm",
+                    "messages", "loginError", null);
+                return null;
+            }
             loggedIn = true;
             employeeData.setCurrentEmployee(employee);
 

@@ -251,6 +251,8 @@ public class EmployeeData implements Serializable {
         employeeToEdit.setSystemAdmin(Objects.
                 equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
 
+        employeeToEdit.setIsArchived(false);
+
         // TODO: need to fix message for no labour grade selected
         switch (employeeToEditLabourGrade) {
             case JS -> employeeToEdit.setLabourGradeId(JS);
