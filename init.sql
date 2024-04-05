@@ -299,7 +299,7 @@ SET supervisorId = 10;
 -- Setting first 4 employee's supervisor to be 'Betty'
 UPDATE Employee
 SET supervisorId = 1
-WHERE employeeId < 5;
+WHERE employeeId > 1 AND employeeId < 5;
 
 -- Populating timesheet approver data
 INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
@@ -395,7 +395,7 @@ VALUES
     ('A11', 1, 'CREATED'),
     ('A12', 1, 'CREATED'),
     ('A13', 1, 'CREATED'),
-    ('A14', 1, 'CREATED'),
+    ('A14', 1, 'CREATED'),x
     ('A15', 1, 'CREATED'),
     ('A16', 1, 'CREATED'),
     ('A17', 1, 'CREATED'),

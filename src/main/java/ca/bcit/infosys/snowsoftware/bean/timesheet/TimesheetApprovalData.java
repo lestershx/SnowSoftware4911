@@ -14,14 +14,12 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.security.PublicKey;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Set;
-import java.util.Arrays;
+import java.util.*;
 
 import static org.primefaces.component.focus.FocusBase.PropertyKeys.context;
 
@@ -79,7 +77,16 @@ public class TimesheetApprovalData implements Serializable {
 
     private List<Employee> subordinates;
 
+    private Employee subordinate;
+
     private boolean showPicklist;
+
+    /**
+     * DualListModel for Employees used for Primefaces PickList.
+     */
+    private DualListModel<Employee> timesheetApprovers;
+
+    private List<Employee> employeesSource;
 
     /**
      * Initializes the list of timesheets to approve.
@@ -88,6 +95,44 @@ public class TimesheetApprovalData implements Serializable {
     public void init() {
         timesheetsToApprove = new ArrayList<>();
         subordinates = employeeData.getCurrentEmployee().getSubordinates();
+
+        employeesSource =
+            employeeData.getCurrentEmployee().getSubordinates();
+        timesheetApprovers = new DualListModel<>(employeesSource, new ArrayList<>());
+    }
+
+    /**
+     * Getter for the Employees DualListModel.
+     *
+     * @return DualListModel of Employees.
+     */
+    public DualListModel<Employee> getTimesheetApprovers() {
+        return  timesheetApprovers;
+    }
+
+    /**
+     * Setter for the Employees DualListModel.
+     *
+     * @param employees DualListModel of Employees.
+     */
+    public void setTimesheetApprovers(DualListModel<Employee> employees) {
+        this.timesheetApprovers = employees;
+    }
+
+    public List<Employee> getSubordinates() {
+        return subordinates;
+    }
+
+    public void setSubordinates(List<Employee> subordinates) {
+        this.subordinates = subordinates;
+    }
+
+    public Employee getSubordinate() {
+        return subordinate;
+    }
+
+    public void setSubordinate(Employee subordinate) {
+        this.subordinate = subordinate;
     }
 
     public boolean isShowPicklist() {
@@ -99,15 +144,8 @@ public class TimesheetApprovalData implements Serializable {
     }
 
     public void renderPicklist() {
+        employeesSource.remove(subordinate);
         showPicklist = true;
-    }
-
-    public List<Employee> getSubordinates() {
-        return subordinates;
-    }
-
-    public void setSubordinates(List<Employee> subordinates) {
-        this.subordinates = subordinates;
     }
 
     /**
@@ -237,5 +275,18 @@ public class TimesheetApprovalData implements Serializable {
         } else {
             return null;
         }
+    }
+
+    /**
+     * Delegates the timesheet approval responsibilities to the selected
+     * timesheet approver(s).
+     */
+    public void reassignTimesheetApprovers() {
+        List<Employee> employeesToAdd = timesheetApprovers.getTarget();
+        Set<Employee> newTimesheetApprovers = new HashSet<>();
+        for (Employee e : employeesToAdd) {
+            newTimesheetApprovers.add(e);
+        }
+        subordinate.setTimesheetApprovers(newTimesheetApprovers);
     }
 }
