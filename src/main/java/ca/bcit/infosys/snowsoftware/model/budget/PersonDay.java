@@ -381,20 +381,20 @@ public class PersonDay implements Serializable {
 
     @Override
     public String toString() {
-        return "PersonDay{" +
-                "personDayId=" + personDayId +
-                ", modifiedDate=" + modifiedDate +
-                ", modifiedBy='" + modifiedBy + '\'' +
-                ", createdBy='" + createdBy + '\'' +
-                ", createdDate=" + createdDate +
-                ", p1PersonDays=" + p1PersonDays +
-                ", p2PersonDays=" + p2PersonDays +
-                ", p3PersonDays=" + p3PersonDays +
-                ", p4PersonDays=" + p4PersonDays +
-                ", p5PersonDays=" + p5PersonDays +
-                ", p6PersonDays=" + p6PersonDays +
-                ", jsPersonDays=" + jsPersonDays +
-                ", dsPersonDays=" + dsPersonDays +
-                '}';
+        return "PersonDay{"
+                + "personDayId=" + personDayId
+                + ", modifiedDate=" + modifiedDate
+                + ", modifiedBy='" + modifiedBy + '\''
+                + ", createdBy='" + createdBy + '\''
+                + ", createdDate=" + createdDate
+                + ", p1PersonDays=" + p1PersonDays
+                + ", p2PersonDays=" + p2PersonDays
+                + ", p3PersonDays=" + p3PersonDays
+                + ", p4PersonDays=" + p4PersonDays
+                + ", p5PersonDays=" + p5PersonDays
+                + ", p6PersonDays=" + p6PersonDays
+                + ", jsPersonDays=" + jsPersonDays
+                + ", dsPersonDays=" + dsPersonDays
+                + '}';
     }
 }
