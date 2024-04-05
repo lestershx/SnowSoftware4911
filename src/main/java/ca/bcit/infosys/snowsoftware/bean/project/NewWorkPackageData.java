@@ -357,7 +357,7 @@ public class NewWorkPackageData implements Serializable {
         // if successful show the Assign Employees dialog
         workPackageData.showAssignEmployeesWPDialog(currentWorkPackage);
         // close the current dialog
-        PrimeFaces.current().executeScript("PF('newWorkPackageDialog').hide()"
+        PrimeFaces.current().executeScript("PF('createWorkPackageForm').hide()"
                 + ";");
         PrimeFaces.current().ajax().update("PF('workPackageList')");
         return "";
@@ -418,6 +418,7 @@ public class NewWorkPackageData implements Serializable {
             System.out.println("workPackageId is empty");
 
         }
+
         // validate packedWorkPackageId if it exists in database
         if (workPackageEntityManager.find(packWorkPackageId()) != null) {
             // error message
@@ -433,17 +434,13 @@ public class NewWorkPackageData implements Serializable {
      * @return true if it can be a parent, otherwise false
      */
     public boolean validateEligibleParent() {
-        //remove . from parent wpid
-        String unformatPWid = parentWorkPackageId.replace(".", "");
-        String unformatWid = workPackageId.replace(".", "");
-
         //validate if parent work package id exist
-        if (workPackageEntityManager.find(unformatPWid) == null) {
+        if (workPackageEntityManager.find(parentWorkPackageId) == null) {
             return false;
         }
 
         TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
-                findByWorkPackageId(unformatWid);
+                findByWorkPackageId(workPackageId);
 
         for (TimesheetRow tsRow : associatedTSRows) {
             if (tsRow.calculateRowTotalHours() != 0) {
