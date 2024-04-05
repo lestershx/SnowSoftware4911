@@ -14,6 +14,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.PersistenceException;
 import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
@@ -288,5 +289,9 @@ public class TimesheetApprovalData implements Serializable {
             newTimesheetApprovers.add(e);
         }
         subordinate.setTimesheetApprovers(newTimesheetApprovers);
+
+        for (Employee e : )
+        employeeData.assignTimesheetApprover();
+
     }
 }
