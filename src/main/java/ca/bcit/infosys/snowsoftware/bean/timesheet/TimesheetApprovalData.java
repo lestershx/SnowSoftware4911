@@ -282,7 +282,7 @@ public class TimesheetApprovalData implements Serializable {
      * Delegates the timesheet approval responsibilities to the selected
      * timesheet approver(s).
      */
-    public void reassignTimesheetApprovers() {
+    public void assignTimesheetApprovers() {
         List<Employee> employeesToAdd = timesheetApprovers.getTarget();
         Set<Employee> newTimesheetApprovers = new HashSet<>();
         for (Employee e : employeesToAdd) {
@@ -290,8 +290,8 @@ public class TimesheetApprovalData implements Serializable {
         }
         subordinate.setTimesheetApprovers(newTimesheetApprovers);
 
-        for (Employee e : )
-        employeeData.assignTimesheetApprover();
+//        for (Employee e : )
+//        employeeData.assignTimesheetApprover();
 
     }
 }
