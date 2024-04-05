@@ -92,9 +92,11 @@ public class MonthlyReport implements Serializable {
     @Inject
     private WorkPackageEntityManager workPackageEntityManager;
     
+    /** WorkPackage data class utility. */
     @Inject
     private WorkPackageData wpData;
     
+    /** LaboutGradeRatesData data class utility. */
     @Inject
     private LabourGradeRatesData lgrData;
     
@@ -113,7 +115,7 @@ public class MonthlyReport implements Serializable {
         
         reportPeriods = new ArrayList<>();
         
-        if(selectedProjectId == null) {
+        if (selectedProjectId == null) {
             return;
         }
         
@@ -125,10 +127,10 @@ public class MonthlyReport implements Serializable {
         
         LocalDate lastFridayOfMonth = startDate.
                 with(TemporalAdjusters.lastInMonth(DayOfWeek.FRIDAY));
-        while (lastFridayOfMonth.isBefore(endDate) || 
-                lastFridayOfMonth.isEqual(endDate)) {
-          reportPeriods.add(lastFridayOfMonth);
-          lastFridayOfMonth = lastFridayOfMonth.plusMonths(1).
+        while (lastFridayOfMonth.isBefore(endDate) 
+                || lastFridayOfMonth.isEqual(endDate)) {
+            reportPeriods.add(lastFridayOfMonth);
+            lastFridayOfMonth = lastFridayOfMonth.plusMonths(1).
                   with(TemporalAdjusters.lastInMonth(DayOfWeek.FRIDAY));      
         }
         Collections.reverse(reportPeriods);
@@ -211,8 +213,9 @@ public class MonthlyReport implements Serializable {
         for (WorkPackage wp : workPackages) {
             
             //check if this wp is a leaf node. Only leaf nodes can be reported
-            TimesheetRow[] tsr = tsrEntityManager.findByWorkPackageId(wp.getWorkPackageId());
-            if(tsr.length == 0) {
+            TimesheetRow[] tsr = tsrEntityManager.
+                    findByWorkPackageId(wp.getWorkPackageId());
+            if (tsr.length == 0) {
                 continue;
             }
  
@@ -221,11 +224,11 @@ public class MonthlyReport implements Serializable {
             row.put("workPackageId", wp.getWorkPackageId());
             
             // budget column
-            if(wp.getBudget() != null) {
+            if (wp.getBudget() != null) {
                 float budgetPD = this.calculateTotalPD(wp.getBudget());
                 row.put("budgetPD", String.format("%.2f", budgetPD));
                 String budgetDL = lgrData.
-                		getDollarAmountString(wp.getBudget());
+                        getDollarAmountString(wp.getBudget());
                 row.put("budgetDL", budgetDL);
             } else {
                 row.put("budgetPD", "None");
@@ -233,12 +236,12 @@ public class MonthlyReport implements Serializable {
             }
             
             // initial estimate column
-            if(wp.getInitialEstimate() != null) {
+            if (wp.getInitialEstimate() != null) {
                 float initEstimatePD = 
-                		this.calculateTotalPD(wp.getInitialEstimate());
+                        this.calculateTotalPD(wp.getInitialEstimate());
                 row.put("initEstimatePD", String.format("%.2f", initEstimatePD));
                 String initEstimateDL = lgrData.
-                		getDollarAmountString(wp.getInitialEstimate());
+                        getDollarAmountString(wp.getInitialEstimate());
                 row.put("initEstimateDL", initEstimateDL);
             } else {
                 row.put("initEstimatePD", "None");
@@ -264,44 +267,53 @@ public class MonthlyReport implements Serializable {
                 PersonDay latestEstimate = null;
                 for (PersonDay est : estimates) {
 
-                    if (est.getCreatedDate().isBefore(endDate) && 
-                            est.getCreatedDate().isAfter(startDate)) {
+                    if (est.getCreatedDate().isBefore(endDate) 
+                            &&  est.getCreatedDate().isAfter(startDate)) {
                         if (latestEstimate == null) {
                             latestEstimate = est;
                         } else {
                             if (est.getCreatedDate().
-                            		isAfter(latestEstimate.getCreatedDate())) {
+                                    isAfter(latestEstimate.getCreatedDate())) {
                                 latestEstimate = est;
                             }
                         }
                     }
-                };
+                }
                 if (latestEstimate != null) {
-                    float latestEstimatePD = this.calculateTotalPD(latestEstimate);
+                    float latestEstimatePD = this.calculateTotalPD(
+                            latestEstimate);
                     float estimateToCompPD = actualEffortPD + latestEstimatePD;
-                    row.put("estimateToCompPD", String.format("%.2f", estimateToCompPD));
+                    row.put("estimateToCompPD", String.
+                            format("%.2f", estimateToCompPD));
                     
-                    float latestEstimateDL = lgrData.getDollarAmount(latestEstimate).floatValue();
-                    float actualEffortFL = lgrData.getDollarAmount(actualEffort).floatValue();
-                    float estimateToCompDL =  + actualEffortFL + latestEstimateDL;
-                    row.put("estimateToCompDL", String.format("%.2f", estimateToCompDL));
+                    float latestEstimateDL = lgrData.getDollarAmount(
+                            latestEstimate).floatValue();
+                    float actualEffortFL = lgrData.getDollarAmount(
+                            actualEffort).floatValue();
+                    float estimateToCompDL =  +actualEffortFL 
+                            + latestEstimateDL;
+                    row.put("estimateToCompDL", String.
+                            format("%.2f", estimateToCompDL));
                     
-                    if(wp.getBudget() != null) {
-                        float budgetDL = lgrData.getDollarAmount(wp.getBudget()).floatValue();
-                        float variance = 100 * (estimateToCompDL - budgetDL) / budgetDL;
+                    if (wp.getBudget() != null) {
+                        float budgetDL = lgrData.getDollarAmount(wp.
+                                getBudget()).floatValue();
+                        float variance = 100 * (estimateToCompDL - budgetDL) 
+                                / budgetDL;
                         row.put("variance", String.format("%.1f", variance));
                     } else {
                         row.put("variance", "No budget provided.");
                     }
-                    float actualDL = lgrData.getDollarAmount(actualEffort).floatValue();
+                    float actualDL = lgrData.getDollarAmount(actualEffort).
+                            floatValue();
                     float completion = 100 * actualDL / estimateToCompDL;
                     row.put("completion", String.format("%.1f", completion));
                 }
-            };            
+            }
             
             this.tableData.add(row);
             
-        };
+        }
     }
     
     /**
@@ -310,7 +322,7 @@ public class MonthlyReport implements Serializable {
      * @param pd - the personDay object representing a budget or estimate.
      * @return total - the total value of effort in person-days
      */
-    public float calculateTotalPD (PersonDay pd) {
+    public float calculateTotalPD(PersonDay pd) {
         float total = 0;
         total += pd.getDSPersonDays();
         total += pd.getJSPersonDays();
