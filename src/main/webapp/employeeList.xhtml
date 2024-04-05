@@ -26,6 +26,7 @@
           <div class="flex flex-row justify-content-between">
             <!-- Page title -->
             <h1>#{msgs.empListPageTitle}</h1>
+            <ui:include src="/component/navigationBar/employeeListFilterBar.xhtml"/>
 
             <!-- Register Employee Button -->
             <div class="align-self-center">
@@ -56,9 +57,14 @@
         />
 
         <!-- Employee Datatable-->
-        <ui:include
-          src="/component/dataTable/employeeList/employeeList.xhtml"
-        />
+        <ui:fragment rendered="#{!EmployeeData.showArchiveEmployeeList}">
+          <ui:include src="/component/dataTable/employeeList/activeEmployeeList.xhtml" />
+        </ui:fragment>
+
+        <ui:fragment rendered="#{EmployeeData.showArchiveEmployeeList}">
+          <ui:include src="/component/dataTable/employeeList/unActiveEmployeeList.xhtml" />
+        </ui:fragment>
+
       </ui:define>
     </ui:composition>
   </h:body>

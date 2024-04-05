@@ -85,6 +85,21 @@ public class EmployeeEntityManager implements Serializable {
     }
 
     /**
+     * Archive the Employee record from the database.
+     *
+     * @param employee the record to be archived.
+     */
+    public void archive(Employee employee) {
+        // Check if the entity is managed
+        if (entityManager.contains(employee)) {
+            employee.setIsArchived(true);
+        } else {
+            Employee mergedEmployee = entityManager.merge(employee);
+            mergedEmployee.setIsArchived(true);
+        }
+    }
+
+    /**
      * Retrieve a single Employee record based on their username.
      * @param username the Employee's username
      * @return Employee
@@ -111,6 +126,40 @@ public class EmployeeEntityManager implements Serializable {
         try {
             TypedQuery<Employee> query = entityManager.createQuery(
                 "SELECT e from Employee e", Employee.class);
+            return query.getResultList();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
+    }
+
+    /**
+     * Get all Employee records who are not archived
+     * from the database.
+     *
+     * @return a list of all Employee Records.
+     */
+    public List<Employee> getAllActiveEmployees() {
+        try {
+            TypedQuery<Employee> query = entityManager.createQuery(
+                "SELECT e FROM Employee e WHERE e.isArchived = false", Employee.class);
+            return query.getResultList();
+        } catch (NoResultException e) {
+            // returns null if nothing is found
+            return null;
+        }
+    }
+
+    /**
+     * Get all Employee records who are archived
+     * from the database.
+     *
+     * @return a list of all Employee Records.
+     */
+    public List<Employee> getAllUnActiveEmployees() {
+        try {
+            TypedQuery<Employee> query = entityManager.createQuery(
+                "SELECT e FROM Employee e WHERE e.isArchived = true", Employee.class);
             return query.getResultList();
         } catch (NoResultException e) {
             // returns null if nothing is found
@@ -189,8 +238,8 @@ public class EmployeeEntityManager implements Serializable {
      */
     public boolean checkIfSupervisor(int employeeId) {
         try {
-            String queryString = "SELECT e FROM Employee e "
-                + "WHERE e.supervisor.employeeId = :employeeId";
+            String queryString = "SELECT e.subordinates FROM Employee e "
+                + "WHERE e.employeeId = :employeeId";
             TypedQuery<Employee> query = entityManager.createQuery(
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
@@ -211,7 +260,8 @@ public class EmployeeEntityManager implements Serializable {
      */
     public boolean checkIfTimesheetApprover(int employeeId) {
         try {
-            String queryString = "SELECT e.approvedBy FROM Employee e "
+            String queryString = "SELECT e.employeesToApproveTimesheetsFor "
+                + "FROM Employee e "
                 + "WHERE e.employeeId = :employeeId";
             TypedQuery<Employee> query = entityManager.createQuery(
                 queryString, Employee.class);

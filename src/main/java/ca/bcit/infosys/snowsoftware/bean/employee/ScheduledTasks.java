@@ -47,7 +47,7 @@ public class ScheduledTasks {
         // employees get 2 weeks per year -> 28 hours per month.
         float daysToAdd = VACATIONHOURSACCRUED / HOURSINDAY;
 
-        List<Employee> employees = employeeEntityManager.getAllEmployees();
+        List<Employee> employees = employeeEntityManager.getAllActiveEmployees();
 
         for (Employee emp : employees) {
             float existingDays = emp.getVacationDays();

@@ -33,7 +33,6 @@ public class Employee implements Serializable {
      * The id of the Employee.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "employeeId")
     private int employeeId;
 
@@ -154,6 +153,12 @@ public class Employee implements Serializable {
      */
     @Column(name = "isSystemAdmin")
     private boolean isSystemAdmin;
+
+    /**
+     * Boolean represents if employee is Archived.
+     */
+    @Column(name = "isArchived")
+    private boolean isArchived;
 
     /**
      * This employee's supervisor.
@@ -369,6 +374,22 @@ public class Employee implements Serializable {
      */
     public void setSystemAdmin(boolean systemAdmin) {
         isSystemAdmin = systemAdmin;
+    }
+
+    /**
+     * Getter for isArchived.
+     * @return isArchived
+     */
+    public boolean isArchived() {
+        return isArchived;
+    }
+
+    /**
+     * Setter for isArchived.
+     * @param archived to be set
+     */
+    public void setIsArchived(boolean archived) {
+        isArchived = archived;
     }
 
     /**
