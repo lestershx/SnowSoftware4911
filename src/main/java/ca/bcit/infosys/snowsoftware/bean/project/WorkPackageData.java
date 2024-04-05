@@ -192,7 +192,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         workPackageList = new ArrayList<>();
         workPackageNode = new DefaultTreeNode<>();
         employeeWorkPackageList = new ArrayList<>();
-
         selectedNode = new DefaultTreeNode<>();
     }
 
@@ -206,21 +205,18 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         if (event.getTreeNode().getData() != null) {
             WorkPackage wp = (WorkPackage) event.getTreeNode().getData();
             setCurrentWorkPackage(wp);
-
+            // creates list to hold wpids from root to selected node
             List<String> path = new ArrayList<>();
             TreeNode<WorkPackage> node = event.getTreeNode();
-
             while (node != null) {
                 WorkPackage curr = node.getData();
                 if (curr != null) {
-                    System.out.println(curr.getWorkPackageId());
                     path.add(unpackWorkPackageId(curr));
                 }
                 node = node.getParent();
             }
-
             Collections.reverse(path);
-
+            // load the current data for the selected work package
             newWorkPackageData.loadCurrentData(currentWorkPackage, path);
         }
     }
