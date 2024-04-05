@@ -433,13 +433,17 @@ public class NewWorkPackageData implements Serializable {
      * @return true if it can be a parent, otherwise false
      */
     public boolean validateEligibleParent() {
+        //remove . from parent wpid
+        String unformatPWid = parentWorkPackageId.replace(".", "");
+        String unformatWid = workPackageId.replace(".", "");
+
         //validate if parent work package id exist
-        if (workPackageEntityManager.find(parentWorkPackageId) == null) {
+        if (workPackageEntityManager.find(unformatPWid) == null) {
             return false;
         }
 
         TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
-                findByWorkPackageId(workPackageId);
+                findByWorkPackageId(unformatWid);
 
         for (TimesheetRow tsRow : associatedTSRows) {
             if (tsRow.calculateRowTotalHours() != 0) {
