@@ -107,7 +107,9 @@ public class TimesheetApprovalData implements Serializable {
     public void init() {
         timesheetsToApprove = new ArrayList<>();
         subordinates = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
-        timesheetApprovers = new DualListModel<>(subordinates, employeeData.getAllActiveEmployees());
+        employeesSource = employeeData.getAllActiveEmployees();
+        employeesSource.remove(employeeData.getCurrentEmployee());
+        timesheetApprovers = new DualListModel<>(employeesSource, new ArrayList<>());
     }
 
     /**
