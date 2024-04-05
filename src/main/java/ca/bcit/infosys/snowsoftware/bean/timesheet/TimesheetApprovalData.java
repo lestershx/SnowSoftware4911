@@ -1,12 +1,15 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.publickey.PublicKeyInfoEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.electronicsignature.KeyManagementSystem;
 import ca.bcit.infosys.snowsoftware.electronicsignature.PublicKeyUtils;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
@@ -45,6 +48,14 @@ public class TimesheetApprovalData implements Serializable {
      */
     @Inject
     private TimesheetEntityManager timesheetEntityManager;
+
+    /**
+     * The employeeEntityManager variable is an instance of the
+     * EmployeeEntityManager class. It is used to update Employee
+     * data related to their accrued FLEX/VACN on a Timesheet.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
 
     /**
      * Represents a key management system.
@@ -244,8 +255,25 @@ public class TimesheetApprovalData implements Serializable {
                         "returned to the employee with Denied status.");
             }
 
-            // Signature is valid, proceed to approve the timesheet
-            approveOrRejectTimesheet.setApprovalStatus(Timesheet.ApprovalStatus.APPROVED);
+            /*
+            Check to ensure that the Employee has enough accrued hours in their
+            bank (subtracting timeoff hours won't result in a negative float),
+            and performs the operations if able.
+             */
+            if (!modifyTimeoffHours()) {
+                approveOrRejectTimesheet.setApprovalStatus(
+                    Timesheet.ApprovalStatus.DENIED);
+                context.addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Error",
+                        "This employee does not have sufficient accrued"
+                            + " FLEX/VACN days. Timesheet Rejected"));
+            } else {
+                // Signature is valid, proceed to approve the timesheet
+                approveOrRejectTimesheet.setApprovalStatus(
+                    Timesheet.ApprovalStatus.APPROVED);
+
+            }
+
             timesheetEntityManager.merge(approveOrRejectTimesheet);
 
         } catch (Exception e) {
@@ -260,6 +288,53 @@ public class TimesheetApprovalData implements Serializable {
         }
 
         return "approveTimesheetList.xhtml?faces-redirect=true";
+    }
+
+    /**
+     *  Check to ensure that the Employee has enough accrued hours in their
+     *             bank (subtracting timeoff hours won't result in a negative float)
+     *             and performs the operations if able.
+     * @return true if timeoff hours successfully modified, false if insufficient
+     */
+    public boolean modifyTimeoffHours() {
+        Employee currentEmployee = employeeEntityManager.find(
+            approveOrRejectTimesheet.getEmployeeId());
+
+        // In hours
+        float flexConsumed = 0.0f;
+        float vacnConsumed = 0.0f;
+        float flexToIncrement = approveOrRejectTimesheet.getFlextime();
+
+        /*
+        Timeoff hours accrued in Employee's bank, converted from days to hours
+         */
+        float flexHoursAccrued = currentEmployee.getFlexDays() * TimesheetData.DAYS_TO_HOURS;
+        float vacnHoursAccrued = currentEmployee.getVacationDays() * TimesheetData.DAYS_TO_HOURS;
+
+        for (TimesheetRow row : approveOrRejectTimesheet.getTimesheetRows()) {
+            if (row.getWorkPackageId().equals("FLEX")) {
+                flexConsumed += row.calculateRowTotalHours();
+            }
+            if (row.getWorkPackageId().equals("VACN")) {
+                vacnConsumed += row.calculateRowTotalHours();
+            }
+        }
+
+        // Exit if not enough accrued timeoff in Employee's bank
+        if (flexHoursAccrued - flexConsumed < 0.0f
+            || vacnHoursAccrued - vacnConsumed < 0.0f) {
+            return false;
+        }
+
+        // Convert flexConsumed to days, subtract from bank, add earned flex time
+        currentEmployee.setFlexDays(currentEmployee.getFlexDays()
+            - (flexConsumed / TimesheetData.DAYS_TO_HOURS) + flexToIncrement / TimesheetData.DAYS_TO_HOURS);
+        currentEmployee.setVacationDays(currentEmployee.getVacationDays()
+            - (vacnConsumed / TimesheetData.DAYS_TO_HOURS));
+
+        employeeEntityManager.merge(currentEmployee);
+
+        return true;
     }
 
 
