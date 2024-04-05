@@ -901,4 +901,21 @@ public class EmployeeData implements Serializable {
         };
     }
 
+    /**
+     * Gets the list of subordinates from an employee who isArchived
+     * value is false.
+     *
+     * @param employee as the employee whose subordinates list we want
+     * @return the employee's list of subordinates
+     */
+    public List<Employee> getEmployeeActiveSubordinates(Employee employee) {
+        List<Employee> subordinates = employee.getSubordinates();
+        if (subordinates == null) {
+            return null; // or return null, depending on your use case
+        }
+        return subordinates.stream()
+            .filter(subordinate -> !subordinate.isArchived())
+            .collect(Collectors.toList());
+    }
+
 }

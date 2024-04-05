@@ -64,12 +64,8 @@ public class EmployeeAssignmentData implements Serializable {
      */
     @PostConstruct
     public void init() {
-        List<Employee> employeesSource =
-            employeeData.getCurrentEmployee().getSubordinates();
-        List<Employee> activeSubordinates =
-            new java.util.ArrayList<>(employeesSource.stream()
-                .filter(subordinate -> !subordinate.isArchived())
-                .toList());
+        List<Employee> activeSubordinates = employeeData.
+            getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
         List<Employee> employeesTarget = projectData.getAssignedEmployees();
 
         List<Employee> wpEmployeesSource =
