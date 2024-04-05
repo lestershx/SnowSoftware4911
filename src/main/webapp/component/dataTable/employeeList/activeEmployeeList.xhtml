@@ -17,7 +17,7 @@
       <p:dataTable id="empListHRSAtable"
                    widgetVar="empListHRSAtable"
                    var="employee"
-                   value="#{EmployeeData.allEmployees}"
+                   value="#{EmployeeData.allActiveEmployees}"
                    styleClass="column-bordered"
                    reflow="true"
                    rows="10"
@@ -28,7 +28,7 @@
                    currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
                    rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"
                    emptyMessage="#{msgs.noEmployeesFound}"
-                   filteredValue="#{EmployeeData.filteredEmployeeList}"
+                   filteredValue="#{EmployeeData.filteredActiveEmployeeList}"
                    globalFilterFunction="#{EmployeeData.globalFilterFunction}"
       >
         <f:facet name="header">

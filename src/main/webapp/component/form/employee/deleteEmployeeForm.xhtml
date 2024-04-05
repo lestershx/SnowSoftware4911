@@ -11,17 +11,38 @@
 <h:body>
     <ui:composition>
         <h:form id="deleteEmployeeForm">
-            <p:confirmDialog widgetVar="deleteEmployeeDialog" showEffect="fade" width="300"
-                             message="#{msgs.deleteEmployee}" header="Confirm" severity="warn">
+            <p:confirmDialog widgetVar="deleteEmployeeDialog" showEffect="fade" width="350"
+                             message="#{msgs.archiveEmployeeQuestion}" header="#{msgs.archiveEmployeeHeader}" severity="warn">
                 <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
-                                 actionListener="#{EmployeeData.deleteEmployee()}"
+                                 actionListener="#{EmployeeData.archiveEmployee()}"
                                  process="@form"
-                                 oncomplete="PF('deleteEmployeeDialog').hide()"
-                                 ajax="false"/>
+                                 oncomplete="PF('deleteEmployeeDialog').hide(); PF('successArchiveEmployeeDialog').show();"
+                                 />
                 <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
                                  icon="pi pi-times"
                                  onclick="PF('deleteEmployeeDialog').hide()"/>
             </p:confirmDialog>
+        </h:form>
+
+        <!-- Message dialog for successful creation of employee -->
+        <h:form>
+            <p:dialog
+                    header="#{msgs.success}"
+                    widgetVar="successArchiveEmployeeDialog"
+                    modal="true">
+                <p:ajax
+                        event="close"
+                        oncomplete="PF('successArchiveEmployeeDialog').hide();location.reload();"/>
+                <div class="text-center">
+                    <p>#{msgs.successEmployeeArchived}</p>
+                    <p:commandButton
+                            value="#{msgs.ok}"
+                            type="button"
+                            styleClass="ui-button-secondary"
+                            icon="pi pi-check"
+                            onclick="PF('successArchiveEmployeeDialog').hide();location.reload();"/>
+                </div>
+            </p:dialog>
         </h:form>
     </ui:composition>
 </h:body>

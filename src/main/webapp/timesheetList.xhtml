@@ -6,6 +6,7 @@
       xmlns:f="http://xmlns.jcp.org/jsf/core"
 >
 <f:metadata>
+  <f:viewAction action="#{NavigationBar.loginCheck()}"/>
   <f:viewAction action="#{TimesheetData.initializeList(EmployeeData.currentEmployee.employeeId)}"/>
   <f:viewAction action="#{WorkPackageData.getEmployeeWorkPackages(EmployeeData.currentEmployee.employeeId)}"/>
   <f:viewAction action="#{ProjectData.initializeList()}"/>

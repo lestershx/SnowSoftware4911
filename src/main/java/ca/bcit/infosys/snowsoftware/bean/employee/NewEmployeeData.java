@@ -388,6 +388,7 @@ public class NewEmployeeData implements Serializable {
             employee.setLabourGradeId(labourGradeId);
             employee.setHumanResource(isHumanResource);
             employee.setSystemAdmin(isSystemAdmin);
+            employee.setIsArchived(false);
 
             employeeEntityManager.persist(employee);
 
@@ -408,7 +409,8 @@ public class NewEmployeeData implements Serializable {
         }
 
         employeeData.refreshList();
-        return "employeeList.xhtml";
+        employeeData.changeEmployeeList(false, 0);
+        return "";
     }
 
     /**
