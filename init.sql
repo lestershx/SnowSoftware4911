@@ -309,9 +309,10 @@ SET supervisorId = 1
 WHERE employeeId > 1 AND employeeId < 5;
 
 -- Populating timesheet approver data
-INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
-                                                                                    (10, 1), (1, 2), (1, 3), (1, 4), (10, 5), (10, 6),
-                                                                                    (10, 7), (10, 8), (10, 9), (10, 10), (10, 11);
+INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId)
+VALUES
+    (10, 1), (1, 2), (1, 3), (1, 4), (10, 5), (10, 6),
+    (10, 7), (10, 8), (10, 9), (10, 10), (10, 11);
 
 -- Populating Timesheet data
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
