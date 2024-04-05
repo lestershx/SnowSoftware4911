@@ -1,11 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-      xmlns:f="http://xmlns.jcp.org/jsf/core">
-<f:view>
-    <h:outputLabel value="approve timesheet"/>
-</f:view>
+      xmlns:f="http://xmlns.jcp.org/jsf/core" 
+>
+
+<f:metadata>
+  <f:viewAction action="#{NavigationBar.loginCheck()}"/>
+</f:metadata>
+
+<h:head>
+    <title>IGNORED</title>
+</h:head>
+<h:body>
+    <ui:composition template="/template/masterTemplate.xhtml">
+        <ui:define name="windowTitle">
+            #{msgs.timesheetApprovalTitle}
+        </ui:define>
+        <ui:define name="navigation">
+            <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
+        </ui:define>
+        <ui:define name="content">
+            <div>
+                <div class="flex flex-row w-full justify-content-between">
+                    <h1>#{msgs.approvalTs}</h1>
+                </div>
+                <h:panelGroup id="projectListContent">
+                    <ui:include src="/component/dataTable/timesheet/approveTimesheets.xhtml"/>
+                </h:panelGroup>
+            </div>
+
+            <!-- Approve Timesheet Dialog -->
+            <ui:include src="/component/form/approveTimesheet/confirmApproveTimesheet.xhtml" />
+            <!-- Reject Timesheet dialog -->
+            <ui:include src="/component/form/approveTimesheet/confirmRejectTimesheet.xhtml" />
+        </ui:define>
+        <ui:define name="footer">
+            <ui:include src="/component/footer/footer.xhtml"/>
+        </ui:define>
+    </ui:composition>
+</h:body>
 </html>

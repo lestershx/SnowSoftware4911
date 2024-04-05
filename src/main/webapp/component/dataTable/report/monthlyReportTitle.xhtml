@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <h:form id="monthlyReportTitleForm">
+        <p:breadCrumb homeDisplay="false">
+          <p:menuitem value="#{msgs.reportPageTitle}" url="" disabled="true" />
+
+          <p:menuitem
+            value="#{msgs.monthlyReportPageTitle}"
+            url="/4911snowsoftware/monthlyReport.xhtml"
+          />
+        </p:breadCrumb>
+      </h:form>
+    </ui:composition>
+  </h:body>
+</html>

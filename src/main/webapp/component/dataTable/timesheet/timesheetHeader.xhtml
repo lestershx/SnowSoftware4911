@@ -8,13 +8,14 @@
 </h:head>
 <h:body>
   <ui:composition>
-    <h:panelGrid columns="6" class="w-8">
+    <h:panelGrid columns="6" class="w-8 pb-4">
       <!-- Employee Name -->
-      <p:outputLabel value="#{msgs.empName}"/>
-      <h:outputText value="#{EmployeeData.currentEmployee.firstName} #{EmployeeData.currentEmployee.lastName}"/>
+      <p:outputLabel value="#{msgs.empName}#{msgs.semicolon}"/>
+      <h:outputText value="#{TimesheetData.getTimesheetOwner(TimesheetData.currentTimesheet).firstName}
+      #{TimesheetData.getTimesheetOwner(TimesheetData.currentTimesheet).lastName}"/>
       <!-- Employee Number -->
       <p:outputLabel value="#{msgs.empNum}"/>
-      <h:outputText value="#{EmployeeData.currentEmployee.employeeId}"/>
+      <h:outputText value="#{TimesheetData.getTimesheetOwner(TimesheetData.currentTimesheet).employeeId}"/>
       <!-- Version Number -->
       <p:outputLabel value="#{msgs.version}"/>
       <h:outputText value="#{TimesheetData.currentTimesheet.versionId}"/>

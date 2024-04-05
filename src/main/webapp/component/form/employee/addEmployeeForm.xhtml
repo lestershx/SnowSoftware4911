@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="jakarta.faces.facelets"
+>
+<h:head>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="registerForm.css"/>
+</h:head>
+<h:body>
+  <ui:composition>
+    <!--Add Employee Dialog-->
+    <h:form id="addEmployeeForm">
+      <p:dialog
+          header="#{msgs.newEmployeeModal}"
+          widgetVar="dlg1"
+          modal="true"
+          minHeight="100"
+          width="620">
+        <p:ajax
+            event="close"
+            listener="#{RegisterEmployee.resetEmployeeFields()}"
+            oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"
+            update=":addEmployeeForm"/>
+
+        <!--register form-->
+        <div class="flex flex-wrap registerFormInputContainer">
+          <!--employee ID input field-->
+          <div class="field p-2 registerFormLeftInputPadding">
+              <span class="ui-float-label">
+                <p:inputText
+                    id="employeeIDRegisterInputField"
+                    class="h-3rem"
+                    value="#{RegisterEmployee.employeeID}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}">
+                  <p:ajax
+                      update="msgEmployeeIDRegisterInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                </p:inputText>
+                <p:outputLabel for="@previous" value="#{msgs.empID}"/>
+              </span>
+            <p:message
+                id="msgEmployeeIDRegisterInputField"
+                for="employeeIDRegisterInputField"/>
+          </div>
+          <!--first name input field-->
+          <div class="field p-2 registerFormLeftInputPadding">
+              <span class="ui-float-label">
+                <p:inputText
+                    id="firstNameRegisterInputField"
+                    class="h-3rem"
+                    value="#{RegisterEmployee.firstName}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}">
+                  <p:ajax
+                      update="msgFirstNameRegisterInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                </p:inputText>
+                <p:outputLabel for="@previous" value="#{msgs.firstName}"/>
+              </span>
+            <p:message
+                id="msgFirstNameRegisterInputField"
+                for="firstNameRegisterInputField"/>
+          </div>
+          <!--last name input field-->
+          <div class="field p-2">
+              <span class="ui-float-label">
+                <p:inputText
+                    id="lastNameRegisterInputField"
+                    class="h-3rem"
+                    value="#{RegisterEmployee.lastName}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}">
+                  <p:ajax
+                      update="msgLastNameRegisterInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                </p:inputText>
+                <p:outputLabel for="@previous" value="#{msgs.lastName}"/>
+              </span>
+            <p:message
+                id="msgLastNameRegisterInputField"
+                for="lastNameRegisterInputField"/>
+          </div>
+          <!--username input field-->
+          <div class="field p-2 registerFormRightInputPadding">
+              <span class="ui-float-label">
+                <p:inputText
+                    id="usernameRegisterInputField"
+                    class="h-3rem"
+                    value="#{RegisterEmployee.username}"
+                    required="true"
+                    size="23"
+                    requiredMessage="#{msgs.fieldRequired}">
+                  <p:ajax
+                      update="msgUsernameRegisterInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                </p:inputText>
+                <p:outputLabel for="@previous" value="#{msgs.username}"/>
+              </span>
+            <p:message
+                id="msgUsernameRegisterInputField"
+                for="usernameRegisterInputField"/>
+          </div>
+          <!--password input field-->
+          <div class="field p-2 registerFormLeftInputPadding">
+              <span class="ui-float-label">
+                <p:password
+                    id="passwordRegisterInputField"
+                    class="h-3rem"
+                    value="#{RegisterEmployee.password}"
+                    required="true"
+                    toggleMask="true"
+                    redisplay="true"
+                    requiredMessage="#{msgs.fieldRequired}">
+                  <p:ajax
+                      update="msgPasswordRegisterInputField"
+                      event="keyup"
+                      oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                </p:password>
+                <p:outputLabel for="@previous" value="#{msgs.password}"/>
+              </span>
+            <p:message
+                id="msgPasswordRegisterInputField"
+                for="passwordRegisterInputField"/>
+          </div>
+          <!--role checkbox field-->
+          <div class="field p-2 registerFormLeftInputPadding">
+            <p:selectOneRadio
+                id="rolesRadio"
+                styleClass="registerFormRadioButtons"
+                value="#{RegisterEmployee.selectedRole}"
+                unselectable="true">
+              <f:selectItem
+                  itemLabel="System Admin"
+                  itemValue="SYSTEM_ADMIN"/>
+              <f:selectItem
+                  itemLabel="Human Resources"
+                  itemValue="HUMAN_RESOURCES"/>
+            </p:selectOneRadio>
+          </div>
+          <!--labour grade dropdown field-->
+          <div class="field p-2 registerDropDownDiv labourGradeDiv registerFormLeftInputPadding">
+              <span class="output-label-above">
+                <p:outputLabel
+                    value="${msgs.labourGrade.toUpperCase()}"
+                    for="@next"/>
+                <p:selectOneMenu
+                    id="labourGradeDropDownField"
+                    required="true"
+                    value="#{RegisterEmployee.labourGrade}"
+                    class="h-3rem">
+                  <f:selectItems value="#{RegisterEmployee.labourGradeItems}"/>
+                </p:selectOneMenu>
+              </span>
+            <p:message for="labourGradeDropDownField"/>
+          </div>
+          <!--supervisor text search field-->
+
+          <div class="field p-2 supervisorTextSearchDropDownDiv h-4rem registerFormLeftInputPadding">
+              <span class="output-label-above">
+                <p:outputLabel
+                    value="${msgs.searchSupervisor.toUpperCase()}"
+                    for="@next"/>
+                <p:autoComplete
+                    id="supervisorTextSearchDropDown"
+                    dropdown="true"
+                    value="#{RegisterEmployee.searchSupervisorText}"
+                    completeMethod="#{EmployeeData.completeSearchSupervisorText}"
+                    scrollHeight="250"
+                    required="true"
+                    requiredMessage="#{msgs.fieldRequired}">
+                  <!-- add a p:ajax here so that when user select an option, error message disappears -->
+                  <p:ajax
+                      update="msgSupervisorTextSearchDropDown"
+                      event="change"
+                      oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                </p:autoComplete>
+              </span>
+            <p:message
+                id="msgSupervisorTextSearchDropDown"
+                for="supervisorTextSearchDropDown"/>
+          </div>
+        </div>
+        <!--Add employee button-->
+        <div class="flex flex-row-reverse">
+          <p:commandButton
+              style="margin-right: 10px"
+              value="#{msgs.create}"
+              process="@form"
+              action="#{RegisterEmployee.addEmployee()}"
+              update=":addEmployeeForm"
+              oncomplete="if (args &amp;&amp; !args.validationFailed) 
+              {PF('dlg1').hide(); PF('successAddEmployeeDialog').show();}"/>
+        </div>
+      </p:dialog>
+    </h:form>
+
+    <!-- Message dialog for successful creation of employee -->
+    <h:form>
+      <p:dialog
+          header="#{msgs.success}"
+          widgetVar="successAddEmployeeDialog"
+          modal="true">
+        <p:ajax
+            event="close"
+            oncomplete="PF('successAddEmployeeDialog').hide();location.reload();"/>
+        <div class="text-center">
+          <p>#{msgs.successEmployeeCreated}</p>
+          <p:commandButton
+              value="#{msgs.ok}"
+              type="button"
+              styleClass="ui-button-secondary"
+              icon="pi pi-check"
+              onclick="PF('successAddEmployeeDialog').hide();location.reload();"/>
+        </div>
+      </p:dialog>
+    </h:form>
+  </ui:composition>
+</h:body>
+</html>

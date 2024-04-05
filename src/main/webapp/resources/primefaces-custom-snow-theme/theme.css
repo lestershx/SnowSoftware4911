@@ -213,6 +213,10 @@ body .ui-resizable-handle {
     --primary-800: #3f607f;
     --primary-900: #2e465c;
 }
+body .bold-icon {
+    font-weight: bold;
+}
+
 body .ui-button {
     background: #73afe6;
     color: #fff;
@@ -236,6 +240,15 @@ body .ui-button.ui-state-active, body .ui-button.ui-state-down {
     background: #388edc;
     border-color: #388edc;
     color: #fff;
+}
+body .ui-button.ui-button-link {
+    display: inline;
+    font-size: 25px !important;
+    color: #73afe6 !important;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: transparent;
 }
 body .ui-button.ui-button-outlined {
     background-color: rgba(0, 0, 0, 0);
@@ -1303,7 +1316,7 @@ body .ui-datatable tfoot td {
     color: #000830;
     padding: 1rem 1rem;
     font-weight: 700;
-    text-align: left;
+    text-align: center;
     box-sizing: content-box;
 }
 body .ui-datatable>.ui-icon-arrowthick-1-s {

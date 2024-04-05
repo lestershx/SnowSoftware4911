@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>IGNORED</title>
+</h:head>
+<h:body>
+    <ui:composition>
+        <!-- This must be here for the styles to be applied -->
+        <h:head>
+            <h:outputStylesheet library="css" name="form.css"/>
+        </h:head>
+        <!--register form-->
+        <h:form id="assignEmployeeForm" styleClass="assignEmployeeForm">
+            <div class="formInputs">
+                <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
+                            itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
+                            itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
+                            showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"
+                            showSourceFilter="true" showTargetFilter="true" filterMatchMode="contains"/>
+                <!-- Message dialog for successful creation of employee -->
+                <p:dialog header="#{msgs.success}" widgetVar="successAddProjectEmployeeDialog">
+                    <div class="text-center">
+                        <p>#{msgs.successEmployeeAdded}</p>
+                        <p:commandButton
+                            value="#{msgs.ok}" type="button"
+                            styleClass="ui-button-secondary"
+                            icon="pi pi-check" onclick="location.reload();"/>
+                    </div>
+                </p:dialog>
+            </div>
+            <div class="form-button">
+                <p:commandButton value="#{msgs.assign}"
+                                 action="#{employeeAssignmentData.assignEmployees()}"
+                >
+                    <p:ajax update="assignEmployeeForm"
+                            oncomplete="PF('successAddProjectEmployeeDialog').show()"
+                            process="@form"/>
+                </p:commandButton>
+            </div>
+        </h:form>
+    </ui:composition>
+</h:body>
+</html>

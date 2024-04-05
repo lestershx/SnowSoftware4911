@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="jakarta.faces.html"
+  xmlns:f="jakarta.faces.core"
+  xmlns:p="http://primefaces.org/ui"
+  xmlns:ui="jakarta.faces.facelets"
+>
+  <h:head>
+    <title>IGNORED</title>
+  </h:head>
+  <h:body>
+    <ui:composition>
+      <!-- Header of monthlyReportTable -->
+      <div id="monthlyReportTableHeader">
+        <h1>#{msgs.monthlyReportTableTitle}</h1>
+
+        <div class="grid mb-4">
+          <!-- Current date -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.date}:</h4>
+            <h:outputText value="#{ProjectData.currentDate}" />
+          </div>
+          <!-- Report Period -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.reportPeriod}:</h4>
+            <h:outputText value="MonthlyReport.reportPeriods" />
+          </div>
+          <!-- Project Title -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.projectTitle}:</h4>
+            <h:outputText value="bean.projectTitle" />
+          </div>
+          <!-- Project ID -->
+          <div class="field col-12 lg:col-3 md:col-6">
+            <h4 class="m-0">#{msgs.projectId}:</h4>
+            <h:outputText value="bean.projectId" />
+          </div>
+        </div>
+
+      </div>
+    </ui:composition>
+  </h:body>
+</html>

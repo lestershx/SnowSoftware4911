@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="jakarta.faces.facelets"
+>
+<h:head>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="registerForm.css"/>
+</h:head>
+<h:body>
+  <ui:composition>
+    <h:form id="changeEmployeeSupervisor">
+      <p:dialog
+          responsive="true"
+          header="#{msgs.changeSupervisor}"
+          widgetVar="changeEmployeeSupervisorDialog"
+          modal="true"
+          minHeight="100"
+          width="550"
+          id="changeEmployeeSupervisorModalDialog">
+        <p:outputPanel id="change-employee-supervisor-content">
+            <div>
+              <p class="changeEmployeeText noTopPadding">
+                <span class="boldText">#{msgs.employeeName}</span>
+                <h:outputText
+                    value="#{EmployeeData.employeeToEdit.firstName}"/>
+                <h:outputText value=" "/>
+                <h:outputText value="#{EmployeeData.employeeToEdit.lastName}"/>
+              </p>
+              <p class="changeEmployeeText">
+                <span class="boldText">#{msgs.employeeId}</span>
+                <h:outputText
+                    value="#{EmployeeData.employeeToEdit.employeeId}"/>
+              </p>
+              <p class="changeEmployeeText lastTextInChangeSupervisor">
+                <span class="boldText">#{msgs.currentSupervisor}</span>
+                <h:outputText
+                    value="#{EmployeeData.getSupervisorFullName(EmployeeData.employeeToEdit)}"/>
+              </p>
+            </div>
+
+            <!--supervisor text search field-->
+            <div class="field p-2 supervisorTextSearchDropDownDiv h-3rem">
+              <span class="output-label-above">
+                <p:outputLabel
+                    value="${msgs.enterNameOfSupervisor}"
+                    for="@next"/>
+                <p:autoComplete
+                    id="changeSupervisorTextSearchDropDown"
+                    dropdown="true"
+                    value="#{EmployeeData.searchSupervisorText}"
+                    completeMethod="#{EmployeeData.completeSearchSupervisorText}"
+                    scrollHeight="250"
+                    required="true"
+                    requiredMessage="#{msgs.fieldRequired}">
+                  <p:ajax
+                      update="msgChangeSupervisorTextSearchDropDown"
+                      event="change"
+                      oncomplete="PF('changeEmployeeSupervisorDialog').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                </p:autoComplete>
+              </span>
+              <p:message
+                  id="msgChangeSupervisorTextSearchDropDown"
+                  for="changeSupervisorTextSearchDropDown"/>
+            </div>
+
+            <div class="flex flex-row-reverse">
+              <p:commandButton
+                  styleClass="edit-button"
+                  value="#{msgs.submit}"
+                  action="#{EmployeeData.changeEmployeeSupervisor()}"
+                  update="changeEmployeeSupervisor"
+                  oncomplete="if (args &amp;&amp; !args.validationFailed)  {PF('changeEmployeeSupervisorDialog').hide();
+                PF('successChangeSupervisorDialog').show();}"/>
+            </div>
+        </p:outputPanel>
+      </p:dialog>
+    </h:form>
+    <h:form>
+      <!-- Message dialog for successfully updating supervisor -->
+      <p:dialog
+          header="#{msgs.success}"
+          widgetVar="successChangeSupervisorDialog"
+          modal="true">
+        <p:ajax
+            event="close"
+            oncomplete="PF('successChangeSupervisorDialog').hide();location.reload();"/>
+        <div class="text-center">
+          <p>#{msgs.successEmployeeSupervisorUpdated}</p>
+          <p:commandButton
+              value="#{msgs.ok}"
+              type="button"
+              styleClass="ui-button-secondary"
+              icon="pi pi-check"
+              onclick="PF('successChangeSupervisorDialog').hide();location.reload();"/>
+        </div>
+      </p:dialog>
+    </h:form>
+  </ui:composition>
+</h:body>
+</html>
