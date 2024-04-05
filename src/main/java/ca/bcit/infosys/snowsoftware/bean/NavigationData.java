@@ -1,11 +1,11 @@
 package ca.bcit.infosys.snowsoftware.bean;
 
-import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.employee.LoginData;
-import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.ConfigurableNavigationHandler;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
@@ -142,7 +142,7 @@ public class NavigationData implements Serializable {
     }
 
     /**
-     * Initializes the role to employee.
+     * Initializes the links based on the current user's role.
      */
     @PostConstruct
     public void init() {
@@ -181,6 +181,92 @@ public class NavigationData implements Serializable {
         }
     }
 
+    /**
+     * Redirects to the login page if the user is not logged in.
+     */
+    public void loginCheck() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (employeeData.getCurrentEmployee() == null | !login.loginCheck().equals(LOGIN_OUTCOME)) {
+            handler.performNavigation(LOGIN_OUTCOME);
+        }
+        // Deny access to specific pages based on role
+        humanResourceAccess();
+        projectManagerAccess();
+        timesheetApproverAccess();
+        responsibleEngineerAccess();
+    }
+
+    /**
+     * Redirect to access denied page if the user is not human resource
+     * or system admin.
+     */
+    private void humanResourceAccess() {
+        // Deny access to HR only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (currentPage.contains(EMPLOYEE_OUTCOME) &&
+                (!employeeData.getCurrentEmployee().isHumanResource()
+                        && !employeeData.getCurrentEmployee().isSystemAdmin())) {
+            handler.performNavigation(accessDeniedAction());
+        }
+    }
+
+    /**
+     * Redirect to access denied page if the user is not a project manager,
+     * supervisor, timesheet approver, responsible engineer, or system admin.
+     */
+    private void projectManagerAccess() {
+        // Deny access to PM only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (!employeeData.getCurrentEmployee().isSystemAdmin()
+                && !employeeData.isCurrentEmployeeProjectManager()
+                && currentPage.contains(MONTHLY_REPORT_OUTCOME) 
+                || currentPage.contains(WEEKLY_REPORT_OUTCOME)) {
+            handler.performNavigation(accessDeniedAction());
+        }
+    }
+
+    /**
+     * Redirect to access denied page if the user is not a timesheet approver,
+     * supervisor, or system admin.
+     */
+    private void timesheetApproverAccess() {
+        // Deny access to TA only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (!employeeData.isCurrentEmployeeSupervisor()
+                && !employeeData.isCurrentEmployeeTimesheetApprover()
+                && !employeeData.getCurrentEmployee().isSystemAdmin()
+                && currentPage.contains(APPROVE_TIMESHEET_OUTCOME)) {
+            handler.performNavigation(accessDeniedAction());
+        }
+    }
+
+    /**
+     * Redirect to access denied page if the user is not a responsible engineer,
+     * or system admin.
+     */
+    private void responsibleEngineerAccess() {
+        // Deny access to RE only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (!employeeData.isCurrentEmployeeResponsibleEngineer()
+                && !employeeData.getCurrentEmployee().isSystemAdmin()
+                && currentPage.contains(STATUS_REPORT_OUTCOME)) {
+            handler.performNavigation(accessDeniedAction());
+        }
+    }
 
     /**
      * Toggles the Navigation Bar settings for the project manager.

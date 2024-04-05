@@ -44,6 +44,13 @@ import java.util.ResourceBundle;
 @SessionScoped
 public class TimesheetData implements Serializable {
 
+    /**
+     * Conversion factor for an Employee's flexDays and vacationDays to a
+     * TimesheetRow's logged flexHours and vacationHours. A full work day is
+     * defined as 8 hours (e.g., 3 flexDays = 24 hours).
+     */
+    public static final float DAYS_TO_HOURS = 8.0f;
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -63,13 +70,6 @@ public class TimesheetData implements Serializable {
      * Represents the number of hours in a day.
      */
     private static final float HOURS_IN_DAY = 24.00f;
-
-    /**
-     * Conversion factor for an Employee's flexDays and vacationDays to a
-     * TimesheetRow's logged flexHours and vacationHours. A full work day is
-     * defined as 8 hours (e.g., 3 flexDays = 24 hours).
-     */
-    private static final float DAYS_TO_HOURS = 8.0f;
 
     /**
      * The timesheetEntityManager variable is an instance of the
@@ -328,21 +328,12 @@ public class TimesheetData implements Serializable {
 
         currentTimesheet.setTotalHours(newSum);
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
+
         currentTimesheet.setFlextime(currentTimesheet.
                 calculateFlexHours(calculateEditableRowsTotalHours()));
         currentTimesheet.setModifiedDate(LocalDate.now());
 
-        /*
-         * TODO: After flexTime accrued in the currentTimesheet has been set,
-         * convert to flexDays and add to currentEmployees flexDays.
-         *
-         * !IMPORTANT!: if timesheet version is greater than 1 (ie: you are
-         * editing an old timesheet rather than creating a new one)
-         * make sure you revert/subtract the previously held flexHours from that
-         * Employee's accrued flexDays before adding the new one such that you
-         * are not simply continually adding flexDays every time you click
-         * SAVE!
-         */
+
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
         for (TimesheetRow row : temp) {
