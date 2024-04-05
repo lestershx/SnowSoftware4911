@@ -15,6 +15,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -614,7 +615,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param workPackage to convert to PersonDays
      * @return PersonDay object for the Work Package
      */
-    public PersonDay calculateExpense(WorkPackage workPackage) {
+    public PersonDay calculateExpense(WorkPackage workPackage, LocalDate d) {
         TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
                 findByWorkPackageId(workPackage.getWorkPackageId());
 
@@ -625,7 +626,12 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         */
         float[] hoursPerLGrade = new float[NUM_LABOUR_GRADES];
         for (TimesheetRow tsRow : associatedTSRows) {
-
+        	
+        	//if tsRow was authored before the input date, then ignore this row
+        	if(tsRow.getTimesheet().getCreatedDate().isAfter(d)) {
+        		continue;
+        	}
+        	
             // grade is based on the IDs of the LabourGradeRate table.
             int grade = tsRow.getTimesheet().getEmployee().getLabourGradeId();
             switch (grade) {
