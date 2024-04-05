@@ -95,7 +95,8 @@
         <!-- Delete employee -->
         <p:column width="65">
           <p:commandButton styleClass="ui-button-link bold-icon" icon="pi pi-trash"
-                           process="@this" oncomplete="PF('deleteEmployeeDialog').show()">
+                           process="@this" oncomplete="PF('deleteEmployeeDialog').show()"
+                           rendered="#{employee.employeeId ne EmployeeData.currentEmployee.employeeId}">
             <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
           </p:commandButton>
         </p:column>
