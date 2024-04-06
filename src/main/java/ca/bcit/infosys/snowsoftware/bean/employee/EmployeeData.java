@@ -330,10 +330,12 @@ public class EmployeeData implements Serializable {
      * Checks if the current employee is a project manager.
      * A project manager is an employee who has created projects.
      * 
-     * @return true if the current employee is a project manager, false otherwise
+     * @return true if the current employee
+     *         is a project manager, false otherwise
      */
     public boolean isCurrentEmployeeProjectManager() {
-        return employeeEntityManager.checkIfProjectManager(currentEmployee.getEmployeeId());
+        return employeeEntityManager.
+            checkIfProjectManager(currentEmployee.getEmployeeId());
     }
 
     /**
@@ -342,25 +344,30 @@ public class EmployeeData implements Serializable {
      * @return true if the current employee is a supervisor, false otherwise
      */
     public boolean isCurrentEmployeeSupervisor() {
-        return employeeEntityManager.checkIfSupervisor(currentEmployee.getEmployeeId());
+        return employeeEntityManager.
+            checkIfSupervisor(currentEmployee.getEmployeeId());
     }
 
     /**
      * Checks if the current employee is a timesheet approver.
      * 
-     * @return true if the current employee is a timesheet approver, false otherwise
+     * @return true if the current employee is
+     *         a timesheet approver, false otherwise
      */
     public boolean isCurrentEmployeeTimesheetApprover() {
-        return employeeEntityManager.checkIfTimesheetApprover(currentEmployee.getEmployeeId());
+        return employeeEntityManager.
+            checkIfTimesheetApprover(currentEmployee.getEmployeeId());
     }
 
     /**
      * Check if the current employee is a responsible engineer.
      * 
-     * @return true if the current employee is a responsible engineer, false otherwise
+     * @return true if the current employee is
+     *         a responsible engineer, false otherwise
      */
     public boolean isCurrentEmployeeResponsibleEngineer() {
-        return employeeEntityManager.checkIfResponsibleEngineer(currentEmployee.getEmployeeId());
+        return employeeEntityManager.
+            checkIfResponsibleEngineer(currentEmployee.getEmployeeId());
     }
 
     /**
@@ -449,7 +456,8 @@ public class EmployeeData implements Serializable {
             if (managedEmployee.getSubordinates() != null) {
                 for (Employee emp: managedEmployee.getSubordinates()) {
                     unassignSupervisor(emp.getEmployeeId());
-                    assignSupervisor(currentEmployee.getEmployeeId(), emp.getEmployeeId());
+                    assignSupervisor(currentEmployee.getEmployeeId(),
+                        emp.getEmployeeId());
                 }
             }
 
@@ -862,20 +870,21 @@ public class EmployeeData implements Serializable {
 
         Employee employee = (Employee) value;
 
-        // TODO: add this line in return for employeeId
-        //  once employeeId gets updated to string
-        // employee.getEmployeeId().contains(filterText)
+        // Convert employee ID to string for comparison
+        String employeeIdString = String.valueOf(employee.getEmployeeId());
+
         return matchesLabourGradeId(filterText, employee.getLabourGradeId())
+            || employeeIdString.contains(filterText)
             || employee.getFirstName().toLowerCase().contains(filterText)
             || employee.getLastName().toLowerCase().contains(filterText)
-            || (employee.getFirstName() + " "
-            + employee.getLastName()).toLowerCase().contains(filterText)
-            || employee.getSupervisor().getFirstName().
+            || (employee.getFirstName() + " " + employee.getLastName()).
             toLowerCase().contains(filterText)
-            || employee.getSupervisor().getLastName().
-            toLowerCase().contains(filterText)
-            || (employee.getSupervisor().getFirstName()
-            + " " + employee.getSupervisor().getLastName()).
+            || employee.getSupervisor().getFirstName().toLowerCase().
+            contains(filterText)
+            || employee.getSupervisor().getLastName().toLowerCase().
+            contains(filterText)
+            || (employee.getSupervisor().getFirstName() + " "
+            + employee.getSupervisor().getLastName()).
             toLowerCase().contains(filterText);
     }
 
@@ -911,11 +920,11 @@ public class EmployeeData implements Serializable {
     public List<Employee> getEmployeeActiveSubordinates(Employee employee) {
         List<Employee> subordinates = employee.getSubordinates();
         if (subordinates == null) {
-            return null; // or return null, depending on your use case
+            return null;
         }
-        return subordinates.stream()
-            .filter(subordinate -> !subordinate.isArchived())
-            .collect(Collectors.toList());
+        return subordinates.stream().
+            filter(subordinate -> !subordinate.isArchived()).
+            collect(Collectors.toList());
     }
 
 }
