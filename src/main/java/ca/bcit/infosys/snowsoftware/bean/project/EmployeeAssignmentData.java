@@ -223,4 +223,33 @@ public class EmployeeAssignmentData implements Serializable {
                 e.getEmployeeId());
         }
     }
+
+    /**
+     * Delegates the timesheet approval responsibilities to the selected
+     * timesheet approver(s).
+     */
+    public void assignTimesheetApprovers() {
+        timesheetApprovalData.resetAssignedEmployees(subordinate);
+        List<Employee> employeesToAdd = timesheetApprovers.getTarget();
+        Set<Employee> newTimesheetApprovers = new HashSet<>();
+
+        for (Employee e : employeesToAdd) {
+            newTimesheetApprovers.add(e);
+        }
+
+        // convert the target list to a set and set timesheet approvers
+        subordinate.setTimesheetApprovers(newTimesheetApprovers);
+
+        // assign the timesheet approvers to the subordinate
+        for (Employee e : subordinates) {
+            employeeData.assignTimesheetApprover(e, subordinate);
+        }
+    }
+
+    public void renderPicklist() {
+        List<Employee> approversTarget = employeeEntityManager.getApproversAssignedToEmployee(subordinate.getEmployeeId());
+        timesheetApprovers.setTarget(approversTarget);
+        showPicklist = true;
+        employeesSource.remove(subordinate);
+    }
 }

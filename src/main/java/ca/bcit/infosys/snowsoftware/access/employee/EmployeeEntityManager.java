@@ -460,7 +460,7 @@ public class EmployeeEntityManager implements Serializable {
         TypedQuery<Employee> query = entityManager.createQuery(
                 queryString, Employee.class
         );
-        query.setParameter(1, approverId);
-        return new HashSet<>(query.getResultList());
+        query.setParameter("empId", empId);
+        return query.getResultList();
     }
 }
