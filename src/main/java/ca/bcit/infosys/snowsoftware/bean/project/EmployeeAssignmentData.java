@@ -6,7 +6,6 @@ import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.timesheet.TimesheetApprovalData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -52,6 +51,9 @@ public class EmployeeAssignmentData implements Serializable {
     @Inject
     private WorkPackageData workPackageData;
 
+    /**
+     * Injected timesheetApprovalData to manage timesheet approvers.
+     */
     @Inject
     private TimesheetApprovalData timesheetApprovalData;
 
@@ -69,13 +71,27 @@ public class EmployeeAssignmentData implements Serializable {
      */
     private DualListModel<Employee> timesheetApprovers;
 
+    /**
+     * The employee source list which represent the employees
+     * available to be assigned as timesheet approvers for the
+     * selected employee.
+     */
     private List<Employee> employeesSource;
 
+    /**
+     * The selected employee to delegate timesheet approvers for.
+     */
     private Employee subordinate;
 
+    /**
+     * The list of employees that are assigned to the supervisor.
+     */
     private List<Employee> subordinates;
 
-
+    /**
+     * Renders the pick list to assign timesheet approvers for
+     * an employee.
+     */
     private boolean showPicklist;
 
     /**
@@ -92,7 +108,8 @@ public class EmployeeAssignmentData implements Serializable {
 
         List<Employee> wpEmployeesSource =
             workPackageData.getEmployeesNotAssignedToWorkPackage();
-        List<Employee> wpEmployeesTarget = workPackageData.getEmployeesAssignedToWorkPackage();
+        List<Employee> wpEmployeesTarget =
+                workPackageData.getEmployeesAssignedToWorkPackage();
 
         Employee projectManager = projectData.getProjectManager();
         activeSubordinates.remove(projectManager);
@@ -103,22 +120,34 @@ public class EmployeeAssignmentData implements Serializable {
         employees = new DualListModel<>(activeSubordinates, employeesTarget);
         wpEmployees = new DualListModel<>(wpEmployeesSource, wpEmployeesTarget);
 
-        subordinates = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
+        subordinates = employeeData.
+                getEmployeeActiveSubordinates(employeeData.
+                        getCurrentEmployee());
 
         employeesSource = employeeData.getAllActiveEmployees();
         employeesSource.remove(employeeData.getCurrentEmployee());
 
-        timesheetApprovers = new DualListModel<>(employeesSource, new ArrayList<>());
+        timesheetApprovers = new DualListModel<>(
+                employeesSource, new ArrayList<>());
     }
 
+    /**
+     * Determines if the picklist renders.
+     *
+     * @return true to render the picklist, otherwise false to hide
+     */
     public boolean isShowPicklist() {
         return showPicklist;
     }
 
+    /**
+     * Sets if the picklist is to be rendered.
+     *
+     * @param showPicklist true to render the picklist, otherwise false to hide
+     */
     public void setShowPicklist(boolean showPicklist) {
         this.showPicklist = showPicklist;
     }
-
 
     /**
      * Getter for the Employees DualListModel.
@@ -156,18 +185,38 @@ public class EmployeeAssignmentData implements Serializable {
         this.wpEmployees = wpe;
     }
 
+    /**
+     * Gets the subordinate.
+     *
+     * @return the subordinate selected
+     */
     public Employee getSubordinate() {
         return subordinate;
     }
 
+    /**
+     * Sets the subordinate.
+     *
+     * @param subordinate to set
+     */
     public void setSubordinate(Employee subordinate) {
         this.subordinate = subordinate;
     }
 
+    /**
+     * Gets the list of subordinates.
+     *
+     * @return the subordinates assigned to the supervisor
+     */
     public List<Employee> getSubordinates() {
         return subordinates;
     }
 
+    /**
+     * Sets the list of subordinates for the supervisor.
+     *
+     * @param subordinates to be set
+     */
     public void setSubordinates(List<Employee> subordinates) {
         this.subordinates = subordinates;
     }
@@ -184,18 +233,10 @@ public class EmployeeAssignmentData implements Serializable {
     /**
      * Setter for the Employees DualListModel.
      *
-     * @param employees DualListModel of Employees.
+     * @param emps DualListModel of Employees.
      */
-    public void setTimesheetApprovers(DualListModel<Employee> employees) {
-        this.timesheetApprovers = employees;
-    }
-
-    public List<Employee> getEmployeesSource() {
-        return employeesSource;
-    }
-
-    public void setEmployeesSource(List<Employee> employeesSource) {
-        this.employeesSource = employeesSource;
+    public void setTimesheetApprovers(DualListModel<Employee> emps) {
+        this.timesheetApprovers = emps;
     }
 
     /**
@@ -219,7 +260,8 @@ public class EmployeeAssignmentData implements Serializable {
         List<Employee> employeesToAdd = wpEmployees.getTarget();
         for (Employee e : employeesToAdd) {
             workPackageData.assignEmployee(
-                workPackageData.getCurrentWorkPackage().getParentWorkPackageId(),
+                workPackageData.getCurrentWorkPackage().
+                        getParentWorkPackageId(),
                 e.getEmployeeId());
         }
     }
@@ -246,8 +288,14 @@ public class EmployeeAssignmentData implements Serializable {
         }
     }
 
+    /**
+     * Renders the picklist and populates it with the target list.
+     * Removes the selected employee from the source list.
+     * Sets the picklist to be rendered.
+     */
     public void renderPicklist() {
-        List<Employee> approversTarget = employeeEntityManager.getApproversAssignedToEmployee(subordinate.getEmployeeId());
+        List<Employee> approversTarget = employeeEntityManager.
+                getApproversAssignedToEmployee(subordinate.getEmployeeId());
         timesheetApprovers.setTarget(approversTarget);
         showPicklist = true;
         employeesSource.remove(subordinate);

@@ -194,7 +194,7 @@ public class EmployeeEntityManager implements Serializable {
      *
      * @return a list of all "project manager" Employee Records.
      */
-    public List<Employee> getAllProjectManagers() throws Exception {
+    public List<Employee> getAllProjectManagers() {
         try {
             String queryString = "SELECT DISTINCT e FROM Employee e "
                     + "JOIN ProjectEmployee pe "
@@ -204,8 +204,9 @@ public class EmployeeEntityManager implements Serializable {
                     createQuery(queryString, Employee.class);
             return query.getResultList();
         } catch (PersistenceException e) {
-            // Log the exception or handle it as appropriate
-            throw new PersistenceException("An error occurred while fetching project managers", e);
+            LOGGER.info(e.getMessage());
+            throw new PersistenceException(
+                    "An error occurred while fetching project managers", e);
         }
     }
 
@@ -227,7 +228,7 @@ public class EmployeeEntityManager implements Serializable {
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
             return query.getResultList().size() > 0;
-        } catch (Exception e) {
+        } catch (PersistenceException e) {
             LOGGER.info(e.getMessage());
             return false;
         }
@@ -249,7 +250,7 @@ public class EmployeeEntityManager implements Serializable {
             int result = query.getResultList().size();
             LOGGER.info("Supervising " + result + " subordinates");
             return result > 0;
-        } catch (Exception e) {
+        } catch (PersistenceException e) {
             LOGGER.info(e.getMessage());
             return false;
         }
@@ -272,7 +273,7 @@ public class EmployeeEntityManager implements Serializable {
             int result = query.getResultList().size();
             LOGGER.info("Timesheet approver for " + result + " employee(s)");
             return result > 0;
-        } catch (Exception e) {
+        } catch (PersistenceException e) {
             LOGGER.info(e.getMessage());
             return false;
         }
@@ -298,7 +299,7 @@ public class EmployeeEntityManager implements Serializable {
             Employee result = query.getSingleResult();
             LOGGER.info("Is responsible engineer? " + (result != null));
             return result != null;
-        } catch (Exception e) {
+        } catch (PersistenceException e) {
             LOGGER.info(e.getMessage());
             return false;
         }

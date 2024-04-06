@@ -320,7 +320,7 @@ public class EmployeeData implements Serializable {
      * 
      * @return List of Employees
      */
-    public List<Employee> getAllProjectManagers() throws Exception {
+    public List<Employee> getAllProjectManagers() {
         return employeeEntityManager.getAllProjectManagers();
     }
 
