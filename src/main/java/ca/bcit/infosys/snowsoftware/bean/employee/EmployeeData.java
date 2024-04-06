@@ -15,6 +15,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ import java.util.Locale;
 import java.util.Arrays;
 import java.util.Objects;
 
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -786,20 +788,17 @@ public class EmployeeData implements Serializable {
         return isUnique;
     }
 
-//    /**
-//     * Gets employees assigned to a timesheet approver.
-//     *
-//     * @return the employees assigned to a timesheet approver.
-//     */
-//    public Set<Employee> getEmployeesAssignedToApprover() {
-//        Set<Employee> employees = new HashSet<>();
-//        Set<Integer> employeeIds = employeeEntityManager.
-//            getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
-//        for (Integer eid : employeeIds) {
-//            employees.add(employeeEntityManager.find(eid));
-//        }
-//        return employees;
-//    }
+    /**
+     * Gets employees assigned to a timesheet approver.
+     *
+     * @param empId as the employee Id that
+     *               we want the timesheet approvees of
+     * @return the employees assigned to a timesheet approver.
+     */
+    public List<Employee> getEmployeesAssignedToApprover(int empId) {
+        return employeeEntityManager.
+            getEmployeesAssignedToApprover(empId);
+    }
 
     /**
      * Getter for filtered Employee List.

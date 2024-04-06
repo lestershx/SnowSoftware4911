@@ -21,9 +21,12 @@ import jakarta.persistence.PersistenceException;
 import java.io.Serial;
 import java.io.Serializable;
 import java.security.PublicKey;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Set;
 
 /**
  * The TimesheetApprovalData class handles data CRUD operations
@@ -101,17 +104,21 @@ public class TimesheetApprovalData implements Serializable {
      * @return a list of timesheets that need approval
      */
     public List<Timesheet> getTimesheetsToApprove() {
-        timesheetsToApprove = new ArrayList<>();
-        //TODO: error here, should be a get from TSApproverEmployee
+        Set<Timesheet> uniqueTimesheets = new HashSet<>();
         List<Employee> employeesToApprove = employeeData.
-            getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
+            getEmployeesAssignedToApprover(
+                employeeData.getCurrentEmployee().getEmployeeId());
 
         for (Employee emp : employeesToApprove) {
-            for (Timesheet ts : Arrays.stream(timesheetEntityManager.
-                    filterTentativeTimesheets(emp.getEmployeeId())).toList()) {
-                timesheetsToApprove.add(ts);
+            Timesheet[] tentativeTimesheets = timesheetEntityManager.
+                filterTentativeTimesheets(emp.getEmployeeId());
+            if (tentativeTimesheets != null) {
+                Collections.addAll(uniqueTimesheets, tentativeTimesheets);
             }
         }
+
+        // Convert the set to a list to maintain order
+        timesheetsToApprove = new ArrayList<>(uniqueTimesheets);
 
         return timesheetsToApprove;
     }

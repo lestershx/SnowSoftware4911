@@ -466,4 +466,26 @@ public class EmployeeEntityManager implements Serializable {
         query.setParameter("empId", empId);
         return query.getResultList();
     }
+
+    /**
+     * Gets the employees assigned to the specified timesheet approver.
+     *
+     * @param timesheetApproverId the timesheetApproverId
+     * @return the list of employees that are
+     *         assigned to the timesheet approver
+     */
+    public List<Employee> getEmployeesAssignedToApprover(
+        int timesheetApproverId) {
+        String queryString = "SELECT e FROM Employee e "
+            + "JOIN TimesheetApproverEmployee tae "
+            + "ON e.employeeId = tae.compositeId.employeeId "
+            + "WHERE tae.compositeId.timesheetApproverEmployeeId "
+            +" = :timesheetApproverId";
+
+        TypedQuery<Employee> query = entityManager.
+            createQuery(queryString, Employee.class);
+        query.setParameter("timesheetApproverId", timesheetApproverId);
+
+        return query.getResultList();
+    }
 }
