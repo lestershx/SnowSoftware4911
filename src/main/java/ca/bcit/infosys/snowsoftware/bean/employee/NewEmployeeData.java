@@ -5,7 +5,9 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
+import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
+import jakarta.faces.validator.ValidatorException;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.validation.constraints.NotBlank;
@@ -425,5 +427,29 @@ public class NewEmployeeData implements Serializable {
         labourGrade = Employee.LabourGrade.P1;
         isHumanResource = false;
         isSystemAdmin = false;
+    }
+
+    public void validateEmployeeId(FacesContext context, UIComponent component, Object value) {
+        try {
+            if (value instanceof Integer) {
+                Integer id = (Integer) value;
+                if (id < 0) {
+                    FacesMessage message = Message.getMessage(
+                        "messages", "employeeIdFormat", null);
+                    message.setSeverity(FacesMessage.SEVERITY_ERROR);
+                    throw new ValidatorException(message);
+                }
+            } else if (value instanceof String) {
+                FacesMessage message = Message.getMessage(
+                    "messages", "employeeIdFormat", null);
+                message.setSeverity(FacesMessage.SEVERITY_ERROR);
+                throw new ValidatorException(message);
+            }
+        } catch (NumberFormatException e) {
+            FacesMessage message = Message.getMessage(
+                "messages", "employeeIdFormat", null);
+            message.setSeverity(FacesMessage.SEVERITY_ERROR);
+            throw new ValidatorException(message);
+        }
     }
 }
