@@ -293,6 +293,8 @@ public class EmployeeAssignmentData implements Serializable {
         for (Employee e : newTimesheetApprovers) {
             employeeData.assignTimesheetApprover(e, subordinate);
         }
+
+        setShowPicklist(false);
     }
 
     /**
