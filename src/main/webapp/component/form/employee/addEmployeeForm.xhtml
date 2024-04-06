@@ -16,6 +16,7 @@
     <!--Add Employee Dialog-->
     <h:form id="addEmployeeForm">
       <p:dialog
+              id="addEmployeeDialog"
           header="#{msgs.newEmployeeModal}"
           widgetVar="dlg1"
           modal="true"
@@ -32,7 +33,7 @@
           <!--employee ID input field-->
           <div class="field p-2 registerFormLeftInputPadding">
               <span class="ui-float-label">
-                <p:inputText
+                <p:inputNumber
                     id="employeeIDRegisterInputField"
                     class="h-3rem"
                     value="#{RegisterEmployee.employeeID}"
@@ -45,7 +46,7 @@
                       update="msgEmployeeIDRegisterInputField"
                       event="keyup"
                       oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
-                </p:inputText>
+                </p:inputNumber>
                 <p:outputLabel for="@previous" value="#{msgs.empID}"/>
               </span>
             <p:message
@@ -202,7 +203,7 @@
               value="#{msgs.create}"
               process="@form"
               action="#{RegisterEmployee.addEmployee()}"
-              update=":addEmployeeForm"
+              update="addEmployeeDialog"
               oncomplete="if (args &amp;&amp; !args.validationFailed) 
               {PF('dlg1').hide(); PF('successAddEmployeeDialog').show();}"/>
         </div>
