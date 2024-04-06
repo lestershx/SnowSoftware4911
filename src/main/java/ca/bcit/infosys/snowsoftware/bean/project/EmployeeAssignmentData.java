@@ -7,6 +7,7 @@ import ca.bcit.infosys.snowsoftware.bean.timesheet.TimesheetApprovalData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import org.primefaces.model.DualListModel;
@@ -26,7 +27,7 @@ import java.util.Set;
  * @version 1.0
  */
 @Named("EmployeeAssignmentData")
-@RequestScoped
+@SessionScoped
 public class EmployeeAssignmentData implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
