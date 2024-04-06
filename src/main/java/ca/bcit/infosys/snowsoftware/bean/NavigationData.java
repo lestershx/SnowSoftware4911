@@ -4,6 +4,8 @@ import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.employee.LoginData;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.ConfigurableNavigationHandler;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
@@ -38,11 +40,6 @@ public class NavigationData implements Serializable {
      * Represents the outcome for the project list page.
      */
     public static final String PROJECT_OUTCOME = "projectList";
-
-    /**
-     * Represents the outcome for the work package list page.
-     */
-    public static final String WORK_PACKAGE_OUTCOME = "workPackageList";
 
     /**
      * Represents the outcome for the approve timesheet list page.
@@ -102,12 +99,6 @@ public class NavigationData implements Serializable {
     private boolean isProjectListVisible;
 
     /**
-     * Represents the visibility of the work package list tab.
-     * FIXME: This is in some of the wireframes, but unused.
-     */
-    private boolean isWorkPackageListVisible;
-
-    /**
      * Represents the visibility of the approve timesheet list tab.
      */
     private boolean isApproveTimesheetListVisible;
@@ -151,14 +142,13 @@ public class NavigationData implements Serializable {
     }
 
     /**
-     * Initializes the role to employee.
+     * Initializes the links based on the current user's role.
      */
     @PostConstruct
     public void init() {
         this.isListVisible = false;
         this.isEmployeeListVisible = false;
         this.isProjectListVisible = false;
-        this.isWorkPackageListVisible = false;
         this.isApproveTimesheetListVisible = false;
         this.isReportVisible = false;
         this.isWeeklyReportVisible = false;
@@ -169,19 +159,113 @@ public class NavigationData implements Serializable {
             if (employeeData.getCurrentEmployee().isSystemAdmin()) {
                 toggleAdminView();
             }
-            if (employeeData.getCurrentEmployee().isHumanResource()) {
+            else if (employeeData.getCurrentEmployee().isHumanResource()) {
                 toggleHumanResourceView();
+            }
+            else {
+                // Overlapping responsibilities and views
+                //Check if project manager
+                if (employeeData.isCurrentEmployeeProjectManager()) {
+                    toggleProjectManagerView();
+                }
+                // Check if supervisor or timesheet approver
+                if (employeeData.isCurrentEmployeeSupervisor()||
+                employeeData.isCurrentEmployeeTimesheetApprover()) {
+                    toggleTimesheetApproverView();
+                }
+                // Check if responsible engineer
+                if (employeeData.isCurrentEmployeeResponsibleEngineer()) {
+                    toggleResponsibleEngineerView();
+                }
             }
         }
     }
 
     /**
-     * Toggles the Navigation Bar settings for the employee manager.
+     * Redirects to the login page if the user is not logged in.
      */
-    private void toggleEmployeeManagerView() {
-        this.isListVisible = true;
-        this.isEmployeeListVisible = true;
-        this.isProjectListVisible = true;
+    public void loginCheck() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (employeeData.getCurrentEmployee() == null | !login.loginCheck().equals(LOGIN_OUTCOME)) {
+            handler.performNavigation(LOGIN_OUTCOME);
+        }
+        // Deny access to specific pages based on role
+        humanResourceAccess();
+        projectManagerAccess();
+        timesheetApproverAccess();
+        responsibleEngineerAccess();
+    }
+
+    /**
+     * Redirect to access denied page if the user is not human resource
+     * or system admin.
+     */
+    private void humanResourceAccess() {
+        // Deny access to HR only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (currentPage.contains(EMPLOYEE_OUTCOME) &&
+                (!employeeData.getCurrentEmployee().isHumanResource()
+                        && !employeeData.getCurrentEmployee().isSystemAdmin())) {
+            handler.performNavigation(accessDeniedAction());
+        }
+    }
+
+    /**
+     * Redirect to access denied page if the user is not a project manager,
+     * supervisor, timesheet approver, responsible engineer, or system admin.
+     */
+    private void projectManagerAccess() {
+        // Deny access to PM only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (!employeeData.getCurrentEmployee().isSystemAdmin()
+                && !employeeData.isCurrentEmployeeProjectManager()
+                && currentPage.contains(MONTHLY_REPORT_OUTCOME) 
+                || currentPage.contains(WEEKLY_REPORT_OUTCOME)) {
+            handler.performNavigation(accessDeniedAction());
+        }
+    }
+
+    /**
+     * Redirect to access denied page if the user is not a timesheet approver,
+     * supervisor, or system admin.
+     */
+    private void timesheetApproverAccess() {
+        // Deny access to TA only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (!employeeData.isCurrentEmployeeSupervisor()
+                && !employeeData.isCurrentEmployeeTimesheetApprover()
+                && !employeeData.getCurrentEmployee().isSystemAdmin()
+                && currentPage.contains(APPROVE_TIMESHEET_OUTCOME)) {
+            handler.performNavigation(accessDeniedAction());
+        }
+    }
+
+    /**
+     * Redirect to access denied page if the user is not a responsible engineer,
+     * or system admin.
+     */
+    private void responsibleEngineerAccess() {
+        // Deny access to RE only pages
+        FacesContext context = FacesContext.getCurrentInstance();
+        String currentPage = context.getViewRoot().getViewId();
+        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
+                .getNavigationHandler();
+        if (!employeeData.isCurrentEmployeeResponsibleEngineer()
+                && !employeeData.getCurrentEmployee().isSystemAdmin()
+                && currentPage.contains(STATUS_REPORT_OUTCOME)) {
+            handler.performNavigation(accessDeniedAction());
+        }
     }
 
     /**
@@ -193,7 +277,6 @@ public class NavigationData implements Serializable {
         this.isMonthlyReportVisible = true;
         this.isListVisible = true;
         this.isProjectListVisible = true;
-        this.isEmployeeListVisible = true;
     }
 
     /**
@@ -203,7 +286,6 @@ public class NavigationData implements Serializable {
         this.isListVisible = true;
         this.isEmployeeListVisible = true;
         this.isProjectListVisible = true;
-        this.isWorkPackageListVisible = true;
         this.isApproveTimesheetListVisible = true;
         this.isReportVisible = true;
         this.isWeeklyReportVisible = true;
@@ -217,7 +299,6 @@ public class NavigationData implements Serializable {
     private void toggleHumanResourceView() {
         this.isListVisible = true;
         this.isEmployeeListVisible = true;
-        this.isWorkPackageListVisible = true;
     }
 
     /**
@@ -273,15 +354,6 @@ public class NavigationData implements Serializable {
      */
     public boolean isProjectListVisible() {
         return isProjectListVisible;
-    }
-
-    /**
-     * Returns the visibility of the work package list tab.
-     *
-     * @return boolean
-     */
-    public boolean isWorkPackageListVisible() {
-        return isWorkPackageListVisible;
     }
 
     /**
@@ -348,15 +420,6 @@ public class NavigationData implements Serializable {
     }
 
     /**
-     * Navigate to the work package list page.
-     *
-     * @return String outcome
-     */
-    public String workPackageListAction() {
-        return WORK_PACKAGE_OUTCOME;
-    }
-
-    /**
      * Navigates to the timesheet approval page.
      *
      * @return String outcome
@@ -418,4 +481,5 @@ public class NavigationData implements Serializable {
     public String accessDeniedAction() {
         return ACCESS_DENIED_OUTCOME;
     }
+
 }

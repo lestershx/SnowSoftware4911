@@ -19,22 +19,22 @@
           <!-- Current date -->
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.date}:</h4>
-            <h:outputText value="bean.currentDate" />
+            <h:outputText value="#{ProjectData.currentDate}" />
           </div>
           <!-- Report Period -->
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.reportPeriod}:</h4>
-            <h:outputText value="bean.reportPeriod" />
+            <h:outputText value="#{MonthlyReport.headerData['reportPeriod']}" />
           </div>
           <!-- Project Title -->
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.projectTitle}:</h4>
-            <h:outputText value="bean.projectTitle" />
+            <h:outputText value="#{MonthlyReport.headerData['projectTitle']}" />
           </div>
           <!-- Project ID -->
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.projectId}:</h4>
-            <h:outputText value="bean.projectId" />
+            <h:outputText value="#{MonthlyReport.headerData['projectId']}" />
           </div>
         </div>
 

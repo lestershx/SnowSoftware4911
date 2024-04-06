@@ -18,27 +18,27 @@
         <div class="grid mb-4">
           <div class="field col-6 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.date}:</h4>
-            <h:outputText value="bean.currentDate" />
+            <h:outputText value="#{WeeklyReport.headerData['currentDate']}" />
           </div>
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.startDate}:</h4>
-            <h:outputText value="bean.startDate" />
+            <h:outputText value="#{WeeklyReport.headerData['startDate']}" />
           </div>
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.endDate}:</h4>
-            <h:outputText value="bean.endDate" />
+            <h:outputText value="#{WeeklyReport.headerData['endDate']}" />
           </div>
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.projectTitle}:</h4>
-            <h:outputText value="bean.projectTitle" />
+            <h:outputText value="#{WeeklyReport.headerData['projectTitle']}" />
           </div>
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.projectID}:</h4>
-            <h:outputText value="bean.currentProject.projectId" />
+            <h:outputText value="#{WeeklyReport.headerData['projectId']}" />
           </div>
           <div class="field col-12 lg:col-3 md:col-6">
             <h4 class="m-0">#{msgs.projectManager}:</h4>
-            <h:outputText value="bean.projectManager" />
+            <h:outputText value="#{WeeklyReport.headerData['projectManager']}" />
           </div>
         </div>
       </div>

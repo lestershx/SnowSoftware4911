@@ -145,7 +145,9 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
-     * Retrieve all employees associated to a project.
+     * Retrieve all employees associated to a project given the
+     * currentEmployee (usually supervisor).
+     *
      * @param projectId the id of the project
      * @param currentEmployee the currentEmployee
      * @return a list of ProjectEmployee objects
@@ -161,6 +163,23 @@ public class ProjectEntityManager implements Serializable {
             queryString, Employee.class);
         query.setParameter("projectId", projectId);
         query.setParameter("currentUser", currentEmployee);
+        return query.getResultList();
+    }
+
+    /**
+     * Retrieve all employees associated to a project.
+     *
+     * @param projectId the id of the project
+     * @return a list of ProjectEmployee objects
+     */
+    public List<Employee> getAllEmployeesByProject(String projectId) {
+        String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe "
+            + "ON e.employeeId = pe.compositeId.employeeId "
+            + "WHERE pe.compositeId.projectId = :projectId "
+            + "AND pe.associatedType = 'ASSIGNED'";
+        TypedQuery<Employee> query = entityManager.createQuery(
+            queryString, Employee.class);
+        query.setParameter("projectId", projectId);
         return query.getResultList();
     }
 
@@ -212,16 +231,22 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
-     * Remove all "ASSIGNED" Employees from the given Project.
+     * Remove all "ASSIGNED" Employees from the given Project under
+     * the current supervisor.
      *
      * @param pid the project id that you want to remove Employees
      *            from.
+     * @param supervisor the supervisor of the Employee
      */
-    public void removeAllEmployeesFromProject(String pid) {
+    public void removeAllEmployeesFromProject(String pid, Employee supervisor) {
         entityManager.createQuery("DELETE FROM ProjectEmployee pe "
                 + "WHERE pe.compositeId.projectId = :pid "
-                + "AND pe.associatedType = 'ASSIGNED'").
-            setParameter("pid", pid).executeUpdate();
+                + "AND pe.associatedType = 'ASSIGNED' "
+                + "AND pe.compositeId.employeeId IN "
+                + "(SELECT e.employeeId FROM Employee e "
+                + "WHERE e.supervisor = :supervisor)").
+            setParameter("pid", pid).
+            setParameter("supervisor", supervisor).executeUpdate();
     }
 
     /**

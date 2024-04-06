@@ -15,15 +15,15 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.ArrayList;
-import java.util.Set;
-import java.util.HashSet;
 import java.util.Locale;
 import java.util.Arrays;
 import java.util.Objects;
 
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -115,15 +115,39 @@ public class EmployeeData implements Serializable {
     private String searchSupervisorText;
 
     /**
-     * Represents a list of employees visible for Human Resources
-     * and System Admin Users.
+     * Represents a list of active employees visible for Human
+     * Resources and System Admin Users.
      */
-    private List<Employee> employeeList;
+    private List<Employee> activeEmployeeList;
 
     /**
-     * Represents a list of employees that have gotten filtered by the search.
+     * Represents a list of active employees that have
+     * gotten filtered by the search.
      */
-    private List<Employee> filteredEmployeeList;
+    private List<Employee> filteredActiveEmployeeList;
+
+    /**
+     * Represents a list of un active employees visible for Human
+     * Resources and System Admin Users.
+     */
+    private List<Employee> unActiveEmployeeList;
+
+    /**
+     * Represents a list of un active employees
+     * that have gotten filtered by the search.
+     */
+    private List<Employee> filteredUnActiveEmployeeList;
+
+    /**
+     * The current active filter tab for filtering employees.
+     */
+    private int activeIndex;
+
+    /**
+     * Used to check if should render archive employee
+     * list or not.
+     */
+    private boolean showArchiveEmployeeList;
 
     /**
      * Getter for the currentEmployee.
@@ -222,13 +246,128 @@ public class EmployeeData implements Serializable {
     }
 
     /**
-     * Returns all employees required in view based on role.
+     * Returns all active employees required in view based on role.
      *
      * @return List of Employees
      */
-    public List<Employee> getAllEmployees() {
-        this.employeeList = employeeEntityManager.getAllEmployees();
-        return employeeList;
+    public List<Employee> getAllActiveEmployees() {
+        this.activeEmployeeList = employeeEntityManager.getAllActiveEmployees();
+        return activeEmployeeList;
+    }
+
+    /**
+     * Returns all un active employees required in view based on role.
+     *
+     * @return List of Employees
+     */
+    public List<Employee> getAllUnActiveEmployees() {
+        this.unActiveEmployeeList = employeeEntityManager.
+            getAllUnActiveEmployees();
+        return unActiveEmployeeList;
+    }
+
+    /**
+     * Gets the current active filter tab index.
+     *
+     * @return the active filter tab index
+     */
+    public int getActiveIndex() {
+        return activeIndex;
+    }
+
+    /**
+     * Sets the current active filter tab index.
+     *
+     * @param activeIndex to set
+     */
+    public void setActiveIndex(int activeIndex) {
+        this.activeIndex = activeIndex;
+    }
+
+    /**
+     * Gets showArchiveEmployeeList value.
+     *
+     * @return boolean if to show archive employee list
+     */
+    public boolean isShowArchiveEmployeeList() {
+        return showArchiveEmployeeList;
+    }
+
+    /**
+     * Sets the showArchiveEmployeeList value.
+     *
+     * @param showArchiveEmployeeList to set
+     */
+    public void setShowArchiveEmployeeList(boolean showArchiveEmployeeList) {
+        this.showArchiveEmployeeList = showArchiveEmployeeList;
+    }
+
+    /**
+     * Used to select which employee list to view.
+     *
+     * @param showArchiveEmpList to set showArchiveEmployeeList
+     * @param activeInd as the index to set
+     * @return success string to reload the page
+     */
+    public String changeEmployeeList(
+        boolean showArchiveEmpList, int activeInd) {
+        setActiveIndex(activeInd);
+        setShowArchiveEmployeeList(showArchiveEmpList);
+        return "success";
+    }
+
+    /**
+     * Returns all employees who are project managers.
+     * That means that the employees have created projects.
+     * 
+     * @return List of Employees
+     */
+    public List<Employee> getAllProjectManagers() {
+        return employeeEntityManager.getAllProjectManagers();
+    }
+
+    /**
+     * Checks if the current employee is a project manager.
+     * A project manager is an employee who has created projects.
+     * 
+     * @return true if the current employee
+     *         is a project manager, false otherwise
+     */
+    public boolean isCurrentEmployeeProjectManager() {
+        return employeeEntityManager.
+            checkIfProjectManager(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Checks if the current employee is a supervisor.
+     * 
+     * @return true if the current employee is a supervisor, false otherwise
+     */
+    public boolean isCurrentEmployeeSupervisor() {
+        return employeeEntityManager.
+            checkIfSupervisor(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Checks if the current employee is a timesheet approver.
+     * 
+     * @return true if the current employee is
+     *         a timesheet approver, false otherwise
+     */
+    public boolean isCurrentEmployeeTimesheetApprover() {
+        return employeeEntityManager.
+            checkIfTimesheetApprover(currentEmployee.getEmployeeId());
+    }
+
+    /**
+     * Check if the current employee is a responsible engineer.
+     * 
+     * @return true if the current employee is
+     *         a responsible engineer, false otherwise
+     */
+    public boolean isCurrentEmployeeResponsibleEngineer() {
+        return employeeEntityManager.
+            checkIfResponsibleEngineer(currentEmployee.getEmployeeId());
     }
 
     /**
@@ -250,6 +389,8 @@ public class EmployeeData implements Serializable {
                 equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
         employeeToEdit.setSystemAdmin(Objects.
                 equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
+
+        employeeToEdit.setIsArchived(false);
 
         // TODO: need to fix message for no labour grade selected
         switch (employeeToEditLabourGrade) {
@@ -299,12 +440,44 @@ public class EmployeeData implements Serializable {
         }
     }
 
+    /**
+     * Archives an Employee record from the database.
+     *
+     * @return a string for navigation
+     */
+    public String archiveEmployee() {
+        if (employeeToEdit != null) {
+            // Retrieve the managed entity or reattach it if detached
+            Employee managedEmployee = employeeEntityManager.
+                find(employeeToEdit.getEmployeeId());
+            // Archive the entity
+            employeeEntityManager.archive(managedEmployee);
+
+            if (managedEmployee.getSubordinates() != null) {
+                for (Employee emp: managedEmployee.getSubordinates()) {
+                    unassignSupervisor(emp.getEmployeeId());
+                    assignSupervisor(currentEmployee.getEmployeeId(),
+                        emp.getEmployeeId());
+                }
+            }
+
+            // Clear the reference to avoid accidental use
+            employeeToEdit = null;
+            // Refresh or update any necessary data
+            refreshList();
+
+            return "success";
+        } else {
+            return null;
+        }
+    }
+
 
     /**
      * Returns all employees required in view based on role.
      */
     public void refreshList() {
-        employeeEntityManager.getAllEmployees();
+        employeeEntityManager.getAllActiveEmployees();
     }
 
     /**
@@ -324,13 +497,23 @@ public class EmployeeData implements Serializable {
     }
 
     /**
-     * Clears the list of employees.
+     * Clears the list of active employees.
      */
-    public void clearEmployeeList() {
-        if (employeeList == null) {
+    public void clearActiveEmployeeList() {
+        if (activeEmployeeList == null) {
             return;
         }
-        employeeList.clear();
+        activeEmployeeList.clear();
+    }
+
+    /**
+     * Clears the list unactive of employees.
+     */
+    public void clearUnActiveEmployeeList() {
+        if (unActiveEmployeeList == null) {
+            return;
+        }
+        unActiveEmployeeList.clear();
     }
 
     /**
@@ -419,8 +602,8 @@ public class EmployeeData implements Serializable {
      * @param employee as an employee object
      */
     public void assignTimesheetApprover(Employee tsApp, Employee employee) {
-        employeeEntityManager.assignSupervisor(tsApp.getEmployeeId(),
-                employee.getEmployeeId());
+        employeeEntityManager.assignTimesheetApprover(tsApp.getEmployeeId(),
+            employee.getEmployeeId());
     }
 
     /**
@@ -472,7 +655,8 @@ public class EmployeeData implements Serializable {
      */
     public List<String> completeSearchSupervisorText(String supervisorName) {
         String queryLowerCase = supervisorName.toLowerCase();
-        List<Employee> employees = employeeEntityManager.getAllEmployees();
+        List<Employee> employees = employeeEntityManager.
+            getAllActiveEmployees();
 
         // This is to change the output of the list to be:
         // 1 - firstName lastName
@@ -600,7 +784,7 @@ public class EmployeeData implements Serializable {
     public boolean checkEmployeeIDUnique(int eid) {
         List<Integer> employeeIDs = new ArrayList<>();
         boolean isUnique = true;
-        for (Employee e : employeeEntityManager.getAllEmployees()) {
+        for (Employee e : employeeEntityManager.getAllActiveEmployees()) {
             employeeIDs.add(e.getEmployeeId());
         }
         for (int id : employeeIDs) {
@@ -615,16 +799,55 @@ public class EmployeeData implements Serializable {
     /**
      * Gets employees assigned to a timesheet approver.
      *
+     * @param empId as the approver's employee Id that
+     *              we want the timesheet approvees of
      * @return the employees assigned to a timesheet approver.
      */
-    public Set<Employee> getEmployeesAssignedToApprover() {
-        Set<Employee> employees = new HashSet<>();
-        Set<Integer> employeeIds = employeeEntityManager.
-            getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
-        for (Integer eid : employeeIds) {
-            employees.add(employeeEntityManager.find(eid));
+    public List<Employee> getEmployeesAssignedToApprover(int empId) {
+        return employeeEntityManager.
+            getEmployeesAssignedToApprover(empId);
+    }
+
+    /**
+     * Gets approvers assigned to a employee.
+     *
+     * @param empId as the employee Id that
+     *              we want the timesheet approvers of
+     * @return the employees assigned to a timesheet approver.
+     */
+    public List<Employee> getApproversAssignedToEmployee(int empId) {
+        return employeeEntityManager.
+            getApproversAssignedToEmployee(empId);
+    }
+
+    /**
+     * Gets list of timesheet approvers that are unassigned to a user.
+     *
+     * @param empnum employee id of the employee whose timesheet
+     *               approvers we want to filter
+     * @return list of unassigned timesheet approvers for the employee
+     */
+    public List<Employee> filterUnassignedTimesheetApprovers(int empnum) {
+        List<Employee> unassignedTimesheetApprovers = new ArrayList<>();
+        List<Employee> allActiveEmployees =
+            getAllActiveEmployees();
+        List<Employee> assignedTimesheetApprovers =
+            getApproversAssignedToEmployee(empnum);
+
+        // Create a set to store employee
+        Set<Integer> assignedEmployeeIds = new HashSet<>();
+        for (Employee ae : assignedTimesheetApprovers) {
+            assignedEmployeeIds.add(ae.getEmployeeId());
         }
-        return employees;
+
+        // Iterate over all active employees
+        for (Employee e : allActiveEmployees) {
+            if (!assignedEmployeeIds.contains(e.getEmployeeId())) {
+                unassignedTimesheetApprovers.add(e);
+            }
+        }
+
+        return unassignedTimesheetApprovers;
     }
 
     /**
@@ -632,18 +855,39 @@ public class EmployeeData implements Serializable {
      *
      * @return the filtered employee List
      */
-    public List<Employee> getFilteredEmployeeList() {
-        return filteredEmployeeList;
+    public List<Employee> getFilteredActiveEmployeeList() {
+        return filteredActiveEmployeeList;
     }
 
     /**
-     * Setter for filtered Employee List.
+     * Setter for filtered active Employee List.
      *
-     * @param filteredEmployeeList the list that we want the filtered list to be
+     * @param filteredActiveEmployeeList the list that we want
+     *                                   the filtered list to be
      */
-    public void setFilteredEmployeeList(
-        List<Employee> filteredEmployeeList) {
-        this.filteredEmployeeList = filteredEmployeeList;
+    public void setFilteredActiveEmployeeList(
+        List<Employee> filteredActiveEmployeeList) {
+        this.filteredActiveEmployeeList = filteredActiveEmployeeList;
+    }
+
+    /**
+     * Getter for filtered un active Employee List.
+     *
+     * @return the filtered employee List
+     */
+    public List<Employee> getFilteredUnActiveEmployeeList() {
+        return filteredUnActiveEmployeeList;
+    }
+
+    /**
+     * Setter for filtered un active Employee List.
+     *
+     * @param filteredUnActiveEmployeeList the list that we want
+     *                                   the filtered list to be
+     */
+    public void setFilteredUnActiveEmployeeList(
+        List<Employee> filteredUnActiveEmployeeList) {
+        this.filteredUnActiveEmployeeList = filteredUnActiveEmployeeList;
     }
 
     /**
@@ -665,20 +909,21 @@ public class EmployeeData implements Serializable {
 
         Employee employee = (Employee) value;
 
-        // TODO: add this line in return for employeeId
-        //  once employeeId gets updated to string
-        // employee.getEmployeeId().contains(filterText)
+        // Convert employee ID to string for comparison
+        String employeeIdString = String.valueOf(employee.getEmployeeId());
+
         return matchesLabourGradeId(filterText, employee.getLabourGradeId())
+            || employeeIdString.contains(filterText)
             || employee.getFirstName().toLowerCase().contains(filterText)
             || employee.getLastName().toLowerCase().contains(filterText)
-            || (employee.getFirstName() + " "
-            + employee.getLastName()).toLowerCase().contains(filterText)
-            || employee.getSupervisor().getFirstName().
+            || (employee.getFirstName() + " " + employee.getLastName()).
             toLowerCase().contains(filterText)
-            || employee.getSupervisor().getLastName().
-            toLowerCase().contains(filterText)
-            || (employee.getSupervisor().getFirstName()
-            + " " + employee.getSupervisor().getLastName()).
+            || employee.getSupervisor().getFirstName().toLowerCase().
+            contains(filterText)
+            || employee.getSupervisor().getLastName().toLowerCase().
+            contains(filterText)
+            || (employee.getSupervisor().getFirstName() + " "
+            + employee.getSupervisor().getLastName()).
             toLowerCase().contains(filterText);
     }
 
@@ -702,6 +947,23 @@ public class EmployeeData implements Serializable {
             case "p6" -> labourGradeId == P6;
             default -> false;
         };
+    }
+
+    /**
+     * Gets the list of subordinates from an employee who isArchived
+     * value is false.
+     *
+     * @param employee as the employee whose subordinates list we want
+     * @return the employee's list of subordinates
+     */
+    public List<Employee> getEmployeeActiveSubordinates(Employee employee) {
+        List<Employee> subordinates = employee.getSubordinates();
+        if (subordinates == null) {
+            return null;
+        }
+        return subordinates.stream().
+            filter(subordinate -> !subordinate.isArchived()).
+            collect(Collectors.toList());
     }
 
 }

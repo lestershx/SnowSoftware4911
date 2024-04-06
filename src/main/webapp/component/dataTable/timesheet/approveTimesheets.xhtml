@@ -4,7 +4,6 @@
       xmlns:f="jakarta.faces.core"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:util="jakarta.faces.composite/util"
 >
 <h:head>
     <title>IGNORED</title>
@@ -13,7 +12,7 @@
 <h:body>
   <ui:composition>
     <h:form id="approvalTimesheet-form">
-        <p:growl id="msgs" showdetail="true"/>
+        <p:growl id="msgs" showDetail="true" autoUpdate="true" life="7000"/>
         <p:dataTable id="approvalTimesheet" var="ts"
                      value="#{TimesheetApprovalData.timesheetsToApprove}"
                      styleClass="column-bordered"

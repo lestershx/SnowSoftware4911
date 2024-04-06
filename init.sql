@@ -23,10 +23,10 @@ CREATE TABLE Employee
     vacationDays        FLOAT,
     isHumanResource     BOOLEAN,
     isSystemAdmin       BOOLEAN,
+    isArchived          BOOLEAN,
     supervisorId INT,
     encryptedPrivateKey TEXT,
     salt                TEXT,
-    FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId),
     PRIMARY KEY (employeeId)
 );
 
@@ -216,6 +216,12 @@ ALTER TABLE Employee
     ADD CONSTRAINT fk_employee_labourGradeRate
         FOREIGN KEY (labourGradeId) REFERENCES LabourGradeRate(labourGradeId) ON UPDATE CASCADE;
 
+ALTER TABLE TimesheetApproverEmployee
+    ADD CONSTRAINT fk_timesheetApproverEmployee_employee
+        FOREIGN KEY (timesheetApproverEmployeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_timesheetApproverEmployee_employee_2
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE;
+
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
         FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE;
@@ -275,22 +281,23 @@ VALUES (1, 'JS', 80),
 
 -- Populating employee data
 INSERT INTO Employee (employeeId, firstName, lastName, username, password, labourGradeId,
-                      flexDays, vacationDays, isHumanResource, isSystemAdmin,
+                      flexDays, vacationDays, isHumanResource, isSystemAdmin, isArchived,
                       supervisorId, encryptedPrivateKey, salt)
 VALUES
-    (1, 'Betty', 'Nguyen', 'uwu', 'password', 7, 1.5, 2.3, false, false,
+    (1, 'Betty', 'Nguyen', 'uwu', 'password', 7, 1.5, 2.3, false, false, false,
      NULL, NULL, NULL),
-    (2, 'Jake', 'Walker', 'jake', 'password', 1, 3.0, 11.0, false, false,
+    (2, 'Jake', 'Walker', 'jake', 'password', 1, 3.0, 11.0, false, false, false,
      NULL, NULL, NULL),
-    (3, 'Zackery', 'Aneurin', 'zackery', 'password', 1, 2.0, 12.3, false, false, NULL, NULL, NULL),
-    (4, 'Cara', 'Walls', 'cara', 'password', 3, 3.6, 13.3, false, false, NULL, NULL, NULL),
-    (5, 'Ayla', 'Moyer', 'ayla', 'password', 4, 3.5, 12.9, false, false, NULL, NULL, NULL),
-    (6, 'Owen', 'Thomas', 'owen', 'password', 5, 3.3, 13.4, false, false, NULL, NULL, NULL),
-    (7, 'Lillian', 'Ray', 'lillian', 'password', 6, 2.3, 13.2, false, false, NULL, NULL, NULL),
-    (8, 'Richie', 'Houston', 'richie', 'password', 7, 4.9, 10.2, false, false, NULL, NULL, NULL),
-    (9, 'SA', 'SA', 'SA', 'password', 1, 5.3, 11.1, false, true, NULL, NULL, NULL),
-    (10, 'HR', 'HR', 'HR', 'test', 1, 5.3, 11.1, true, false, NULL, NULL, NULL),
-    (11, 'HR2', 'HR2', 'HR2', 'password', 1, 3.3, 4.4, true, false, NULL, NULL, NULL);
+    (3, 'Zackery', 'Aneurin', 'zackery', 'password', 1, 2.0, 12.3, false, false, false, NULL, NULL, NULL),
+    (4, 'Cara', 'Walls', 'cara', 'password', 3, 3.6, 13.3, false, false, false, NULL, NULL, NULL),
+    (5, 'Ayla', 'Moyer', 'ayla', 'password', 4, 3.5, 12.9, false, false, false, NULL, NULL, NULL),
+    (6, 'Owen', 'Thomas', 'owen', 'password', 5, 3.3, 13.4, false, false, false, NULL, NULL, NULL),
+    (7, 'Lillian', 'Ray', 'lillian', 'password', 6, 2.3, 13.2, false, false, false, NULL, NULL, NULL),
+    (8, 'Richie', 'Houston', 'richie', 'password', 7, 4.9, 10.2, false, false, false, NULL, NULL, NULL),
+    (9, 'SA', 'SA', 'SA', 'password', 1, 5.3, 11.1, false, true, false, NULL, NULL, NULL),
+    (10, 'HR', 'HR', 'HR', 'test', 1, 5.3, 11.1, true, false, false, NULL, NULL, NULL),
+    (11, 'HR2', 'HR2', 'HR2', 'password', 1, 3.3, 4.4, true, false, false, NULL, NULL, NULL),
+    (12, 'archiveTest', 'archiveTest', 'archiveTest', 'password', 1, 3.3, 4.4, false, false, true, NULL, NULL, NULL);
 
 -- Setting all employee's supervisor to be 'HR'
 UPDATE Employee
@@ -299,10 +306,11 @@ SET supervisorId = 10;
 -- Setting first 4 employee's supervisor to be 'Betty'
 UPDATE Employee
 SET supervisorId = 1
-WHERE employeeId < 5;
+WHERE employeeId > 1 AND employeeId < 5;
 
 -- Populating timesheet approver data
-INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
+INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId)
+VALUES
     (10, 1), (1, 2), (1, 3), (1, 4), (10, 5), (10, 6),
     (10, 7), (10, 8), (10, 9), (10, 10), (10, 11);
 
@@ -310,14 +318,14 @@ INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) 
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
-   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
-   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 10, 22, 72, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
-   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
-   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
-   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
+    (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
+    (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
+    (3, 3, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 10, 22, 72, 1),
+    (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+    (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+    (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
+    (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
+    (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
 
 
 -- Populating TimesheetRow data
@@ -401,14 +409,11 @@ VALUES
     ('A17', 1, 'CREATED'),
     ('A18', 1, 'CREATED'),
     ('A19', 1, 'CREATED'),
-    ('A20', 1, 'CREATED'),
-    ('A1', 9, 'ASSIGNED'),
-    ('A1', 10, 'ASSIGNED'),
-    ('A1', 11, 'ASSIGNED');
+    ('A20', 1, 'CREATED');
 
 -- Populating Budget data
 INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
-                    P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
+                       P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
 VALUES
     (1, '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 100, 100, 100, 100, 100, 100, 100, 100),
     (2, '2021-01-01', '2021-01-01', 'Jake Walker', 'Jake Walker', 100, 100, 100, 100, 100, 100, 100, 100),
@@ -502,8 +507,7 @@ VALUES
     ('A3', 1, 'ASSIGNED'),
     ('A4', 1, 'ASSIGNED'),
     ('A5', 1, 'ASSIGNED'),
-    ('A55', 1, 'ASSIGNED'),
-    ('A1', 9, 'ASSIGNED');
+    ('A55', 1, 'ASSIGNED');
 
 
 
