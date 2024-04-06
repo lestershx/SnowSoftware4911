@@ -24,6 +24,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ResourceBundle;
 
 /**
  * The WorkPackageForm class represents the form data for the work package.
@@ -323,26 +324,20 @@ public class NewWorkPackageData implements Serializable {
      * @return empty string, opens the Assign Employees dialog
      */
     public String nextAction() {
-        FacesContext context = FacesContext.getCurrentInstance();
-        Flash flash = context.getExternalContext().getFlash();
-        flash.setKeepMessages(true);
+        // TODO: delete the following code if not needed
+        // FacesContext context = FacesContext.getCurrentInstance();
+        // Flash flash = context.getExternalContext().getFlash();
+        // flash.setKeepMessages(true);
 
-        System.out.println("[NewWorkPackageData] nextAction");
         // validate the work package
-         boolean isValid = validateWorkPackage();
-         if (!isValid) {
-             context.addMessage("workPackageId",
-                     new FacesMessage(FacesMessage.SEVERITY_WARN, "Warning",
-                             "Not a valid work package id"));
+         if (!validateWorkPackage()) {
+            workPackageId = ""; //reset workPackageId so Next button remains on screen
              return "";
          }
 
         //validate the parent work package
-        boolean isParentValid = validateEligibleParent();
-         if (!isParentValid) {
-             context.addMessage("parentWorkPackageId",
-                     new FacesMessage(FacesMessage.SEVERITY_WARN, "Warning",
-                             "Not a valid parent work package id"));
+         if (!validateEligibleParent()) {
+            workPackageId = ""; //reset workPackageId so Next button remains on screen
              return "";
          }
 
@@ -412,18 +407,28 @@ public class NewWorkPackageData implements Serializable {
      * TODO: implement error message
      */
     public boolean validateWorkPackage() {
-        // validate workPackageId
-        if (workPackageId == null || workPackageId.isEmpty()) {
-            // error message
-            System.out.println("workPackageId is empty");
-
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+            context.getViewRoot().getLocale());
+        
+        if (workPackageId == null || workPackageId.isEmpty() || workPackageId.isBlank()) {
+            FacesMessage
+                message = new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "empty or blank workPackageId", bundle.getString("workPackageInvalid"));
+            context.addMessage("createWorkPackageForm:workPackageId", message);
+            
+            return false;
         }
 
         // validate packedWorkPackageId if it exists in database
         if (workPackageEntityManager.find(packWorkPackageId()) != null) {
-            // error message
-            System.out.println("workPackageId already exists");
+            FacesMessage
+                message = new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "workPackageId already exists", bundle.getString("workPackageAlreadyExists"));
+            context.addMessage("createWorkPackageForm:workPackageId", message);
+            return false;
         }
+
 
         return true;
     }
@@ -434,8 +439,17 @@ public class NewWorkPackageData implements Serializable {
      * @return true if it can be a parent, otherwise false
      */
     public boolean validateEligibleParent() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+            context.getViewRoot().getLocale());
+
         //validate if parent work package id exist
         if (workPackageEntityManager.find(parentWorkPackageId) == null) {
+            FacesMessage
+                message = new FacesMessage(FacesMessage.SEVERITY_ERROR, 
+                "parentWorkPackageId does not exist", bundle.getString("parentWPNotExists"));
+            context.addMessage("createWorkPackageForm:parentWorkPackageId", message);
+
             return false;
         }
 
@@ -444,6 +458,7 @@ public class NewWorkPackageData implements Serializable {
 
         for (TimesheetRow tsRow : associatedTSRows) {
             if (tsRow.calculateRowTotalHours() != 0) {
+                //TODO: add error message if work package already has logged hours
                 return false;
             }
         }
