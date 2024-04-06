@@ -305,6 +305,8 @@ public class EmployeeAssignmentData implements Serializable {
     public void renderPicklist() {
         List<Employee> approversTarget = employeeEntityManager.
                 getApproversAssignedToEmployee(subordinate.getEmployeeId());
+        timesheetApprovers.setSource(employeeData.
+            filterUnassignedTimesheetApprovers(subordinate.getEmployeeId()));
         timesheetApprovers.setTarget(approversTarget);
         showPicklist = true;
         employeesSource.remove(subordinate);

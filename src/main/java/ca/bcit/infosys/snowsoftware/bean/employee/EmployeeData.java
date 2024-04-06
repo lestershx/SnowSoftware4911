@@ -791,13 +791,55 @@ public class EmployeeData implements Serializable {
     /**
      * Gets employees assigned to a timesheet approver.
      *
-     * @param empId as the employee Id that
-     *               we want the timesheet approvees of
+     * @param empId as the approver's employee Id that
+     *              we want the timesheet approvees of
      * @return the employees assigned to a timesheet approver.
      */
     public List<Employee> getEmployeesAssignedToApprover(int empId) {
         return employeeEntityManager.
             getEmployeesAssignedToApprover(empId);
+    }
+
+    /**
+     * Gets approvers assigned to a employee.
+     *
+     * @param empId as the employee Id that
+     *              we want the timesheet approvers of
+     * @return the employees assigned to a timesheet approver.
+     */
+    public List<Employee> getApproversAssignedToEmployee(int empId) {
+        return employeeEntityManager.
+            getApproversAssignedToEmployee(empId);
+    }
+
+    /**
+     * Gets list of timesheet approvers that are unassigned to a user.
+     *
+     * @param empnum employee id of the employee whose timesheet
+     *               approvers we want to filter
+     * @return list of unassigned timesheet approvers for the employee
+     */
+    public List<Employee> filterUnassignedTimesheetApprovers(int empnum) {
+        List<Employee> unassignedTimesheetApprovers = new ArrayList<>();
+        List<Employee> allActiveEmployees =
+            getAllActiveEmployees();
+        List<Employee> assignedTimesheetApprovers =
+            getApproversAssignedToEmployee(empnum);
+
+        // Create a set to store employee
+        Set<Integer> assignedEmployeeIds = new HashSet<>();
+        for (Employee ae : assignedTimesheetApprovers) {
+            assignedEmployeeIds.add(ae.getEmployeeId());
+        }
+
+        // Iterate over all active employees
+        for (Employee e : allActiveEmployees) {
+            if (!assignedEmployeeIds.contains(e.getEmployeeId())) {
+                unassignedTimesheetApprovers.add(e);
+            }
+        }
+
+        return unassignedTimesheetApprovers;
     }
 
     /**
