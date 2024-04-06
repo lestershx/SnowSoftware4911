@@ -27,7 +27,6 @@ CREATE TABLE Employee
     supervisorId INT,
     encryptedPrivateKey TEXT,
     salt                TEXT,
-    FOREIGN KEY (supervisorId) REFERENCES Employee(employeeId),
     PRIMARY KEY (employeeId)
 );
 
@@ -218,9 +217,10 @@ ALTER TABLE Employee
         FOREIGN KEY (labourGradeId) REFERENCES LabourGradeRate(labourGradeId) ON UPDATE CASCADE;
 
 ALTER TABLE TimesheetApproverEmployee
-    ADD CONSTRAINT fk_timesheetApproverEmployee_timesheetApproverEmployee
-        FOREIGN KEY (timesheetApproverEmployeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE;
-FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE;
+    ADD CONSTRAINT fk_timesheetApproverEmployee_employee
+        FOREIGN KEY (timesheetApproverEmployeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE,
+    ADD CONSTRAINT fk_timesheetApproverEmployee_employee_2
+        FOREIGN KEY (employeeId) REFERENCES Employee(employeeId) ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE Timesheet
     ADD CONSTRAINT fk_timesheet_employee
@@ -306,10 +306,11 @@ SET supervisorId = 10;
 -- Setting first 4 employee's supervisor to be 'Betty'
 UPDATE Employee
 SET supervisorId = 1
-WHERE employeeId < 5;
+WHERE employeeId > 1 AND employeeId < 5;
 
 -- Populating timesheet approver data
-INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) VALUES
+INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId)
+VALUES
     (10, 1), (1, 2), (1, 3), (1, 4), (10, 5), (10, 6),
     (10, 7), (10, 8), (10, 9), (10, 10), (10, 11);
 
@@ -317,14 +318,14 @@ INSERT INTO TimesheetApproverEmployee (timesheetApproverEmployeeId, employeeId) 
 INSERT INTO Timesheet (timesheetId, employeeId, createdDate, modifiedDate,
                        endDate, approvalStatus, overtime, flextime, totalHours, versionId)
 VALUES
-   (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
-   (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
-   (3, 3, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 10, 22, 72, 1),
-   (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
-   (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
-   (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
-   (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
-   (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
+    (1, 1, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 0, 0, 40, 1),
+    (2, 2, '2024-02-01', NULL, '2024-02-09', 'APPROVED', 7, 1, 48, 1),
+    (3, 3, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 10, 22, 72, 1),
+    (4, 4, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+    (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
+    (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
+    (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
+    (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
 
 
 -- Populating TimesheetRow data
@@ -412,7 +413,7 @@ VALUES
 
 -- Populating Budget data
 INSERT INTO PersonDay (personDayId, createdDate, modifiedDate, createdBy, modifiedBy, JSPersonDays, DSPersonDays,
-                    P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
+                       P1PersonDays, P2PersonDays, P3PersonDays, P4PersonDays, P5PersonDays, P6PersonDays)
 VALUES
     (1, '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 100, 100, 100, 100, 100, 100, 100, 100),
     (2, '2021-01-01', '2021-01-01', 'Jake Walker', 'Jake Walker', 100, 100, 100, 100, 100, 100, 100, 100),
