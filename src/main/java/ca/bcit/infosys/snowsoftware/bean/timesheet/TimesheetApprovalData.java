@@ -106,10 +106,9 @@ public class TimesheetApprovalData implements Serializable {
     @PostConstruct
     public void init() {
         timesheetsToApprove = new ArrayList<>();
-        subordinates = employeeData.getCurrentEmployee().getSubordinates();
-
-        employeesSource =
-            employeeData.getCurrentEmployee().getSubordinates();
+        subordinates = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
+        employeesSource = employeeData.getAllActiveEmployees();
+        employeesSource.remove(employeeData.getCurrentEmployee());
         timesheetApprovers = new DualListModel<>(employeesSource, new ArrayList<>());
     }
 
@@ -357,16 +356,20 @@ public class TimesheetApprovalData implements Serializable {
      * Delegates the timesheet approval responsibilities to the selected
      * timesheet approver(s).
      */
-    public void reassignTimesheetApprovers() {
+    public void assignTimesheetApprovers() {
         List<Employee> employeesToAdd = timesheetApprovers.getTarget();
         Set<Employee> newTimesheetApprovers = new HashSet<>();
+
         for (Employee e : employeesToAdd) {
             newTimesheetApprovers.add(e);
         }
+
+        // convert the target list to a set and set timesheet approvers
         subordinate.setTimesheetApprovers(newTimesheetApprovers);
 
-        for (Employee e : )
-        employeeData.assignTimesheetApprover();
-
+        // assign the timesheet approvers to the subordinate
+        for (Employee e : subordinates) {
+            employeeData.assignTimesheetApprover(e, subordinate);
+        }
     }
 }
