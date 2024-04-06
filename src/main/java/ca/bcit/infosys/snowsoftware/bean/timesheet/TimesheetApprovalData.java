@@ -86,13 +86,13 @@ public class TimesheetApprovalData implements Serializable {
      */
     private Timesheet approveOrRejectTimesheet;
 
-    /**
-     * Initializes the list of timesheets to approve.
-     */
-    @PostConstruct
-    public void init() {
-        timesheetsToApprove = new ArrayList<>();
-    }
+//    /**
+//     * Initializes the list of timesheets to approve.
+//     */
+//    @PostConstruct
+//    public void init() {
+//        timesheetsToApprove = new ArrayList<>();
+//    }
 
     /**
      * Gets the timesheets of Employees' assigned to
@@ -101,7 +101,7 @@ public class TimesheetApprovalData implements Serializable {
      * @return a list of timesheets that need approval
      */
     public List<Timesheet> getTimesheetsToApprove() {
-        timesheetsToApprove.clear();
+        timesheetsToApprove = new ArrayList<>();
         //TODO: error here, should be a get from TSApproverEmployee
         List<Employee> employeesToApprove = employeeData.
             getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
