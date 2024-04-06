@@ -38,7 +38,9 @@
                     value="#{RegisterEmployee.employeeID}"
                     required="true"
                     size="23"
-                    requiredMessage="#{msgs.fieldRequired}">
+                    requiredMessage="#{msgs.fieldRequired}"
+                    validator="#{RegisterEmployee.validateEmployeeId}"
+                    maxlength="10">
                   <p:ajax
                       update="msgEmployeeIDRegisterInputField"
                       event="keyup"
