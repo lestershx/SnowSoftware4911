@@ -18,8 +18,6 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.ArrayList;
-import java.util.Set;
-import java.util.HashSet;
 import java.util.Locale;
 import java.util.Arrays;
 import java.util.Objects;
@@ -322,7 +320,7 @@ public class EmployeeData implements Serializable {
      * 
      * @return List of Employees
      */
-    public List<Employee> getAllProjectManagers() {
+    public List<Employee> getAllProjectManagers() throws Exception {
         return employeeEntityManager.getAllProjectManagers();
     }
 
