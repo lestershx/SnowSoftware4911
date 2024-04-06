@@ -8,6 +8,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.NoResultException;
 import jakarta.transaction.Transactional;
+import jakarta.persistence.PersistenceException;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -202,8 +203,9 @@ public class EmployeeEntityManager implements Serializable {
             TypedQuery<Employee> query = entityManager.
                     createQuery(queryString, Employee.class);
             return query.getResultList();
-        } catch (Exception e) {
-            throw new Exception("An error occurred while fetching project managers", e);
+        } catch (PersistenceException e) {
+            // Log the exception or handle it as appropriate
+            throw new PersistenceException("An error occurred while fetching project managers", e);
         }
     }
 
