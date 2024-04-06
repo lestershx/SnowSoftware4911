@@ -403,7 +403,7 @@ VALUES
     ('A11', 1, 'CREATED'),
     ('A12', 1, 'CREATED'),
     ('A13', 1, 'CREATED'),
-    ('A14', 1, 'CREATED'),x
+    ('A14', 1, 'CREATED'),
     ('A15', 1, 'CREATED'),
     ('A16', 1, 'CREATED'),
     ('A17', 1, 'CREATED'),

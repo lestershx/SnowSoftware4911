@@ -271,8 +271,15 @@ public class EmployeeAssignmentData implements Serializable {
      * timesheet approver(s).
      */
     public void assignTimesheetApprovers() {
+        for (Employee employee : employeeData.getCurrentEmployee().getSubordinates()){
+            System.out.println("subordinate: " + employee);
+        }
+
         timesheetApprovalData.resetAssignedEmployees(subordinate);
         List<Employee> employeesToAdd = timesheetApprovers.getTarget();
+        for (Employee employee : employeesToAdd){
+            System.out.println("employeesToAddList: " + employee);
+        }
         Set<Employee> newTimesheetApprovers = new HashSet<>();
 
         for (Employee e : employeesToAdd) {
@@ -283,7 +290,7 @@ public class EmployeeAssignmentData implements Serializable {
         subordinate.setTimesheetApprovers(newTimesheetApprovers);
 
         // assign the timesheet approvers to the subordinate
-        for (Employee e : subordinates) {
+        for (Employee e : newTimesheetApprovers) {
             employeeData.assignTimesheetApprover(e, subordinate);
         }
     }

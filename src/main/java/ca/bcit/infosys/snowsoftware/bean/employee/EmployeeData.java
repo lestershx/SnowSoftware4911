@@ -592,8 +592,8 @@ public class EmployeeData implements Serializable {
      * @param employee as an employee object
      */
     public void assignTimesheetApprover(Employee tsApp, Employee employee) {
-        employeeEntityManager.assignSupervisor(tsApp.getEmployeeId(),
-                employee.getEmployeeId());
+        employeeEntityManager.assignTimesheetApprover(tsApp.getEmployeeId(),
+            employee.getEmployeeId());
     }
 
     /**

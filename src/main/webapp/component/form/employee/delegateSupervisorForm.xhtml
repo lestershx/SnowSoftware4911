@@ -54,16 +54,39 @@
                           showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
               <div class="flex flex-row-reverse">
                 <p:commandButton
-                    styleClass="form-button"
-                    value="#{msgs.assign}"
-                    process="@form"
-                    action="#{EmployeeAssignmentData.assignTimesheetApprovers()}"
-                    update="@form"/>
+                        styleClass="form-button"
+                        value="#{msgs.assign}"
+                        process="@form"
+                        action="#{EmployeeAssignmentData.assignTimesheetApprovers()}"
+                        oncomplete="PF('delegateSupervisorPicklist').hide(); PF('successAddTimesheetEmployeeDialog').show();"
+                />
               </div>
             </div>
           </p:dialog>
         </div>
       </div>
+    </h:form>
+
+    <!-- Message dialog for successful adding of timsheet approver for employee -->
+    <h:form>
+      <p:dialog
+              header="#{msgs.success}"
+              widgetVar="successAddTimesheetEmployeeDialog"
+              modal="true">
+        <p:ajax
+                event="close"
+                oncomplete="PF('successAddTimesheetEmployeeDialog').hide();location.reload();"/>
+        <div class="text-center">
+          <p>#{msgs.successTimesheetApproverAdded}</p>
+          <p:commandButton
+                  value="#{msgs.ok}"
+                  type="button"
+                  styleClass="ui-button-secondary"
+                  icon="pi pi-check"
+                  action="#{EmployeeAssignmentData.setShowPicklist(false)}"
+                  onclick="PF('successAddTimesheetEmployeeDialog').hide();PF('delegateSupervisorPicklist').hide();location.reload();"/>
+        </div>
+      </p:dialog>
     </h:form>
   </ui:composition>
 </h:body>

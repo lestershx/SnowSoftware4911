@@ -102,6 +102,7 @@ public class TimesheetApprovalData implements Serializable {
      */
     public List<Timesheet> getTimesheetsToApprove() {
         timesheetsToApprove.clear();
+        //TODO: error here, should be a get from TSApproverEmployee
         List<Employee> employeesToApprove = employeeData.
             getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
 
