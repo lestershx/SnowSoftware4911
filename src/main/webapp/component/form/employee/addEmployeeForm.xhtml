@@ -16,7 +16,6 @@
     <!--Add Employee Dialog-->
     <h:form id="addEmployeeForm">
       <p:dialog
-              id="addEmployeeDialog"
           header="#{msgs.newEmployeeModal}"
           widgetVar="dlg1"
           modal="true"
@@ -203,9 +202,9 @@
               value="#{msgs.create}"
               process="@form"
               action="#{RegisterEmployee.addEmployee()}"
-              update="addEmployeeDialog"
-              oncomplete="if (args &amp;&amp; !args.validationFailed) 
-              {PF('dlg1').hide(); PF('successAddEmployeeDialog').show();}"/>
+              update=":addEmployeeForm"
+              oncomplete="if (args &amp;&amp; !args.validationFailed)
+              {PF('dlg1').hide(); PF('successAddEmployeeDialog').show();} else {PF('dlg1').show();}"/>
         </div>
       </p:dialog>
     </h:form>
