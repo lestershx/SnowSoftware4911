@@ -15,15 +15,15 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.ArrayList;
-import java.util.Set;
-import java.util.HashSet;
 import java.util.Locale;
 import java.util.Arrays;
 import java.util.Objects;
 
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -602,8 +602,8 @@ public class EmployeeData implements Serializable {
      * @param employee as an employee object
      */
     public void assignTimesheetApprover(Employee tsApp, Employee employee) {
-        employeeEntityManager.assignSupervisor(tsApp.getEmployeeId(),
-                employee.getEmployeeId());
+        employeeEntityManager.assignTimesheetApprover(tsApp.getEmployeeId(),
+            employee.getEmployeeId());
     }
 
     /**
@@ -799,16 +799,55 @@ public class EmployeeData implements Serializable {
     /**
      * Gets employees assigned to a timesheet approver.
      *
+     * @param empId as the approver's employee Id that
+     *              we want the timesheet approvees of
      * @return the employees assigned to a timesheet approver.
      */
-    public Set<Employee> getEmployeesAssignedToApprover() {
-        Set<Employee> employees = new HashSet<>();
-        Set<Integer> employeeIds = employeeEntityManager.
-            getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
-        for (Integer eid : employeeIds) {
-            employees.add(employeeEntityManager.find(eid));
+    public List<Employee> getEmployeesAssignedToApprover(int empId) {
+        return employeeEntityManager.
+            getEmployeesAssignedToApprover(empId);
+    }
+
+    /**
+     * Gets approvers assigned to a employee.
+     *
+     * @param empId as the employee Id that
+     *              we want the timesheet approvers of
+     * @return the employees assigned to a timesheet approver.
+     */
+    public List<Employee> getApproversAssignedToEmployee(int empId) {
+        return employeeEntityManager.
+            getApproversAssignedToEmployee(empId);
+    }
+
+    /**
+     * Gets list of timesheet approvers that are unassigned to a user.
+     *
+     * @param empnum employee id of the employee whose timesheet
+     *               approvers we want to filter
+     * @return list of unassigned timesheet approvers for the employee
+     */
+    public List<Employee> filterUnassignedTimesheetApprovers(int empnum) {
+        List<Employee> unassignedTimesheetApprovers = new ArrayList<>();
+        List<Employee> allActiveEmployees =
+            getAllActiveEmployees();
+        List<Employee> assignedTimesheetApprovers =
+            getApproversAssignedToEmployee(empnum);
+
+        // Create a set to store employee
+        Set<Integer> assignedEmployeeIds = new HashSet<>();
+        for (Employee ae : assignedTimesheetApprovers) {
+            assignedEmployeeIds.add(ae.getEmployeeId());
         }
-        return employees;
+
+        // Iterate over all active employees
+        for (Employee e : allActiveEmployees) {
+            if (!assignedEmployeeIds.contains(e.getEmployeeId())) {
+                unassignedTimesheetApprovers.add(e);
+            }
+        }
+
+        return unassignedTimesheetApprovers;
     }
 
     /**

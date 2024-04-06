@@ -3,6 +3,7 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.bean.timesheet.TimesheetApprovalData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
@@ -21,33 +22,51 @@ import java.util.List;
  * @author Lester Shun, Betty Nguyen
  * @version 1.0
  */
-@Named
+@Named("EmployeeAssignmentData")
 @RequestScoped
 public class EmployeeAssignmentData implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    /** Injected EmployeeEntityManager to get employee data.*/
+    /**
+     * Injected EmployeeEntityManager to get employee data.
+     */
     @Inject
     private EmployeeEntityManager employeeEntityManager;
 
-    /** Injected WorkPackageEntityManager to get employee data.*/
+    /**
+     * Injected WorkPackageEntityManager to get employee data.
+     */
     @Inject
     private WorkPackageEntityManager workPackageEntityManager;
 
-    /** Injected ProjectData to get project data.*/
+    /**
+     * Injected ProjectData to get project data.
+     */
     @Inject
     private ProjectData projectData;
 
-    /** Injected EmployeeData to get current employee.*/
+    /**
+     * Injected EmployeeData to get current employee.
+     */
     @Inject
     private EmployeeData employeeData;
 
-    /** Injected WorkPackageData to get work package data.*/
+    /**
+     * Injected WorkPackageData to get work package data.
+     */
     @Inject
     private WorkPackageData workPackageData;
 
-    /** DualListModel for Employees used for Primefaces PickList.*/
+    /**
+     * Injected timesheetApprovalData to manage timesheet approvers.
+     */
+    @Inject
+    private TimesheetApprovalData timesheetApprovalData;
+
+    /**
+     * DualListModel for Employees used for Primefaces PickList.
+     */
     private DualListModel<Employee> employees;
 
     /**
@@ -70,7 +89,8 @@ public class EmployeeAssignmentData implements Serializable {
 
         List<Employee> wpEmployeesSource =
             workPackageData.getEmployeesNotAssignedToWorkPackage();
-        List<Employee> wpEmployeesTarget = workPackageData.getEmployeesAssignedToWorkPackage();
+        List<Employee> wpEmployeesTarget =
+                workPackageData.getEmployeesAssignedToWorkPackage();
 
         Employee projectManager = projectData.getProjectManager();
         activeSubordinates.remove(projectManager);
@@ -139,7 +159,8 @@ public class EmployeeAssignmentData implements Serializable {
         List<Employee> employeesToAdd = wpEmployees.getTarget();
         for (Employee e : employeesToAdd) {
             workPackageData.assignEmployee(
-                workPackageData.getCurrentWorkPackage().getParentWorkPackageId(),
+                workPackageData.getCurrentWorkPackage().
+                        getParentWorkPackageId(),
                 e.getEmployeeId());
         }
     }
