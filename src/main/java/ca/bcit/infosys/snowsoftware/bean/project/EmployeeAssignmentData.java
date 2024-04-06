@@ -3,6 +3,7 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.bean.timesheet.TimesheetApprovalData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
@@ -12,7 +13,10 @@ import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * EmployeeAssignmentData acts as the backing bean for the Assign Employees
@@ -47,6 +51,9 @@ public class EmployeeAssignmentData implements Serializable {
     @Inject
     private WorkPackageData workPackageData;
 
+    @Inject
+    private TimesheetApprovalData timesheetApprovalData;
+
     /** DualListModel for Employees used for Primefaces PickList.*/
     private DualListModel<Employee> employees;
 
@@ -55,6 +62,20 @@ public class EmployeeAssignmentData implements Serializable {
      * used for Primefaces PickList.
      */
     private DualListModel<Employee> wpEmployees;
+
+    /**
+     * DualListModel for Employees used for Primefaces PickList.
+     */
+    private DualListModel<Employee> timesheetApprovers;
+
+    private List<Employee> employeesSource;
+
+    private Employee subordinate;
+
+    private List<Employee> subordinates;
+
+
+    private boolean showPicklist;
 
     /**
      * PostConstruct initialization method that gets the list of employees able
@@ -80,7 +101,26 @@ public class EmployeeAssignmentData implements Serializable {
 
         employees = new DualListModel<>(activeSubordinates, employeesTarget);
         wpEmployees = new DualListModel<>(wpEmployeesSource, wpEmployeesTarget);
+
+        subordinates = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
+
+        List<Employee> approversTarget = employeeEntityManager.getApproversAssignedToEmployee(subordinate.getEmployeeId());
+
+        employeesSource = employeeData.getAllActiveEmployees();
+        employeesSource.removeAll(approversTarget);
+        employeesSource.remove(employeeData.getCurrentEmployee());
+
+        timesheetApprovers = new DualListModel<>(employeesSource, approversTarget);
     }
+
+    public boolean isShowPicklist() {
+        return showPicklist;
+    }
+
+    public void setShowPicklist(boolean showPicklist) {
+        this.showPicklist = showPicklist;
+    }
+
 
     /**
      * Getter for the Employees DualListModel.
@@ -116,6 +156,48 @@ public class EmployeeAssignmentData implements Serializable {
      */
     public void setWPEmployees(DualListModel<Employee> wpe) {
         this.wpEmployees = wpe;
+    }
+
+    public Employee getSubordinate() {
+        return subordinate;
+    }
+
+    public void setSubordinate(Employee subordinate) {
+        this.subordinate = subordinate;
+    }
+
+    public List<Employee> getSubordinates() {
+        return subordinates;
+    }
+
+    public void setSubordinates(List<Employee> subordinates) {
+        this.subordinates = subordinates;
+    }
+
+    /**
+     * Getter for the Employees DualListModel.
+     *
+     * @return DualListModel of Employees.
+     */
+    public DualListModel<Employee> getTimesheetApprovers() {
+        return  timesheetApprovers;
+    }
+
+    /**
+     * Setter for the Employees DualListModel.
+     *
+     * @param employees DualListModel of Employees.
+     */
+    public void setTimesheetApprovers(DualListModel<Employee> employees) {
+        this.timesheetApprovers = employees;
+    }
+
+    public List<Employee> getEmployeesSource() {
+        return employeesSource;
+    }
+
+    public void setEmployeesSource(List<Employee> employeesSource) {
+        this.employeesSource = employeesSource;
     }
 
     /**

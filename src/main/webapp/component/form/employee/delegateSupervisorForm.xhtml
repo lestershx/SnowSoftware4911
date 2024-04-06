@@ -28,9 +28,9 @@
             <div class="w-full p-3">
               <p>#{msgs.delegateMessage1}</p>
               <p:selectOneListbox id="advancedDelegateSupervisorDialog"
-                                  value="#{TimesheetApprovalData.subordinate}" converter="#{employeeConverter}"
+                                  value="#{EmployeeAssignmentData.subordinate}" converter="#{employeeConverter}"
                                   var="employee" filter="true" filterMatchMode="contains" filterNormalize="true">
-                <f:selectItems value="#{TimesheetApprovalData.subordinates}" var="employee"
+                <f:selectItems value="#{EmployeeAssignmentData.subordinates}" var="employee"
                                itemLabel="#{employee.firstName} #{employee.lastName}"
                                itemValue="#{employee}"/>
                 <p:column>
@@ -40,7 +40,7 @@
               </p:selectOneListbox>
             </div>
             <p:commandButton value="#{msgs.next}"
-                             action="#{TimesheetApprovalData.renderPicklist()}"
+                             action="#{EmployeeAssignmentData.renderPicklist()}"
                              update="advancedDelegateSupervisorDialog @form" ajax="true" process="@this"/>
           </p:dialog>
           <p:dialog header="#{msgs.delegateSupervisor}" id="delegateSupervisorPicklist"
@@ -48,7 +48,7 @@
                     visible="#{TimesheetApprovalData.showPicklist}">
             <p>#{msgs.delegateMessage2}</p>
             <div class="flex flex-column">
-              <p:pickList value="#{TimesheetApprovalData.timesheetApprovers}" var="employee"
+              <p:pickList value="#{EmployeeAssignmentData.timesheetApprovers}" var="employee"
                           itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                           itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
                           showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
@@ -57,7 +57,7 @@
                     styleClass="form-button"
                     value="#{msgs.assign}"
                     process="@form"
-                    action="#{TimesheetApprovalData.assignTimesheetApprovers()}"
+                    action="#{EmployeeAssignmentData.assignTimesheetApprovers()}"
                     update="@form"/>
               </div>
             </div>

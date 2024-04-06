@@ -4,6 +4,7 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.publickey.PublicKeyInfoEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.bean.project.EmployeeAssignmentData;
 import ca.bcit.infosys.snowsoftware.electronicsignature.KeyManagementSystem;
 import ca.bcit.infosys.snowsoftware.electronicsignature.PublicKeyUtils;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
@@ -69,6 +70,7 @@ public class TimesheetApprovalData implements Serializable {
     @Inject
     private PublicKeyInfoEntityManager publicKeyInfoEntityManager;
 
+
     /**
      * EmployeeData used to get the Employees assigned
      * to the current employee who is logged into the system.
@@ -87,76 +89,12 @@ public class TimesheetApprovalData implements Serializable {
      */
     private Timesheet approveOrRejectTimesheet;
 
-    private List<Employee> subordinates;
-
-    private Employee subordinate;
-
-    private boolean showPicklist;
-
-    /**
-     * DualListModel for Employees used for Primefaces PickList.
-     */
-    private DualListModel<Employee> timesheetApprovers;
-
-    private List<Employee> employeesSource;
-
     /**
      * Initializes the list of timesheets to approve.
      */
     @PostConstruct
     public void init() {
         timesheetsToApprove = new ArrayList<>();
-        subordinates = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
-        employeesSource = employeeData.getAllActiveEmployees();
-        employeesSource.remove(employeeData.getCurrentEmployee());
-        timesheetApprovers = new DualListModel<>(employeesSource, new ArrayList<>());
-    }
-
-    /**
-     * Getter for the Employees DualListModel.
-     *
-     * @return DualListModel of Employees.
-     */
-    public DualListModel<Employee> getTimesheetApprovers() {
-        return  timesheetApprovers;
-    }
-
-    /**
-     * Setter for the Employees DualListModel.
-     *
-     * @param employees DualListModel of Employees.
-     */
-    public void setTimesheetApprovers(DualListModel<Employee> employees) {
-        this.timesheetApprovers = employees;
-    }
-
-    public List<Employee> getSubordinates() {
-        return subordinates;
-    }
-
-    public void setSubordinates(List<Employee> subordinates) {
-        this.subordinates = subordinates;
-    }
-
-    public Employee getSubordinate() {
-        return subordinate;
-    }
-
-    public void setSubordinate(Employee subordinate) {
-        this.subordinate = subordinate;
-    }
-
-    public boolean isShowPicklist() {
-        return showPicklist;
-    }
-
-    public void setShowPicklist(boolean showPicklist) {
-        this.showPicklist = showPicklist;
-    }
-
-    public void renderPicklist() {
-        employeesSource.remove(subordinate);
-        showPicklist = true;
     }
 
     /**
@@ -167,8 +105,7 @@ public class TimesheetApprovalData implements Serializable {
      */
     public List<Timesheet> getTimesheetsToApprove() {
         timesheetsToApprove.clear();
-        Set<Employee> employeesToApprove = employeeData.
-                getEmployeesAssignedToApprover();
+        List<Employee> employeesToApprove = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
 
         for (Employee emp : employeesToApprove) {
             for (Timesheet ts : Arrays.stream(timesheetEntityManager.
@@ -352,24 +289,7 @@ public class TimesheetApprovalData implements Serializable {
         }
     }
 
-    /**
-     * Delegates the timesheet approval responsibilities to the selected
-     * timesheet approver(s).
-     */
-    public void assignTimesheetApprovers() {
-        List<Employee> employeesToAdd = timesheetApprovers.getTarget();
-        Set<Employee> newTimesheetApprovers = new HashSet<>();
-
-        for (Employee e : employeesToAdd) {
-            newTimesheetApprovers.add(e);
-        }
-
-        // convert the target list to a set and set timesheet approvers
-        subordinate.setTimesheetApprovers(newTimesheetApprovers);
-
-        // assign the timesheet approvers to the subordinate
-        for (Employee e : subordinates) {
-            employeeData.assignTimesheetApprover(e, subordinate);
-        }
+    public void resetAssignedEmployees(Employee employee) {
+        employeeData.unassignAllTimesheetApprovers(employee.getEmployeeId());
     }
 }

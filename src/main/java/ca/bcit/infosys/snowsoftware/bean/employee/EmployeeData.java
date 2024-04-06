@@ -788,20 +788,20 @@ public class EmployeeData implements Serializable {
         return isUnique;
     }
 
-    /**
-     * Gets employees assigned to a timesheet approver.
-     *
-     * @return the employees assigned to a timesheet approver.
-     */
-    public Set<Employee> getEmployeesAssignedToApprover() {
-        Set<Employee> employees = new HashSet<>();
-        Set<Integer> employeeIds = employeeEntityManager.
-            getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
-        for (Integer eid : employeeIds) {
-            employees.add(employeeEntityManager.find(eid));
-        }
-        return employees;
-    }
+//    /**
+//     * Gets employees assigned to a timesheet approver.
+//     *
+//     * @return the employees assigned to a timesheet approver.
+//     */
+//    public Set<Employee> getEmployeesAssignedToApprover() {
+//        Set<Employee> employees = new HashSet<>();
+//        Set<Integer> employeeIds = employeeEntityManager.
+//            getEmployeesAssignedToApprover(currentEmployee.getEmployeeId());
+//        for (Integer eid : employeeIds) {
+//            employees.add(employeeEntityManager.find(eid));
+//        }
+//        return employees;
+//    }
 
     /**
      * Getter for filtered Employee List.
