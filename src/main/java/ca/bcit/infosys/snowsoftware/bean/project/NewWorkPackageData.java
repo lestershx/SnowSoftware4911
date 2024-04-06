@@ -134,7 +134,6 @@ public class NewWorkPackageData implements Serializable {
      */
     private List<Employee> engineers;
 
-
     /**
      * The selectedEngineerId variable represents the responsible engineer
      */
@@ -187,7 +186,7 @@ public class NewWorkPackageData implements Serializable {
      * @param workPackagePath the work package path from parent to child
      */
     public void loadCurrentData(WorkPackage workPackage,
-                                List<String> workPackagePath) {
+            List<String> workPackagePath) {
         clear();
         loadCurrentProjectData();
         // loads selected work package data
@@ -199,8 +198,7 @@ public class NewWorkPackageData implements Serializable {
             currentWorkPackage = workPackageData.getCurrentWorkPackage();
             workPackageId = getWorkPackageIdFromPath(workPackagePath);
             parentWorkPackageId = formatParentWPFromPath(workPackagePath);
-            selectedEngineerId =
-                    workPackageEntityManager.getResponsibleEngineerId(workPackageId);
+            selectedEngineerId = workPackageEntityManager.getResponsibleEngineerId(workPackageId);
         }
         // loads the current budget data
         if (workPackageData.getCurrentWorkPackage().getBudget() != null) {
@@ -241,9 +239,8 @@ public class NewWorkPackageData implements Serializable {
         // sets the current work package to the new work package created
         try {
             workPackageEntityManager.merge(workPackage);
-            currentWorkPackage =
-                    workPackageEntityManager.find(workPackage
-                            .getWorkPackageId());
+            currentWorkPackage = workPackageEntityManager.find(workPackage
+                    .getWorkPackageId());
         } catch (PersistenceException e) {
             System.out.println("Error persisting workPackage: " + e.getMessage());
             return null;
@@ -284,8 +281,7 @@ public class NewWorkPackageData implements Serializable {
 
         Employee currentEmployee = employeeData.getCurrentEmployee();
         // Updates the work package from the form data
-        WorkPackage workPackage =
-                workPackageEntityManager.find(currentWorkPackage.getWorkPackageId());
+        WorkPackage workPackage = workPackageEntityManager.find(currentWorkPackage.getWorkPackageId());
         workPackage.setWorkPackageId(packWorkPackageId());
         workPackage.setProjectId(projectId);
         workPackage.setParentWorkPackageId(unformatParentWP(parentWorkPackageId));
@@ -330,16 +326,16 @@ public class NewWorkPackageData implements Serializable {
         // flash.setKeepMessages(true);
 
         // validate the work package
-         if (!validateWorkPackage()) {
-            workPackageId = ""; //reset workPackageId so Next button remains on screen
-             return "";
-         }
+        if (!validateWorkPackage()) {
+            workPackageId = ""; // reset workPackageId so Next button remains on screen
+            return "";
+        }
 
-        //validate the parent work package
-         if (!validateEligibleParent()) {
-            workPackageId = ""; //reset workPackageId so Next button remains on screen
-             return "";
-         }
+        // validate the parent work package
+        if (!validateEligibleParent()) {
+            workPackageId = ""; // reset workPackageId so Next button remains on screen
+            return "";
+        }
 
         // save the work package data
         WorkPackage newWorkPackage = createNewWorkPackage();
@@ -409,56 +405,54 @@ public class NewWorkPackageData implements Serializable {
     public boolean validateWorkPackage() {
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
-            context.getViewRoot().getLocale());
-        
+                context.getViewRoot().getLocale());
+
         if (workPackageId == null || workPackageId.isEmpty() || workPackageId.isBlank()) {
-            FacesMessage
-                message = new FacesMessage(FacesMessage.SEVERITY_ERROR, 
-                "empty or blank workPackageId", bundle.getString("workPackageInvalid"));
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "empty or blank workPackageId", bundle.getString("workPackageInvalid"));
             context.addMessage("createWorkPackageForm:workPackageId", message);
-            
+
             return false;
         }
 
         // validate packedWorkPackageId if it exists in database
         if (workPackageEntityManager.find(packWorkPackageId()) != null) {
-            FacesMessage
-                message = new FacesMessage(FacesMessage.SEVERITY_ERROR, 
-                "workPackageId already exists", bundle.getString("workPackageAlreadyExists"));
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "workPackageId already exists", bundle.getString("workPackageAlreadyExists"));
             context.addMessage("createWorkPackageForm:workPackageId", message);
             return false;
         }
 
-
         return true;
     }
 
-
     /**
      * Check if the work package can be a parent or not.
+     * 
      * @return true if it can be a parent, otherwise false
      */
     public boolean validateEligibleParent() {
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
-            context.getViewRoot().getLocale());
+                context.getViewRoot().getLocale());
 
-        //validate if parent work package id exist
+        // validate if parent work package id exist
         if (workPackageEntityManager.find(parentWorkPackageId) == null) {
-            FacesMessage
-                message = new FacesMessage(FacesMessage.SEVERITY_ERROR, 
-                "parentWorkPackageId does not exist", bundle.getString("parentWPNotExists"));
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "parentWorkPackageId does not exist", bundle.getString("parentWPNotExists"));
             context.addMessage("createWorkPackageForm:parentWorkPackageId", message);
 
             return false;
         }
 
-        TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
-                findByWorkPackageId(workPackageId);
+        TimesheetRow[] associatedTSRows = timesheetRowEntityManager.findByWorkPackageId(workPackageId);
 
         for (TimesheetRow tsRow : associatedTSRows) {
             if (tsRow.calculateRowTotalHours() != 0) {
-                //TODO: add error message if work package already has logged hours
+                // TODO: add error message if work package already has logged hours
+                FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                        "parentWorkPackageId already has logged hours", bundle.getString("workPackageHasHours"));
+                context.addMessage("createWorkPackageForm:parentWorkPackageId", message);
                 return false;
             }
         }
