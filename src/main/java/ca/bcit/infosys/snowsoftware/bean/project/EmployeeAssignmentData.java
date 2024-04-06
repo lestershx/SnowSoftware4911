@@ -25,7 +25,7 @@ import java.util.Set;
  * @author Lester Shun, Betty Nguyen
  * @version 1.0
  */
-@Named
+@Named("EmployeeAssignmentData")
 @RequestScoped
 public class EmployeeAssignmentData implements Serializable {
     @Serial
@@ -104,13 +104,10 @@ public class EmployeeAssignmentData implements Serializable {
 
         subordinates = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
 
-        List<Employee> approversTarget = employeeEntityManager.getApproversAssignedToEmployee(subordinate.getEmployeeId());
-
         employeesSource = employeeData.getAllActiveEmployees();
-        employeesSource.removeAll(approversTarget);
         employeesSource.remove(employeeData.getCurrentEmployee());
 
-        timesheetApprovers = new DualListModel<>(employeesSource, approversTarget);
+        timesheetApprovers = new DualListModel<>(employeesSource, new ArrayList<>());
     }
 
     public boolean isShowPicklist() {

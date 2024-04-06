@@ -45,7 +45,7 @@
           </p:dialog>
           <p:dialog header="#{msgs.delegateSupervisor}" id="delegateSupervisorPicklist"
                     widgetVar="delegateSupervisorPicklist" modal="true"
-                    visible="#{TimesheetApprovalData.showPicklist}">
+                    visible="#{EmployeeAssignmentData.showPicklist}">
             <p>#{msgs.delegateMessage2}</p>
             <div class="flex flex-column">
               <p:pickList value="#{EmployeeAssignmentData.timesheetApprovers}" var="employee"
