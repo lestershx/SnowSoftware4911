@@ -17,6 +17,7 @@ import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
+import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -25,14 +26,13 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Set;
 
 /**
  * The TimesheetApprovalData class handles data CRUD operations
  * and provides methods for approving Employees' timesheets.
  *
- * @author Betty Nguyen
+ * @author Betty Nguyen, Lester Shun, Izabelle Datayan
  * @version 1.0
  */
 @Named("TimesheetApprovalData")
@@ -89,13 +89,121 @@ public class TimesheetApprovalData implements Serializable {
      */
     private Timesheet approveOrRejectTimesheet;
 
-//    /**
-//     * Initializes the list of timesheets to approve.
-//     */
-//    @PostConstruct
-//    public void init() {
-//        timesheetsToApprove = new ArrayList<>();
-//    }
+    /**
+     * DualListModel for Employees used for Primefaces PickList.
+     */
+    private DualListModel<Employee> timesheetApprovers;
+
+    /**
+     * The employee source list which represent the employees
+     * available to be assigned as timesheet approvers for the
+     * selected employee.
+     */
+    private List<Employee> employeesSource;
+
+    /**
+     * The selected employee to delegate timesheet approvers for.
+     */
+    private Employee subordinate;
+
+    /**
+     * The list of employees that are assigned to the supervisor.
+     */
+    private List<Employee> subordinates;
+
+    /**
+     * Renders the pick list to assign timesheet approvers for
+     * an employee.
+     */
+    private boolean showPicklist;
+
+    /**
+     * Initializes the list of timesheets to approve.
+     */
+    @PostConstruct
+    public void init() {
+        subordinates = employeeData.
+            getEmployeeActiveSubordinates(employeeData.
+                getCurrentEmployee());
+
+        employeesSource = employeeData.getAllActiveEmployees();
+        employeesSource.remove(employeeData.getCurrentEmployee());
+
+        timesheetApprovers = new DualListModel<>(
+            employeesSource, new ArrayList<>());
+    }
+
+    /**
+     * Determines if the picklist renders.
+     *
+     * @return true to render the picklist, otherwise false to hide
+     */
+    public boolean isShowPicklist() {
+        return showPicklist;
+    }
+
+    /**
+     * Sets if the picklist is to be rendered.
+     *
+     * @param showPicklist true to render the picklist, otherwise false to hide
+     */
+    public void setShowPicklist(boolean showPicklist) {
+        this.showPicklist = showPicklist;
+    }
+    /**
+     * Gets the subordinate.
+     *
+     * @return the subordinate selected
+     */
+    public Employee getSubordinate() {
+        return subordinate;
+    }
+
+    /**
+     * Sets the subordinate.
+     *
+     * @param subordinate to set
+     */
+    public void setSubordinate(Employee subordinate) {
+        this.subordinate = subordinate;
+    }
+
+    /**
+     * Gets the list of subordinates.
+     *
+     * @return the subordinates assigned to the supervisor
+     */
+    public List<Employee> getSubordinates() {
+        return subordinates;
+    }
+
+    /**
+     * Sets the list of subordinates for the supervisor.
+     *
+     * @param subordinates to be set
+     */
+    public void setSubordinates(List<Employee> subordinates) {
+        this.subordinates = subordinates;
+    }
+
+    /**
+     * Getter for the Employees DualListModel.
+     *
+     * @return DualListModel of Employees.
+     */
+    public DualListModel<Employee> getTimesheetApprovers() {
+        return  timesheetApprovers;
+    }
+
+    /**
+     * Setter for the Employees DualListModel.
+     *
+     * @param emps DualListModel of Employees.
+     */
+    public void setTimesheetApprovers(DualListModel<Employee> emps) {
+        this.timesheetApprovers = emps;
+    }
+
 
     /**
      * Gets the timesheets of Employees' assigned to
@@ -319,5 +427,51 @@ public class TimesheetApprovalData implements Serializable {
      */
     public void resetAssignedEmployees(Employee employee) {
         employeeData.unassignAllTimesheetApprovers(employee.getEmployeeId());
+    }
+
+    /**
+     * Delegates the timesheet approval responsibilities to the selected
+     * timesheet approver(s).
+     */
+    public void assignTimesheetApprovers() {
+        for (Employee employee : employeeData.getCurrentEmployee().getSubordinates()){
+            System.out.println("subordinate: " + employee);
+        }
+
+        resetAssignedEmployees(subordinate);
+        List<Employee> employeesToAdd = timesheetApprovers.getTarget();
+        for (Employee employee : employeesToAdd){
+            System.out.println("employeesToAddList: " + employee);
+        }
+        Set<Employee> newTimesheetApprovers = new HashSet<>();
+
+        for (Employee e : employeesToAdd) {
+            newTimesheetApprovers.add(e);
+        }
+
+        // convert the target list to a set and set timesheet approvers
+        subordinate.setTimesheetApprovers(newTimesheetApprovers);
+
+        // assign the timesheet approvers to the subordinate
+        for (Employee e : newTimesheetApprovers) {
+            employeeData.assignTimesheetApprover(e, subordinate);
+        }
+
+        setShowPicklist(false);
+    }
+
+    /**
+     * Renders the picklist and populates it with the target list.
+     * Removes the selected employee from the source list.
+     * Sets the picklist to be rendered.
+     */
+    public void renderPicklist() {
+        List<Employee> approversTarget = employeeEntityManager.
+            getApproversAssignedToEmployee(subordinate.getEmployeeId());
+        timesheetApprovers.setSource(employeeData.
+            filterUnassignedTimesheetApprovers(subordinate.getEmployeeId()));
+        timesheetApprovers.setTarget(approversTarget);
+        showPicklist = true;
+        employeesSource.remove(subordinate);
     }
 }

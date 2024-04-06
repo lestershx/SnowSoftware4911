@@ -14,7 +14,7 @@
     <h:head>
       <h:outputStylesheet library="css" name="form.css"/>
     </h:head>
-    <div class="form-button-margin-top">
+    <div class="flex">
       <h:form class="flex">
         <div class="flex flex-row w-full justify-content-between">
           <div class="flex align-self-center">
@@ -29,38 +29,42 @@
               <div class="w-full p-3">
                 <p>#{msgs.delegateMessage1}</p>
                 <p:selectOneListbox id="advancedDelegateTimesheetApproverDialog"
-                                    value="#{EmployeeAssignmentData.subordinate}" converter="#{employeeConverter}"
+                                    value="#{TimesheetApprovalData.subordinate}" converter="#{employeeConverter}"
                                     var="employee" filter="true" filterMatchMode="contains" filterNormalize="true">
-                  <f:selectItems value="#{EmployeeAssignmentData.subordinates}" var="employee"
+                  <f:selectItems value="#{TimesheetApprovalData.subordinates}" var="employee"
                                  itemLabel="#{employee.firstName} #{employee.lastName}"
                                  itemValue="#{employee}"/>
                   <p:column>
                     <h:outputText value="#{employee.firstName} #{employee.lastName}"/>
                   </p:column>
-                  <p:ajax update="advancedDelegateTimesheetApproverDialog" />
+                  <p:ajax update="advancedDelegateTimesheetApproverDialog"/>
                 </p:selectOneListbox>
               </div>
-              <p:commandButton value="#{msgs.next}"
-                               action="#{EmployeeAssignmentData.renderPicklist()}"
-                               update="advancedDelegateTimesheetApproverDialog @form" ajax="true" process="@this"/>
+              <div class="flex flex-row-reverse custom-button">
+                <p:commandButton value="#{msgs.next}"
+                                 action="#{TimesheetApprovalData.renderPicklist()}"
+                                 update="advancedDelegateTimesheetApproverDialog @form" ajax="true" process="@this"/>
+              </div>
             </p:dialog>
             <p:dialog header="#{msgs.EditTimesheetApprovers}" id="delegateTimesheetApproverPicklist"
                       widgetVar="delegateTimesheetApproverPicklist" modal="true"
-                      visible="#{EmployeeAssignmentData.showPicklist}">
-              <p>#{msgs.delegateMessage2}</p>
-              <div class="flex flex-column">
-                <p:pickList value="#{EmployeeAssignmentData.timesheetApprovers}" var="employee"
-                            itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
-                            itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
-                            showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
-                <div class="flex flex-row-reverse">
-                  <p:commandButton
-                          styleClass="form-button"
-                          value="#{msgs.assign}"
-                          process="@form"
-                          action="#{EmployeeAssignmentData.assignTimesheetApprovers()}"
-                          oncomplete="PF('delegateTimesheetApproverPicklist').hide(); PF('successAddTimesheetEmployeeDialog').show();"
-                  />
+                      visible="#{TimesheetApprovalData.showPicklist}">
+              <div class="w-full p-3">
+                <p>#{msgs.delegateMessage2}</p>
+                <div class="flex flex-column">
+                  <p:pickList value="#{TimesheetApprovalData.timesheetApprovers}" var="employee"
+                              itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
+                              itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
+                              showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"/>
+                  <div class="flex flex-row-reverse form-button form-button-margin-top">
+                    <p:commandButton
+                        styleClass="form-button"
+                        value="#{msgs.assign}"
+                        process="@form"
+                        action="#{TimesheetApprovalData.assignTimesheetApprovers()}"
+                        oncomplete="PF('delegateTimesheetApproverPicklist').hide(); PF('successAddTimesheetEmployeeDialog').show();"
+                    />
+                  </div>
                 </div>
               </div>
             </p:dialog>
@@ -71,20 +75,20 @@
       <!-- Message dialog for successful adding of timsheet approver for employee -->
       <h:form>
         <p:dialog
-                header="#{msgs.success}"
-                widgetVar="successAddTimesheetEmployeeDialog"
-                modal="true">
+            header="#{msgs.success}"
+            widgetVar="successAddTimesheetEmployeeDialog"
+            modal="true">
           <p:ajax
-                  event="close"
-                  oncomplete="PF('successAddTimesheetEmployeeDialog').hide();location.reload();"/>
+              event="close"
+              oncomplete="PF('successAddTimesheetEmployeeDialog').hide();location.reload();"/>
           <div class="text-center">
             <p>#{msgs.successTimesheetApproverAdded}</p>
             <p:commandButton
-                    value="#{msgs.ok}"
-                    type="button"
-                    styleClass="ui-button-secondary"
-                    icon="pi pi-check"
-                    onclick="PF('successAddTimesheetEmployeeDialog').hide();PF('delegateTimesheetApproverPicklist').hide();location.reload();"/>
+                value="#{msgs.ok}"
+                type="button"
+                styleClass="ui-button-secondary"
+                icon="pi pi-check"
+                onclick="PF('successAddTimesheetEmployeeDialog').hide();PF('delegateTimesheetApproverPicklist').hide();location.reload();"/>
           </div>
         </p:dialog>
       </h:form>
