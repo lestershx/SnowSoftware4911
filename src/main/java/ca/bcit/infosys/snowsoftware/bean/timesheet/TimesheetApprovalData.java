@@ -4,11 +4,9 @@ import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.publickey.PublicKeyInfoEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
-import ca.bcit.infosys.snowsoftware.bean.project.EmployeeAssignmentData;
 import ca.bcit.infosys.snowsoftware.electronicsignature.KeyManagementSystem;
 import ca.bcit.infosys.snowsoftware.electronicsignature.PublicKeyUtils;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import jakarta.annotation.PostConstruct;
@@ -19,14 +17,13 @@ import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
-import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.security.PublicKey;
-import java.util.*;
-
-import static org.primefaces.component.focus.FocusBase.PropertyKeys.context;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * The TimesheetApprovalData class handles data CRUD operations
@@ -105,7 +102,8 @@ public class TimesheetApprovalData implements Serializable {
      */
     public List<Timesheet> getTimesheetsToApprove() {
         timesheetsToApprove.clear();
-        List<Employee> employeesToApprove = employeeData.getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
+        List<Employee> employeesToApprove = employeeData.
+            getEmployeeActiveSubordinates(employeeData.getCurrentEmployee());
 
         for (Employee emp : employeesToApprove) {
             for (Timesheet ts : Arrays.stream(timesheetEntityManager.
@@ -152,7 +150,7 @@ public class TimesheetApprovalData implements Serializable {
      *
      * @return a string for navigation
      */
-    public String approveTimesheet() {
+    public String approveTimesheet() throws Exception {
         FacesContext context = FacesContext.getCurrentInstance();
         Flash flash = context.getExternalContext().getFlash();
         flash.setKeepMessages(true);
@@ -168,27 +166,34 @@ public class TimesheetApprovalData implements Serializable {
         // Attempt to verify the electronic signature
         try {
             if (approveOrRejectTimesheet.getElectronicSignature() == null) {
-                throw new Exception("Electronic signature verification failed" +
-                        ". The timesheet has been automatically denied and " +
-                        "returned to the employee with Denied status.");
+                throw new PersistenceException(
+                    "Electronic signature verification failed"
+                        + ". The timesheet has been automatically denied and "
+                        + "returned to the employee with Denied status.");
             }
 
             // Get the public key of the employee who submitted the timesheet
             // The employee ID is retrieved from the timesheet that is to be
             // approved
             String employeePublicKey =
-                    publicKeyInfoEntityManager.find(approveOrRejectTimesheet.getEmployeeId()).getPublicKey();
+                    publicKeyInfoEntityManager.
+                        find(approveOrRejectTimesheet.
+                            getEmployeeId()).getPublicKey();
 
             PublicKey publicKey =
                     PublicKeyUtils.convertStringToPublicKey(employeePublicKey);
 
             boolean signatureValid =
-                    keyManagementSystem.verifyTimesheetSignature(approveOrRejectTimesheet, approveOrRejectTimesheet.getElectronicSignature(), publicKey);
+                    keyManagementSystem.
+                        verifyTimesheetSignature(approveOrRejectTimesheet,
+                            approveOrRejectTimesheet.
+                                getElectronicSignature(), publicKey);
 
             if (!signatureValid) {
-                throw new Exception("Electronic signature verification failed" +
-                        ". The timesheet has been automatically denied and " +
-                        "returned to the employee with Denied status.");
+                throw new PersistenceException(
+                    "Electronic signature verification failed"
+                        + ". The timesheet has been automatically denied and "
+                        + "returned to the employee with Denied status.");
             }
 
             /*
@@ -212,13 +217,14 @@ public class TimesheetApprovalData implements Serializable {
 
             timesheetEntityManager.merge(approveOrRejectTimesheet);
 
-        } catch (Exception e) {
+        } catch (PersistenceException e) {
             // Handles any failure in signature verification or other errors
             context.addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
                             e.getMessage()));
             if (approveOrRejectTimesheet != null) {
-                approveOrRejectTimesheet.setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
+                approveOrRejectTimesheet.
+                    setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
                 timesheetEntityManager.merge(approveOrRejectTimesheet);
             }
         }
@@ -227,10 +233,13 @@ public class TimesheetApprovalData implements Serializable {
     }
 
     /**
-     *  Check to ensure that the Employee has enough accrued hours in their
-     *             bank (subtracting timeoff hours won't result in a negative float)
-     *             and performs the operations if able.
-     * @return true if timeoff hours successfully modified, false if insufficient
+     *  Check to ensure that the Employee has enough
+     *  accrued hours in their bank (subtracting timeoff
+     *  hours won't result in a negative float) and
+     *  performs the operations if able.
+     *
+     * @return true if timeoff hours successfully modified,
+     *         false if insufficient
      */
     public boolean modifyTimeoffHours() {
         Employee currentEmployee = employeeEntityManager.find(
@@ -244,8 +253,10 @@ public class TimesheetApprovalData implements Serializable {
         /*
         Timeoff hours accrued in Employee's bank, converted from days to hours
          */
-        float flexHoursAccrued = currentEmployee.getFlexDays() * TimesheetData.DAYS_TO_HOURS;
-        float vacnHoursAccrued = currentEmployee.getVacationDays() * TimesheetData.DAYS_TO_HOURS;
+        float flexHoursAccrued = currentEmployee.
+            getFlexDays() * TimesheetData.DAYS_TO_HOURS;
+        float vacnHoursAccrued = currentEmployee.
+            getVacationDays() * TimesheetData.DAYS_TO_HOURS;
 
         for (TimesheetRow row : approveOrRejectTimesheet.getTimesheetRows()) {
             if (row.getWorkPackageId().equals("FLEX")) {
@@ -262,9 +273,11 @@ public class TimesheetApprovalData implements Serializable {
             return false;
         }
 
-        // Convert flexConsumed to days, subtract from bank, add earned flex time
+        // Convert flexConsumed to days, subtract from bank,
+        // add earned flex time
         currentEmployee.setFlexDays(currentEmployee.getFlexDays()
-            - (flexConsumed / TimesheetData.DAYS_TO_HOURS) + flexToIncrement / TimesheetData.DAYS_TO_HOURS);
+            - (flexConsumed / TimesheetData.DAYS_TO_HOURS)
+            + flexToIncrement / TimesheetData.DAYS_TO_HOURS);
         currentEmployee.setVacationDays(currentEmployee.getVacationDays()
             - (vacnConsumed / TimesheetData.DAYS_TO_HOURS));
 
@@ -281,7 +294,8 @@ public class TimesheetApprovalData implements Serializable {
      */
     public String rejectTimesheet() {
         if (approveOrRejectTimesheet != null) {
-            approveOrRejectTimesheet.setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
+            approveOrRejectTimesheet.
+                setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
             timesheetEntityManager.merge(approveOrRejectTimesheet);
             return "approveTimesheetList.xhtml?faces-redirect=true";
         } else {
@@ -289,6 +303,12 @@ public class TimesheetApprovalData implements Serializable {
         }
     }
 
+    /**
+     * Reset assigned timesheet approvers.
+     *
+     * @param employee the employee to reset
+     *                 timesheet approvers for
+     */
     public void resetAssignedEmployees(Employee employee) {
         employeeData.unassignAllTimesheetApprovers(employee.getEmployeeId());
     }
