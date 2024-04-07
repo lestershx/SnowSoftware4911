@@ -385,6 +385,17 @@ public class EmployeeData implements Serializable {
             return "failure";
         }
 
+        String passwordInDb = employeeEntityManager.find(
+            employeeToEdit.getEmployeeId()).getPassword();
+
+        //if passwordInDb != password in input field
+        // the password was changed so need to hash
+        if (!Objects.equals(passwordInDb, employeeToEdit.getPassword())) {
+            String unhashed = employeeToEdit.getPassword();
+            String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
+            employeeToEdit.setPassword(hashed);
+        }
+
         employeeToEdit.setHumanResource(Objects.
                 equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
         employeeToEdit.setSystemAdmin(Objects.
