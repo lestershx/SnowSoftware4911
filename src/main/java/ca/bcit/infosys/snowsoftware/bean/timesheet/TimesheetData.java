@@ -13,6 +13,7 @@ import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage.WorkPackageStatus;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -31,6 +32,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+
+import static ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet.ApprovalStatus.DENIED;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -63,7 +66,7 @@ public class TimesheetData implements Serializable {
         statusItems = new LinkedHashMap<>();
         statusItems.put("Tentative", Timesheet.ApprovalStatus.TENTATIVE);
         statusItems.put("Approved", Timesheet.ApprovalStatus.APPROVED);
-        statusItems.put("Denied", Timesheet.ApprovalStatus.DENIED);
+        statusItems.put("Denied", DENIED);
     }
 
     /**
@@ -169,12 +172,26 @@ public class TimesheetData implements Serializable {
      * The default timesheet status for a new timesheet.
      */
     private Timesheet.ApprovalStatus status =
-            Timesheet.ApprovalStatus.TENTATIVE;
+        Timesheet.ApprovalStatus.TENTATIVE;
 
     /**
      * A private variable that represents a passphrase.
      */
     private String passphrase;
+
+    /**
+     * Flag for is a user currently has
+     * timesheets with denied status.
+     */
+    private boolean hasCurrentDeniedTimesheets;
+
+    /**
+     Initializes if an employee currently has denied timesheets.
+     */
+    @PostConstruct
+    public void init() {
+        checkForDeniedTimesheets();
+    }
 
     /**
      * Retrieve the passphrase.
@@ -273,7 +290,7 @@ public class TimesheetData implements Serializable {
     @Transactional
     public void editTimesheet(Timesheet timesheet) {
         TimesheetRow[] rows = timesheetRowEntityManager.
-                findById(timesheet.getTimesheetId());
+            findById(timesheet.getTimesheetId());
 
         // Creates new instance of editableTimesheetRows and adds wrapper class
         editableTimesheetRows = new ArrayList<>();
@@ -292,7 +309,7 @@ public class TimesheetData implements Serializable {
     public String viewTimesheet(Timesheet timesheet) {
         currentTimesheet = timesheet;
         if (timesheet.getEmployeeId() != employeeData.
-                getCurrentEmployee().getEmployeeId()) {
+            getCurrentEmployee().getEmployeeId()) {
             setTimesheetOwner(false);
         } else {
             setTimesheetOwner(true);
@@ -330,7 +347,7 @@ public class TimesheetData implements Serializable {
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
 
         currentTimesheet.setFlextime(currentTimesheet.
-                calculateFlexHours(calculateEditableRowsTotalHours()));
+            calculateFlexHours(calculateEditableRowsTotalHours()));
         currentTimesheet.setModifiedDate(LocalDate.now());
 
 
@@ -361,17 +378,17 @@ public class TimesheetData implements Serializable {
      */
     public String submitTimesheetForApproval(Timesheet timesheet) {
         String encryptedPrivateKeyBase64 =
-                employeeData.getCurrentEmployee().getEncryptedPrivateKey();
+            employeeData.getCurrentEmployee().getEncryptedPrivateKey();
         String enteredPassphrase = this.getPassphrase();
 
         String saltBase64 = employeeData.getCurrentEmployee().getSalt();
 
         try {
             PrivateKey privateKey =
-                    keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, enteredPassphrase, saltBase64);
+                keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, enteredPassphrase, saltBase64);
 
             String signature = keyManagementSystem.signTimesheet(timesheet,
-                    privateKey);
+                privateKey);
 
             timesheet.setElectronicSignature(signature);
 
@@ -384,11 +401,11 @@ public class TimesheetData implements Serializable {
         } catch (Exception e) {
             FacesContext context = FacesContext.getCurrentInstance();
             ResourceBundle bundle = ResourceBundle.getBundle("messages",
-                    context.getViewRoot().getLocale());
+                context.getViewRoot().getLocale());
             String errorMessage = bundle.getString("privateKeyDecryptionError");
             context.addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
-                            errorMessage));
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
+                    errorMessage));
 
             System.out.println("Error: Timesheet not submitted for approval.");
 
@@ -401,6 +418,8 @@ public class TimesheetData implements Serializable {
         // For security reasons, null the passphrase after it is used because
         // this bean is a SessionScoped bean
         this.setPassphrase(null);
+
+        checkForDeniedTimesheets();
 
         return "timesheetList?faces-redirect=true";
     }
@@ -415,16 +434,16 @@ public class TimesheetData implements Serializable {
 
         if (currentTimesheet.getEndDate().getDayOfWeek() != DayOfWeek.FRIDAY) {
             context.addMessage("date", new FacesMessage(
-                    FacesMessage.SEVERITY_ERROR,
-                    "Timesheet end date must be Friday.",
-                    null)
+                FacesMessage.SEVERITY_ERROR,
+                "Timesheet end date must be Friday.",
+                null)
             );
             return null;
         }
 
         // EM retrieves all Timesheets belonging to this employee
         Timesheet[] timesheets = timesheetEntityManager.getAll(
-                currentTimesheet.getEmployeeId()
+            currentTimesheet.getEmployeeId()
         );
 
         /*
@@ -434,14 +453,14 @@ public class TimesheetData implements Serializable {
          */
         for (Timesheet t : timesheets) {
             if ((t.getEndDate().
-                    equals(this.currentTimesheet.getEndDate())
-                    && (t.getTimesheetId()
-                    != currentTimesheet.getTimesheetId()))
+                equals(this.currentTimesheet.getEndDate())
+                && (t.getTimesheetId()
+                != currentTimesheet.getTimesheetId()))
             ) {
                 context.addMessage("date", new FacesMessage(
-                        FacesMessage.SEVERITY_ERROR,
-                        "Timesheet with end date already exists",
-                        null)
+                    FacesMessage.SEVERITY_ERROR,
+                    "Timesheet with end date already exists",
+                    null)
                 );
                 return null;
             }
@@ -455,13 +474,13 @@ public class TimesheetData implements Serializable {
 
         for (TimesheetRow row : temp) {
             WorkPackage wp = workPackageEntityManager.
-                    find(row.getWorkPackageId());
+                find(row.getWorkPackageId());
 
             if (wp.getWpStatus() == WorkPackageStatus.CLOSED) {
                 context.addMessage("wp", new FacesMessage(
-                        FacesMessage.SEVERITY_ERROR,
-                        "Selected work package is closed",
-                        null)
+                    FacesMessage.SEVERITY_ERROR,
+                    "Selected work package is closed",
+                    null)
                 );
                 return null;
             }
@@ -469,10 +488,10 @@ public class TimesheetData implements Serializable {
             if (!row.getProjectId().equals(wp.getProjectId())) {
 
                 context.addMessage("wp", new FacesMessage(
-                        FacesMessage.SEVERITY_ERROR,
-                        "Selected work package does not belong to the"
-                                + " selected project",
-                        null)
+                    FacesMessage.SEVERITY_ERROR,
+                    "Selected work package does not belong to the"
+                        + " selected project",
+                    null)
                 );
                 return null;
             }
@@ -483,13 +502,13 @@ public class TimesheetData implements Serializable {
         is greater than 40.
         */
         if (currentTimesheet.getOvertime() > 0.0f
-                && calculateEditableRowsTotalHours() <= Timesheet.
-                MAX_REGULAR_HOURS) {
+            && calculateEditableRowsTotalHours() <= Timesheet.
+            MAX_REGULAR_HOURS) {
             context.addMessage("overtime", new FacesMessage(
-                    FacesMessage.SEVERITY_ERROR,
-                    "You must work over 40 hours in a week to log"
-                            + " overtime hours",
-                    null)
+                FacesMessage.SEVERITY_ERROR,
+                "You must work over 40 hours in a week to log"
+                    + " overtime hours",
+                null)
             );
             return null;
         }
@@ -499,17 +518,17 @@ public class TimesheetData implements Serializable {
         less than (totalHours - 40).
          */
         if (currentTimesheet.getOvertime() > 0.0f
-                && (calculateEditableRowsTotalHours() - currentTimesheet.
-                getOvertime()) < Timesheet.MAX_REGULAR_HOURS) {
+            && (calculateEditableRowsTotalHours() - currentTimesheet.
+            getOvertime()) < Timesheet.MAX_REGULAR_HOURS) {
             context.addMessage("overtime", new FacesMessage(
-                    FacesMessage.SEVERITY_ERROR,
-                    "If you are working "
-                            + calculateEditableRowsTotalHours() + " hours, "
-                            + "the maximum "
-                            + "overtime hours you can input is "
-                            + (calculateEditableRowsTotalHours()
-                            - Timesheet.MAX_REGULAR_HOURS),
-                    null)
+                FacesMessage.SEVERITY_ERROR,
+                "If you are working "
+                    + calculateEditableRowsTotalHours() + " hours, "
+                    + "the maximum "
+                    + "overtime hours you can input is "
+                    + (calculateEditableRowsTotalHours()
+                    - Timesheet.MAX_REGULAR_HOURS),
+                null)
             );
             return null;
         }
@@ -607,7 +626,7 @@ public class TimesheetData implements Serializable {
      */
     public void refreshRows() {
         TimesheetRow[] timesheetRows = timesheetRowEntityManager.findById(
-                currentTimesheet.getTimesheetId());
+            currentTimesheet.getTimesheetId());
         editableTimesheetRows = new ArrayList<>();
 
         /*
@@ -673,7 +692,7 @@ public class TimesheetData implements Serializable {
      * @param editableTimesheetRows to set
      */
     public void setEditableTimesheetRows(
-            List<EditableTimesheetRow> editableTimesheetRows) {
+        List<EditableTimesheetRow> editableTimesheetRows) {
         this.editableTimesheetRows = editableTimesheetRows;
     }
 
@@ -721,7 +740,7 @@ public class TimesheetData implements Serializable {
      */
     public String deleteEditableRow(EditableTimesheetRow row) {
         if (row.getTimesheetRow().getProjectId() == null
-                || row.getTimesheetRow().getWorkPackageId() == null) {
+            || row.getTimesheetRow().getWorkPackageId() == null) {
             editableTimesheetRows.remove(row);
         } else {
 
@@ -730,7 +749,7 @@ public class TimesheetData implements Serializable {
             remove()
              */
             if (timesheetRowEntityManager.find(row.getTimesheetRow().
-                    getTimesheetRowId()) != null) {
+                getTimesheetRowId()) != null) {
                 timesheetRowEntityManager.remove(row.getTimesheetRow());
             }
 
@@ -752,9 +771,41 @@ public class TimesheetData implements Serializable {
         this.selectedTabOutcome = selectedTab;
         timesheetList.clear();
         timesheetList = timesheetEntityManager.
-                getTimesheetsByStatus(selectedTabOutcome,
-                        employeeData.getCurrentEmployee().getEmployeeId());
+            getTimesheetsByStatus(selectedTabOutcome,
+                employeeData.getCurrentEmployee().getEmployeeId());
     }
+
+    /**
+     * Getter for hasCurrentDeniedTimesheets.
+     *
+     * @return boolean as hasCurrentDeniedTimesheets
+     */
+    public boolean isHasCurrentDeniedTimesheets() {
+        return hasCurrentDeniedTimesheets;
+    }
+
+    /**
+     * Setter for hasCurrentDeniedTimesheets.
+     *
+     * @param deniedTimesheets as a boolean
+     */
+    public void setHasCurrentDeniedTimesheets(
+        boolean deniedTimesheets) {
+        this.hasCurrentDeniedTimesheets = deniedTimesheets;
+    }
+
+    /**
+     * Checks if the employee currently has denied timesheets.
+     */
+    public void checkForDeniedTimesheets() {
+        Timesheet[] deniedTimesheets = timesheetEntityManager.
+            filterTimesheetsByStatus(DENIED,
+                employeeData.getCurrentEmployee().
+                    getEmployeeId());
+        setHasCurrentDeniedTimesheets(
+            deniedTimesheets != null && deniedTimesheets.length > 0);
+    }
+
 
     /**
      * Gets the current active filter tab index.
