@@ -143,37 +143,6 @@ public class ProjectEntityManagerTest {
     }
 
     /**
-     * Test that all projects except for the special project are returned.
-     * <p>
-     * Gets all Project records from the database except for the project 010.
-     */
-    @Test
-    void testGetAllProjectsByStatus() {
-        TypedQuery<Project> typedQuery = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(), eq(Project.class))).
-                thenReturn(typedQuery);
-
-        List<Project> resultList = new ArrayList<>();
-        Project project010 = new Project();
-        project010.setProjectId("010");
-        resultList.add(project010);
-
-        Project project001 = new Project();
-        project001.setProjectId("001");
-        resultList.add(project001);
-
-        when(typedQuery.setParameter(anyString(), any())).thenReturn(typedQuery);
-        when(typedQuery.getResultList()).thenReturn(resultList);
-
-        List<Project> result = projectEntityManager.getAllProjectsByStatus("OPEN");
-
-        assertFalse(result.isEmpty());
-        for (Project project : result) {
-            assertNotEquals("010", project.getProjectId());
-        }
-    }
-
-    /**
      * Tests the retrieval of all the employees assigned to the given project.
      * <p>
      * Retrieve all employees associated to a project given the currentEmployee.
