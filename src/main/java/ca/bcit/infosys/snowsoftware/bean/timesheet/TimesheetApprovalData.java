@@ -219,7 +219,8 @@ public class TimesheetApprovalData implements Serializable {
 
         for (Employee emp : employeesToApprove) {
             Timesheet[] tentativeTimesheets = timesheetEntityManager.
-                filterTentativeTimesheets(emp.getEmployeeId());
+                filterTimesheetsByStatus(Timesheet.ApprovalStatus.TENTATIVE,
+                    emp.getEmployeeId());
             if (tentativeTimesheets != null) {
                 Collections.addAll(uniqueTimesheets, tentativeTimesheets);
             }

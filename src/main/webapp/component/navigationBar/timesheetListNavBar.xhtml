@@ -30,7 +30,8 @@
         <p:menuitem value="#{msgs.denied}"
                     update="timesheetActiveTab timesheetListForm:tsList"
                     action="#{TimesheetData.filterTimesheetList('DENIED', 3)}"
-                    outcome="timesheetList">
+                    outcome="timesheetList"
+                    style="#{TimesheetData.hasCurrentDeniedTimesheets ? 'color: red;' : ''}">
         </p:menuitem>
       </p:tabMenu>
     </div>
