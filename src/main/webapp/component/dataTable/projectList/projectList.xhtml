@@ -53,14 +53,16 @@
                 </p:column>
                 <!-- Edit Projects -->
                 <p:column width="20">
-                    <p:commandButton icon="pi pi-pencil bold-icon"
+                    <p:commandButton rendered="#{ProjectData.isProjectManager(project)}"
+                                     icon="pi pi-pencil bold-icon"
                                      action="#{ProjectData.showEditProjectModalDialog(project)}"
                                      update="editProjectForm"
                                      styleClass="ui-button-link"/>
                 </p:column>
                 <!-- Archive Projects -->
                 <p:column width="20">
-                    <p:commandButton icon="pi pi-inbox bold-icon"
+                    <p:commandButton rendered="#{ProjectData.isProjectManager(project)}"
+                                     icon="pi pi-inbox bold-icon"
                                      action="#{ProjectData.archiveProject(project)}"
                                      update="@form"
                                      styleClass="ui-button-link"/>
