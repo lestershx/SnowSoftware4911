@@ -89,19 +89,20 @@ public class TimesheetEntityManager implements Serializable {
 
     /**
      * Filters an employee's timesheets and finds all timesheets
-     * that have the status of tentative.
+     * that have the status of the one passed in.
      *
+     * @param status as the status we want to filter
+     *               the timesheets by
      * @param id the employee id
      * @return an array of timesheets that are tentative
      */
-    public Timesheet[] filterTentativeTimesheets(int id) {
+    public Timesheet[] filterTimesheetsByStatus(Timesheet.ApprovalStatus status, int id) {
         TypedQuery<Timesheet> query =
             entityManager.createQuery("select t from Timesheet t WHERE"
                     + " t.employeeId = :eid AND t.approvalStatus = :status",
                 Timesheet.class);
         query.setParameter("eid", id);
-        query.setParameter("status",
-                Timesheet.ApprovalStatus.TENTATIVE);
+        query.setParameter("status", status);
 
         return getTimesheets(query);
     }

@@ -6,15 +6,13 @@ import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
-import jakarta.persistence.Query;
 import jakarta.persistence.NoResultException;
 import jakarta.transaction.Transactional;
+import jakarta.persistence.PersistenceException;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -22,14 +20,17 @@ import org.apache.logging.log4j.Logger;
 /**
  * Handles CRUD operations for the Employee class.
  *
- * @author Brandon Chan
+ * @author Brandon Chan, Betty Nguyen
  * @version 1.0
  */
 @Dependent
 @Stateless
 public class EmployeeEntityManager implements Serializable {
 
-    protected static final Logger logger = LogManager.getLogger();
+    /**
+     * Logger for debugging jpa.
+     */
+    protected static final Logger LOGGER = LogManager.getLogger();
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -142,7 +143,8 @@ public class EmployeeEntityManager implements Serializable {
     public List<Employee> getAllActiveEmployees() {
         try {
             TypedQuery<Employee> query = entityManager.createQuery(
-                "SELECT e FROM Employee e WHERE e.isArchived = false", Employee.class);
+                "SELECT e FROM Employee e "
+                        + "WHERE e.isArchived = false", Employee.class);
             return query.getResultList();
         } catch (NoResultException e) {
             // returns null if nothing is found
@@ -159,7 +161,8 @@ public class EmployeeEntityManager implements Serializable {
     public List<Employee> getAllUnActiveEmployees() {
         try {
             TypedQuery<Employee> query = entityManager.createQuery(
-                "SELECT e FROM Employee e WHERE e.isArchived = true", Employee.class);
+                    "SELECT e FROM Employee e "
+                        + "WHERE e.isArchived = true", Employee.class);
             return query.getResultList();
         } catch (NoResultException e) {
             // returns null if nothing is found
@@ -194,15 +197,16 @@ public class EmployeeEntityManager implements Serializable {
     public List<Employee> getAllProjectManagers() {
         try {
             String queryString = "SELECT DISTINCT e FROM Employee e "
-                + "JOIN ProjectEmployee pe "
-                + "ON e.employeeId = pe.compositeId.employeeId "
-                + "WHERE pe.associatedType = 'CREATED'";
-            TypedQuery<Employee> query = entityManager.createQuery(
-                queryString, Employee.class);
-                return query.getResultList();
-        } catch (Exception e) {
-            logger.info(e.getMessage());
-            return null;
+                    + "JOIN ProjectEmployee pe "
+                    + "ON e.employeeId = pe.compositeId.employeeId "
+                    + "WHERE pe.associatedType = 'CREATED'";
+            TypedQuery<Employee> query = entityManager.
+                    createQuery(queryString, Employee.class);
+            return query.getResultList();
+        } catch (PersistenceException e) {
+            LOGGER.info(e.getMessage());
+            throw new PersistenceException(
+                    "An error occurred while fetching project managers", e);
         }
     }
 
@@ -224,8 +228,8 @@ public class EmployeeEntityManager implements Serializable {
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
             return query.getResultList().size() > 0;
-        } catch (Exception e) {
-            logger.info(e.getMessage());
+        } catch (PersistenceException e) {
+            LOGGER.info(e.getMessage());
             return false;
         }
     }
@@ -244,10 +248,10 @@ public class EmployeeEntityManager implements Serializable {
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
             int result = query.getResultList().size();
-            logger.info("Supervising " + result + " subordinates");
+            LOGGER.info("Supervising " + result + " subordinates");
             return result > 0;
-        } catch (Exception e) {
-            logger.info(e.getMessage());
+        } catch (PersistenceException e) {
+            LOGGER.info(e.getMessage());
             return false;
         }
     }
@@ -267,10 +271,10 @@ public class EmployeeEntityManager implements Serializable {
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
             int result = query.getResultList().size();
-            logger.info("Timesheet approver for " + result + " employee(s)");
+            LOGGER.info("Timesheet approver for " + result + " employee(s)");
             return result > 0;
-        } catch (Exception e) {
-            logger.info(e.getMessage());
+        } catch (PersistenceException e) {
+            LOGGER.info(e.getMessage());
             return false;
         }
     }
@@ -293,10 +297,10 @@ public class EmployeeEntityManager implements Serializable {
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
             Employee result = query.getSingleResult();
-            logger.info("Is responsible engineer? " + (result != null));
+            LOGGER.info("Is responsible engineer? " + (result != null));
             return result != null;
-        } catch (Exception e) {
-            logger.info(e.getMessage());
+        } catch (PersistenceException e) {
+            LOGGER.info(e.getMessage());
             return false;
         }
     }
@@ -445,22 +449,43 @@ public class EmployeeEntityManager implements Serializable {
     }
 
     /**
-     * Gets all the employees assigned to the timesheet approver
-     * with the specified employee id.
+     * Gets the timesheet approvers assigned to the specified employee.
      *
-     * @param approverId the employee id of the approver
-     * @return the list of employees assigned to the approver
+     * @param empId the employee id
+     * @return the list of timesheet approvers for the given employee
      */
-    @Transactional
-    public Set<Integer> getEmployeesAssignedToApprover(int approverId) {
-        Query query = entityManager.createNativeQuery(
-            "SELECT e.employeeId "
-                + "FROM Employee e "
-                + "JOIN TimesheetApproverEmployee tae ON "
-                + "e.employeeId = tae.employeeId "
-                + "WHERE tae.timesheetApproverEmployeeId = ?1"
+    public List<Employee> getApproversAssignedToEmployee(int empId) {
+        String queryString = "SELECT e FROM Employee e "
+                + "JOIN TimesheetApproverEmployee tae "
+                + "ON e.employeeId = "
+                + "tae.compositeId.timesheetApproverEmployeeId "
+                + "WHERE tae.compositeId.employeeId = :empId";
+        TypedQuery<Employee> query = entityManager.createQuery(
+                queryString, Employee.class
         );
-        query.setParameter(1, approverId);
-        return new HashSet<>(query.getResultList());
+        query.setParameter("empId", empId);
+        return query.getResultList();
+    }
+
+    /**
+     * Gets the employees assigned to the specified timesheet approver.
+     *
+     * @param timesheetApproverId the timesheetApproverId
+     * @return the list of employees that are
+     *         assigned to the timesheet approver
+     */
+    public List<Employee> getEmployeesAssignedToApprover(
+        int timesheetApproverId) {
+        String queryString = "SELECT e FROM Employee e "
+            + "JOIN TimesheetApproverEmployee tae "
+            + "ON e.employeeId = tae.compositeId.employeeId "
+            + "WHERE tae.compositeId.timesheetApproverEmployeeId "
+            +" = :timesheetApproverId";
+
+        TypedQuery<Employee> query = entityManager.
+            createQuery(queryString, Employee.class);
+        query.setParameter("timesheetApproverId", timesheetApproverId);
+
+        return query.getResultList();
     }
 }
