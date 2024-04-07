@@ -19,15 +19,39 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
+/**
+ * Mocks the Project Entity Manager class to test methods
+ * for CRUD to tables related to the Project Entity class.
+ */
 public class ProjectEntityManagerTest {
 
+    /**
+     * The project Id.
+     */
     private static final String PROJECT_ID = "MockProject";
+
+    /**
+     * The Project Entity Manager.
+     */
     private ProjectEntityManager projectEntityManager;
 
+    /**
+     * The JPA Entity Manager.
+     */
     private EntityManager entityManager;
 
+    /**
+     * The project.
+     */
     private Project project;
 
+    /**
+     * Sets up the entity managers and creates a new project with
+     * the test project Id.
+     *
+     * @throws NoSuchFieldException thrown when there is no such field
+     * @throws IllegalAccessException thrown when illegal access happens
+     */
     @BeforeEach
     void setUp() throws NoSuchFieldException, IllegalAccessException {
         projectEntityManager = new ProjectEntityManager();
@@ -42,6 +66,9 @@ public class ProjectEntityManagerTest {
         project.setProjectId(PROJECT_ID);
     }
 
+    /**
+     * Tests the find method to look up a specific project.
+     */
     @Test
     void testFind() {
         when(entityManager.find(Project.class, PROJECT_ID)).thenReturn(project);
@@ -50,6 +77,9 @@ public class ProjectEntityManagerTest {
         assertEquals(project, result);
     }
 
+    /**
+     * Tests that a project is properly persisted to the database.
+     */
     @Test
     void testPersist() {
         projectEntityManager.persist(project);
@@ -58,12 +88,26 @@ public class ProjectEntityManagerTest {
         verify(entityManager).flush();
     }
 
+    /**
+     * Tests that a project can be updated with
+     * new information.
+     */
     @Test
     void testMerge() {
+        projectEntityManager.persist(project);
+        String updatedProjectName = "Updated Project Name";
+
+        project.setProjectName(updatedProjectName);
         projectEntityManager.merge(project);
+
         verify(entityManager).merge(project);
+        assertEquals(updatedProjectName, project.getProjectName());
     }
 
+    /**
+     * Tests that a project cannot be found after being
+     * deleted from the database.
+     */
     @Test
     void testRemove() {
         projectEntityManager.persist(project);
@@ -72,6 +116,10 @@ public class ProjectEntityManagerTest {
         assertNull(projectEntityManager.find(PROJECT_ID));
     }
 
+    /**
+     * Tests that projects assigned to the project manager
+     * can be looked up by status.
+     */
     @Test
     void testGetProjectsByStatusAssigned() {
         TypedQuery<Project> typedQuery = mock(TypedQuery.class);
@@ -93,13 +141,23 @@ public class ProjectEntityManagerTest {
         when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(typedQuery);
 
         List<Project> resultList = new ArrayList<>();
-        resultList.add(new Project());
+        Project project010 = new Project();
+        project010.setProjectId("010");
+        resultList.add(project010);
+
+        Project project001 = new Project();
+        project001.setProjectId("001");
+        resultList.add(project001);
+
         when(typedQuery.setParameter(anyString(), any())).thenReturn(typedQuery);
         when(typedQuery.getResultList()).thenReturn(resultList);
 
         List<Project> result = projectEntityManager.getAllProjectsByStatus("OPEN");
 
         assertFalse(result.isEmpty());
+        for (Project project : result) {
+            assertNotEquals("010", project.getProjectId());
+        }
     }
 
     @Test
@@ -147,9 +205,13 @@ public class ProjectEntityManagerTest {
 
         when(query.setParameter(anyString(), any())).thenReturn(query);
 
-        projectEntityManager.removeAllEmployeesFromProject("pid");
+        Employee supervisor = new Employee();
 
+        projectEntityManager.removeAllEmployeesFromProject("pid", supervisor);
+
+        verify(entityManager).createQuery(anyString());
         verify(query).setParameter("pid", "pid");
+        verify(query).setParameter("supervisor", supervisor);
         verify(query).executeUpdate();
     }
 
