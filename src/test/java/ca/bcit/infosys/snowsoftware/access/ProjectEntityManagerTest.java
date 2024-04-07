@@ -26,7 +26,7 @@ import static org.mockito.Mockito.*;
 public class ProjectEntityManagerTest {
 
     /**
-     * The project Id.
+     * The project ID.
      */
     private static final String PROJECT_ID = "MockProject";
 
@@ -47,7 +47,7 @@ public class ProjectEntityManagerTest {
 
     /**
      * Sets up the entity managers and creates a new project with
-     * the test project Id.
+     * the test project ID.
      *
      * @throws NoSuchFieldException thrown when there is no such field
      * @throws IllegalAccessException thrown when illegal access happens
@@ -86,6 +86,7 @@ public class ProjectEntityManagerTest {
 
         verify(entityManager).persist(project);
         verify(entityManager).flush();
+        assertEquals(PROJECT_ID, project.getProjectId());
     }
 
     /**
@@ -119,26 +120,38 @@ public class ProjectEntityManagerTest {
     /**
      * Tests that projects assigned to the project manager
      * can be looked up by status.
+     * <p>
+     * Gets all Project records from the database
+     * that are assigned to the specified Project Manager.
      */
     @Test
     void testGetProjectsByStatusAssigned() {
         TypedQuery<Project> typedQuery = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(typedQuery);
+        when(entityManager.createQuery(anyString(),
+                eq(Project.class))).thenReturn(typedQuery);
 
         List<Project> resultList = new ArrayList<>();
         resultList.add(new Project());
-        when(typedQuery.setParameter(anyString(), any())).thenReturn(typedQuery);
+        when(typedQuery.setParameter(anyString(),
+                any())).thenReturn(typedQuery);
         when(typedQuery.getResultList()).thenReturn(resultList);
 
-        List<Project> result = projectEntityManager.getProjectsByStatusAssigned("OPEN", 1);
+        List<Project> result = projectEntityManager.
+                getProjectsByStatusAssigned("OPEN", 1);
 
         assertFalse(result.isEmpty());
     }
 
+    /**
+     * Test that all projects except for the special project are returned.
+     * <p>
+     * Gets all Project records from the database except for the project 010.
+     */
     @Test
     void testGetAllProjectsByStatus() {
         TypedQuery<Project> typedQuery = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(typedQuery);
+        when(entityManager.createQuery(anyString(), eq(Project.class))).
+                thenReturn(typedQuery);
 
         List<Project> resultList = new ArrayList<>();
         Project project010 = new Project();
@@ -160,28 +173,41 @@ public class ProjectEntityManagerTest {
         }
     }
 
+    /**
+     * Tests the retrieval of all the employees assigned to the given project.
+     * <p>
+     * Retrieve all employees associated to a project given the currentEmployee.
+     */
     @Test
     void testGetEmployeesByProject() {
         TypedQuery<Employee> typedQuery = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(), eq(Employee.class))).thenReturn(typedQuery);
+        when(entityManager.createQuery(anyString(), eq(Employee.class))).
+                thenReturn(typedQuery);
 
         List<Employee> resultList = new ArrayList<>();
         resultList.add(new Employee());
         when(typedQuery.setParameter(anyString(), any())).thenReturn(typedQuery);
         when(typedQuery.getResultList()).thenReturn(resultList);
 
-        List<Employee> result = projectEntityManager.getEmployeesByProject(PROJECT_ID, new Employee());
+        List<Employee> result = projectEntityManager.
+                getEmployeesByProject(PROJECT_ID, new Employee());
 
         assertFalse(result.isEmpty());
     }
 
+    /**
+     * Tests that the project manager ID can be looked up given a project.
+     * <p>
+     * Returns the ProjectManager of the given ProjectId.
+     */
     @Test
     void testGetManagerByProject() {
         Employee manager = new Employee();
         manager.setEmployeeId(1);
 
         TypedQuery<Employee> typedQuery = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(), eq(Employee.class))).thenReturn(typedQuery);
+        when(entityManager.createQuery(anyString(), eq(Employee.class))).
+                thenReturn(typedQuery);
 
         when(typedQuery.getSingleResult()).thenReturn(manager);
 
@@ -191,6 +217,9 @@ public class ProjectEntityManagerTest {
         assertEquals(1, result.getEmployeeId());
     }
 
+    /**
+     * Tests that an Employee can be assigned to a project.
+     */
     @Test
     void testAssignEmployee() {
         projectEntityManager.assignEmployee("pid", 1, true);
@@ -198,6 +227,13 @@ public class ProjectEntityManagerTest {
         verify(entityManager).merge(any());
     }
 
+    /**
+     * Tests that all employees assigned to a project can be removed
+     * that is managed by the given project manager.
+     * <p>
+     * Remove all "ASSIGNED" Employees from the given Project
+     * under the current project manager.
+     */
     @Test
     void testRemoveAllEmployeesFromProject() {
         Query query = mock(Query.class);
@@ -205,16 +241,20 @@ public class ProjectEntityManagerTest {
 
         when(query.setParameter(anyString(), any())).thenReturn(query);
 
-        Employee supervisor = new Employee();
+        Employee pm = new Employee();
 
-        projectEntityManager.removeAllEmployeesFromProject("pid", supervisor);
+        projectEntityManager.removeAllEmployeesFromProject("pid", pm);
 
         verify(entityManager).createQuery(anyString());
         verify(query).setParameter("pid", "pid");
-        verify(query).setParameter("supervisor", supervisor);
+        verify(query).setParameter("supervisor", pm);
         verify(query).executeUpdate();
     }
 
+    /**
+     * Tests the retrieval of all Projects that an employee is managing
+     * or is assigned to.
+     */
     @Test
     void testGetProjectsByEmployeeId() {
         List<ProjectEmployee> resultList = new ArrayList<>();
