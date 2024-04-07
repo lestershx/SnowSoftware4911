@@ -290,7 +290,7 @@ public class ProjectData implements Serializable {
             projectList = projectEntityManager.getAllProjectsByStatus(selectedTabOutcome);
         } else {
             projectList = projectEntityManager.
-                getProjectsByStatus(selectedTabOutcome,
+                getProjectsByStatusAssigned(selectedTabOutcome,
                     currentEmployee.getEmployeeId());
         }
         return projectList;
@@ -307,7 +307,8 @@ public class ProjectData implements Serializable {
         setActiveIndex(i);
         this.selectedTabOutcome = selectedTab;
         projectList.clear();
-        projectList = projectEntityManager.getProjectsByStatus(selectedTabOutcome,
+        projectList = projectEntityManager.
+            getProjectsByStatusAssigned(selectedTabOutcome,
                 currentEmployee.getEmployeeId());
     }
 
@@ -414,7 +415,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Getter for employeeProjects.
-     * 
+     *
      * @return employeeProjects
      */
     public List<Project> getEmployeeProjects() {
@@ -423,7 +424,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Setter for employeeProjects.
-     * 
+     *
      * @param employeeProjects to set
      */
     public void setEmployeeProjects(
@@ -458,7 +459,8 @@ public class ProjectData implements Serializable {
     public List<Project> getProjectListManagedByCurrentUser() {
         selectedTabOutcome = "ALL"; // Default to ALL projects
         projectList.clear();
-        projectList = projectEntityManager.getProjectsByStatus(selectedTabOutcome,
+        projectList = projectEntityManager.
+            getProjectsByStatusAssigned(selectedTabOutcome,
                 currentEmployee.getEmployeeId());
         return projectList;
     }
@@ -478,7 +480,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Getter for current date
-     * 
+     *
      * @return current date
      */
     public String getCurrentDate() {
@@ -488,7 +490,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Setter for current date
-     * 
+     *
      * @param currentDate
      */
     public void setCurrentDate(Date currentDate) {
