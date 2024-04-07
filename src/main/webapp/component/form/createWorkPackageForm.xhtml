@@ -19,8 +19,11 @@
                     />
                     <p:inputText id="workPackageId"
                                  value="#{workPackageForm.workPackageId}"
+                                 required="true"
+                                 requiredMessage="#{msgs.fieldRequired}"
                     />
                 </div>
+                <p:message for="workPackageId"/>
                 <!-- Work Package Name -->
                 <div class="flex justify-content-between align-items-center">
                     <p:outputLabel for="projectId"
@@ -42,6 +45,7 @@
                     <p:inputText id="parentWorkPackageId"
                                  value="#{workPackageForm.parentWorkPackageId}"/>
                 </div>
+                <p:message for="parentWorkPackageId"/>
                 <!-- Responsible Engineer Select -->
                 <div class="flex justify-content-between align-items-center">
                     <p:outputLabel for="engineerSelect"

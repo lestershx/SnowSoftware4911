@@ -3,12 +3,17 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
+import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
@@ -19,6 +24,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ResourceBundle;
 
 /**
  * The WorkPackageForm class represents the form data for the work package.
@@ -77,6 +83,14 @@ public class NewWorkPackageData implements Serializable {
     private PersonDayEntityManager personDayEntityManager;
 
     /**
+     * The TimesheetRowEntityManager class is responsible for managing
+     * TimesheetRow entities. It provides methods to perform operations on
+     * timesheeetRows, such as adding, editing, and deleting timesheetRows.
+     */
+    @Inject
+    private TimesheetRowEntityManager timesheetRowEntityManager;
+
+    /**
      * The EmployeeData class that stores Employee related information.
      * Used to get current Employee to set created by and modified by.
      */
@@ -119,7 +133,6 @@ public class NewWorkPackageData implements Serializable {
      * The engineers variable represents a list of engineers.
      */
     private List<Employee> engineers;
-
 
     /**
      * The selectedEngineerId variable represents the responsible engineer
@@ -173,7 +186,7 @@ public class NewWorkPackageData implements Serializable {
      * @param workPackagePath the work package path from parent to child
      */
     public void loadCurrentData(WorkPackage workPackage,
-                                List<String> workPackagePath) {
+            List<String> workPackagePath) {
         clear();
         loadCurrentProjectData();
         // loads selected work package data
@@ -185,8 +198,7 @@ public class NewWorkPackageData implements Serializable {
             currentWorkPackage = workPackageData.getCurrentWorkPackage();
             workPackageId = getWorkPackageIdFromPath(workPackagePath);
             parentWorkPackageId = formatParentWPFromPath(workPackagePath);
-            selectedEngineerId =
-                    workPackageEntityManager.getResponsibleEngineerId(workPackageId);
+            selectedEngineerId = workPackageEntityManager.getResponsibleEngineerId(workPackageId);
         }
         // loads the current budget data
         if (workPackageData.getCurrentWorkPackage().getBudget() != null) {
@@ -227,9 +239,8 @@ public class NewWorkPackageData implements Serializable {
         // sets the current work package to the new work package created
         try {
             workPackageEntityManager.merge(workPackage);
-            currentWorkPackage =
-                    workPackageEntityManager.find(workPackage
-                            .getWorkPackageId());
+            currentWorkPackage = workPackageEntityManager.find(workPackage
+                    .getWorkPackageId());
         } catch (PersistenceException e) {
             System.out.println("Error persisting workPackage: " + e.getMessage());
             return null;
@@ -270,8 +281,7 @@ public class NewWorkPackageData implements Serializable {
 
         Employee currentEmployee = employeeData.getCurrentEmployee();
         // Updates the work package from the form data
-        WorkPackage workPackage =
-                workPackageEntityManager.find(currentWorkPackage.getWorkPackageId());
+        WorkPackage workPackage = workPackageEntityManager.find(currentWorkPackage.getWorkPackageId());
         workPackage.setWorkPackageId(packWorkPackageId());
         workPackage.setProjectId(projectId);
         workPackage.setParentWorkPackageId(unformatParentWP(parentWorkPackageId));
@@ -310,11 +320,22 @@ public class NewWorkPackageData implements Serializable {
      * @return empty string, opens the Assign Employees dialog
      */
     public String nextAction() {
+        // TODO: delete the following code if not needed
+        // FacesContext context = FacesContext.getCurrentInstance();
+        // Flash flash = context.getExternalContext().getFlash();
+        // flash.setKeepMessages(true);
+
         // validate the work package
-        // boolean isValid = validateWorkPackage();
-        // if (!isValid) {
-        //    return "";
-        // }
+        if (!validateWorkPackage()) {
+            workPackageId = ""; // reset workPackageId so Next button remains on screen
+            return "";
+        }
+
+        // validate the parent work package
+        if (!validateEligibleParent()) {
+            workPackageId = ""; // reset workPackageId so Next button remains on screen
+            return "";
+        }
 
         // save the work package data
         WorkPackage newWorkPackage = createNewWorkPackage();
@@ -327,7 +348,7 @@ public class NewWorkPackageData implements Serializable {
         // if successful show the Assign Employees dialog
         workPackageData.showAssignEmployeesWPDialog(currentWorkPackage);
         // close the current dialog
-        PrimeFaces.current().executeScript("PF('newWorkPackageDialog').hide()"
+        PrimeFaces.current().executeScript("PF('createWorkPackageForm').hide()"
                 + ";");
         PrimeFaces.current().ajax().update("PF('workPackageList')");
         return "";
@@ -382,16 +403,60 @@ public class NewWorkPackageData implements Serializable {
      * TODO: implement error message
      */
     public boolean validateWorkPackage() {
-        // validate workPackageId
-        if (workPackageId == null || workPackageId.isEmpty()) {
-            // error message
-            System.out.println("workPackageId is empty");
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+                context.getViewRoot().getLocale());
+
+        if (workPackageId == null || workPackageId.isEmpty() || workPackageId.isBlank()) {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "empty or blank workPackageId", bundle.getString("workPackageInvalid"));
+            context.addMessage("createWorkPackageForm:workPackageId", message);
+
+            return false;
         }
+
         // validate packedWorkPackageId if it exists in database
         if (workPackageEntityManager.find(packWorkPackageId()) != null) {
-            // error message
-            System.out.println("workPackageId already exists");
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "workPackageId already exists", bundle.getString("workPackageAlreadyExists"));
+            context.addMessage("createWorkPackageForm:workPackageId", message);
+            return false;
         }
+
+        return true;
+    }
+
+    /**
+     * Check if the work package can be a parent or not.
+     * 
+     * @return true if it can be a parent, otherwise false
+     */
+    public boolean validateEligibleParent() {
+        FacesContext context = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = ResourceBundle.getBundle("messages",
+                context.getViewRoot().getLocale());
+
+        // validate if parent work package id exist
+        if (workPackageEntityManager.find(parentWorkPackageId) == null) {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "parentWorkPackageId does not exist", bundle.getString("parentWPNotExists"));
+            context.addMessage("createWorkPackageForm:parentWorkPackageId", message);
+
+            return false;
+        }
+
+        TimesheetRow[] associatedTSRows = timesheetRowEntityManager.findByWorkPackageId(workPackageId);
+
+        for (TimesheetRow tsRow : associatedTSRows) {
+            if (tsRow.calculateRowTotalHours() != 0) {
+                // TODO: add error message if work package already has logged hours
+                FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                        "parentWorkPackageId already has logged hours", bundle.getString("workPackageHasHours"));
+                context.addMessage("createWorkPackageForm:parentWorkPackageId", message);
+                return false;
+            }
+        }
+
         return true;
     }
 
