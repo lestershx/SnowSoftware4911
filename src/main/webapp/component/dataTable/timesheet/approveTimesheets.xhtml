@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui"
+>
+<h:head>
+    <title>IGNORED</title>
+    <h:outputStylesheet library="css" name="timesheet.css"/>
+</h:head>
+<h:body>
+  <ui:composition>
+    <h:form id="approvalTimesheet-form">
+        <p:growl id="msgs" showDetail="true" autoUpdate="true" life="7000"/>
+        <p:dataTable id="approvalTimesheet" var="ts"
+                     value="#{TimesheetApprovalData.timesheetsToApprove}"
+                     styleClass="column-bordered"
+                     showGridlines="true" border="1">
+            <!-- Employee -->
+            <p:column headerText="#{msgs.empName}" styleClass="column-bordered">
+                <h:outputText value="#{ts.employee.firstName} #{ts.employee.lastName}"/>
+            </p:column>
+            <!-- Created Date -->
+            <p:column headerText="#{msgs.dateCreated}" styleClass="column-bordered" >
+                <h:outputText value="#{ts.createdDate}"/>
+            </p:column>
+            <!-- End Date -->
+            <p:column headerText="#{msgs.endDate}" styleClass="column-bordered" >
+                <h:outputText value="#{ts.endDate}"/>
+            </p:column>
+            <!-- Overtime Hours-->
+            <p:column headerText="#{msgs.overtime}" styleClass="column-bordered" >
+                <h:outputText value="#{ts.overtime}"/>
+            </p:column>
+            <!-- Overtime Hours-->
+            <p:column headerText="#{msgs.flex}" styleClass="column-bordered" >
+                <h:outputText value="#{ts.flextime}"/>
+            </p:column>
+            <!-- Total Hours -->
+            <p:column headerText="#{msgs.totalHours}" styleClass="column-bordered" >
+                <h:outputText value="#{ts.totalHours}"/>
+            </p:column>
+            <!-- View Timesheet -->
+            <p:column width="20">
+                <p:commandLink action="#{TimesheetData.viewTimesheet(ts)}">
+                    <i class="pi pi-file-o"/>
+                </p:commandLink>
+            </p:column>
+            <!-- Approve Timesheet-->
+            <p:column width="20">
+                <p:commandButton styleClass="ui-button-link" icon="pi pi-check bold-icon"
+                                 process="@this" oncomplete="PF('approveTimesheetDialog').show()">
+                    <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}" />
+                </p:commandButton>
+            </p:column>
+            <!-- Reject Timesheet-->
+            <p:column width="20">
+                <p:commandButton styleClass="ui-button-link" icon="pi pi-times bold-icon"
+                                 process="@this" oncomplete="PF('rejectTimesheetDialog').show()">
+                    <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}" />
+                </p:commandButton>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+  </ui:composition>
+</h:body>
+</html>

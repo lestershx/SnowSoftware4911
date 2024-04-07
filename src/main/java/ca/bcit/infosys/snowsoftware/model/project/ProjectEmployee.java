@@ -1,12 +1,14 @@
 package ca.bcit.infosys.snowsoftware.model.project;
 
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Column;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
 
 /**
  * The ProjectEmployee class represents the association between a project and
@@ -26,7 +28,7 @@ public class ProjectEmployee implements Serializable {
     private ProjectEmployeeId compositeId;
 
     /**
-     * This variable represents the associated type of a ProjectEmployee.
+     * This variable represents the associated type of ProjectEmployee.
      */
     @Column(name = "associatedType")
     private String associatedType;
@@ -53,6 +55,13 @@ public class ProjectEmployee implements Serializable {
     public ProjectEmployee() {
     }
 
+    /**
+     * Represents the join relationship between a project and employee.
+     * An employee can either be the project manager or an employee
+     * assigned to a project.
+     *
+     * @param compKey the composite key
+     */
     public ProjectEmployee(ProjectEmployeeId compKey) {
         compositeId = compKey;
     }

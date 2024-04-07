@@ -83,7 +83,8 @@ public class ProjectEntityManager implements Serializable {
      * @param employeeId the id of the current employee
      * @return a list of all Projects assigned to the Project Manager.
      */
-    public List<Project> getProjectsByStatus(String status, int employeeId) {
+    public List<Project> getProjectsByStatusAssigned(
+            String status, int employeeId) {
         String queryProject = "SELECT p FROM Project p JOIN Employee e ON "
             + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) "
             + "WHERE e.employeeId = :employeeId";
@@ -93,16 +94,7 @@ public class ProjectEntityManager implements Serializable {
             TypedQuery<Project> query = entityManager.createQuery(
                     queryProject + queryStatus, Project.class).
                 setParameter("employeeId", employeeId);
-            if (status.equals("OPEN")) {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.OPEN).getResultList();
-            } else if (status.equals("CLOSED")) {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.CLOSED).getResultList();
-            } else {
-                return query.setParameter("projectStatus",
-                    Project.ProjectStatus.ARCHIVED).getResultList();
-            }
+            return getProjectsByStatus(status, query);
         } else {
             return entityManager.createQuery(queryProject, Project.class).
                 setParameter("employeeId", employeeId).getResultList();
@@ -110,11 +102,80 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
+     * Gets all projects filtered by status.
+     *
+     * @param status the status of the project
+     * @param query the query
+     * @return list of projects
+     */
+    private List<Project> getProjectsByStatus(String status,
+                                              TypedQuery<Project> query) {
+        if (status.equals("OPEN")) {
+            return query.setParameter("projectStatus",
+                Project.ProjectStatus.OPEN).getResultList();
+        } else if (status.equals("CLOSED")) {
+            return query.setParameter("projectStatus",
+                Project.ProjectStatus.CLOSED).getResultList();
+        } else {
+            return query.setParameter("projectStatus",
+                Project.ProjectStatus.ARCHIVED).getResultList();
+        }
+    }
+
+    /**
+     * Get all Project records from the database
+     * except for the project 010.
+     *
+     * @param status the status of the project
+     * @return a list of all Projects.
+     */
+    public List<Project> getAllProjectsByStatus(String status) {
+        String queryProject = "SELECT p FROM Project p "
+            + "WHERE p.projectId != :excludedId ";
+        String queryStatus;
+        if (!status.equals("ALL")) {
+            queryStatus = "AND p.projectStatus = :projectStatus";
+            TypedQuery<Project> query = entityManager.createQuery(
+                queryProject + queryStatus, Project.class);
+            query.setParameter("excludedId", "010");
+            return getProjectsByStatus(status, query);
+        } else {
+            return entityManager.createQuery(queryProject, Project.class).
+                setParameter("excludedId", "010").
+                getResultList();
+        }
+    }
+
+
+    /**
+     * Retrieve all employees associated to a project given the
+     * currentEmployee (usually supervisor).
+     *
+     * @param projectId the id of the project
+     * @param currentEmployee the currentEmployee
+     * @return a list of ProjectEmployee objects
+     */
+    public List<Employee> getEmployeesByProject(String projectId,
+                                                Employee currentEmployee) {
+        String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe "
+            + "ON e.employeeId = pe.compositeId.employeeId "
+            + "WHERE pe.compositeId.projectId = :projectId "
+            + "AND pe.associatedType = 'ASSIGNED'"
+            + "AND e.supervisor = :currentUser ";
+        TypedQuery<Employee> query = entityManager.createQuery(
+            queryString, Employee.class);
+        query.setParameter("projectId", projectId);
+        query.setParameter("currentUser", currentEmployee);
+        return query.getResultList();
+    }
+
+    /**
      * Retrieve all employees associated to a project.
+     *
      * @param projectId the id of the project
      * @return a list of ProjectEmployee objects
      */
-    public List<Employee> getEmployeesByProject(String projectId) {
+    public List<Employee> getAllEmployeesByProject(String projectId) {
         String queryString = "SELECT e FROM Employee e JOIN ProjectEmployee pe "
             + "ON e.employeeId = pe.compositeId.employeeId "
             + "WHERE pe.compositeId.projectId = :projectId "
@@ -122,7 +183,6 @@ public class ProjectEntityManager implements Serializable {
         TypedQuery<Employee> query = entityManager.createQuery(
             queryString, Employee.class);
         query.setParameter("projectId", projectId);
-
         return query.getResultList();
     }
 
@@ -174,20 +234,27 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
-     * Remove all "ASSIGNED" Employees from the given Project.
+     * Remove all "ASSIGNED" Employees from the given Project under
+     * the current project manager.
      *
-     * @param pid the project id that you want to remove Employees
-     *            from.
+     * @param pid the project id that you want to remove Employees from.
+     * @param projectManager the project manager of the Employee
      */
-    public void removeAllEmployeesFromProject(String pid) {
+    public void removeAllEmployeesFromProject(String pid,
+                                              Employee projectManager) {
         entityManager.createQuery("DELETE FROM ProjectEmployee pe "
                 + "WHERE pe.compositeId.projectId = :pid "
-                + "AND pe.associatedType = 'ASSIGNED'").
-            setParameter("pid", pid).executeUpdate();
+                + "AND pe.associatedType = 'ASSIGNED' "
+                + "AND pe.compositeId.employeeId IN "
+                + "(SELECT e.employeeId FROM Employee e "
+                + "WHERE e.supervisor = :supervisor)").
+            setParameter("pid", pid).
+            setParameter("supervisor", projectManager).executeUpdate();
     }
 
     /**
      * Fetch all Projects belonging to an Employee.
+     *
      * @param eid is the employeeId
      * @return list of projects belonging to the Employee
      */

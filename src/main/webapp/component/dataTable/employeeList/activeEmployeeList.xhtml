@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:util="jakarta.faces.composite/util">
+<h:head>
+  <title>IGNORED</title>
+</h:head>
+<h:body>
+  <ui:composition>
+    <h:form id="employeeListHRSAForm">
+      <p:growl id="employeeListHRSAForm-msgs" showDetail="true"/>
+
+      <p:dataTable id="empListHRSAtable"
+                   widgetVar="empListHRSAtable"
+                   var="employee"
+                   value="#{EmployeeData.allActiveEmployees}"
+                   styleClass="column-bordered"
+                   reflow="true"
+                   rows="10"
+                   paginator="true"
+                   paginatorPosition="bottom"
+                   rowSelectMode="add"
+                   paginatorTemplate="#{msgs.employeeListPaginatorTemplate}"
+                   currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
+                   rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"
+                   emptyMessage="#{msgs.noEmployeesFound}"
+                   filteredValue="#{EmployeeData.filteredActiveEmployeeList}"
+                   globalFilterFunction="#{EmployeeData.globalFilterFunction}"
+      >
+        <f:facet name="header">
+          <div class="flex justify-content-end">
+            <p:inputText id="globalFilter" onkeyup="PF('empListHRSAtable').filter()"
+                         placeholder="#{msgs.searchEmployees}"/>
+          </div>
+        </f:facet>
+        <!-- Employee ID-->
+        <p:column headerText="#{msgs.employeeListEmployeeID}" styleClass="data-table-cell-text">
+          <h:outputText value="#{employee.employeeId}"/>
+        </p:column>
+
+        <!-- First Name-->
+        <p:column headerText="#{msgs.employeeListFirstName}"
+                  styleClass="data-table-cell-text">
+          <!--      sortBy="#{employee.firstName}"-->
+          <h:outputText value="#{employee.firstName}"/>
+        </p:column>
+
+        <!-- Last Name -->
+        <p:column
+            headerText="#{msgs.employeeListLastName}"
+            styleClass="data-table-cell-text">
+          <!-- sortBy="#{employee.lastName}"-->
+          <h:outputText value="#{employee.lastName}"/>
+        </p:column>
+
+        <!-- Labour Grade -->
+        <p:column headerText="#{msgs.employeeListLabourGrade}"
+                  styleClass="data-table-cell-text">
+          <!--          sortBy="#{employee.labourGradeId}"-->
+          <h:outputText value="#{EmployeeData.getLabourGradeEnum(employee.labourGradeId)}"/>
+        </p:column>
+
+        <!-- SUPERVISORS -->
+        <p:column
+            headerText="#{msgs.supervisor.toUpperCase()}"
+            styleClass="data-table-cell-text">
+          <!--          sortBy="#{EmployeeData.getSupervisorFullName(employee)}"-->
+          <h:outputText value="#{EmployeeData.getSupervisorFullName(employee)}"/>
+        </p:column>
+
+        <!-- Re-assign employee supervisor -->
+        <p:column exportable="false" width="65">
+          <p:commandButton icon="pi pi-user-plus" update="changeEmployeeSupervisor"
+                           oncomplete="PF('changeEmployeeSupervisorDialog').show()"
+                           styleClass="ui-button-link bold-icon" process="@this">
+            <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
+            <p:resetInput target="changeEmployeeSupervisor"/>
+          </p:commandButton>
+        </p:column>
+
+        <!-- Edit employee -->
+        <p:column exportable="false" width="65">
+          <p:commandButton icon="pi pi-pencil" update="editEmployee"
+                           oncomplete="PF('dlg2').show()"
+                           styleClass="ui-button-link bold-icon" process="@this">
+            <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
+            <p:resetInput target="editEmployee"/>
+          </p:commandButton>
+        </p:column>
+
+        <!-- Delete employee -->
+        <p:column width="65">
+          <p:commandButton styleClass="ui-button-link bold-icon" icon="pi pi-trash"
+                           process="@this" oncomplete="PF('deleteEmployeeDialog').show()"
+                           rendered="#{employee.employeeId ne EmployeeData.currentEmployee.employeeId}">
+            <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
+          </p:commandButton>
+        </p:column>
+
+      </p:dataTable>
+    </h:form>
+  </ui:composition>
+</h:body>
+</html>

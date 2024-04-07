@@ -11,6 +11,7 @@
   <h:outputStylesheet library="css" name="loginForm.css"/>
   <h:outputStylesheet library="css" name="registerForm.css"/>
   <h:outputStylesheet library="css" name="navigationBar.css"/>
+  <h:outputStylesheet library="css" name="settings.css" />
 </h:head>
 <h:body>
   <div id="bodyContainer" class="flex">
@@ -19,7 +20,7 @@
         <ui:include src="/component/navigationBar/navigationBar.xhtml"/>
       </ui:insert>
     </div>
-    <div id="contentContainer" class="flex py-3 px-5 ml-8 mr-4 w-full">
+    <div id="contentContainer" class="contentContainer">
       <div id="content" class="w-full">
         <ui:insert name="content"/>
       </div>

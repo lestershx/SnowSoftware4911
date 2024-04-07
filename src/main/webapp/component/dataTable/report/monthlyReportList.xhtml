@@ -15,7 +15,7 @@
         id="monthlyReportCostPerformanceList"
         widgetvar="monthlyReportCostPerformance"
         var="report"
-        value="placeholder"
+        value="#{MonthlyReport.tableData}"
         styleClass="column-bordered"
         showGridlines="true"
         border="1"
@@ -32,7 +32,7 @@
           styleClass="data-table-cell-text"
           groupRow="true"
         >
-          <h:outputText value="report.workPackageId" />
+          <h:outputText value="#{report['workPackageId']}" />
         </p:column>
 
         <!-- Column to specify units -->
@@ -52,11 +52,11 @@
         >
           <!-- PD -->
           <div class="pb-2 horizontalCellDivider">
-            <h:outputText value="report.budgetInPD" />
+            <h:outputText value="#{report['budgetPD']}"  />
           </div>
           <!-- $ -->
           <div class="pt-2">
-            <h:outputText value="report.budgetInDollar" />
+            <h:outputText value="#{report['budgetDL']}"  />
           </div>
         </p:column>
 
@@ -67,11 +67,11 @@
         >
           <!-- PD -->
           <div class="pb-2 horizontalCellDivider">
-            <h:outputText value="report.plannedEffortInPD" />
+            <h:outputText value="#{report['initEstimatePD']}" />
           </div>
           <!-- $ -->
           <div class="pt-2">
-            <h:outputText value="report.plannedEffortInDollar" />
+            <h:outputText value="#{report['initEstimateDL']}" />
           </div>
         </p:column>
 
@@ -82,11 +82,11 @@
         >
           <!-- PD -->
           <div class="pb-2 horizontalCellDivider">
-            <h:outputText value="report.actualEffortInPD" />
+            <h:outputText value="#{report['actualEffortPD']}" />
           </div>
           <!-- $ -->
           <div class="pt-2">
-            <h:outputText value="report.actualEffortInDollar" />
+            <h:outputText value="#{report['actualEffortDL']}" />
           </div>
         </p:column>
 
@@ -97,11 +97,11 @@
         >
           <!-- PD -->
           <div class="pb-2 horizontalCellDivider">
-            <h:outputText value="report.completionEstimateInPD" />
+            <h:outputText value="#{report['estimateToCompPD']}" />
           </div>
           <!-- $ -->
           <div class="pt-2">
-            <h:outputText value="report.completionEstimateInDollar" />
+            <h:outputText value="#{report['estimateToCompDL']}" />
           </div>
         </p:column>
 
@@ -111,7 +111,7 @@
           styleClass="data-table-cell-text"
           groupRow="true"
         >
-          <h:outputText value="report.variance" />
+          <h:outputText value="#{report['variance']}" />
         </p:column>
 
         <!-- Completion (%) -->
@@ -120,7 +120,7 @@
           styleClass="data-table-cell-text"
           groupRow="true"
         >
-          <h:outputText value="report.completion" />
+          <h:outputText value="#{report['completion']}" />
         </p:column>
       </p:dataTable>
     </ui:composition>

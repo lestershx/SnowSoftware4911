@@ -3,7 +3,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="jakarta.faces.facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
       xmlns:p="http://primefaces.org/ui">
+
+<f:metadata>
+  <f:viewAction action="#{NavigationBar.loginCheck()}"/>
+</f:metadata>
+
 <h:head>
     <title>IGNORED</title>
 </h:head>
@@ -34,10 +40,7 @@
                     </h:form>
                 </div>
                 <!--Edit Project Modal Dialog-->
-                <p:dialog header="#{msgs.editProject}" id="editProjectDialog"
-                          widgetVar="editProjectDialog" modal="true">
-                    <ui:include src="/component/form/project/editProjectForm.xhtml"/>
-                </p:dialog>
+                <ui:include src="/component/form/project/editProjectForm.xhtml"/>
                 <!--Assign Employees to Project Modal Dialog-->
                 <p:dialog header="#{msgs.assignEmployees} #{ProjectData.currentProject.projectId}"
                           id="assignEmployeesDialog" widgetVar="assignEmployeesDialog" modal="true">

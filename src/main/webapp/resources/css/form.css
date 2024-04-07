@@ -31,3 +31,19 @@
     width: 300px;
     height: 350px;
 }
+
+.form-button {
+  margin-right: 10px; !important;
+}
+
+.custom-button {
+  margin-right: 25px; !important;
+}
+
+.error-message {
+  margin-left: 15px;
+}
+
+.form-button-margin-top {
+  margin-top: 15px;
+}

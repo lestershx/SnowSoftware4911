@@ -1,28 +1,39 @@
 package ca.bcit.infosys.snowsoftware.bean.timesheet;
 
+import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
+import ca.bcit.infosys.snowsoftware.access.publickey.PublicKeyInfoEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.electronicsignature.KeyManagementSystem;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.timesheet.EditableTimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage.WorkPackageStatus;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.transaction.Transactional;
+
 import java.io.Serial;
 import java.io.Serializable;
+import java.security.PrivateKey;
+import java.time.LocalDate;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ResourceBundle;
+
+import static ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet.ApprovalStatus.DENIED;
 
 /**
  * The TimesheetData class represents the data related to Timesheets.
@@ -36,6 +47,13 @@ import java.util.Map;
 @SessionScoped
 public class TimesheetData implements Serializable {
 
+    /**
+     * Conversion factor for an Employee's flexDays and vacationDays to a
+     * TimesheetRow's logged flexHours and vacationHours. A full work day is
+     * defined as 8 hours (e.g., 3 flexDays = 24 hours).
+     */
+    public static final float DAYS_TO_HOURS = 8.0f;
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -48,7 +66,7 @@ public class TimesheetData implements Serializable {
         statusItems = new LinkedHashMap<>();
         statusItems.put("Tentative", Timesheet.ApprovalStatus.TENTATIVE);
         statusItems.put("Approved", Timesheet.ApprovalStatus.APPROVED);
-        statusItems.put("Denied", Timesheet.ApprovalStatus.DENIED);
+        statusItems.put("Denied", DENIED);
     }
 
     /**
@@ -65,6 +83,14 @@ public class TimesheetData implements Serializable {
     private TimesheetEntityManager timesheetEntityManager;
 
     /**
+     * The employeeEntityManager variable is an instance of the
+     * EmployeeEntityManager class. It is used to get the employee
+     * owning the timesheet.
+     */
+    @Inject
+    private EmployeeEntityManager employeeEntityManager;
+
+    /**
      * The workPackageEntityManager variable is an instance of the
      * WorkPackageEntityManager class. It is used to manage workPackage data,
      * such as adding, editing, deleting, and saving workPackages.
@@ -79,6 +105,18 @@ public class TimesheetData implements Serializable {
      */
     @Inject
     private TimesheetRowEntityManager timesheetRowEntityManager;
+
+    /**
+     * Manages the persistence of PublicKeyInfo entities.
+     */
+    @Inject
+    private PublicKeyInfoEntityManager publicKeyInfoEntityManager;
+
+    /**
+     * Class variable representing an instance of a Key Management System.
+     */
+    @Inject
+    private KeyManagementSystem keyManagementSystem;
 
     /**
      * EmployeeData used to get the current employee
@@ -110,6 +148,12 @@ public class TimesheetData implements Serializable {
     private boolean editMode;
 
     /**
+     * Determines whether the currentTimesheet is readonly or editable depending
+     * on ownership of the Timesheet.
+     */
+    private boolean isTimesheetOwner;
+
+    /**
      * The current active filter tab for filtering time sheets.
      */
     private int activeIndex;
@@ -131,6 +175,43 @@ public class TimesheetData implements Serializable {
         Timesheet.ApprovalStatus.TENTATIVE;
 
     /**
+     * A private variable that represents a passphrase.
+     */
+    private String passphrase;
+
+    /**
+     * Flag for is a user currently has
+     * timesheets with denied status.
+     */
+    private boolean hasCurrentDeniedTimesheets;
+
+    /**
+     Initializes if an employee currently has denied timesheets.
+     */
+    @PostConstruct
+    public void init() {
+        checkForDeniedTimesheets();
+    }
+
+    /**
+     * Retrieve the passphrase.
+     *
+     * @return The passphrase.
+     */
+    public String getPassphrase() {
+        return passphrase;
+    }
+
+    /**
+     * Sets the passphrase for authentication.
+     *
+     * @param passphrase The passphrase to set for authentication.
+     */
+    public void setPassphrase(String passphrase) {
+        this.passphrase = passphrase;
+    }
+
+    /**
      * Switches the edit mode for the currentTimesheet.
      */
     public void toggleEditMode() {
@@ -148,12 +229,31 @@ public class TimesheetData implements Serializable {
 
     /**
      * Setter for the editMode.
+     *
      * @param mode to set
      * @return string for navigation
      */
     public String setEditMode(boolean mode) {
         this.editMode = mode;
         return "timesheet?faces-redirect=true";
+    }
+
+    /**
+     * Getter for the isTimesheetOwner value.
+     *
+     * @return isTimesheetOwner
+     */
+    public boolean isTimesheetOwner() {
+        return isTimesheetOwner;
+    }
+
+    /**
+     * Setter for the isTimesheetOwner value.
+     *
+     * @param timesheetOwner the timesheetOwner to be set
+     */
+    public void setTimesheetOwner(boolean timesheetOwner) {
+        isTimesheetOwner = timesheetOwner;
     }
 
     /**
@@ -186,13 +286,9 @@ public class TimesheetData implements Serializable {
      * Functionality for persisting the edited Timesheet is in save().
      *
      * @param timesheet to edit
-     * @return A string to navigate to the editTimesheet.xhtml page
      */
     @Transactional
-    public String editTimesheet(Timesheet timesheet) {
-
-        currentTimesheet = timesheet;
-
+    public void editTimesheet(Timesheet timesheet) {
         TimesheetRow[] rows = timesheetRowEntityManager.
             findById(timesheet.getTimesheetId());
 
@@ -202,7 +298,23 @@ public class TimesheetData implements Serializable {
         for (TimesheetRow row : rows) {
             editableTimesheetRows.add(new EditableTimesheetRow(row));
         }
+    }
 
+    /**
+     * Renders the view of the details of timesheet selected.
+     *
+     * @param timesheet the selected timesheet
+     * @return the timesheet view that shows details of that timesheet
+     */
+    public String viewTimesheet(Timesheet timesheet) {
+        currentTimesheet = timesheet;
+        if (timesheet.getEmployeeId() != employeeData.
+            getCurrentEmployee().getEmployeeId()) {
+            setTimesheetOwner(false);
+        } else {
+            setTimesheetOwner(true);
+            editTimesheet(timesheet);
+        }
         return "timesheet?faces-redirect=true";
     }
 
@@ -213,7 +325,7 @@ public class TimesheetData implements Serializable {
      * @return A string indicating the result of the save operation.
      */
     @Transactional
-    public String save(Timesheet timesheet) {
+    public String save(Timesheet timesheet) throws Exception {
 
         // Unwraps all EditableTimesheetRows into a temp list of TimesheetRows
         List<TimesheetRow> temp = new ArrayList<>();
@@ -233,20 +345,11 @@ public class TimesheetData implements Serializable {
 
         currentTimesheet.setTotalHours(newSum);
         currentTimesheet.setVersionId(currentTimesheet.getVersionId() + 1);
+
         currentTimesheet.setFlextime(currentTimesheet.
             calculateFlexHours(calculateEditableRowsTotalHours()));
+        currentTimesheet.setModifiedDate(LocalDate.now());
 
-        /*
-         * TODO: After flexTime accrued in the currentTimesheet has been set,
-         * convert to flexDays and add to currentEmployees flexDays.
-         *
-         * !IMPORTANT!: if timesheet version is greater than 1 (ie: you are
-         * editing an old timesheet rather than creating a new one)
-         * make sure you revert/subtract the previously held flexHours from that
-         * Employee's accrued flexDays before adding the new one such that you
-         * are not simply continually adding flexDays every time you click
-         * SAVE!
-         */
 
         timesheetEntityManager.merge(currentTimesheet);
         // Merges and refreshes the rows
@@ -265,7 +368,65 @@ public class TimesheetData implements Serializable {
     }
 
     /**
+     * Submits a timesheet for approval.
+     *
+     * @param timesheet The timesheet to be submitted.
+     * @return A string indicating the result of the submission. If
+     *      successful, returns a navigation string to redirect to the timesheet
+     *      list page. If there is an error, returns null
+     *      and displays an error message.
+     */
+    public String submitTimesheetForApproval(Timesheet timesheet) {
+        String encryptedPrivateKeyBase64 =
+            employeeData.getCurrentEmployee().getEncryptedPrivateKey();
+        String enteredPassphrase = this.getPassphrase();
+
+        String saltBase64 = employeeData.getCurrentEmployee().getSalt();
+
+        try {
+            PrivateKey privateKey =
+                keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, enteredPassphrase, saltBase64);
+
+            String signature = keyManagementSystem.signTimesheet(timesheet,
+                privateKey);
+
+            timesheet.setElectronicSignature(signature);
+
+            // Set the approval status before the merge
+            timesheet.setApprovalStatus(Timesheet.ApprovalStatus.TENTATIVE);
+
+            // Perform a single merge operation after all changes
+            timesheetEntityManager.merge(timesheet);
+
+        } catch (Exception e) {
+            FacesContext context = FacesContext.getCurrentInstance();
+            ResourceBundle bundle = ResourceBundle.getBundle("messages",
+                context.getViewRoot().getLocale());
+            String errorMessage = bundle.getString("privateKeyDecryptionError");
+            context.addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
+                    errorMessage));
+
+            System.out.println("Error: Timesheet not submitted for approval.");
+
+            // Stay on the same page to show the error message
+            return null;
+        }
+
+        System.out.println("Timesheet submitted for approval.");
+
+        // For security reasons, null the passphrase after it is used because
+        // this bean is a SessionScoped bean
+        this.setPassphrase(null);
+
+        checkForDeniedTimesheets();
+
+        return "timesheetList?faces-redirect=true";
+    }
+
+    /**
      * Helper method to validate Timesheet inputs before persisting to database.
+     *
      * @return validated if checks pass, null otherwise
      */
     private String validateInputs() {
@@ -293,7 +454,8 @@ public class TimesheetData implements Serializable {
         for (Timesheet t : timesheets) {
             if ((t.getEndDate().
                 equals(this.currentTimesheet.getEndDate())
-                && (t.getTimesheetId() != currentTimesheet.getTimesheetId()))
+                && (t.getTimesheetId()
+                != currentTimesheet.getTimesheetId()))
             ) {
                 context.addMessage("date", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
@@ -314,12 +476,21 @@ public class TimesheetData implements Serializable {
             WorkPackage wp = workPackageEntityManager.
                 find(row.getWorkPackageId());
 
+            if (wp.getWpStatus() == WorkPackageStatus.CLOSED) {
+                context.addMessage("wp", new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Selected work package is closed",
+                    null)
+                );
+                return null;
+            }
+
             if (!row.getProjectId().equals(wp.getProjectId())) {
 
                 context.addMessage("wp", new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "Selected work package does not belong to the"
-                       + " selected project",
+                        + " selected project",
                     null)
                 );
                 return null;
@@ -352,7 +523,8 @@ public class TimesheetData implements Serializable {
             context.addMessage("overtime", new FacesMessage(
                 FacesMessage.SEVERITY_ERROR,
                 "If you are working "
-                    + calculateEditableRowsTotalHours() + " hours, the maximum "
+                    + calculateEditableRowsTotalHours() + " hours, "
+                    + "the maximum "
                     + "overtime hours you can input is "
                     + (calculateEditableRowsTotalHours()
                     - Timesheet.MAX_REGULAR_HOURS),
@@ -360,7 +532,70 @@ public class TimesheetData implements Serializable {
             );
             return null;
         }
+
+
+        if (!validateTimeOff()) {
+            return null;
+        }
+
         return "validated";
+
+
+    }
+
+    /**
+     * Helper to Validate that FLEX/VACN hours spent in this Timesheet do not
+     * exceed accrued amount in the Employee's bank.
+     * @return true if validation passes, false otherwise
+     */
+    private boolean validateTimeOff() {
+
+        FacesContext context = FacesContext.getCurrentInstance();
+        float totalFlex = 0.0f;
+        float totalVacn = 0.0f;
+        for (EditableTimesheetRow eRow : editableTimesheetRows) {
+            if (eRow.getTimesheetRow().getWorkPackageId().equals("FLEX")) {
+                totalFlex += eRow.getTimesheetRow().calculateRowTotalHours();
+            }
+            if (eRow.getTimesheetRow().getWorkPackageId().equals("VACN")) {
+                totalVacn += eRow.getTimesheetRow().calculateRowTotalHours();
+            }
+        }
+
+        float flexDaysToHours = currentTimesheet.getEmployee().
+            getFlexDays() * DAYS_TO_HOURS;
+        if (totalFlex > flexDaysToHours) {
+            context.addMessage("flexDays", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "The inputted spent amount of FLEX hours ("
+                    + totalFlex + ") cannot exceed your total accrued FLEX "
+                    + "hours (" + flexDaysToHours + ")",
+                null)
+            );
+            return false;
+        }
+
+        float vacnDaysToHours = currentTimesheet.getEmployee().
+            getVacationDays() * DAYS_TO_HOURS;
+        if (totalVacn > vacnDaysToHours) {
+            context.addMessage("vacnDays", new FacesMessage(
+                FacesMessage.SEVERITY_ERROR,
+                "The inputted spent amount of VACN hours ("
+                    + totalVacn + ") cannot exceed your total accrued VACN "
+                    + "hours (" + vacnDaysToHours + ")",
+                null)
+            );
+            return false;
+        }
+
+        // WIP, subtracting hours should be executed on approval, not submit
+//        Employee e = employeeEntityManager.find(currentTimesheet.
+//            getEmployeeId());
+//        e.setFlexDays(e.getFlexDays() - totalFlex / DAYS_TO_HOURS);
+//        e.setVacationDays(e.getVacationDays() - totalVacn / DAYS_TO_HOURS);
+//        employeeEntityManager.merge(e);
+
+        return true;
     }
 
     /**
@@ -432,7 +667,7 @@ public class TimesheetData implements Serializable {
 
     /**
      * Set the current timesheet.
-     *
+     * <p>
      * This method sets the currently selected timesheet to the provided
      * Timesheet.
      *
@@ -541,6 +776,38 @@ public class TimesheetData implements Serializable {
     }
 
     /**
+     * Getter for hasCurrentDeniedTimesheets.
+     *
+     * @return boolean as hasCurrentDeniedTimesheets
+     */
+    public boolean isHasCurrentDeniedTimesheets() {
+        return hasCurrentDeniedTimesheets;
+    }
+
+    /**
+     * Setter for hasCurrentDeniedTimesheets.
+     *
+     * @param deniedTimesheets as a boolean
+     */
+    public void setHasCurrentDeniedTimesheets(
+        boolean deniedTimesheets) {
+        this.hasCurrentDeniedTimesheets = deniedTimesheets;
+    }
+
+    /**
+     * Checks if the employee currently has denied timesheets.
+     */
+    public void checkForDeniedTimesheets() {
+        Timesheet[] deniedTimesheets = timesheetEntityManager.
+            filterTimesheetsByStatus(DENIED,
+                employeeData.getCurrentEmployee().
+                    getEmployeeId());
+        setHasCurrentDeniedTimesheets(
+            deniedTimesheets != null && deniedTimesheets.length > 0);
+    }
+
+
+    /**
      * Gets the current active filter tab index.
      *
      * @return the active filter tab index
@@ -572,5 +839,15 @@ public class TimesheetData implements Serializable {
             sum += row.getTimesheetRow().calculateRowTotalHours();
         }
         return sum;
+    }
+
+    /**
+     * Gets the owner of the timesheet.
+     *
+     * @param ts the selected timesheet
+     * @return the employee that owns the timesheet
+     */
+    public Employee getTimesheetOwner(Timesheet ts) {
+        return employeeEntityManager.find(ts.getEmployeeId());
     }
 }
