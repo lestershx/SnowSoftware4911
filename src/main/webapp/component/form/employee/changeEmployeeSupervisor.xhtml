@@ -42,16 +42,29 @@
           <div class="field p-2 supervisorTextSearchDropDownDiv h-3rem">
             <span class="output-label-above">
                 <p:outputLabel value="#{msgs.enterNameOfSupervisor}" for="changeSupervisorTextSearchDropDown"/>
-                <p:autoComplete id="changeSupervisorTextSearchDropDown"
-                                dropdown="true"
-                                value="#{EmployeeData.searchSupervisorText}"
-                                completeMethod="#{EmployeeData.completeSearchSupervisorText}"
-                                scrollHeight="250"
-                                required="true"
-                                requiredMessage="#{msgs.fieldRequired}">
+<!--                <p:autoComplete id="changeSupervisorTextSearchDropDown"-->
+<!--                                dropdown="true"-->
+<!--                                value="#{EmployeeData.searchSupervisorText}"-->
+<!--                                completeMethod="#{EmployeeData.completeSearchSupervisorText}"-->
+<!--                                scrollHeight="250"-->
+<!--                                required="true"-->
+<!--                                requiredMessage="#{msgs.fieldRequired}">-->
+<!--                </p:autoComplete>-->
+              <p:autoComplete
+                  id="changeSupervisorTextSearchDropDown"
+                  dropdown="true"
+                  value="#{EmployeeData.searchSupervisorText}"
+                  completeMethod="#{EmployeeData.completeSearchSupervisorText}"
+                  scrollHeight="250"
+                  required="true"
+                  requiredMessage="#{msgs.fieldRequired}">
+                  <p:ajax
+                      update="changeSupervisorTextSearchDropDown"
+                      event="change"
+                      immediate="PF('changeSupervisorTextSearchDropDown').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
                 </p:autoComplete>
             </span>
-            <p:message id="msgChangeEmployeeSupervisorDialog" for="changeEmployeeSupervisorDialog"/>
+            <p:message for="changeEmployeeSupervisorDialog"/>
           </div>
           <div class="flex flex-column pt-3 mt-5">
             <div class="flex flex-row-reverse">
@@ -60,7 +73,8 @@
                                update="@form"
                                ajax="true"
                                process="@this"
-                               styleClass="edit-button"/>
+                               styleClass="edit-button"
+                               onsuccess="PF('successChangeSupervisorDialog').show()"/>
             </div>
           </div>
         </div>
