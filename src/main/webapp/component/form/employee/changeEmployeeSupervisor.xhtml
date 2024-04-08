@@ -63,7 +63,7 @@
                   <p:ajax
                       update="msgChangeSupervisorTextSearchDropDown"
                       event="change"
-                      oncomplete="PF('changeEmployeeSupervisorDialog').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
+                      immediate="PF('changeEmployeeSupervisorDialog').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
                 </p:autoComplete>
               </span>
             <p:message
@@ -75,9 +75,15 @@
             <p:commandButton
                 value="#{msgs.submit}"
                 action="#{EmployeeData.changeEmployeeSupervisor()}"
-                update="changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog"
-                ajax="true" styleClass="edit-button"/>
+                update="@form"
+                ajax="true"
+                process="@this"
+                styleClass="edit-button"/>
+
           </div>
+        <p:message
+            id="msgChangeEmployeeSupervisorDialog"
+            for="changeEmployeeSupervisorDialog"/>
       </p:dialog>
   </h:form>
 

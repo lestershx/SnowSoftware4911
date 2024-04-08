@@ -701,46 +701,12 @@ public class EmployeeData implements Serializable {
      *
      * @return path to page we want to navigate too
      */
-    public String changeEmployeeSupervisor() {
-        // Validate if searchSupervisorText matches the expected format
-        if (!searchSupervisorText.
-            matches("\\d+ - \\w+ \\w+")) {
-            FacesMessage message = new FacesMessage(
-                FacesMessage.SEVERITY_ERROR, "Validation Error",
-                "Invalid supervisor format. Please select a supervisor from the dropdown.");
-            FacesContext.getCurrentInstance().
-                addMessage("changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog:changeSupervisorTextSearchDropDown", message);
-            return null; // Return null to stay on the same page
-        }
-
-        // Extract supervisorId from the searchSupervisorText
-        int supervisorId = extractIdFromDropDownString(searchSupervisorText);
-
-        // Check if supervisorId exists
-        boolean supervisorExists = false;
-        for (Employee e : employeeEntityManager.getAllActiveEmployees()) {
-            if (e.getEmployeeId() == supervisorId) {
-                supervisorExists = true;
-                break;
-            }
-        }
-
-        if (supervisorExists) {
+    public void changeEmployeeSupervisor() {
             // Assign supervisor
             employeeEntityManager.assignSupervisor(
-                supervisorId, employeeToEdit.getEmployeeId());
+                extractIdFromDropDownString(searchSupervisorText), employeeToEdit.getEmployeeId());
             searchSupervisorText = "";
             refreshList();
-            return "employeeList.xhtml";
-        } else {
-            // Display error message for invalid supervisor
-            FacesMessage message = new FacesMessage(
-                FacesMessage.SEVERITY_ERROR,
-                "Validation Error", "Invalid Supervisor");
-            FacesContext.getCurrentInstance().
-                addMessage("changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog:changeSupervisorTextSearchDropDown", message);
-            return null; // Return null to stay on the same page
-        }
     }
 
     /**
