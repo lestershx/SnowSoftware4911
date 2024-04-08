@@ -22,26 +22,28 @@
         <ui:include src="/component/navigationBar/navigationBar.xhtml" />
       </ui:define>
       <ui:define name="content">
-        <h:form id="employeeListDialogs">
+
           <div class="flex flex-row justify-content-between">
             <!-- Page title -->
             <h1>#{msgs.empListPageTitle}</h1>
             <ui:include src="/component/navigationBar/employeeListFilterBar.xhtml"/>
 
-            <!-- Register Employee Button -->
-            <div class="align-self-center">
-              <p:commandButton
-                icon="pi pi-plus-circle"
-                styleClass="white-icon"
-                value="#{msgs.newEmployee}"
-                type="button"
-                onclick="PF('dlg1').show();"
-              >
-                <p:resetInput target="dialogs:add-employee-content" />
-              </p:commandButton>
-            </div>
+            <h:form>
+              <!-- Register Employee Button -->
+              <div class="align-self-center">
+                <p:commandButton
+                    icon="pi pi-plus-circle"
+                    styleClass="white-icon"
+                    value="#{msgs.newEmployee}"
+                    type="button"
+                    onclick="PF('dlg1').show();"
+                >
+                  <p:resetInput target="dialogs:add-employee-content" />
+                </p:commandButton>
+              </div>
+            </h:form>
           </div>
-        </h:form>
+
 
         <!-- Add Employee Dialog -->
         <ui:include src="/component/form/employee/addEmployeeForm.xhtml" />
@@ -57,9 +59,11 @@
         />
 
         <!-- Employee Datatable-->
+        <h:form id="employeeListHRSAForm">
         <ui:fragment rendered="#{!EmployeeData.showArchiveEmployeeList}">
           <ui:include src="/component/dataTable/employeeList/activeEmployeeList.xhtml" />
         </ui:fragment>
+        </h:form>
 
         <ui:fragment rendered="#{EmployeeData.showArchiveEmployeeList}">
           <ui:include src="/component/dataTable/employeeList/unActiveEmployeeList.xhtml" />
