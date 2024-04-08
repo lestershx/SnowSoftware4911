@@ -429,10 +429,6 @@ public class NewEmployeeData implements Serializable {
         isSystemAdmin = false;
     }
 
-    public void resetSupervisor() {
-        searchSupervisorText = "";
-    }
-
     public void validateEmployeeId(FacesContext context, UIComponent component, Object value) {
         try {
             if (value instanceof Integer) {

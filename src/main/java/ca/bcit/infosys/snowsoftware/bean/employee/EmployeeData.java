@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
+import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
@@ -644,19 +645,22 @@ public class EmployeeData implements Serializable {
      * @return the extracted employee id
      */
     public int extractIdFromDropDownString(String input) {
-        Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
+        if (input != null) {
+            Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
 
-        Matcher matcher = pattern.matcher(input);
+            Matcher matcher = pattern.matcher(input);
 
-        if (matcher.find()) {
-            String idString = matcher.group(1);
-            return Integer.parseInt(idString);
+            if (matcher.find()) {
+                String idString = matcher.group(1);
+                return Integer.parseInt(idString);
+            } else {
+                return -1;
+            }
         } else {
-            throw new IllegalArgumentException(
-                    "ID not found in the input string."
-            );
+            return -1;
         }
     }
+
 
     /**
      * Gets a list of supervisors for the Supervisor search bar.
@@ -702,12 +706,19 @@ public class EmployeeData implements Serializable {
      * @return path to page we want to navigate too
      */
     public void changeEmployeeSupervisor() {
-            // Assign supervisor
-            employeeEntityManager.assignSupervisor(
-                extractIdFromDropDownString(searchSupervisorText), employeeToEdit.getEmployeeId());
+        // Assign supervisor
+        int supervisorId = extractIdFromDropDownString(searchSupervisorText);
+        if (supervisorId != -1) {
+            employeeEntityManager.assignSupervisor(supervisorId, employeeToEdit.getEmployeeId());
             searchSupervisorText = "";
             refreshList();
+        } else {
+            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                "Invalid supervisor please input an existing supervisor", null);
+            FacesContext.getCurrentInstance().addMessage(null, message);
+        }
     }
+
 
     /**
      * Adds error message to context if username already exists.
