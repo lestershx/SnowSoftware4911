@@ -37,35 +37,31 @@
             <span class="boldText">#{msgs.currentSupervisor}</span>
             <h:outputText value="#{EmployeeData.getSupervisorFullName(EmployeeData.employeeToEdit)}"/>
           </p>
-        </div>
 
-        <!-- Supervisor text search field -->
-        <div class="field p-2 supervisorTextSearchDropDownDiv h-3rem">
-          <span class="output-label-above">
-              <p:outputLabel value="#{msgs.enterNameOfSupervisor}" for="changeSupervisorTextSearchDropDown"/>
-              <p:autoComplete id="changeSupervisorTextSearchDropDown"
-                              dropdown="true"
-                              value="#{EmployeeData.searchSupervisorText}"
-                              completeMethod="#{EmployeeData.completeSearchSupervisorText}"
-                              scrollHeight="250"
-                              required="true"
-                              requiredMessage="#{msgs.fieldRequired}">
-                  <p:ajax update="msgChangeSupervisorTextSearchDropDown"/>
-              </p:autoComplete>
-          </span>
-          <p:message id="msgChangeSupervisorTextSearchDropDown" for="changeSupervisorTextSearchDropDown"/>
-        </div>
-        <div class="flex flex-column">
-          <div class="flex flex-row-reverse">
-            <p:commandButton value="#{msgs.submit}"
-                             action="#{EmployeeData.changeEmployeeSupervisor}"
-                             update="@form"
-                             ajax="true"
-                             process="@this"
-                             styleClass="edit-button"/>
-          </div>
-          <div class="errorMessage">
+          <!-- Supervisor text search field -->
+          <div class="field p-2 supervisorTextSearchDropDownDiv h-3rem">
+            <span class="output-label-above">
+                <p:outputLabel value="#{msgs.enterNameOfSupervisor}" for="changeSupervisorTextSearchDropDown"/>
+                <p:autoComplete id="changeSupervisorTextSearchDropDown"
+                                dropdown="true"
+                                value="#{EmployeeData.searchSupervisorText}"
+                                completeMethod="#{EmployeeData.completeSearchSupervisorText}"
+                                scrollHeight="250"
+                                required="true"
+                                requiredMessage="#{msgs.fieldRequired}">
+                </p:autoComplete>
+            </span>
             <p:message id="msgChangeEmployeeSupervisorDialog" for="changeEmployeeSupervisorDialog"/>
+          </div>
+          <div class="flex flex-column pt-3 mt-5">
+            <div class="flex flex-row-reverse">
+              <p:commandButton value="#{msgs.submit}"
+                               action="#{EmployeeData.changeEmployeeSupervisor}"
+                               update="@form"
+                               ajax="true"
+                               process="@this"
+                               styleClass="edit-button"/>
+            </div>
           </div>
         </div>
       </p:dialog>
