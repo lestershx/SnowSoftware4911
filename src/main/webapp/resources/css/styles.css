@@ -99,3 +99,7 @@ body > * {
 .footer {
   text-align: center;
 }
+
+.errorMessage {
+  margin: 15px 0;
+}

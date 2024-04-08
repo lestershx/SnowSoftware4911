@@ -713,9 +713,9 @@ public class EmployeeData implements Serializable {
             searchSupervisorText = "";
             refreshList();
         } else {
-            FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                "Invalid supervisor please input an existing supervisor", null);
-            FacesContext.getCurrentInstance().addMessage(null, message);
+            Message.getMessage("changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog",
+                "messages", "supervisorSelectError", null);
+            PrimeFaces.current().executeScript("PF('changeEmployeeSupervisorDialog').show();");
         }
     }
 
