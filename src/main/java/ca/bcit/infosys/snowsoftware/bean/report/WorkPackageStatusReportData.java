@@ -5,26 +5,35 @@ import ca.bcit.infosys.snowsoftware.access.WorkPackageStatusReportEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
+import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.project.ProjectData;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.report.WorkPackageStatusReport;
+import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import org.primefaces.model.FilterMeta;
-import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortMeta;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+
 
 @Named("WorkPackageStatusReportData")
 @SessionScoped
 public class WorkPackageStatusReportData implements Serializable {
+
+    final int FIRST_INDEX = 0;
+
+    final int PAGE_SIZE = 100;
+
+    final int ONE_WEEK = 1;
+
+    final LocalDate DEFAULT_DATE = LocalDate.of(0, 1, 1);
 
     @Inject
     private ProjectData projectData;//use employeeProject for first dropdown to get list of pj
@@ -34,6 +43,12 @@ public class WorkPackageStatusReportData implements Serializable {
 
     @Inject
     private WorkPackageStatusReportEntityManager workPackageStatusReportEntityManager;
+
+    /**
+     * Used to get the current employee logged in.
+     */
+    @Inject
+    private EmployeeData employeeData;
 
     @Inject
     private TimesheetEntityManager timesheetEntityManager;
@@ -45,32 +60,343 @@ public class WorkPackageStatusReportData implements Serializable {
 
     private Employee responsibleEngineer;
 
+    private int responsibleEngineerId;
+
     private PersonDay prevEstimate;
 
     private PersonDay actualEffort;
 
-    private List<String> projectIdOptions;
+    private Map<String, List<WorkPackage>> projectToWp;
+
+    private Set<String> projectIdOptions;
+
+    private String selectedPid;
 
     private List<String> wpIdOptions;
 
-    private List<LocalDate> reportDateList;
+    private String selectedWpid;
+
+    private List<String> reportDateList;
+
+    private String selectedDate;
+
+    private LocalDate currentDate;
+
+    private LocalDate startDate;
+
+    private String workPackageDesc;
+
+    private String workAccomplished;
+
+    private String workPlanned;
+
+    private String currentProblems;
+
+    private String anticipatedProblems;
+
+    private boolean existingReport;
+
+    private WorkPackageStatusReport currentReport;
+    private WorkPackageStatusReport newReport;
+
 
     public WorkPackageStatusReportData() {
 
     }
 
+
     @PostConstruct
     public void init() {
+        responsibleEngineer = employeeData.getCurrentEmployee();
+        responsibleEngineerId = responsibleEngineer.getEmployeeId();
+        //populate the proj - wp map
+        initResponsibleProjAndWP();
+        projectIdOptions = projectToWp.keySet();
+        wpIdOptions = new ArrayList<>();
+        reportDateList = new ArrayList<>();
+
+        currentDate = DEFAULT_DATE;
+        startDate = DEFAULT_DATE;
+        selectedDate = DEFAULT_DATE.toString();
+        selectedWpid = "";
+        workPackageDesc = "";
+        workAccomplished = "";
+        workPlanned = "";
+        currentProblems = "";
+        anticipatedProblems = "";
+    }
+
+    /**
+     * Submits the date and pulls status report from the database if exists.
+     */
+    public void submitDate() {
+//        if (selectedWpid == null || selectedDate.equals("Select")) {
+//            return;
+//        }
+        //check if this report exist
+        //yes, pull info from db and populate
+        currentReport = workPackageStatusReportEntityManager.
+                findByWorkPackageIdAndDate(selectedWpid, LocalDate.parse(selectedDate));
+
+        if(currentReport != null) {
+            existingReport = true;
+            workPackageDesc = currentReport.getWorkPlannedDescription();
+            workAccomplished = currentReport.getWorkAccomplishedDescription();
+            workPlanned = currentReport.getWorkPlannedDescription();
+            currentProblems = currentReport.getCurrentProblemDescription();
+            anticipatedProblems = currentReport.getFutureProblemDescription();
+        } else {
+            existingReport = false;
+        }
+        //setup the rest of the fields
+        this.currentDate = LocalDate.now();
+        this.startDate = LocalDate.parse(selectedDate).minusWeeks(ONE_WEEK);
+        this.workPackageDesc = findWpDesc();
 
     }
 
     public void submit() {
+        if(existingReport) {
+            currentReport.setWorkAccomplishedDescription(workAccomplished);
+            currentReport.setWorkPlannedDescription(workPlanned);
+            currentReport.setCurrentProblemDescription(currentProblems);
+            currentReport.setFutureProblemDescription(anticipatedProblems);
 
+            workPackageStatusReportEntityManager.merge(currentReport);
+        } else {
+            newReport = new WorkPackageStatusReport();
+            WorkPackage wp = workPackageEntityManager.find(selectedWpid);
+            newReport.setWorkPackage(wp);
+            newReport.setWorkPackageId(selectedWpid);
+            newReport.setReportStartDate(startDate);
+            newReport.setReportEndDate(LocalDate.parse(selectedDate));
+            newReport.setResponsibleEngineer(String.valueOf(responsibleEngineerId));
+            newReport.setWorkAccomplishedDescription(workAccomplished);
+            newReport.setWorkPlannedDescription(workPlanned);
+            newReport.setCurrentProblemDescription(currentProblems);
+            newReport.setFutureProblemDescription(anticipatedProblems);
+
+            workPackageStatusReportEntityManager.persist(newReport);
+        }
+    }
+
+    private String findWpDesc() {
+        List<WorkPackage> wpList = projectToWp.get(selectedPid);
+        for (WorkPackage wp: wpList) {
+            if (wp.getWorkPackageId().equals(selectedWpid)) {
+                return wp.getWorkPackageDescription();
+            }
+        }
+
+        return "No Description";
     }
 
     public void initOptions() {
 
     }
 
+    /**
+     * Initialize the responsible engineer's project to work package map.
+     */
+    private void initResponsibleProjAndWP() {
+        int respEngId = responsibleEngineer.getEmployeeId();
+        projectToWp = new HashMap<>();
+        //all wp under this employee (is or isn't resp eng)
+        List<WorkPackage> wpList = workPackageEntityManager.getWorkPackagesByEmployeeId(respEngId, FIRST_INDEX, PAGE_SIZE);
+        for (WorkPackage wp: wpList) {
+            //check if wp has this emp as the responsible eng
+            int wpResEngId = workPackageEntityManager.getResponsibleEngineerId(wp.getWorkPackageId());
+            if (wpResEngId == respEngId) {//if the res eng id is this employee
+                List<WorkPackage> currWpList = getProjInMap(wp);
+                currWpList.add(wp);
+                this.projectToWp.put(wp.getProjectId(), currWpList);//put this wp in the map with proj as key
+            }
+        }
+    }
+
+    /**
+     * Helper method to find the work package list under the project key
+     * in the projectToWp map that belongs to the param work package.
+     *
+     * @param wp the param work package
+     * @return a list related to that work package's project
+     *     or an empty list if not found
+     */
+    private List<WorkPackage> getProjInMap(WorkPackage wp) {
+        String currPid = wp.getProjectId();
+        if (projectToWp.isEmpty()) {
+            return new ArrayList<>();
+        }
+        boolean isInMap = !projectToWp.get(currPid).isEmpty();
+        if (isInMap) {
+            return projectToWp.get(currPid);
+        } else {
+            return new ArrayList<>();
+        }
+    }
+
+    public Set<String> getProjectIdOptions() {
+        return projectIdOptions;
+    }
+
+    /**
+     * Updated the wpIdOptions attribute on project selection.
+     */
+    public void onProjectSelected() {
+        List<String> temp = new ArrayList<>();
+        if (selectedPid == null || selectedPid.equals("Select")) {
+            wpIdOptions = temp;
+            return;
+        }
+        List<WorkPackage> wpList = projectToWp.get(selectedPid);
+        for (WorkPackage wp: wpList) {
+            temp.add(wp.getWorkPackageId());
+            this.wpIdOptions = temp;
+        }
+    }
+
+    /**
+     * Updated the reportDateList attribute on work package selection.
+     */
+    public void onWPSelected() {
+        if (selectedWpid == null || selectedWpid.equals("Selected")) {
+            reportDateList = new ArrayList<>();
+            return;
+        }
+
+        //get timesheet rows associated with the selected wp to retrieve the timesheetId
+        TimesheetRow[] timesheetRows = timesheetRowEntityManager.findByWorkPackageId(selectedWpid);
+        List<Integer> timesheetIdList = new ArrayList<>();
+        List<LocalDate> temp = new ArrayList<>();
+
+        for (TimesheetRow tsr : timesheetRows) {
+            int tsid = tsr.getTimesheetId();
+            timesheetIdList.add(tsid);
+        }
+        //get timesheet associated with the timesheet row to get the endDate
+        for (Integer tsid : timesheetIdList) {
+            Timesheet ts = timesheetEntityManager.getTimesheetById(tsid);
+            //add that endDate into the list
+            temp.add(ts.getEndDate());
+        }
+        //converting localdate to string (display purpose)
+        List<String> strTemp = new ArrayList<>();
+        for (LocalDate date: temp) {
+            strTemp.add(date.toString());
+        }
+        this.reportDateList = strTemp;
+
+    }
+
+
+
+    /**
+     * Get the list of work package id based on the selected pid.
+     *
+     * @return a string list of wpid
+     */
+    public List<String> getWpIdOptions() {
+        return wpIdOptions;
+    }
+
+    public List<String> getReportDateList() {
+        return reportDateList;
+    }
+
+    public String getSelectedPid() {
+        return selectedPid;
+    }
+
+    public void setSelectedPid(String selectedPid) {
+        this.selectedPid = selectedPid;
+    }
+
+    public String getSelectedWpid() {
+        return selectedWpid;
+    }
+
+    public void setSelectedWpid(String selectedWpid) {
+        this.selectedWpid = selectedWpid;
+    }
+
+    public String getSelectedDate() {
+        return selectedDate;
+    }
+
+    public void setSelectedDate(String selectedDate) {
+        this.selectedDate = selectedDate;
+    }
+
+    public LocalDate getCurrentDate() {
+        return currentDate;
+    }
+
+    public void setCurrentDate(LocalDate currentDate) {
+        this.currentDate = currentDate;
+    }
+
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public String getWorkPackageDesc() {
+        return workPackageDesc;
+    }
+
+    public void setWorkPackageDesc(String workPackageDesc) {
+        this.workPackageDesc = workPackageDesc;
+    }
+
+    public String getWorkAccomplished() {
+        return workAccomplished;
+    }
+
+    public void setWorkAccomplished(String workAccomplished) {
+        this.workAccomplished = workAccomplished;
+    }
+
+    public String getWorkPlanned() {
+        return workPlanned;
+    }
+
+    public void setWorkPlanned(String workPlanned) {
+        this.workPlanned = workPlanned;
+    }
+
+    public String getCurrentProblems() {
+        return currentProblems;
+    }
+
+    public void setCurrentProblems(String currentProblems) {
+        this.currentProblems = currentProblems;
+    }
+
+    public String getAnticipatedProblems() {
+        return anticipatedProblems;
+    }
+
+    public void setAnticipatedProblems(String anticipatedProblems) {
+        this.anticipatedProblems = anticipatedProblems;
+    }
+
+    public Employee getResponsibleEngineer() {
+        return responsibleEngineer;
+    }
+
+    public void setResponsibleEngineer(Employee responsibleEngineer) {
+        this.responsibleEngineer = responsibleEngineer;
+    }
+
+    public int getResponsibleEngineerId() {
+        return responsibleEngineerId;
+    }
+
+    public void setResponsibleEngineerId(int responsibleEngineerId) {
+        this.responsibleEngineerId = responsibleEngineerId;
+    }
 
 }

@@ -5,15 +5,14 @@ import ca.bcit.infosys.snowsoftware.model.report.WorkPackageStatusReport;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.Column;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDate;
 
 /**
- * Handles CRUD operations for the WorkPackage class.
+ * Handles CRUD operations for the WorkPackageStatusReport class.
  *
  * @author Caroline Lin
  * @version 1.0
@@ -30,7 +29,7 @@ public class WorkPackageStatusReportEntityManager implements Serializable {
     @PersistenceContext(unitName = "snow-software-solutions")
     private EntityManager entityManager;
 
-    public WorkPackageStatusReport find (String wpStatusReportId) {
+    public WorkPackageStatusReport find(int wpStatusReportId) {
         return entityManager
                 .find(WorkPackageStatusReport.class, wpStatusReportId);
     }
@@ -44,8 +43,22 @@ public class WorkPackageStatusReportEntityManager implements Serializable {
         entityManager.flush();
     }
 
-    public void remove(String wpStatusReportId){
+    public void remove(int wpStatusReportId){
         WorkPackageStatusReport wpStatusReport = this.find(wpStatusReportId);
         entityManager.remove(wpStatusReport);
+    }
+
+    public WorkPackageStatusReport findByWorkPackageIdAndDate(String wpid, LocalDate date) {
+        String queryWPSR = "SELECT w FROM WorkPackageStatusReport w " +
+                "WHERE w.workPackageId = :wpid AND w.reportEndDate = :date";
+        TypedQuery<WorkPackageStatusReport> query = entityManager.
+                createQuery(queryWPSR, WorkPackageStatusReport.class).
+                setParameter("wpid", wpid).setParameter("date", date);
+        try {
+            return query.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        }
+
     }
 }

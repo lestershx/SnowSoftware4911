@@ -158,6 +158,21 @@ public class TimesheetEntityManager implements Serializable {
     }
 
     /**
+     * Get timesheet based on the timesheet id.
+     *
+     * @param tsid timesheet id
+     * @return a timesheet object
+     */
+    public Timesheet getTimesheetById(int tsid) {
+        String queryTimesheet = "SELECT t FROM Timesheet t "
+                + "WHERE t.timesheetId = :tsid";
+        TypedQuery<Timesheet> query =
+                entityManager.createQuery(queryTimesheet, Timesheet.class).
+                        setParameter("tsid", tsid);
+        return query.getSingleResult();
+    }
+
+    /**
      * Getter for the entityManager.
      *
      * @return entityManager

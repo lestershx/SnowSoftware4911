@@ -27,27 +27,27 @@
           <div class="grid mb-4">
             <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.date}:</h4>
-              <h:outputText value="bean.currentDate" />
+              <h:outputText value="#{WorkPackageStatusReportData.currentDate}" />
             </div>
             <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.startDate}:</h4>
-              <h:outputText value="bean.startDate" />
+              <h:outputText value="#{WorkPackageStatusReportData.startDate}" />
             </div>
             <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.endDate}:</h4>
-              <h:outputText value="bean.endDate" />
+              <h:outputText value="#{WorkPackageStatusReportData.selectedDate}" />
             </div>
             <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.workPackageID}:</h4>
-              <h:outputText value="bean.workPackageID" />
+              <h:outputText value="#{WorkPackageStatusReportData.selectedWpid}" />
             </div>
             <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.workPackageDescription}:</h4>
-              <h:outputText value="bean.workPackageDescription" />
+              <h:outputText value="#{WorkPackageStatusReportData.workPackageDesc}" />
             </div>
             <div class="field col-12 lg:col-3 md:col-3">
               <h4 class="m-0">#{msgs.engineerText}:</h4>
-              <h:outputText value="bean.engineer" />
+              <h:outputText value="#{WorkPackageStatusReportData.responsibleEngineer.firstName}" />
             </div>
           </div>
         </div>
@@ -58,28 +58,28 @@
             <h4>#{msgs.workAccomplished}</h4>
             <p:inputTextarea
               id="statusReportWorkAccomplished"
-              value="bean.workAccomplished"
+              value="#{WorkPackageStatusReportData.workAccomplished}"
             />
             <p:message for="statusReportWorkAccomplished" />
 
             <h4>#{msgs.workPlanned}</h4>
             <p:inputTextarea
               id="statusReportWorkPlanned"
-              value="bean.workPlanned"
+              value="#{WorkPackageStatusReportData.workPlanned}"
             />
             <p:message for="statusReportWorkPlanned" />
 
             <h4>#{msgs.currentProblems}</h4>
             <p:inputTextarea
               id="statusReportProblems"
-              value="bean.currentProblems"
+              value="#{WorkPackageStatusReportData.currentProblems}"
             />
             <p:message for="statusReportProblems" />
 
             <h4>#{msgs.anticipatedProblems}</h4>
             <p:inputTextarea
               id="statusReportAnticipatedProblems"
-              value="bean.anticipatedProblems"
+              value="#{WorkPackageStatusReportData.anticipatedProblems}"
             />
             <p:message for="statusReportAnticipatedProblems" />
           </div>
@@ -173,7 +173,7 @@
           id="statusReportSubmit"
           styleClass="mb-4"
           value="#{msgs.submitReport}"
-          action="#{bean.submitStatusReport}"
+          action="#{WorkPackageStatusReportData.submit}"
         />
       </h:form>
     </ui:composition>

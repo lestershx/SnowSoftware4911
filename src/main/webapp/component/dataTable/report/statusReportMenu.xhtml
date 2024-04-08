@@ -21,12 +21,25 @@
                 for="statusReportProjectID"
                 value="#{msgs.projectID}"
               />
-              <p:selectOneMenu id="statusReportProjectID" value="test">
+              <p:selectOneMenu
+                      id="statusReportProjectID"
+                      value="#{WorkPackageStatusReportData.selectedPid}"
+                      filter="true"
+                      filterMatchMode="contains"
+              >
                 <f:selectItem
                   itemLabel="#{msgs.select}"
                   itemValue="#{msgs.select}"
                 />
-                <f:selectItems value="#{bean.projectIdList}" />
+                <f:selectItems
+                        value="#{WorkPackageStatusReportData.projectIdOptions}"
+                        var="projectId"
+                        itemLabel="#{projectId}"
+                        itemValue="#{projectId}"
+                />
+                <p:ajax
+                        listener="#{WorkPackageStatusReportData.onProjectSelected}"
+                        update="statusReportWpId" />
               </p:selectOneMenu>
               <p:message for="statusReportProjectID" />
             </div>
@@ -37,32 +50,58 @@
                 for="statusReportWpId"
                 value="#{msgs.workPackageID}"
               />
-              <p:selectOneMenu id="statusReportWpId" value="test">
+              <p:selectOneMenu
+                      id="statusReportWpId"
+                      value="#{WorkPackageStatusReportData.selectedWpid}"
+                      filter="true"
+                      filterMatchMode="contains"
+              >
                 <f:selectItem
                   itemLabel="#{msgs.select}"
                   itemValue="#{msgs.select}"
                 />
-                <f:selectItems value="#{bean.wpIdList}" />
+                <f:selectItems
+                        value="#{WorkPackageStatusReportData.wpIdOptions}"
+                        var="wpId"
+                        itemLabel="#{wpId}"
+                        itemValue="#{wpId}"
+                />
+                <p:ajax
+                        listener="#{WorkPackageStatusReportData.onWPSelected}"
+                        update="statusReportReportPeriod" />
               </p:selectOneMenu>
               <p:message for="statusReportWpId" />
             </div>
 
             <!-- Select report period -->
-            <div class="field col-12 lg:col-6 md:col-6">
+            <div class="field col-12 lg:col-3 md:col-3">
               <p:outputLabel
                 for="statusReportReportPeriod"
                 value="#{msgs.reportPeriod}"
               />
               <div>
-                <p:calendar
-                  id="statusReportReportPeriod"
-                  value="bean.currentDate"
-                  showOn="button"
+                <p:selectOneMenu
+                        id="statusReportReportPeriod"
+                        value="#{WorkPackageStatusReportData.selectedDate}"
+                        filter="true"
+                        filterMatchMode="contains"
+                >
+                <f:selectItem
+                        itemLabel="#{msgs.select}"
+                        itemValue=""
                 />
+                <f:selectItems
+                        value="#{WorkPackageStatusReportData.reportDateList}"
+                        var="reportDate"
+                        itemLabel="#{reportDate}"
+                        itemValue="#{reportDate}"
+                />
+                </p:selectOneMenu>
                 <p:commandButton
                   class="mx-3"
                   value="#{msgs.submit}"
-                  action="#"
+                  action="#{WorkPackageStatusReportData.submitDate}"
+                  update="statusReportForm"
                 />
               </div>
               <p:message for="statusReportReportPeriod" />

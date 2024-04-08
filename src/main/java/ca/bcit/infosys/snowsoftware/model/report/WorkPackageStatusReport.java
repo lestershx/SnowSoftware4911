@@ -19,11 +19,14 @@ public class WorkPackageStatusReport implements Serializable {
     @Id
 //    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "workPackageStatusReportId")
-    private String workPackageStatusReportId;
+    private int workPackageStatusReportId;
 
     @ManyToOne
     @JoinColumn(name = "workPackageId", referencedColumnName = "workPackageId")
     private WorkPackage workPackage;
+
+    @Column(insertable=false, updatable=false)
+    private String workPackageId;
 
     @Column(name = "reportStartDate")
     private LocalDate reportStartDate;
@@ -31,8 +34,8 @@ public class WorkPackageStatusReport implements Serializable {
     @Column(name = "reportEndDate")
     private LocalDate reportEndDate;
 
-    @Column(name = "responsibleEngineer")
-    private String responsibleEngineer;//be employeeId instead??
+    @Column(name = "responsibleEngineerId")
+    private String responsibleEngineerId;
 
     @Column(name = "workAccomplishedDescription")
     private String workAccomplishedDescription;
@@ -46,11 +49,11 @@ public class WorkPackageStatusReport implements Serializable {
     @Column(name = "futureProblemDescription")
     private String futureProblemDescription;
 
-    public String getWorkPackageStatusReportId() {
+    public int getWorkPackageStatusReportId() {
         return workPackageStatusReportId;
     }
 
-    public void setWorkPackageStatusReportId(String workPackageStatusReportId) {
+    public void setWorkPackageStatusReportId(int workPackageStatusReportId) {
         this.workPackageStatusReportId = workPackageStatusReportId;
     }
 
@@ -79,11 +82,11 @@ public class WorkPackageStatusReport implements Serializable {
     }
 
     public String getResponsibleEngineer() {
-        return responsibleEngineer;
+        return responsibleEngineerId;
     }
 
-    public void setResponsibleEngineer(String responsibleEngineer) {
-        this.responsibleEngineer = responsibleEngineer;
+    public void setResponsibleEngineer(String responsibleEngineerId) {
+        this.responsibleEngineerId = responsibleEngineerId;
     }
 
     public String getWorkAccomplishedDescription() {
@@ -118,6 +121,14 @@ public class WorkPackageStatusReport implements Serializable {
         this.futureProblemDescription = futureProblemDescription;
     }
 
+    public String getWorkPackageId() {
+        return workPackageId;
+    }
+
+    public void setWorkPackageId(String workPackageId) {
+        this.workPackageId = workPackageId;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -138,7 +149,7 @@ public class WorkPackageStatusReport implements Serializable {
                 ", workPackage=" + workPackage +
                 ", reportStartDate=" + reportStartDate +
                 ", reportEndDate=" + reportEndDate +
-                ", responsibleEngineer='" + responsibleEngineer + '\'' +
+                ", responsibleEngineer='" + responsibleEngineerId + '\'' +
                 '}';
     }
 }
