@@ -34,6 +34,12 @@
                             <div class="flex h-2rem p-0 align-items-center border-0">
                                 <i class="pi pi-list my-0 mx-auto"
                                    style="font-size: 1.5rem"/>
+                                <h:panelGroup rendered="#{TimesheetApprovalData.checkIfHasTimesheetsToApprove()}">
+                                    <div class="flex h-2rem p-0 align-items-start border-0">
+                                        <i class="pi pi-exclamation-circle my-0 mx-auto"
+                                           style="font-size: 15px; color: orange;font-weight: bolder"/>
+                                    </div>
+                                </h:panelGroup>
                             </div>
                         </f:facet>
                         <!-- Expanded menu title and close button -->
@@ -58,11 +64,18 @@
                                                    styleClass="ui-menuitem-link"/>
                                 </li>
                                 <li class="ui-menuitem ui-widget ui-corner-all ">
-                                    <h:commandLink
-                                            value="#{msgs.approveTimesheets}"
-                                            rendered="#{NavigationBar.isApproveTimesheetListVisible()}"
-                                            action="#{NavigationBar.approveTimesheetListAction()}"
-                                            styleClass="ui-menuitem-link"/>
+                                    <h:panelGroup rendered="#{NavigationBar.isApproveTimesheetListVisible()}">
+                                        <div style="display: flex; flex-direction: row">
+                                            <h:commandLink
+                                                    value="#{msgs.approveTimesheets}"
+                                                    action="#{NavigationBar.approveTimesheetListAction()}"
+                                                    styleClass="ui-menuitem-link"/>
+                                            <h:panelGroup rendered="#{TimesheetApprovalData.checkIfHasTimesheetsToApprove()}">
+                                                <i class="pi pi-exclamation-circle my-0 mx-auto"
+                                                   style="font-size: 10px; color: orange;font-weight: bolder; padding-top: 5px; padding-right: 6px;"/>
+                                            </h:panelGroup>
+                                        </div>
+                                    </h:panelGroup>
                                 </li>
                             </ul>
                         </div>
