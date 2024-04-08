@@ -233,6 +233,15 @@ public class TimesheetApprovalData implements Serializable {
     }
 
     /**
+     * Checks to see if there are timesheets to approve.
+     *
+     * @return boolean if there are timesheets to approve
+     */
+    public boolean checkIfHasTimesheetsToApprove() {
+        return !getTimesheetsToApprove().isEmpty();
+    }
+
+    /**
      * Sets the list of timesheets to approve.
      *
      * @param timesheetsToApprove the timesheets to be set to approve
