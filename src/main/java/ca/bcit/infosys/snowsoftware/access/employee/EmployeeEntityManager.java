@@ -264,9 +264,11 @@ public class EmployeeEntityManager implements Serializable {
      */
     public boolean checkIfTimesheetApprover(int employeeId) {
         try {
-            String queryString = "SELECT e.employeesToApproveTimesheetsFor "
-                + "FROM Employee e "
-                + "WHERE e.employeeId = :employeeId";
+            String queryString = "SELECT tse.approver "
+                + "FROM TimesheetApproverEmployee tse "
+                + "JOIN Employee e "
+                + "ON tse.compositeId.timesheetApproverEmployeeId = e.employeeId "
+                + "AND tse.compositeId.timesheetApproverEmployeeId = :employeeId";
             TypedQuery<Employee> query = entityManager.createQuery(
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
