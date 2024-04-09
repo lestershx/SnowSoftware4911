@@ -227,8 +227,8 @@ public class NavigationData implements Serializable {
                 .getNavigationHandler();
         if (!employeeData.getCurrentEmployee().isSystemAdmin()
                 && !employeeData.isCurrentEmployeeProjectManager()
-                && currentPage.contains(MONTHLY_REPORT_OUTCOME) 
-                || currentPage.contains(WEEKLY_REPORT_OUTCOME)) {
+                && (currentPage.contains(MONTHLY_REPORT_OUTCOME) 
+                || currentPage.contains(WEEKLY_REPORT_OUTCOME))) {
             handler.performNavigation(accessDeniedAction());
         }
     }
