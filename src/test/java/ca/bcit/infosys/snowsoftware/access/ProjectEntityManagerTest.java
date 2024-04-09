@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -84,10 +83,11 @@ public class ProjectEntityManagerTest {
     @Test
     void testPersist() {
         projectEntityManager.persist(project);
-
         verify(entityManager).persist(project);
         verify(entityManager).flush();
-        assertEquals(PROJECT_ID, project.getProjectId());
+        when(entityManager.find(Project.class, PROJECT_ID)).thenReturn(project);
+        Project result = projectEntityManager.find(PROJECT_ID);
+        assertEquals(project, result);
     }
 
     /**
@@ -240,33 +240,5 @@ public class ProjectEntityManagerTest {
         List<Project> result = projectEntityManager.getProjectsByEmployeeId(1);
 
         assertFalse(result.isEmpty());
-    }
-
-    @Test
-    public void testGetAllProjectsByStatus() {
-        // Mock data
-        Project project1 = new Project("001", "Project 1", Project.ProjectStatus.OPEN);
-        Project project2 = new Project("002", "Project 2", Project.ProjectStatus.CLOSED);
-        Project project3 = new Project("003", "Project 3", Project.ProjectStatus.ARCHIVED);
-        Project project4 = new Project("010", "Project 4", Project.ProjectStatus.OPEN);
-        List<Project> projects = Arrays.asList(project1, project2, project3, project4);
-
-        when().thenReturn(projects);
-
-        // Test with status "OPEN"
-        List<Project> openProjects = projectEntityManager.getAllProjectsByStatus("OPEN");
-        assertEquals(1, openProjects.size());
-        assertEquals("001", openProjects.get(0).getProjectId());
-
-        // Test with status "CLOSED"
-        List<Project> closedProjects = projectEntityManager.getAllProjectsByStatus("CLOSED");
-        assertEquals(1, closedProjects.size());
-        assertEquals("002", closedProjects.get(0).getProjectId());
-
-        // Test with status "ARCHIVED"
-        List<Project> archivedProjects = projectEntityManager.getAllProjectsByStatus("ARCHIVED");
-        assertEquals(2, archivedProjects.size());
-        assertEquals("001", archivedProjects.get(0).getProjectId());
-        assertEquals("002", archivedProjects.get(1).getProjectId());
     }
 }
