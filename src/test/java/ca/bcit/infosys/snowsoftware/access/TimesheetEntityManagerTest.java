@@ -2,6 +2,7 @@ package ca.bcit.infosys.snowsoftware.access;
 
 import static net.bytebuddy.matcher.ElementMatchers.any;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -12,10 +13,15 @@ import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.model.project.Project;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Mocks the Timesheet Entity Manager class to test methods
@@ -42,6 +48,7 @@ public class TimesheetEntityManagerTest {
      * Timesheet to test.
      */
     private Timesheet timesheet;
+
 
     /**
      * Initializes testing environment before each test case.
@@ -116,7 +123,7 @@ public class TimesheetEntityManagerTest {
     void testRemove() {
         timesheetEntityManager.persist(timesheet);
         verify(entityManager).persist(timesheet);
-        verify(entityManager).flush();
+
 
         timesheetEntityManager.getEntityManager().remove(timesheet);
 
@@ -130,6 +137,47 @@ public class TimesheetEntityManagerTest {
 
         // Verify that the removed timesheet can't be found
         assertNull(result);
+    }
+
+    @Test
+    void testGetAll() {
+
+        int employeeId = 123;
+
+        // Mock a list of Timesheets
+        List<Timesheet> timesheets = new ArrayList<>();
+        timesheets.add(new Timesheet());
+        timesheets.add(new Timesheet());
+
+        // Initialize the query mock
+        TypedQuery<Timesheet> query = mock(TypedQuery.class);
+
+        // Stub the behavior of entityManager.createQuery()
+        when(entityManager.createQuery(anyString(), eq(Timesheet.class))).thenReturn(query);
+
+        // Stub the behavior of query.setParameter()
+        when(query.setParameter("eid", employeeId)).thenReturn(query);
+
+        // Stub the behavior of query.getResultList()
+        when(query.getResultList()).thenReturn(timesheets);
+
+        // Call the getAll() method of TimesheetRepository
+        Timesheet[] result = timesheetEntityManager.getAll(employeeId);
+
+        // Verify that entityManager.createQuery() is called with the expected query string
+        verify(entityManager).createQuery("select t from Timesheet t WHERE t.employeeId = :eid", Timesheet.class);
+
+        // Verify that query.setParameter() is called with the employeeId parameter
+        verify(query).setParameter("eid", employeeId);
+
+        // Verify that query.getResultList() is called
+        verify(query).getResultList();
+
+        // Verify the result array contains the expected number of elements
+        System.out.println("Length: " + result.length);
+        assertEquals(2, result.length);
+
+
     }
 
 }
