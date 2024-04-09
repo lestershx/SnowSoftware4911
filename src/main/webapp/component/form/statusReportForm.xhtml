@@ -88,83 +88,134 @@
           <div class="col-12 lg-col-6 md:col-6 flex flex-column">
             <h4>#{msgs.estimatedEffortRemaining}</h4>
 
-            <p:dataTable
-              id="statusReportEstEffortTable"
-              var="estimatedEffort"
-              value="#{budgetTable.rows}"
-            >
-              <!-- Display labour grades from budget -->
-              <p:column headerText="#{msgs.labourGrade}">
-                <h:outputText value="#{estimatedEffort.labourGrade}" />
-              </p:column>
-              <!-- Input estimated hours -->
-              <p:column colspan="2" headerText="#{msgs.estimatedPD}">
-                <p:inputText value="PLACEHOLDER" class="align-content-center" />
-                <p:message for="@previous" />
-              </p:column>
+<!--            <p:dataTable-->
+<!--              id="statusReportEstEffortTable"-->
+<!--              var="estimatedEffort"-->
+<!--              value="#{budgetTable.rows}"-->
+<!--            >-->
+<!--              &lt;!&ndash; Display labour grades from budget &ndash;&gt;-->
+<!--              <p:column headerText="#{msgs.labourGrade}">-->
+<!--                <h:outputText value="#{estimatedEffort.labourGrade}" />-->
+<!--              </p:column>-->
+<!--              &lt;!&ndash; Input estimated hours &ndash;&gt;-->
+<!--              <p:column colspan="2" headerText="#{msgs.estimatedPD}">-->
+<!--                <p:inputText value="PLACEHOLDER" class="align-content-center" />-->
+<!--                <p:message for="@previous" />-->
+<!--              </p:column>-->
+<!--              test table-->
+              <p:dataTable id="budgetData" var="row" value="#{WorkPackageStatusReportData.budgetData.rows}"
+                           rows="10" editable="true">
+                <!-- Column: LabourGrade -->
+                <p:column headerText="#{msgs.labourGrade}">
+                  <h:outputText value="#{row.labourGrade}"/>
+                </p:column>
+                <!-- Column 2: Labour Rate ($/day) -->
+                <p:column headerText="#{msgs.labourRate}">
+                  <h:outputText value="#{row.labourRate}"/>
+                </p:column>
+                <!-- Column: Person-Days -->
+                <p:column headerText="#{msgs.personDays}">
+                  <p:inputText value="#{row.personDays}"
+                               styleClass="editableColumn w-full">
+                    <p:ajax event="change"
+                            listener="#{WorkPackageStatusReportData.budgetData.calculateTotals()}"
+                            update="budgetData" process="@this"/>
+                  </p:inputText>
+                </p:column>
+                <!-- Column: Cost ($) -->
+                <p:column headerText="#{msgs.cost}">
+                  <h:outputText value="#{row.cost}">
+                    <f:convertNumber pattern="#0.00"/>
+                  </h:outputText>
+                </p:column>
+                <!-- Footer with totals -->
+                <p:columnGroup type="footer" id="totalFooter">
+                  <p:row>
+                    <p:column colspan="2" style="text-align:right"
+                              footerText="#{msgs.totalsFooter}"/>
+                    <p:column>
+                      <f:facet name="footer">
+                        <p:outputLabel id="totalPersonDays"
+                                       value="#{WorkPackageStatusReportData.budgetData.totalPersonDays}">
+                          <f:convertNumber pattern="#0.00"/>
+                        </p:outputLabel>
+                      </f:facet>
+                    </p:column>
+                    <p:column>
+                      <f:facet name="footer">
+                        <h:outputText id="totalCosts"
+                                      value="#{WorkPackageStatusReportData.budgetData.totalCosts}">
+                          <f:convertNumber type="currency"
+                                           currencySymbol="$"/>
+                        </h:outputText>
+                      </f:facet>
+                    </p:column>
+                  </p:row>
+                </p:columnGroup>
+              </p:dataTable>
+<!--              test table-->
+<!--              &lt;!&ndash; Auto-calculated total of input estimate hours &ndash;&gt;-->
+<!--              <p:columnGroup type="footer">-->
+<!--                &lt;!&ndash; Calculated total PD and $ &ndash;&gt;-->
+<!--                <p:row>-->
+<!--                  <p:column footerText="#{msgs.totalPD}" />-->
+<!--                  <p:column>-->
+<!--                    <f:facet name="footer">-->
+<!--                      <h:outputText value="#{budgetTable.totalCosts}">-->
+<!--                        <f:convertNumber type="number" />-->
+<!--                      </h:outputText>-->
+<!--                    </f:facet>-->
+<!--                  </p:column>-->
+<!--                  <p:column>-->
+<!--                    <f:facet name="footer">-->
+<!--                      <h:outputText value="#{budgetTable.totalCosts}">-->
+<!--                        <f:convertNumber type="currency" currencySymbol="$" />-->
+<!--                      </h:outputText>-->
+<!--                    </f:facet>-->
+<!--                  </p:column>-->
+<!--                </p:row>-->
 
-              <!-- Auto-calculated total of input estimate hours -->
-              <p:columnGroup type="footer">
-                <!-- Calculated total PD and $ -->
-                <p:row>
-                  <p:column footerText="#{msgs.totalPD}" />
-                  <p:column>
-                    <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
-                        <f:convertNumber type="number" />
-                      </h:outputText>
-                    </f:facet>
-                  </p:column>
-                  <p:column>
-                    <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
-                        <f:convertNumber type="currency" currencySymbol="$" />
-                      </h:outputText>
-                    </f:facet>
-                  </p:column>
-                </p:row>
+<!--                &lt;!&ndash; Calculated previous PD and $ &ndash;&gt;-->
+<!--                <p:row>-->
+<!--                  <p:column footerText="#{msgs.prevEstPD}" />-->
+<!--                  <p:column>-->
+<!--                    <f:facet name="footer">-->
+<!--                      <h:outputText value="#{budgetTable.totalCosts}">-->
+<!--                        <f:convertNumber type="number" />-->
+<!--                      </h:outputText>-->
+<!--                    </f:facet>-->
+<!--                  </p:column>-->
 
-                <!-- Calculated previous PD and $ -->
-                <p:row>
-                  <p:column footerText="#{msgs.prevEstPD}" />
-                  <p:column>
-                    <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
-                        <f:convertNumber type="number" />
-                      </h:outputText>
-                    </f:facet>
-                  </p:column>
+<!--                  <p:column>-->
+<!--                    <f:facet name="footer">-->
+<!--                      <h:outputText value="#{budgetTable.totalCosts}">-->
+<!--                        <f:convertNumber type="currency" currencySymbol="$" />-->
+<!--                      </h:outputText>-->
+<!--                    </f:facet>-->
+<!--                  </p:column>-->
+<!--                </p:row>-->
 
-                  <p:column>
-                    <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
-                        <f:convertNumber type="currency" currencySymbol="$" />
-                      </h:outputText>
-                    </f:facet>
-                  </p:column>
-                </p:row>
+<!--                &lt;!&ndash; Calculated actual effort PD and $ &ndash;&gt;-->
+<!--                <p:row>-->
+<!--                  <p:column footerText="#{msgs.actualEffortPD}" />-->
+<!--                  <p:column>-->
+<!--                    <f:facet name="footer">-->
+<!--                      <h:outputText value="#{budgetTable.totalCosts}">-->
+<!--                        <f:convertNumber type="number" />-->
+<!--                      </h:outputText>-->
+<!--                    </f:facet>-->
+<!--                  </p:column>-->
 
-                <!-- Calculated actual effort PD and $ -->
-                <p:row>
-                  <p:column footerText="#{msgs.actualEffortPD}" />
-                  <p:column>
-                    <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
-                        <f:convertNumber type="number" />
-                      </h:outputText>
-                    </f:facet>
-                  </p:column>
-
-                  <p:column>
-                    <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
-                        <f:convertNumber type="currency" currencySymbol="$" />
-                      </h:outputText>
-                    </f:facet>
-                  </p:column>
-                </p:row>
-              </p:columnGroup>
-            </p:dataTable>
+<!--                  <p:column>-->
+<!--                    <f:facet name="footer">-->
+<!--                      <h:outputText value="#{budgetTable.totalCosts}">-->
+<!--                        <f:convertNumber type="currency" currencySymbol="$" />-->
+<!--                      </h:outputText>-->
+<!--                    </f:facet>-->
+<!--                  </p:column>-->
+<!--                </p:row>-->
+<!--              </p:columnGroup>-->
+<!--            </p:dataTable>-->
           </div>
         </div>
 
@@ -176,6 +227,13 @@
           action="#{WorkPackageStatusReportData.submit}"
         />
       </h:form>
+      <h:form id="reportSubmitSuccess">
+
+      </h:form>
+<!--      <div id="reportSubmitSuccess" style="display: #{WorkPackageStatusReportData.showSuccessMessage ? 'block' : 'none'}">-->
+<!--        <h:outputText value="#{msgs.successReportSubmission}"/>-->
+<!--      </div>-->
+
     </ui:composition>
   </h:body>
 </html>

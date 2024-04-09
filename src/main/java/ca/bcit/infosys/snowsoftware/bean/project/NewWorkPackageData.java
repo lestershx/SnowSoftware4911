@@ -184,6 +184,32 @@ public class NewWorkPackageData implements Serializable {
     }
 
     /**
+     * Loads the corresponding Person-Day type into the table.
+     * @param workPackage
+     * @param budgetType
+     */
+    public void loadCurrentData(WorkPackage workPackage, String budgetType) {
+        clear();
+        loadCurrentProjectData();
+        // loads selected work package data
+        if (workPackage != null) {
+            workPackageData.setCurrentWorkPackage(workPackage);
+        }
+        if (workPackageData.getCurrentWorkPackage() != null) {
+            currentWorkPackage = workPackageData.getCurrentWorkPackage();
+
+            workPackageId = unpackWorkPackageId(currentWorkPackage);
+            parentWorkPackageId =
+                    workPackageData.getCurrentWorkPackage().getParentWorkPackageId();
+            selectedEngineer =
+                    workPackageData.getWorkPackageResponsibleEngineer(workPackageId);
+        }
+        if (workPackageData.getCurrentWorkPackage().getBudget() != null) {
+            budgetData.load(workPackageData.getCurrentWorkPackage().getBudget());
+        }
+    }
+
+    /**
      * Creates a new work package from the form data.
      *
      * @return the new work package

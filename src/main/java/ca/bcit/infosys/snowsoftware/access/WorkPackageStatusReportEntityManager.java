@@ -2,7 +2,6 @@ package ca.bcit.infosys.snowsoftware.access;
 
 
 import ca.bcit.infosys.snowsoftware.model.report.WorkPackageStatusReport;
-import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.*;
