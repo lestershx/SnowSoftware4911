@@ -129,7 +129,7 @@
                   <p:column footerText="#{msgs.prevEstPD}" />
                   <p:column>
                     <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
+                      <h:outputText value="#{WorkPackageStatusReportData.displayPrevEstimatePD()}">
                         <f:convertNumber type="number" />
                       </h:outputText>
                     </f:facet>
@@ -137,7 +137,7 @@
 
                   <p:column>
                     <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
+                      <h:outputText value="#{WorkPackageStatusReportData.displayPrevEstimateDL()}">
                         <f:convertNumber type="currency" currencySymbol="$" />
                       </h:outputText>
                     </f:facet>
@@ -149,7 +149,7 @@
                   <p:column footerText="#{msgs.actualEffortPD}" />
                   <p:column>
                     <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
+                      <h:outputText value="#{WorkPackageStatusReportData.displayActualEffortPD()}">
                         <f:convertNumber type="number" />
                       </h:outputText>
                     </f:facet>
@@ -157,7 +157,7 @@
 
                   <p:column>
                     <f:facet name="footer">
-                      <h:outputText value="#{budgetTable.totalCosts}">
+                      <h:outputText value="#{WorkPackageStatusReportData.displayActualEffortDL()}">
                         <f:convertNumber type="currency" currencySymbol="$" />
                       </h:outputText>
                     </f:facet>

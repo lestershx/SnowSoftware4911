@@ -100,20 +100,20 @@ public class WorkPackage implements Serializable {
     @Enumerated(EnumType.STRING)
     private WorkPackageStatus wpStatus;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinTable(name = "WorkPackageBudget",
             joinColumns = @JoinColumn(name = "workPackageId"),
             inverseJoinColumns = @JoinColumn(name = "personDayId"))
     private PersonDay budget;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinTable(
             name = "WorkPackageInitialEstimate",
             joinColumns = @JoinColumn(name = "workPackageId"),
             inverseJoinColumns = @JoinColumn(name = "personDayId"))
     private PersonDay initialEstimate;
 
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "WorkPackageEstimate",
             joinColumns = @JoinColumn(name = "workPackageId"),
