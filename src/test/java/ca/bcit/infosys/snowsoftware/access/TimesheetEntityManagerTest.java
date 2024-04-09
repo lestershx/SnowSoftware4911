@@ -139,6 +139,9 @@ public class TimesheetEntityManagerTest {
         assertNull(result);
     }
 
+    /**
+     * Tests retrieving all Timesheets belonging to an Employee.
+     */
     @Test
     void testGetAll() {
 
@@ -146,8 +149,10 @@ public class TimesheetEntityManagerTest {
 
         // Mock a list of Timesheets
         List<Timesheet> timesheets = new ArrayList<>();
-        timesheets.add(new Timesheet());
-        timesheets.add(new Timesheet());
+        Timesheet timesheet1 = new Timesheet();
+        Timesheet timesheet2 = new Timesheet();
+        timesheets.add(timesheet1);
+        timesheets.add(timesheet2);
 
         // Initialize the query mock
         TypedQuery<Timesheet> query = mock(TypedQuery.class);
@@ -160,6 +165,9 @@ public class TimesheetEntityManagerTest {
 
         // Stub the behavior of query.getResultList()
         when(query.getResultList()).thenReturn(timesheets);
+
+        // Call the persist() method for each Timesheet
+        timesheets.forEach(timesheetEntityManager::persist);
 
         // Call the getAll() method of TimesheetRepository
         Timesheet[] result = timesheetEntityManager.getAll(employeeId);
@@ -174,9 +182,7 @@ public class TimesheetEntityManagerTest {
         verify(query).getResultList();
 
         // Verify the result array contains the expected number of elements
-        System.out.println("Length: " + result.length);
         assertEquals(2, result.length);
-
 
     }
 
