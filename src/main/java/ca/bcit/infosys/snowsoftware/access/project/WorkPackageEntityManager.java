@@ -315,4 +315,16 @@ public class WorkPackageEntityManager implements Serializable {
                         + "AND wpe.associatedType = 'ASSIGNED'").
                 setParameter("wpid", wpid).executeUpdate();
     }
+
+    public List<WorkPackage> getAllWorkPackagesByParentId(String parentId) {
+        return entityManager.createQuery(
+                "SELECT w FROM WorkPackage w WHERE w.parentWorkPackageId = :parentId",
+                WorkPackage.class).setParameter("parentId", parentId).getResultList();
+    }
+
+    public List<WorkPackage> getAllWorkPackagesWithNullParent(String projectId) {
+        return entityManager.createQuery(
+                "SELECT w FROM WorkPackage w WHERE w.parentWorkPackageId IS NULL AND w.projectId = :projectId",
+                WorkPackage.class).setParameter("projectId", projectId).getResultList();
+    }
 }

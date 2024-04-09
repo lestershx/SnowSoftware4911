@@ -126,6 +126,11 @@ public class NewWorkPackageData implements Serializable {
      */
     private int selectedEngineerId;
 
+    private WorkPackage parentWP;
+
+    private String parentWPId;
+
+
     /**
      * Initializes the form data.
      */
@@ -139,31 +144,82 @@ public class NewWorkPackageData implements Serializable {
      * Clears the form data.
      */
     public void clear() {
-        projectId = "";
-        selectedEngineerId = 0;
-        selectedEngineer = "";
-        workPackageId = "";
-        parentWorkPackageId = "";
+        this.projectId = "";
+        this.projectName = "";
+        this.selectedEngineerId = 0;
+        this.selectedEngineer = "";
+        this.workPackageId = "";
+        this.parentWorkPackageId = "";
         budgetData.init();
+        this.parentWP = null;
+    }
+
+
+
+    public void initForm() {
+        WorkPackage wp = workPackageData.getCurrentWorkPackage();
+        // System.out.println("initForm parentWOId: " + this.parentWP.getWorkPackageId());
+        // clear();
+        if(wp == null) {
+            this.parentWorkPackageId = null;
+            this.projectId = projectData.getCurrentProject().getProjectId();
+            this.parentWP = null;
+            this.workPackageId = buildId();
+            this.projectName = projectData.getCurrentProject().getProjectName();
+            this.selectedEngineerId = engineers.get(0).getEmployeeId();
+        } else {
+            this.parentWP = wp;
+            this.workPackageId = buildId();
+            this.projectId = wp.getProjectId();
+            this.parentWorkPackageId = wp.getWorkPackageId();
+            this.projectName = projectData.getCurrentProject().getProjectName();
+            this.selectedEngineerId = engineers.get(0).getEmployeeId();
+        }
+        this.budgetData.init();
+    }
+
+    public String buildId() {
+        String parentId;
+        if (this.parentWP == null) {
+            List<WorkPackage> wpList = workPackageEntityManager.getAllWorkPackagesWithNullParent(this.projectId);
+            int count = wpList.size() + 1;
+            System.out.println("BuildId wp list count: " + count);
+            if(count < 10) {
+                return this.projectId + ".0" + count;
+            } else if(count < 100) {
+                return this.projectId + "." + count;
+            }
+        } else {
+            parentId = parentWP.getWorkPackageId();
+            List<WorkPackage> wpList = workPackageEntityManager.getAllWorkPackagesByParentId(parentId);
+            int count = wpList.size() + 1;
+            System.out.println("BuildId wp list count parent exists: " + count);
+            if(count < 10) {
+                return parentWP.getWorkPackageId() + "0" + count;
+            } else if(count < 100) {
+                return parentWP.getWorkPackageId() + count;
+            }
+        }
+        return "invalid";
     }
 
     /**
      * Loads the data required to create a new work package.
      */
-    public void loadCreateData() {
-        clear();
-        loadCurrentProjectData();
-    }
+    // public void loadCreateData() {
+    //     clear();
+    //     loadCurrentProjectData();
+    // }
 
     /**
      * Loads the data required to edit a work package.
      */
-    public void loadCurrentProjectData() {
-        if (projectData.getCurrentProject() != null) {
-            projectId = projectData.getCurrentProject().getProjectId();
-            projectName = projectData.getCurrentProject().getProjectName();
-        }
-    }
+    // public void loadCurrentProjectData() {
+    //     if (projectData.getCurrentProject() != null) {
+    //         projectId = projectData.getCurrentProject().getProjectId();
+    //         projectName = projectData.getCurrentProject().getProjectName();
+    //     }
+    // }
 
     /**
      * Loads the current data from ProjectData and WorkPackageData.
@@ -172,27 +228,27 @@ public class NewWorkPackageData implements Serializable {
      *                        (null if creating a new work package)
      * @param workPackagePath the work package path from parent to child
      */
-    public void loadCurrentData(WorkPackage workPackage,
-                                List<String> workPackagePath) {
-        clear();
-        loadCurrentProjectData();
-        // loads selected work package data
-        if (workPackage != null) {
-            workPackageData.setCurrentWorkPackage(workPackage);
-        }
-        // loads the current work package data
-        if (workPackageData.getCurrentWorkPackage() != null) {
-            currentWorkPackage = workPackageData.getCurrentWorkPackage();
-            workPackageId = getWorkPackageIdFromPath(workPackagePath);
-            parentWorkPackageId = formatParentWPFromPath(workPackagePath);
-            selectedEngineerId =
-                    workPackageEntityManager.getResponsibleEngineerId(workPackageId);
-        }
-        // loads the current budget data
-        if (workPackageData.getCurrentWorkPackage().getBudget() != null) {
-            budgetData.load(workPackageData.getCurrentWorkPackage().getBudget());
-        }
-    }
+    // public void loadCurrentData(WorkPackage workPackage,
+    //                             List<String> workPackagePath) {
+    //     clear();
+    //     loadCurrentProjectData();
+    //     // loads selected work package data
+    //     if (workPackage != null) {
+    //         workPackageData.setCurrentWorkPackage(workPackage);
+    //     }
+    //     // loads the current work package data
+    //     if (workPackageData.getCurrentWorkPackage() != null) {
+    //         currentWorkPackage = workPackageData.getCurrentWorkPackage();
+    //         workPackageId = getWorkPackageIdFromPath(workPackagePath);
+    //         parentWorkPackageId = formatParentWPFromPath(workPackagePath);
+    //         selectedEngineerId =
+    //                 workPackageEntityManager.getResponsibleEngineerId(workPackageId);
+    //     }
+    //     // loads the current budget data
+    //     if (workPackageData.getCurrentWorkPackage().getBudget() != null) {
+    //         budgetData.load(workPackageData.getCurrentWorkPackage().getBudget());
+    //     }
+    // }
 
     /**
      * Creates a new work package from the form data and persists it.
@@ -214,9 +270,11 @@ public class NewWorkPackageData implements Serializable {
         // Creates a new work package from the form data
         WorkPackage workPackage = new WorkPackage();
 
-        workPackage.setWorkPackageId(packWorkPackageId());
+        workPackage.setWorkPackageId(workPackageId);
         workPackage.setProjectId(projectId);
-        workPackage.setParentWorkPackageId(unformatParentWP(parentWorkPackageId));
+        if(parentWP != null) {
+            workPackage.setParentWorkPackageId(parentWP.getWorkPackageId());
+        }
         workPackage.setCreatedDate(LocalDate.now());
         workPackage.setCreatedBy(currentEmployee.getFirstName()
                 + " " + currentEmployee.getLastName());
@@ -227,9 +285,9 @@ public class NewWorkPackageData implements Serializable {
         // sets the current work package to the new work package created
         try {
             workPackageEntityManager.merge(workPackage);
-            currentWorkPackage =
-                    workPackageEntityManager.find(workPackage
-                            .getWorkPackageId());
+            // currentWorkPackage =
+            //         workPackageEntityManager.find(workPackage
+            //                 .getWorkPackageId());
         } catch (PersistenceException e) {
             System.out.println("Error persisting workPackage: " + e.getMessage());
             return null;
@@ -247,60 +305,6 @@ public class NewWorkPackageData implements Serializable {
         return currentWorkPackage;
     }
 
-    /**
-     * Updates the work package from the form data and persists it.
-     *
-     * @return the updated work package
-     */
-    @Transactional
-    public WorkPackage updateWorkPackage() {
-        currentWorkPackage = workPackageData.getCurrentWorkPackage();
-
-        // Create a new PersonDay object from the form data
-        PersonDay editedPersonDay = budgetData.getCurrentPersonDay();
-        int currentPDId = currentWorkPackage.getBudget().getPersonDayId();
-        editedPersonDay.setPersonDayId(currentPDId);
-        // Merge PersonDay, if it fails, return null
-        try {
-            personDayEntityManager.merge(editedPersonDay);
-        } catch (PersistenceException e) {
-            System.out.println("Error: " + e.getMessage());
-            return null;
-        }
-
-        Employee currentEmployee = employeeData.getCurrentEmployee();
-        // Updates the work package from the form data
-        WorkPackage workPackage =
-                workPackageEntityManager.find(currentWorkPackage.getWorkPackageId());
-        workPackage.setWorkPackageId(packWorkPackageId());
-        workPackage.setProjectId(projectId);
-        workPackage.setParentWorkPackageId(unformatParentWP(parentWorkPackageId));
-        workPackage.setModifiedDate(LocalDate.now());
-        workPackage.setModifiedBy(currentEmployee.getFirstName()
-                + " " + currentEmployee.getLastName());
-        workPackage.setBudget(budgetData.getCurrentPersonDay());
-        // Merge the work package to make it managed by EntityManager
-        try {
-            workPackageEntityManager.merge(workPackage);
-            workPackageEntityManager.find(workPackage.getWorkPackageId());
-        } catch (PersistenceException e) {
-            System.out.println("Error persisting workPackage: " + e
-                    .getMessage());
-            return null;
-        }
-
-        // Assigns the responsible engineer to the work package
-        try {
-            workPackageEntityManager.assignResponsibleEngineer(workPackage
-                    .getWorkPackageId(), selectedEngineerId);
-        } catch (PersistenceException e) {
-            System.out.println("Error assigning responsible engineer: " + e
-                    .getMessage());
-            return null;
-        }
-
-        return workPackage;
-    }
 
     /**
      * Navigates to the next modal. Used if the form is a New Work Package
@@ -309,15 +313,7 @@ public class NewWorkPackageData implements Serializable {
      *
      * @return empty string, opens the Assign Employees dialog
      */
-    public String nextAction() {
-        // validate the work package
-        // boolean isValid = validateWorkPackage();
-        // if (!isValid) {
-        //    return "";
-        // }
-
-        // save the work package data
-        WorkPackage newWorkPackage = createNewWorkPackage();
+    public String nextAction(WorkPackage newWorkPackage) {
 
         // save the current work package in the WorkPackageData
         workPackageData.setNewWorkPackage(newWorkPackage);
@@ -339,12 +335,12 @@ public class NewWorkPackageData implements Serializable {
      * @param workPackagePath the work package path from parent to child.
      * @return the work package ID
      */
-    private String getWorkPackageIdFromPath(List<String> workPackagePath) {
-        if (workPackagePath.isEmpty()) {
-            return "";
-        }
-        return workPackagePath.get(workPackagePath.size() - 1);
-    }
+    // private String getWorkPackageIdFromPath(List<String> workPackagePath) {
+    //     if (workPackagePath.isEmpty()) {
+    //         return "";
+    //     }
+    //     return workPackagePath.get(workPackagePath.size() - 1);
+    // }
 
     /**
      * Formats the parent work package ID from the work package path.
@@ -352,17 +348,17 @@ public class NewWorkPackageData implements Serializable {
      * @param workPackagePath the work package path from parent to child.
      * @return the formatted parent work package ID
      */
-    private String formatParentWPFromPath(List<String> workPackagePath) {
-        if (workPackagePath.isEmpty()) {
-            return "";
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(workPackagePath.get(0));
-        for (int i = 1; i < workPackagePath.size() - 1; i++) {
-            sb.append(".").append(workPackagePath.get(i));
-        }
-        return sb.toString();
-    }
+    // private String formatParentWPFromPath(List<String> workPackagePath) {
+    //     if (workPackagePath.isEmpty()) {
+    //         return "";
+    //     }
+    //     StringBuilder sb = new StringBuilder();
+    //     sb.append(workPackagePath.get(0));
+    //     for (int i = 1; i < workPackagePath.size() - 1; i++) {
+    //         sb.append(".").append(workPackagePath.get(i));
+    //     }
+    //     return sb.toString();
+    // }
 
     /**
      * Unformats the parent work package ID.
@@ -370,41 +366,41 @@ public class NewWorkPackageData implements Serializable {
      * @param formattedParentWPId the formatted parent work package ID
      * @return the unformatted parent work package ID
      */
-    private String unformatParentWP(String formattedParentWPId) {
-        if (formattedParentWPId == null || formattedParentWPId.isEmpty()) {
-            return null;
-        }
-        return formattedParentWPId.replace(".", "");
-    }
+    // private String unformatParentWP(String formattedParentWPId) {
+    //     if (formattedParentWPId == null || formattedParentWPId.isEmpty()) {
+    //         return null;
+    //     }
+    //     return formattedParentWPId.replace(".", "");
+    // }
 
     /**
      * Checks if the work package is valid. If not valid, show an error message.
      * TODO: implement error message
      */
-    public boolean validateWorkPackage() {
-        // validate workPackageId
-        if (workPackageId == null || workPackageId.isEmpty()) {
-            // error message
-            System.out.println("workPackageId is empty");
-        }
-        // validate packedWorkPackageId if it exists in database
-        if (workPackageEntityManager.find(packWorkPackageId()) != null) {
-            // error message
-            System.out.println("workPackageId already exists");
-        }
-        return true;
-    }
+    // public boolean validateWorkPackage() {
+    //     // validate workPackageId
+    //     if (workPackageId == null || workPackageId.isEmpty()) {
+    //         // error message
+    //         System.out.println("workPackageId is empty");
+    //     }
+    //     // validate packedWorkPackageId if it exists in database
+    //     if (workPackageEntityManager.find(packWorkPackageId()) != null) {
+    //         // error message
+    //         System.out.println("workPackageId already exists");
+    //     }
+    //     return true;
+    // }
 
     /**
      * Packs the work package ID if there is a parent work package ID by
      * appending parentWorkPackageId to workPackageId.
      */
-    public String packWorkPackageId() {
-        if (parentWorkPackageId != null) {
-            return unformatParentWP(parentWorkPackageId) + workPackageId;
-        }
-        return workPackageId;
-    }
+    // public String packWorkPackageId() {
+    //     if (parentWorkPackageId != null) {
+    //         return unformatParentWP(parentWorkPackageId) + workPackageId;
+    //     }
+    //     return workPackageId;
+    // }
 
     /**
      * Saves the form data and returns the next page. Used if the form is an
@@ -413,8 +409,8 @@ public class NewWorkPackageData implements Serializable {
      * @return outcome, empty string.
      */
     public String saveAction() {
-        WorkPackage updatedWorkPackage = updateWorkPackage();
-        workPackageData.editWorkPackage(updatedWorkPackage);
+        WorkPackage newWP = this.createNewWorkPackage();
+        this.nextAction(newWP);
         return "";
     }
 
@@ -423,17 +419,17 @@ public class NewWorkPackageData implements Serializable {
      *
      * @return the current page
      */
-    public String deleteAction() {
-        try {
-            workPackageEntityManager.remove(currentWorkPackage.getWorkPackageId());
-        } catch (PersistenceException e) {
-            System.out.println("Error: " + e.getMessage());
-            return "";
-        }
-        workPackageData.deleteWorkPackage(currentWorkPackage.getWorkPackageId());
-        workPackageData.createWorkPackageNodes();
-        return "";
-    }
+    // public String deleteAction() {
+    //     try {
+    //         workPackageEntityManager.remove(currentWorkPackage.getWorkPackageId());
+    //     } catch (PersistenceException e) {
+    //         System.out.println("Error: " + e.getMessage());
+    //         return "";
+    //     }
+    //     workPackageData.deleteWorkPackage(currentWorkPackage.getWorkPackageId());
+    //     workPackageData.createWorkPackageNodes();
+    //     return "";
+    // }
 
     /**
      * Cancels the form data.
@@ -587,6 +583,22 @@ public class NewWorkPackageData implements Serializable {
         this.currentWorkPackage = currentWorkPackage;
     }
 
+        /**
+     * Gets the current work package, used for editing.
+     */
+    public WorkPackage getParentWP() {
+        return parentWP;
+    }
+
+    /**
+     * Sets the current work package, used for editing.
+     *
+     * @param currentWorkPackage the current work package
+     */
+    public void setParentWP(WorkPackage wp) {
+        this.parentWP = wp;
+    }
+
     /**
      * Gets the selected engineer ID.
      *
@@ -603,6 +615,14 @@ public class NewWorkPackageData implements Serializable {
      */
     public void setSelectedEngineerId(int selectedEngineerId) {
         this.selectedEngineerId = selectedEngineerId;
+    }
+
+    public String getParentWPId() {
+        return parentWPId;
+    }
+
+    public void setParentWPId(String parentWPId) {
+        this.parentWPId = parentWPId;
     }
 
     @Override
