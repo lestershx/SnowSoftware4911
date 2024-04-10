@@ -66,16 +66,6 @@ public class ProjectEntityManager implements Serializable {
     }
 
     /**
-     * Remove Project record from the database.
-     *
-     * @param projectId primary key of the Project record.
-     */
-    public void remove(String projectId) {
-        Project project = find(projectId);
-        entityManager.remove(project);
-    }
-
-    /**
      * Get all Project records from the database
      * that are assigned to the specified Project Manager.
      *

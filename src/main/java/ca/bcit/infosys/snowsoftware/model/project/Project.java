@@ -113,10 +113,11 @@ public class Project {
     public Project() {
     }
 
-    public Project(String projectId, String projectName, ProjectStatus projectStatus) {
+    public Project(String projectId, String projectName, ProjectStatus projectStatus, String createdBy) {
         this.projectId = projectId;
         this.projectName = projectName;
         this.projectStatus = projectStatus;
+        this.createdBy = createdBy;
     }
 
     /**

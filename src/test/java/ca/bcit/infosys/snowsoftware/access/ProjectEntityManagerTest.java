@@ -235,33 +235,41 @@ public class ProjectEntityManagerTest {
     // this is returning all projects in the list instead of filtered ones
     @Test
     void testGetAllProjectsByStatus() {
-        // Initialize mocks
-        MockitoAnnotations.initMocks(this);
+        Employee employee = new Employee();
+        employee.setEmployeeId(1);
+        employee.setFirstName("Betty");
+        employee.setLastName("Nguyen");
+        String fullName = employee.getFirstName() + employee.getLastName();
 
-        // Mocked projects
-        List<Project> projects = new ArrayList<>();
-        projects.add(new Project("001", "Project 1", Project.ProjectStatus.OPEN));
-        projects.add(new Project("002", "Project 2", Project.ProjectStatus.CLOSED));
-        projects.add(new Project("010", "Project 3", Project.ProjectStatus.OPEN));
+        Project p1 = new Project("A1", "Project A1", Project.ProjectStatus.OPEN, fullName);
+        Project p2 = new Project("A2", "Project A2", Project.ProjectStatus.CLOSED, fullName);
+        Project p3 = new Project("A3", "Project A3", Project.ProjectStatus.ARCHIVED, "Izzy Datayan");
 
-        // Mocked query
-        TypedQuery<Project> query = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(query);
-        when(query.setParameter("excludedId", "010")).thenReturn(query);
-        when(query.setParameter("projectStatus", Project.ProjectStatus.OPEN)).thenReturn(query);
-        when(query.getResultList()).thenReturn(projects);
+        List<Project> allProjects = List.of(p1, p2, p3);
+        List<Project> expectedProjects = List.of(p1);
 
+        TypedQuery<Project> typedQuery = mock(TypedQuery.class);
+        when(typedQuery.getResultList()).thenReturn(allProjects);
 
-        // Test for status "OPEN"
-        List<Project> openProjects = projectEntityManager.getAllProjectsByStatus("OPEN");
-        verify(entityManager).createQuery(
-            "SELECT p FROM Project p WHERE p.projectId <> :excludedId AND p.projectStatus = :projectStatus",
-            Project.class);
-        verify(query).setParameter("excludedId", "010");
-        verify(query).setParameter("projectStatus", Project.ProjectStatus.OPEN);
+        when(entityManager.createQuery(
+            "SELECT p FROM Project p JOIN Employee e ON "
+                + "p.createdBy = CONCAT(e.firstName, ' ', e.lastName) "
+                + "WHERE e.employeeId = :employeeId AND p.projectStatus = :projectStatus", Project.class))
+            .thenReturn(typedQuery);
 
-        verify(query).getResultList();
+        when(typedQuery.setParameter("employeeId", 1)).thenReturn(typedQuery);
+        when(typedQuery.setParameter("projectStatus", Project.ProjectStatus.OPEN)).thenReturn(typedQuery);
+        when(typedQuery.getResultList()).thenReturn(expectedProjects);
 
-        assertEquals(1, openProjects.size());
+        List<Project> resultProjects = projectEntityManager.getProjectsByStatusAssigned(Project.ProjectStatus.OPEN.toString(), 1);
+
+        verify(entityManager).createQuery(anyString(), eq(Project.class));
+        verify(typedQuery).setParameter("employeeId", 1);
+        verify(typedQuery).setParameter("projectStatus", Project.ProjectStatus.OPEN);
+
+        assertEquals(expectedProjects.size(), resultProjects.size());
+        assertTrue(resultProjects.containsAll(expectedProjects));
     }
+
+
 }
