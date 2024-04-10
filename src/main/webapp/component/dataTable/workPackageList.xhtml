@@ -21,8 +21,13 @@
                     <h:commandLink value="#{wp.getShortId()}" action="#{WorkPackageData.onWPSelect(wp)}"
                         rendered="#{not WorkPackageData.isCurrent(wp)}" />
                 </p:column>
-                <p:column headerText="Budget $"
+                <p:column headerText="Description"
                 styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
+                <h:outputText
+                    value="#{wp.workPackageDescription}"/>
+                </p:column>
+                <p:column headerText="Budget $"
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
 
                 <h:panelGroup style=" display: flex; flex-direction: column; width: 100%;">
                     <h:outputText value="#{WorkPackageData.getBudgetValue(wp)}"/>
@@ -32,12 +37,12 @@
                 </h:panelGroup>
                 </p:column>
                 <p:column headerText="Init. Estimate $"
-                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
                 <h:outputText
                     value="#{WorkPackageData.getInitEstimateValue(wp)}"/>
                 </p:column>
                 <p:column headerText="Actual Effort $"
-                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
                 <h:outputText
                     value="#{WorkPackageData.getActualEffortValue(wp)}"/>
                 </p:column>
