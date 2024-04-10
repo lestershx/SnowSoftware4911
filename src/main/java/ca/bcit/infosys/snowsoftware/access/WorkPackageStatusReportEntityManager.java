@@ -1,7 +1,10 @@
 package ca.bcit.infosys.snowsoftware.access;
 
 
+import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.report.WorkPackageStatusReport;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEstimate;
 import jakarta.ejb.Stateless;
 import jakarta.enterprise.context.Dependent;
 import jakarta.persistence.*;
@@ -58,6 +61,11 @@ public class WorkPackageStatusReportEntityManager implements Serializable {
         } catch (NoResultException e) {
             return null;
         }
-
     }
+
+    public void persistWPPD(WorkPackageEstimate wpest) {
+        entityManager.persist(wpest);
+        entityManager.flush();
+    }
+
 }

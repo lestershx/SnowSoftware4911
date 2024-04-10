@@ -4,8 +4,6 @@ package ca.bcit.infosys.snowsoftware.bean.report;
 import ca.bcit.infosys.snowsoftware.access.WorkPackageStatusReportEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
-import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
-import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.project.BudgetData;
 import ca.bcit.infosys.snowsoftware.bean.project.ProjectData;
@@ -13,6 +11,7 @@ import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.report.WorkPackageStatusReport;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
+import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackageEstimate;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
@@ -24,25 +23,46 @@ import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 
-
+/**
+ * The backing bean for work package status report page.
+ *
+ * @author Caroline Lin
+ * @version 1.0
+ */
 @Named("WorkPackageStatusReportData")
 @SessionScoped
 public class WorkPackageStatusReportData implements Serializable {
 
+    /**
+     * List index starting with 0.
+     */
     final int FIRST_INDEX = 0;
 
+    /**
+     * Page size 100.
+     */
     final int PAGE_SIZE = 100;
 
+    /**
+     * One week.
+     */
     final int ONE_WEEK = 1;
 
+    /**
+     * Default date for default view.
+     */
     final LocalDate DEFAULT_DATE = LocalDate.of(0, 1, 1);
 
+    /**
+     * The WorkPackageEntityManager to access work package table.
+     */
     @Inject
-    private ProjectData projectData;//use employeeProject for first dropdown to get list of pj
+    private WorkPackageEntityManager workPackageEntityManager;
 
-    @Inject
-    private WorkPackageEntityManager workPackageEntityManager;//get resp eng and wp by pid
-
+    /**
+     * The WorkPackageStatusReportEntityManager to access
+     *     work package status report table and work package estimate table.
+     */
     @Inject
     private WorkPackageStatusReportEntityManager workPackageStatusReportEntityManager;
 
@@ -52,62 +72,128 @@ public class WorkPackageStatusReportData implements Serializable {
     @Inject
     private EmployeeData employeeData;
 
-    @Inject
-    private TimesheetEntityManager timesheetEntityManager;
-
-    @Inject
-    private TimesheetRowEntityManager timesheetRowEntityManager;
+    /**
+     * The PersonDayEntityManager to access person day table.
+     */
     @Inject
     private PersonDayEntityManager personDayEntityManager;
 
+    /**
+     * Used to populate the estimation table.
+     */
     @Inject
     private BudgetData budgetData;
 
-    private WorkPackageStatusReport workPackageStatusReport;
-
+    /**
+     * The current responsible engineer.
+     */
     private Employee responsibleEngineer;
 
+    /**
+     * The current responsible engineerId
+     */
     private int responsibleEngineerId;
 
-    private PersonDay prevEstimate;
-
-    private PersonDay actualEffort;
-
+    /**
+     * Keeps track of the projects and the associated work package
+     *     of the current user.
+     */
     private Map<String, List<WorkPackage>> projectToWp;
 
+    /**
+     * Option list of the project menu.
+     */
     private Set<String> projectIdOptions;
 
+    /**
+     * The selected project id.
+     */
     private String selectedPid;
 
+    /**
+     * Option list of the work package menu.
+     */
     private List<String> wpIdOptions;
 
+    /**
+     * The selected work package id.
+     */
     private String selectedWpid;
 
+    /**
+     * Option list of the dates menu.
+     */
     private List<String> reportDateList;
 
+    /**
+     * The selected date.
+     */
     private String selectedDate;
 
+    /**
+     * The current date.
+     */
     private LocalDate currentDate;
 
+    /**
+     * The start date of the report.
+     */
     private LocalDate startDate;
 
+    /**
+     * The work package description of the report.
+     */
     private String workPackageDesc;
 
+    /**
+     * The work accomplished of the report.
+     */
     private String workAccomplished;
 
+    /**
+     * The work planned of the report.
+     */
     private String workPlanned;
 
+    /**
+     * The current problems of the report.
+     */
     private String currentProblems;
 
+    /**
+     * The anticipated problems of the report.
+     */
     private String anticipatedProblems;
 
+    /**
+     * If the report exists in the database.
+     */
     private boolean existingReport;
 
+    /**
+     * This current report.
+     */
     private WorkPackageStatusReport currentReport;
+
+    /**
+     * A new report.
+     */
     private WorkPackageStatusReport newReport;
 
+    /**
+     * Indicate success submission or not.
+     */
     private boolean showSuccessMessage;
 
+    /**
+     * Person Day associated with the report.
+     */
+    private PersonDay reportPersonDay;
+
+    /**
+     * A new Person Day to be persisted.
+     */
+    PersonDay newPD;
 
     public WorkPackageStatusReportData() {
 
@@ -121,9 +207,13 @@ public class WorkPackageStatusReportData implements Serializable {
         //populate the proj - wp map
         initResponsibleProjAndWP();
         projectIdOptions = projectToWp.keySet();
+
+        initOptions();
+    }
+
+    public void initOptions() {
         wpIdOptions = new ArrayList<>();
         reportDateList = new ArrayList<>();
-
         currentDate = LocalDate.now();
         startDate = DEFAULT_DATE;
         selectedDate = DEFAULT_DATE.toString();
@@ -138,13 +228,15 @@ public class WorkPackageStatusReportData implements Serializable {
         existingReport = false;
     }
 
+
     /**
      * Submits the date and pulls status report from the database if exists.
      */
     public void submitDate() {
-//        if (selectedWpid == null || selectedDate.equals("Select")) {
-//            return;
-//        }
+        if (selectedPid == null || selectedPid.equals("Select") || selectedWpid == null || selectedWpid.equals("Select") || selectedDate == null || selectedDate.equals("Select")) {
+            //flag an error
+            return;
+        }
         //check if this report exist
         //yes, pull info from db and populate
         currentReport = workPackageStatusReportEntityManager.
@@ -159,6 +251,11 @@ public class WorkPackageStatusReportData implements Serializable {
             anticipatedProblems = currentReport.getFutureProblemDescription();
         } else {
             existingReport = false;
+            workPackageDesc = "";
+            workAccomplished = "";
+            workPlanned = "";
+            currentProblems = "";
+            anticipatedProblems = "";
         }
         //setup the rest of the fields
         this.currentDate = LocalDate.now();
@@ -167,7 +264,39 @@ public class WorkPackageStatusReportData implements Serializable {
 
         //load the estimated budget table
         WorkPackage wp = workPackageEntityManager.find(selectedWpid);
-//        budgetData.load(personDayEntityManager.find(wp.));
+        List<PersonDay> estimates = wp.getEstimates();
+        reportPersonDay = null;
+
+        LocalDate selectedFri = LocalDate.parse(selectedDate).with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+        LocalDate currentFri = currentDate.with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+        //if current date is the same week as the selected report date
+        if (selectedFri.equals(currentFri)) {
+            //check if there is a personday for this wp of this week
+            for (PersonDay personDay: estimates) {
+                LocalDate personDayFri = personDay.getCreatedDate().with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+                if (personDayFri.equals(currentFri)) {//if there is, pull from the db
+                    reportPersonDay = personDay;
+                }
+            }
+            if(reportPersonDay == null) {//if not, then persist a new one
+                newPD = new PersonDay(0, 0, 0, 0, 0, 0, 0,0);
+                newPD.setCreatedDate(LocalDate.now());
+                budgetData.load(newPD);
+                reportPersonDay = newPD;
+            }
+        } else {//else, meaning this is a past report, check if there is a personday for this report
+            for (PersonDay personDay: estimates) {
+                LocalDate personDayFri = personDay.getCreatedDate().with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+                LocalDate selectedDateFri = LocalDate.parse(selectedDate).with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+                if (personDayFri.equals(selectedDateFri)) {//if there is, pull from the db
+                    reportPersonDay = personDay;
+                }
+            }
+            //no, say there isn't any on the UI (reportPD is still null here)
+        }
+        if (reportPersonDay != null && !selectedFri.equals(currentFri)) {
+            budgetData.load(personDayEntityManager.find(reportPersonDay.getPersonDayId()));
+        }
 
     }
 
@@ -194,8 +323,16 @@ public class WorkPackageStatusReportData implements Serializable {
 
             workPackageStatusReportEntityManager.persist(newReport);
         }
+        PersonDay currPD = budgetData.getCurrentPersonDay();
+//        personDayEntityManager.persist(currPD);
+
+        WorkPackageEstimate wPEst = new WorkPackageEstimate();
+        wPEst.setWorkPackage(workPackageEntityManager.find(selectedWpid));
+        wPEst.setPersonDay(currPD);
+//        workPackageStatusReportEntityManager.persistWPPD(wPEst);
+
         showSuccessMessage = true;
-        init();
+        initOptions();
     }
 
     private String findWpDesc() {
@@ -207,10 +344,6 @@ public class WorkPackageStatusReportData implements Serializable {
         }
 
         return "No Description";
-    }
-
-    public void initOptions() {
-
     }
 
     /**
@@ -261,9 +394,11 @@ public class WorkPackageStatusReportData implements Serializable {
      * Updated the wpIdOptions attribute on project selection.
      */
     public void onProjectSelected() {
+        selectedWpid = null;
         List<String> temp = new ArrayList<>();
         if (selectedPid == null || selectedPid.equals("Select")) {
-            wpIdOptions = temp;
+            wpIdOptions = new ArrayList<>();;
+            reportDateList =  new ArrayList<>();;
             return;
         }
         List<WorkPackage> wpList = projectToWp.get(selectedPid);
@@ -277,14 +412,12 @@ public class WorkPackageStatusReportData implements Serializable {
      * Updated the reportDateList attribute on work package selection.
      */
     public void onWPSelected() {
+        reportDateList = new ArrayList<>();
+        selectedDate = null;
         if (selectedWpid == null || selectedWpid.equals("Selected")) {
-            reportDateList = new ArrayList<>();
             return;
         }
 
-        //get timesheet rows associated with the selected wp to retrieve the timesheetId
-//        TimesheetRow[] timesheetRows = timesheetRowEntityManager.findByWorkPackageId(selectedWpid);
-//        List<Integer> timesheetIdList = new ArrayList<>();
         List<LocalDate> temp = new ArrayList<>();
 
         //dates are the week starting from the created date till the week of the current date
@@ -299,20 +432,7 @@ public class WorkPackageStatusReportData implements Serializable {
             tempFri = tempFri.plusWeeks(ONE_WEEK);
             temp.add(tempFri);
         }
-        temp.add(currentFri);
 
-
-
-//        for (TimesheetRow tsr : timesheetRows) {
-//            int tsid = tsr.getTimesheetId();
-//            timesheetIdList.add(tsid);
-//        }
-//        //get timesheet associated with the timesheet row to get the endDate
-//        for (Integer tsid : timesheetIdList) {
-//            Timesheet ts = timesheetEntityManager.getTimesheetById(tsid);
-//            //add that endDate into the list
-//            temp.add(ts.getEndDate());
-//        }
         //converting localdate to string (display purpose)
         List<String> strTemp = new ArrayList<>();
         for (LocalDate date: temp) {
@@ -447,6 +567,14 @@ public class WorkPackageStatusReportData implements Serializable {
 
     public void setBudgetData(BudgetData budgetData) {
         this.budgetData = budgetData;
+    }
+
+    public PersonDay getReportPersonDay() {
+        return reportPersonDay;
+    }
+
+    public void setReportPersonDay(PersonDay reportPersonDay) {
+        this.reportPersonDay = reportPersonDay;
     }
 
 }

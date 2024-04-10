@@ -39,7 +39,11 @@
                 />
                 <p:ajax
                         listener="#{WorkPackageStatusReportData.onProjectSelected}"
-                        update="statusReportWpId" />
+                        update="statusReportWpId"
+                        process="@this" />
+                <p:ajax
+                        listener="#{WorkPackageStatusReportData.onProjectSelected}"
+                        update="statusReportReportPeriod" />
               </p:selectOneMenu>
               <p:message for="statusReportProjectID" />
             </div>
@@ -68,7 +72,8 @@
                 />
                 <p:ajax
                         listener="#{WorkPackageStatusReportData.onWPSelected}"
-                        update="statusReportReportPeriod" />
+                        update="statusReportReportPeriod"
+                        process="@this" />
               </p:selectOneMenu>
               <p:message for="statusReportWpId" />
             </div>

@@ -113,7 +113,7 @@ public class WorkPackage implements Serializable {
             inverseJoinColumns = @JoinColumn(name = "personDayId"))
     private PersonDay initialEstimate;
 
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "WorkPackageEstimate",
             joinColumns = @JoinColumn(name = "workPackageId"),
