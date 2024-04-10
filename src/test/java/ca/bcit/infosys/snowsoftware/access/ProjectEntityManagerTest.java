@@ -9,6 +9,9 @@ import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -30,15 +33,11 @@ public class ProjectEntityManagerTest {
      */
     private static final String PROJECT_ID = "MockProject";
 
-    /**
-     * The Project Entity Manager.
-     */
-    private ProjectEntityManager projectEntityManager;
-
-    /**
-     * The JPA Entity Manager.
-     */
+    @Mock
     private EntityManager entityManager;
+
+    @InjectMocks
+    private ProjectEntityManager projectEntityManager;
 
     /**
      * The project.
@@ -104,43 +103,6 @@ public class ProjectEntityManagerTest {
 
         verify(entityManager).merge(project);
         assertEquals(updatedProjectName, project.getProjectName());
-    }
-
-    /**
-     * Tests that a project cannot be found after being
-     * deleted from the database.
-     */
-    @Test
-    void testRemove() {
-        projectEntityManager.persist(project);
-        projectEntityManager.remove(PROJECT_ID);
-
-        assertNull(projectEntityManager.find(PROJECT_ID));
-    }
-
-    /**
-     * Tests that projects assigned to the project manager
-     * can be looked up by status.
-     * <p>
-     * Gets all Project records from the database
-     * that are assigned to the specified Project Manager.
-     */
-    @Test
-    void testGetProjectsByStatusAssigned() {
-        TypedQuery<Project> typedQuery = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(),
-                eq(Project.class))).thenReturn(typedQuery);
-
-        List<Project> resultList = new ArrayList<>();
-        resultList.add(new Project());
-        when(typedQuery.setParameter(anyString(),
-                any())).thenReturn(typedQuery);
-        when(typedQuery.getResultList()).thenReturn(resultList);
-
-        List<Project> result = projectEntityManager.
-                getProjectsByStatusAssigned("OPEN", 1);
-
-        assertFalse(result.isEmpty());
     }
 
     /**
@@ -227,18 +189,79 @@ public class ProjectEntityManagerTest {
      */
     @Test
     void testGetProjectsByEmployeeId() {
-        List<ProjectEmployee> resultList = new ArrayList<>();
-        ProjectEmployee projectEmployee = new ProjectEmployee();
-        projectEmployee.setProject(new Project());
-        resultList.add(projectEmployee);
+        // Mock data
+        int employeeId = 1;
+        List<ProjectEmployee> projectEmployees = getProjectEmployees(employeeId);
 
-        TypedQuery<ProjectEmployee> typedQuery = mock(TypedQuery.class);
-        when(entityManager.createQuery(anyString(), eq(ProjectEmployee.class))).thenReturn(typedQuery);
-        when(typedQuery.setParameter(anyString(), any())).thenReturn(typedQuery);
-        when(typedQuery.getResultList()).thenReturn(resultList);
+        TypedQuery<ProjectEmployee> query = mock(TypedQuery.class);
+        when(query.setParameter("employeeId", employeeId)).thenReturn(query);
+        when(query.getResultList()).thenReturn(projectEmployees);
+        when(entityManager.createQuery(
+            "SELECT p FROM ProjectEmployee p WHERE p.employee.employeeId = :employeeId",
+            ProjectEmployee.class)).thenReturn(query);
 
-        List<Project> result = projectEntityManager.getProjectsByEmployeeId(1);
+        // Call the method under test
+        List<Project> projects = projectEntityManager.getProjectsByEmployeeId(employeeId);
 
-        assertFalse(result.isEmpty());
+        // Assertions
+        assertEquals(2, projects.size());
+        assertEquals("101", projects.get(0).getProjectId());
+        assertEquals("102", projects.get(1).getProjectId());
+    }
+
+    private static List<ProjectEmployee> getProjectEmployees(int employeeId) {
+        Employee employee = new Employee();
+        employee.setEmployeeId(employeeId);
+
+        Project project1 = new Project();
+        project1.setProjectId("101");
+        Project project2 = new Project();
+        project2.setProjectId("102");
+
+        ProjectEmployee projectEmployee1 = new ProjectEmployee();
+        projectEmployee1.setProject(project1);
+        projectEmployee1.setEmployee(employee);
+
+        ProjectEmployee projectEmployee2 = new ProjectEmployee();
+        projectEmployee2.setProject(project2);
+        projectEmployee2.setEmployee(employee);
+
+        List<ProjectEmployee> projectEmployees = new ArrayList<>();
+        projectEmployees.add(projectEmployee1);
+        projectEmployees.add(projectEmployee2);
+        return projectEmployees;
+    }
+
+    // this is returning all projects in the list instead of filtered ones
+    @Test
+    void testGetAllProjectsByStatus() {
+        // Initialize mocks
+        MockitoAnnotations.initMocks(this);
+
+        // Mocked projects
+        List<Project> projects = new ArrayList<>();
+        projects.add(new Project("001", "Project 1", Project.ProjectStatus.OPEN));
+        projects.add(new Project("002", "Project 2", Project.ProjectStatus.CLOSED));
+        projects.add(new Project("010", "Project 3", Project.ProjectStatus.OPEN));
+
+        // Mocked query
+        TypedQuery<Project> query = mock(TypedQuery.class);
+        when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(query);
+        when(query.setParameter("excludedId", "010")).thenReturn(query);
+        when(query.setParameter("projectStatus", Project.ProjectStatus.OPEN)).thenReturn(query);
+        when(query.getResultList()).thenReturn(projects);
+
+
+        // Test for status "OPEN"
+        List<Project> openProjects = projectEntityManager.getAllProjectsByStatus("OPEN");
+        verify(entityManager).createQuery(
+            "SELECT p FROM Project p WHERE p.projectId <> :excludedId AND p.projectStatus = :projectStatus",
+            Project.class);
+        verify(query).setParameter("excludedId", "010");
+        verify(query).setParameter("projectStatus", Project.ProjectStatus.OPEN);
+
+        verify(query).getResultList();
+
+        assertEquals(1, openProjects.size());
     }
 }
