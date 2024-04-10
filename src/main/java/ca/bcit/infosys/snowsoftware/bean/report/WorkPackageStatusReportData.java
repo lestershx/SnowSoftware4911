@@ -336,12 +336,20 @@ public class WorkPackageStatusReportData implements Serializable {
             workPackageStatusReportEntityManager.persist(newReport);
         }
         PersonDay currPD = budgetData.getCurrentPersonDay();
-//        personDayEntityManager.persist(currPD);
+        boolean existingEst = Optional.ofNullable(personDayEntityManager.find(currPD.getPersonDayId()))
+                .isPresent();
+        if(!existingEst) {
+            personDayEntityManager.persist(currPD);
+        } else {
+            personDayEntityManager.merge(currPD);
+        }
 
-        WorkPackageEstimate wPEst = new WorkPackageEstimate();
-        wPEst.setWorkPackage(workPackageEntityManager.find(selectedWpid));
-        wPEst.setPersonDay(currPD);
-//        workPackageStatusReportEntityManager.persistWPPD(wPEst);
+
+        WorkPackage wp = workPackageEntityManager.find(selectedWpid);
+        List<PersonDay> list = wp.getEstimates();
+        list.add(currPD);
+        wp.setEstimates(list);
+        workPackageEntityManager.merge(wp);
 
         showSuccessMessage = true;
         initOptions();
