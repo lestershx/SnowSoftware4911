@@ -111,8 +111,9 @@ public class ProjectEntityManager implements Serializable {
     private List<Project> getProjectsByStatus(String status,
                                               TypedQuery<Project> query) {
         if (status.equals("OPEN")) {
-            return query.setParameter("projectStatus",
+            List<Project> result = query.setParameter("projectStatus",
                 Project.ProjectStatus.OPEN).getResultList();
+            return result;
         } else if (status.equals("CLOSED")) {
             return query.setParameter("projectStatus",
                 Project.ProjectStatus.CLOSED).getResultList();
@@ -131,7 +132,7 @@ public class ProjectEntityManager implements Serializable {
      */
     public List<Project> getAllProjectsByStatus(String status) {
         String queryProject = "SELECT p FROM Project p "
-            + "WHERE p.projectId != :excludedId ";
+            + "WHERE p.projectId <> :excludedId ";
         String queryStatus;
         if (!status.equals("ALL")) {
             queryStatus = "AND p.projectStatus = :projectStatus";
