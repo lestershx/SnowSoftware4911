@@ -63,6 +63,12 @@ public class ProjectData implements Serializable {
     private EmployeeData employeeData;
 
     /**
+     * Used to get the current employee logged in.
+     */
+    @Inject
+    private WorkPackageData workPackageData;
+
+    /**
      * The current employee logged in to the system.
      */
     private Employee currentEmployee;
@@ -342,6 +348,7 @@ public class ProjectData implements Serializable {
      * @return redirection to the selected project details page.
      */
     public String getCurrentProjectById(String pid) {
+        workPackageData.removeCurrentWorkPackage();
         setCurrentProject(projectEntityManager.find(pid));
         return "projectDetails";
     }

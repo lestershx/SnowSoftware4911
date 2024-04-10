@@ -29,7 +29,7 @@ public class StartupBean {
 //    public void hashSeedUsersPasswords() {
 //        if (!initialized) {
 //            List<Employee> employees = employeeEntityManager.getAllEmployees();
-//
+
 //            for(Employee emp : employees) {
 //                String unhashed = emp.getPassword();
 //                String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());

@@ -1,115 +1,79 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="jakarta.faces.facelets" xmlns:f="http://xmlns.jcp.org/jsf/core">
 <h:head>
     <title>IGNORED</title>
+
 </h:head>
 <h:body>
     <ui:composition>
         <h:form id="workPackageTable">
-            <!--            todo: took out editable="true"-->
-            <p:treeTable id="workPackageList"
-                         value="#{WorkPackageData.workPackageNode}"
-                         widgetVar="wp" var="wp"
-                         showGridlines="true"
-                         editable="true"
-                         paginator="true" rows="10"
-                         rowsPerPageTemplate="10,15,20"
-                         paginatorTemplate="{FirstPageLink} {PreviousPageLink}
-                   {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                         paginatorPosition="bottom" lazy="false"
-                         selectionMode="single"
-                         selection="#{WorkPackageData.selectedNode}"
-            >
-                <p:ajax event="select"
-                        listener="#{WorkPackageData.onNodeSelect}"/>
+
+            <p:dataTable id="workPackageList" value="#{WorkPackageData.workPackageList}" widgetVar="wp" var="wp"
+                showGridlines="true" editable="true" paginator="true" rows="10" rowsPerPageTemplate="10,15,20"
+                paginatorTemplate="{FirstPageLink} {PreviousPageLink}
+                   {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}" paginatorPosition="bottom"
+                lazy="false">
                 <!-- WP ID -->
-                <p:column headerText="#{msgs.wpID}" styleClass="column-bordered"
-                          width="100">
-                    <h:outputText value="#{wp.workPackageId}"/>
+                <p:column headerText="#{msgs.wpID}"
+                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="50">
+                    <h:outputText value="#{wp.getShortId()}" rendered="#{WorkPackageData.isCurrent(wp)}" />
+                    <h:commandLink value="#{wp.getShortId()}" action="#{WorkPackageData.onWPSelect(wp)}"
+                        rendered="#{not WorkPackageData.isCurrent(wp)}" />
                 </p:column>
-                <!-- Budget ID -->
-                <p:column headerText="#{msgs.budgetID}"
-                          styleClass="column-bordered" width="100">
-                    <h:outputText
-                            value="#{WorkPackageData.getWorkPackagePersonDayId(wp.workPackageId)}"/>
+                <p:column headerText="Description"
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
+                <h:outputText
+                    value="#{wp.workPackageDescription}"/>
                 </p:column>
-                <!-- Estimated Budget ID -->
-                <p:column headerText="#{msgs.estimatedBudgetID}"
-                          styleClass="column-bordered" width="100">
-                    <h:outputText
-                            value="#{WorkPackageData.getWorkPackageEstimatedBudgetId(wp.workPackageId)}"/>
+                <p:column headerText="Budget $"
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
+
+                <h:panelGroup style=" display: flex; flex-direction: column; width: 100%;">
+                    <h:outputText value="#{WorkPackageData.getBudgetValue(wp)}"/>
+                    <h:outputText rendered="#{WorkPackageData.isCurrent(wp)}"
+                                  style="color: rgb(18, 40, 81);"
+                                  value="Allocated: #{WorkPackageData.getAllocatedBudgetValue(wp)}"/>
+                </h:panelGroup>
                 </p:column>
-                <!-- Date Created-->
-                <p:column headerText="#{msgs.dateCreated}"
-                          styleClass="column-bordered" width="100">
-                    <h:outputText value="#{wp.createdDate}"/>
+                <p:column headerText="Init. Estimate $"
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
+                <h:outputText
+                    value="#{WorkPackageData.getInitEstimateValue(wp)}"/>
+                </p:column>
+                <p:column headerText="Actual Effort $"
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
+                <h:outputText
+                    value="#{WorkPackageData.getActualEffortValue(wp)}"/>
                 </p:column>
                 <!-- Engineer -->
                 <p:column headerText="#{msgs.engineer}"
-                          styleClass="column-bordered" width="100">
-                    <h:outputText
-                            value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}"/>
+                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
+                    <h:outputText value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}" />
                 </p:column>
                 <p:column headerText="#{msgs.status}"
-                          styleClass="column-bordered" width="100">
-                    <h:outputText
-                            value="#{wp.wpStatus}"/>
+                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
+                    <h:outputText value="#{wp.wpStatus}" />
                 </p:column>
                 <!-- Add Employees To Work Package -->
-                <p:column width="20" rendered="#{true}">
-                    <p:commandButton icon="pi pi-user-plus bold-icon"
-                                     action="#{WorkPackageData.showAssignEmployeesWPDialog(wp)}"
-                                     update="assignEmployeesWPDialog"
-                                     styleClass="ui-button-link"/>
-                </p:column>
-                <!-- Edit Work Package-->
-                <p:column width="20">
-                    <!--                    todo: add onclick back-->
-                    <p:commandButton icon="pi pi-pencil bold-icon"
-                                     update=" :editWorkPackageForm:workPackageContent"
-                                     styleClass="ui-button-link"
-                                     onclick="PF('editWorkPackageForm').show()"
-                    />
-                </p:column>
-                <!--                &lt;!&ndash; TODO:  remove - just testing treenode &ndash;&gt;-->
-                <!--                <p:column width="20">-->
-                <!--                    <p:commandButton icon="pi pi-pencil bold-icon"-->
-                <!--                                     action="#{WorkPackageData.editWorkPackage(wp)}"-->
-                <!--                                     update="editWorkPackageForm:workPackageContent"-->
-                <!--                                     styleClass="ui-button-link"/>-->
-                <!--                </p:column>-->
-                <!-- archive -->
-                <p:column width="20">
-                    <p:commandButton icon="pi pi-times bold-icon"
-                                     action="#{WorkPackageData.deleteWorkPackage(wp.workPackageId)}"
-                                     update="@form"
-                                     styleClass="ui-button-link"/>
-                </p:column>
-                <p:column width="20">
+                <p:column width="60" styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}"
+                    rendered="#{WorkPackageData.hasCurrent()}">
+                    <p:commandButton icon="pi pi-user-plus bold-icon" styleClass="ui-button-link"
+                        onclick="PF('assignEmployeesWPDialog').show()" rendered="#{WorkPackageData.isCurrent(wp)}" />
+                    <p:commandButton icon="pi pi-pencil bold-icon" styleClass="ui-button-link"
+                        onclick="PF('editWorkPackageForm').show()" rendered="#{WorkPackageData.isCurrent(wp)}"
+                        action="#{WorkPackageData.editWorkPackageData.initForm()}"
+                        update=":editWorkPackageForm:editWorkPackageContent"
+                        >
+                    </p:commandButton>
                     <p:commandButton icon="pi pi-inbox bold-icon"
-                                     action="#{WorkPackageData.toggleWorkPackageStatus(wp)}"
-                                     update="@form"
-                                     styleClass="ui-button-link"/>
+                        action="#{WorkPackageData.toggleWorkPackageStatus(wp)}" update="@form"
+                        styleClass="ui-button-link" rendered="#{WorkPackageData.isCurrent(wp)}" />
                 </p:column>
-            </p:treeTable>
-        </h:form>
-        <!-- Edit Work Package Dialog -->
-        <h:form id="editWorkPackageForm">
-            <p:dialog widgetVar="editWorkPackageForm"
-                      header="#{msgs.editWorkPackage}"
-                      modal="true" minHeight="100"
-                      width="820" form="workPackageForm">
-                <p:ajax event="close"
-                        listener="#{workPackageForm.clear()}"
-                        update=":editWorkPackageForm"/>
-                <ui:include src="/component/form/createWorkPackageForm.xhtml">
-                    <ui:param name="dialogName" value="editWorkPackageForm"/>
-                </ui:include>
-            </p:dialog>
+            </p:dataTable>
+
         </h:form>
     </ui:composition>
 </h:body>
+
 </html>
