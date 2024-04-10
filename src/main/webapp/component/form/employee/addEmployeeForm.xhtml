@@ -31,20 +31,23 @@
         <div class="flex flex-wrap registerFormInputContainer">
           <!--employee ID input field-->
           <div class="field p-2 registerFormLeftInputPadding">
-              <span class="ui-float-label">
-                <p:inputText
+              <span class="ui-float-label" id="employeeIDRegisterInput">
+                <p:inputNumber
                     id="employeeIDRegisterInputField"
                     class="h-3rem"
                     value="#{RegisterEmployee.employeeID}"
                     required="true"
                     size="23"
-                    requiredMessage="#{msgs.fieldRequired}">
+                    requiredMessage="#{msgs.fieldRequired}"
+                    validator="#{RegisterEmployee.validateEmployeeId}"
+                    oninput="if(this.value.length > 9) {this.value = this.value.slice(0, 9);}"
+                >
                   <p:ajax
                       update="msgEmployeeIDRegisterInputField"
                       event="keyup"
                       oncomplete="PF('dlg1').jq.find('.ui-state-error').removeClass('ui-state-error')"/>
-                </p:inputText>
-                <p:outputLabel for="@previous" value="#{msgs.empID}#{msgs.semicolon}"/>
+                </p:inputNumber>
+                <p:outputLabel for="@previous" value="#{msgs.empID}"/>
               </span>
             <p:message
                 id="msgEmployeeIDRegisterInputField"
@@ -201,8 +204,8 @@
               process="@form"
               action="#{RegisterEmployee.addEmployee()}"
               update=":addEmployeeForm"
-              oncomplete="if (args &amp;&amp; !args.validationFailed) 
-              {PF('dlg1').hide(); PF('successAddEmployeeDialog').show();}"/>
+              oncomplete="if (args &amp;&amp; !args.validationFailed)
+              {PF('dlg1').hide(); PF('successAddEmployeeDialog').show();} else {PF('dlg1').show();}"/>
         </div>
       </p:dialog>
     </h:form>

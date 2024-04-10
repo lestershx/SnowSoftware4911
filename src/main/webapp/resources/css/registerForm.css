@@ -103,3 +103,7 @@ body .ui-dialog.ui-resizable .ui-dialog-content {
 .boldText {
   font-weight: bold;
 }
+
+#employeeIDRegisterInput .h-3rem .ui-inputfield {
+  height: 48px !important;
+}

@@ -28,7 +28,7 @@
                         />
                         <p:selectOneMenu
                                 id="monthlyReportProjectID"
-                                value="report.projectId"
+                                value="#{MonthlyReport.selectedProjectId}"
                                 filter="true"
                                 filterMatchMode="contains"
                         >
@@ -37,8 +37,9 @@
                                     value="#{ProjectData.getProjectListManagedByCurrentUser()}"
                                     var="project"
                                     itemLabel="#{project.projectId} - #{project.projectName}"
-                                    itemValue="#{project}"
+                                    itemValue="#{project.projectId}"
                             />
+                            <p:ajax listener="#{MonthlyReport.onProjectSelection}" update="@form" />
                         </p:selectOneMenu>
                         <p:message for="monthlyReportProjectID"/>
                     </div>
@@ -51,21 +52,21 @@
                         />
                         <div style="display: flex">
                             <p:selectOneMenu id="monthlyReportReportPeriod"
-                                             value="report.reportPeriod"
+                                             value="#{MonthlyReport.selectedEndDate}"
                                              filter="true"
                                              filterMatchMode="contains">
                                 <f:selectItem itemLabel="#{msgs.select}" itemValue=""/>
                                 <f:selectItems
                                         value="#{MonthlyReport.reportPeriods}"
                                         var="period"
-                                        itemLabel="#{MonthlyReport.formatPeriod(period)}"
-                                        itemValue="#{MonthlyReport.formatPeriod(period)}"
+                                        itemLabel="#{period.toString()}"
+                                        itemValue="#{period}"
                                 />
                             </p:selectOneMenu>
                             <p:commandButton
                                     class="mx-3"
                                     value="#{msgs.submit}"
-                                    action="#"
+                                    action="#{MonthlyReport.generateReport()}"
                             />
                         </div>
                         <p:message for="monthlyReportReportPeriod"/>

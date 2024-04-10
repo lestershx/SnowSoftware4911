@@ -53,3 +53,7 @@ body .ui-tabs .ui-tabs-panels .ui-tabs-panel {
 body .ui-menu {
     border: none;
 }
+
+.centerEmployeeTabs {
+    padding-right: 250px;
+}

@@ -16,7 +16,7 @@
         <!--register form-->
         <h:form id="assignEmployeeForm" styleClass="assignEmployeeForm">
             <div class="formInputs">
-                <p:pickList id="pickList" value="#{employeeAssignmentData.employees}" var="employee"
+                <p:pickList id="pickList" value="#{EmployeeAssignmentData.employees}" var="employee"
                             itemLabel="#{employee.employeeId}: #{employee.firstName} #{employee.lastName}"
                             itemValue="#{employee}" transferOnCheckboxClick="true" showCheckbox="true"
                             showSourceControls="false" showTargetControls="false" converter="#{employeeConverter}"
@@ -34,7 +34,7 @@
             </div>
             <div class="form-button">
                 <p:commandButton value="#{msgs.assign}"
-                                 action="#{employeeAssignmentData.assignEmployees()}"
+                                 action="#{EmployeeAssignmentData.assignEmployees()}"
                 >
                     <p:ajax update="assignEmployeeForm"
                             oncomplete="PF('successAddProjectEmployeeDialog').show()"

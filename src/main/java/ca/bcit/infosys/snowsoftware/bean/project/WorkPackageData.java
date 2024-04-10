@@ -15,10 +15,15 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
 import org.primefaces.PrimeFaces;
+import org.primefaces.context.PrimeRequestContext;
+import org.primefaces.event.NodeExpandEvent;
+import org.primefaces.event.NodeSelectEvent;
+import org.primefaces.event.RowEditEvent;
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -130,6 +135,13 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private ProjectData projectData;
 
     /**
+     * The WorkPackageData class that stores WorkPackage related
+     * information.
+     */
+    @Inject
+    private NewWorkPackageData newWorkPackageData;
+
+    /**
      * The root node of the tree created from the list
      * of work packages.
      */
@@ -165,6 +177,14 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     private WorkPackage newWorkPackage;
 
+
+    /**
+     * The selectedNode variable represents the currently selected node in
+     * the tree. Used to get the selected work package from the TreeTable in
+     * the WorkPackageList view.
+     */
+    private TreeNode<WorkPackage> selectedNode;
+
     /**
      * Post construct method that initializes the lists of work packages.
      */
@@ -173,6 +193,61 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         workPackageList = new ArrayList<>();
         workPackageNode = new DefaultTreeNode<>();
         employeeWorkPackageList = new ArrayList<>();
+        selectedNode = new DefaultTreeNode<>();
+    }
+
+    /**
+     * Used to handle NodeSelectEvent in the TreeTable in the WorkPackageList
+     * view.
+     *
+     * @param event the NodeSelectEvent
+     */
+    public void onNodeSelect(NodeSelectEvent event) {
+        if (event.getTreeNode().getData() != null) {
+            WorkPackage wp = (WorkPackage) event.getTreeNode().getData();
+            setCurrentWorkPackage(wp);
+            // creates list to hold wpids from root to selected node
+            List<String> path = new ArrayList<>();
+            TreeNode<WorkPackage> node = event.getTreeNode();
+            while (node != null) {
+                WorkPackage curr = node.getData();
+                if (curr != null) {
+                    path.add(unpackWorkPackageId(curr));
+                }
+                node = node.getParent();
+            }
+            Collections.reverse(path);
+            // load the current data for the selected work package
+            newWorkPackageData.loadCurrentData(currentWorkPackage, path);
+        }
+    }
+
+    /**
+     * Takes a WorkPackage and unpacks the work package ID if there is a
+     * parent work package ID.
+     *
+     * @param workPackage the work package of the workPackageId to unpack
+     * @return the unpacked work package ID, or the work package ID if there
+     * is no parent work package ID.
+     */
+    public String unpackWorkPackageId(WorkPackage workPackage) {
+        String wpid = workPackage.getWorkPackageId();
+        String parentWpid = workPackage.getParentWorkPackageId();
+
+        if (parentWpid == null || parentWpid.isEmpty()) {
+            return wpid;
+        }
+        // To check if work package ID and parent work package ID are the same
+        if (wpid.equals(parentWpid)) {
+            return wpid;
+        }
+        // To check if work package ID starts with parent work package ID,
+        // then return the rest of the work package ID
+        if (wpid.startsWith(parentWpid)) {
+            return wpid.substring(parentWpid.length());
+        }
+
+        return "default";
     }
 
     /**
@@ -186,7 +261,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public String addWorkPackage() {
         workPackageList.add(newWorkPackage);
-        // refreshList();
+        refreshList(projectData.getCurrentProject().getProjectId());
         return null;
     }
 
@@ -197,7 +272,9 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String editWorkPackage(WorkPackage workPackage) {
-        // refreshList();
+        refreshList(projectData.getCurrentProject().getProjectId());
+//        PrimeFaces.current().ajax().update("workPackageTable" +
+//                ":workPackageList");
         return null;
     }
 
@@ -208,13 +285,10 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return A string representing the status of the operation.
      */
     public String deleteWorkPackage(String workPackageId) {
-        try {
-            workPackageEntityManager.remove(workPackageId);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        refreshList(projectData.getCurrentProject().getProjectId());
         return null;
     }
+
 
     /**
      * Saves the changes made to the current work package.
@@ -235,6 +309,9 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param projectId projectId
      **/
     public void refreshList(String projectId) {
+        workPackageList = workPackageEntityManager.getWorkPackagesInProject(
+                projectId, FIRST_INDEX, PAGE_SIZE);
+        createWorkPackageNodes();
     }
 
     /**
@@ -258,6 +335,22 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public String editPersonDay(PersonDay personDay) {
         return null;
+    }
+
+    /**
+     * Returns the selected node in the tree.
+     */
+    public TreeNode<WorkPackage> getSelectedNode() {
+        return selectedNode;
+    }
+
+    /**
+     * Sets the selected node in the tree.
+     *
+     * @param selectedNode the selected node to set
+     */
+    public void setSelectedNode(TreeNode<WorkPackage> selectedNode) {
+        this.selectedNode = selectedNode;
     }
 
     /**
@@ -492,7 +585,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     /**
      * Retrieves all workPackages belonging to an Employee from the database.
      * Work packages must be of open status.
-     * 
+     *
      * @param employeeId of the employee
      */
     public void getEmployeeWorkPackages(int employeeId) {
@@ -611,10 +704,11 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * Calculates the amount of PersonDays for a Work Package.
+     *
      * @param workPackage to convert to PersonDays
      * @return PersonDay object for the Work Package
      */
-    public PersonDay calculateExpense(WorkPackage workPackage) {
+    public PersonDay calculateExpense(WorkPackage workPackage, LocalDate d) {
         TimesheetRow[] associatedTSRows = timesheetRowEntityManager.
                 findByWorkPackageId(workPackage.getWorkPackageId());
 
@@ -625,7 +719,12 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         */
         float[] hoursPerLGrade = new float[NUM_LABOUR_GRADES];
         for (TimesheetRow tsRow : associatedTSRows) {
-
+        	
+        	//if tsRow was authored before the input date, then ignore this row
+        	if(tsRow.getTimesheet().getCreatedDate().isAfter(d)) {
+        		continue;
+        	}
+        	
             // grade is based on the IDs of the LabourGradeRate table.
             int grade = tsRow.getTimesheet().getEmployee().getLabourGradeId();
             switch (grade) {
@@ -677,9 +776,10 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
                 hoursPerLGrade[FIVE], hoursPerLGrade[SIX], hoursPerLGrade[SEVEN]
         );
     }
-    
+
     /**
      * Sets the status of the work package to the opposite state.
+     *
      * @param workPackage is the item to be changed
      */
     public void toggleWorkPackageStatus(WorkPackage workPackage) {

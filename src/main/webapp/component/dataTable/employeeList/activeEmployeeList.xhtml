@@ -17,7 +17,7 @@
       <p:dataTable id="empListHRSAtable"
                    widgetVar="empListHRSAtable"
                    var="employee"
-                   value="#{EmployeeData.allEmployees}"
+                   value="#{EmployeeData.allActiveEmployees}"
                    styleClass="column-bordered"
                    reflow="true"
                    rows="10"
@@ -28,7 +28,7 @@
                    currentPageReportTemplate="#{msgs.employeeListCurrentPageReportTemplate}"
                    rowsPerPageTemplate="#{msgs.employeeListRowsPerPageTemplate}"
                    emptyMessage="#{msgs.noEmployeesFound}"
-                   filteredValue="#{EmployeeData.filteredEmployeeList}"
+                   filteredValue="#{EmployeeData.filteredActiveEmployeeList}"
                    globalFilterFunction="#{EmployeeData.globalFilterFunction}"
       >
         <f:facet name="header">
@@ -95,7 +95,8 @@
         <!-- Delete employee -->
         <p:column width="65">
           <p:commandButton styleClass="ui-button-link bold-icon" icon="pi pi-trash"
-                           process="@this" oncomplete="PF('deleteEmployeeDialog').show()">
+                           process="@this" oncomplete="PF('deleteEmployeeDialog').show()"
+                           rendered="#{employee.employeeId ne EmployeeData.currentEmployee.employeeId}">
             <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
           </p:commandButton>
         </p:column>

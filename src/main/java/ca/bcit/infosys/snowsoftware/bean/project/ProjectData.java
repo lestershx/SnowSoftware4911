@@ -12,14 +12,12 @@ import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
 import jakarta.transaction.Transactional;
 import org.primefaces.PrimeFaces;
-import org.primefaces.event.SelectEvent;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashMap;
@@ -203,7 +201,8 @@ public class ProjectData implements Serializable {
      * Edits a project in the system.
      *
      * @param project the updated project
-     * @return A string indicating the success or failure of the operation.
+     * @return A string indicating the success or
+     *      failure of the operation.
      */
     @Transactional
     public void editProject(Project project) {
@@ -287,10 +286,11 @@ public class ProjectData implements Serializable {
     public List<Project> getProjectList() {
         projectList.clear();
         if (employeeData.isSupervisor()) {
-            projectList = projectEntityManager.getAllProjectsByStatus(selectedTabOutcome);
+            projectList = projectEntityManager.getAllProjectsByStatus(
+                selectedTabOutcome);
         } else {
             projectList = projectEntityManager.
-                getProjectsByStatus(selectedTabOutcome,
+                getProjectsByStatusAssigned(selectedTabOutcome,
                     currentEmployee.getEmployeeId());
         }
         return projectList;
@@ -307,7 +307,8 @@ public class ProjectData implements Serializable {
         setActiveIndex(i);
         this.selectedTabOutcome = selectedTab;
         projectList.clear();
-        projectList = projectEntityManager.getProjectsByStatus(selectedTabOutcome,
+        projectList = projectEntityManager.
+            getProjectsByStatusAssigned(selectedTabOutcome,
                 currentEmployee.getEmployeeId());
     }
 
@@ -390,6 +391,19 @@ public class ProjectData implements Serializable {
     }
 
     /**
+     * Given an input project, will check if the current user
+     * is the project manager of that project.
+     *
+     * @param project the input project.
+     * @return true if current user is manager, false if not
+     */
+    public boolean isProjectManager(Project project) {
+        Employee manager = projectEntityManager.getManagerByProject(
+            project.getProjectId());
+        return currentEmployee.equals(manager);
+    }
+
+    /**
      * Assign the given employee id to the current project.
      *
      * @param employeeId employeeId of the Employee to assign to the current
@@ -414,7 +428,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Getter for employeeProjects.
-     * 
+     *
      * @return employeeProjects
      */
     public List<Project> getEmployeeProjects() {
@@ -423,7 +437,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Setter for employeeProjects.
-     * 
+     *
      * @param employeeProjects to set
      */
     public void setEmployeeProjects(
@@ -436,7 +450,8 @@ public class ProjectData implements Serializable {
      */
     public void initializeList() {
 
-        employeeProjects = projectEntityManager.getProjectsByEmployeeId(currentEmployee.getEmployeeId());
+        employeeProjects = projectEntityManager.getProjectsByEmployeeId(
+            currentEmployee.getEmployeeId());
 
         /*
          * Manually add the Time-off special project that is not associated with
@@ -458,7 +473,8 @@ public class ProjectData implements Serializable {
     public List<Project> getProjectListManagedByCurrentUser() {
         selectedTabOutcome = "ALL"; // Default to ALL projects
         projectList.clear();
-        projectList = projectEntityManager.getProjectsByStatus(selectedTabOutcome,
+        projectList = projectEntityManager.
+            getProjectsByStatusAssigned(selectedTabOutcome,
                 currentEmployee.getEmployeeId());
         return projectList;
     }
@@ -469,7 +485,7 @@ public class ProjectData implements Serializable {
     private Date currentDate;
 
     /**
-     * Method to handle the action of the command button
+     * Method to handle the action of the command button.
      */
     public void submit() {
         // Perform any action needed when the button is clicked
@@ -477,8 +493,8 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Getter for current date
-     * 
+     * Getter for current date.
+     *
      * @return current date
      */
     public String getCurrentDate() {
@@ -487,8 +503,8 @@ public class ProjectData implements Serializable {
     }
 
     /**
-     * Setter for current date
-     * 
+     * Setter for current date.
+     *
      * @param currentDate
      */
     public void setCurrentDate(Date currentDate) {
