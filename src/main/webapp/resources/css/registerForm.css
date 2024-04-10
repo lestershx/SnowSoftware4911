@@ -73,6 +73,7 @@ body .ui-autocomplete .ui-autocomplete-dropdown {
 
 body .ui-autocomplete .ui-autocomplete-input.ui-autocomplete-dd-input {
   height: 48px;
+  width: calc(100% - 38px);
 }
 
 body .ui-dialog.ui-resizable .ui-dialog-content {

@@ -27,7 +27,9 @@ List the key features of your project.
 
 ## Installation
 
-Provide instructions on how to install and set up your project.
+Instructions on how to deploy project on Kubernetes using OKD.
+
+Could potentially include other options for deployment.
 
 ```bash
 $ git clone https://github.com/your-username/your-project.git

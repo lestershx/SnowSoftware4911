@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
+import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
@@ -644,19 +645,22 @@ public class EmployeeData implements Serializable {
      * @return the extracted employee id
      */
     public int extractIdFromDropDownString(String input) {
-        Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
+        if (input != null) {
+            Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
 
-        Matcher matcher = pattern.matcher(input);
+            Matcher matcher = pattern.matcher(input);
 
-        if (matcher.find()) {
-            String idString = matcher.group(1);
-            return Integer.parseInt(idString);
+            if (matcher.find()) {
+                String idString = matcher.group(1);
+                return Integer.parseInt(idString);
+            } else {
+                return -1;
+            }
         } else {
-            throw new IllegalArgumentException(
-                    "ID not found in the input string."
-            );
+            return -1;
         }
     }
+
 
     /**
      * Gets a list of supervisors for the Supervisor search bar.
@@ -701,58 +705,20 @@ public class EmployeeData implements Serializable {
      *
      * @return path to page we want to navigate too
      */
-    public String changeEmployeeSupervisor() {
-        // Validate if searchSupervisorText is empty
-        if (searchSupervisorText == null ||
-            searchSupervisorText.isEmpty()) {
-            FacesMessage message = new FacesMessage(
-                FacesMessage.SEVERITY_ERROR,
-                "Validation Error", "Please select a supervisor");
-            FacesContext.getCurrentInstance().
-                addMessage("form:changeSupervisorTextSearchDropDown", message);
-            return null; // Return null to stay on the same page
-        }
-
-        // Validate if searchSupervisorText matches the expected format
-        if (!searchSupervisorText.
-            matches("\\d+ - \\w+ \\w+")) {
-            FacesMessage message = new FacesMessage(
-                FacesMessage.SEVERITY_ERROR, "Validation Error",
-                "Invalid supervisor format. Please select a supervisor from the dropdown.");
-            FacesContext.getCurrentInstance().
-                addMessage("form:changeSupervisorTextSearchDropDown", message);
-            return null; // Return null to stay on the same page
-        }
-
-        // Extract supervisorId from the searchSupervisorText
+    public void changeEmployeeSupervisor() {
+        // Assign supervisor
         int supervisorId = extractIdFromDropDownString(searchSupervisorText);
-
-        // Check if supervisorId exists
-        boolean supervisorExists = false;
-        for (Employee e : employeeEntityManager.getAllActiveEmployees()) {
-            if (e.getEmployeeId() == supervisorId) {
-                supervisorExists = true;
-                break;
-            }
-        }
-
-        if (supervisorExists) {
-            // Assign supervisor
-            employeeEntityManager.assignSupervisor(
-                supervisorId, employeeToEdit.getEmployeeId());
+        if (supervisorId != -1) {
+            employeeEntityManager.assignSupervisor(supervisorId, employeeToEdit.getEmployeeId());
             searchSupervisorText = "";
             refreshList();
-            return "employeeList.xhtml";
         } else {
-            // Display error message for invalid supervisor
-            FacesMessage message = new FacesMessage(
-                FacesMessage.SEVERITY_ERROR,
-                "Validation Error", "Invalid Supervisor");
-            FacesContext.getCurrentInstance().
-                addMessage("form:changeSupervisorTextSearchDropDown", message);
-            return null; // Return null to stay on the same page
+            Message.getMessage("changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog",
+                "messages", "supervisorSelectError", null);
+            PrimeFaces.current().executeScript("PF('changeEmployeeSupervisorDialog').show();");
         }
     }
+
 
     /**
      * Adds error message to context if username already exists.

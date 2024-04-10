@@ -15,6 +15,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -142,6 +143,20 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     private NewWorkPackageData newWorkPackageData;
 
     /**
+     * The WorkPackageData class that stores WorkPackage related
+     * information.
+     */
+    @Inject
+    private EditWorkPackageData editWorkPackageData;
+
+    /**
+     * The WorkPackageData class that stores WorkPackage related
+     * information.
+     */
+    @Inject
+    private LabourGradeRatesData labourGradeRatesData;
+
+    /**
      * The root node of the tree created from the list
      * of work packages.
      */
@@ -194,6 +209,39 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         workPackageNode = new DefaultTreeNode<>();
         employeeWorkPackageList = new ArrayList<>();
         selectedNode = new DefaultTreeNode<>();
+        currentWorkPackage = null;
+    }
+
+    /**
+     * Getter for newWorkPackageDate.
+     * @return newWorkPackageData is the newWorkPackageData object to get.
+     */
+    public NewWorkPackageData getNewWorkPackageData() {
+        return newWorkPackageData;
+    }
+
+    /**
+     * Setter for newWorkPackageData.
+     * @param newWorkPackageData the object to set
+     */
+    public void setNewWorkPackageData(NewWorkPackageData newWorkPackageData) {
+        this.newWorkPackageData = newWorkPackageData;
+    }
+
+    /**
+     * Getter for editWorkPackageData.
+     * @return editWorkPackageData is the editWorkPackageData object to get.
+     */
+    public EditWorkPackageData getEditWorkPackageData() {
+        return editWorkPackageData;
+    }
+
+    /**
+     * Setter for editWorkPackageData.
+     * @param editWorkPackageData is the editWorkPackageData object to set.
+     */
+    public void setEditWorkPackageData(EditWorkPackageData editWorkPackageData) {
+        this.editWorkPackageData = editWorkPackageData;
     }
 
     /**
@@ -202,25 +250,26 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      *
      * @param event the NodeSelectEvent
      */
-    public void onNodeSelect(NodeSelectEvent event) {
-        if (event.getTreeNode().getData() != null) {
-            WorkPackage wp = (WorkPackage) event.getTreeNode().getData();
-            setCurrentWorkPackage(wp);
-            // creates list to hold wpids from root to selected node
-            List<String> path = new ArrayList<>();
-            TreeNode<WorkPackage> node = event.getTreeNode();
-            while (node != null) {
-                WorkPackage curr = node.getData();
-                if (curr != null) {
-                    path.add(unpackWorkPackageId(curr));
-                }
-                node = node.getParent();
-            }
-            Collections.reverse(path);
-            // load the current data for the selected work package
-            newWorkPackageData.loadCurrentData(currentWorkPackage, path);
-        }
-    }
+    // public void onNodeSelect(NodeSelectEvent event) {
+    //     System.out.println("NodeSelectEvent: " + event.getTreeNode().getData());
+    //     if (event.getTreeNode().getData() != null) {
+    //         WorkPackage wp = (WorkPackage) event.getTreeNode().getData();
+    //         setCurrentWorkPackage(wp);
+    //         // creates list to hold wpids from root to selected node
+    //         List<String> path = new ArrayList<>();
+    //         TreeNode<WorkPackage> node = event.getTreeNode();
+    //         while (node != null) {
+    //             WorkPackage curr = node.getData();
+    //             if (curr != null) {
+    //                 path.add(unpackWorkPackageId(curr));
+    //             }
+    //             node = node.getParent();
+    //         }
+    //         Collections.reverse(path);
+    //         // load the current data for the selected work package
+    //         newWorkPackageData.loadCurrentData(currentWorkPackage, path);
+    //     }
+    // }
 
     /**
      * Takes a WorkPackage and unpacks the work package ID if there is a
@@ -273,8 +322,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public String editWorkPackage(WorkPackage workPackage) {
         refreshList(projectData.getCurrentProject().getProjectId());
-//        PrimeFaces.current().ajax().update("workPackageTable" +
-//                ":workPackageList");
+       PrimeFaces.current().ajax().update("workPackageTable" +
+               ":workPackageList");
         return null;
     }
 
@@ -309,9 +358,9 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param projectId projectId
      **/
     public void refreshList(String projectId) {
-        workPackageList = workPackageEntityManager.getWorkPackagesInProject(
-                projectId, FIRST_INDEX, PAGE_SIZE);
-        createWorkPackageNodes();
+        workPackageList = load(FIRST_INDEX, PAGE_SIZE, null, null);
+        // createWorkPackageNodes();
+
     }
 
     /**
@@ -368,6 +417,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param currentWorkPackage work package to set
      */
     public void setCurrentWorkPackage(WorkPackage currentWorkPackage) {
+
+        System.out.println("Current Work Package: ");
         this.currentWorkPackage = currentWorkPackage;
     }
 
@@ -541,7 +592,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             allNodes.put(wp.getWorkPackageId(), node);
         }
 
-        // Build the tree structure using the nodes
+        //Build the tree structure using the nodes
         for (WorkPackage wp : workPackageList) {
             String wpid = wp.getWorkPackageId();
             String parentWpid = wp.getParentWorkPackageId();
@@ -561,6 +612,79 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             }
         }
         return workPackageNode;
+    }
+
+    /**
+     * Action method. Used when a workpackage is selected in wplist UI.
+     * @param wp - the work package to be set as the current.
+     */
+    public void onWPSelect(WorkPackage wp) {
+        setCurrentWorkPackage(wp);
+    }
+    
+    /**
+     * Action method. Used when a parent wp is selcted in wplist UI
+     * when user wants to go up the hierarchy.
+     */
+    public void onParentSelect() {
+        WorkPackage wp = workPackageEntityManager
+        		.find(currentWorkPackage.getParentWorkPackageId());
+        setCurrentWorkPackage(wp);
+    }
+    
+    /**
+     * Action method. Used when a new project is selected in the project list.
+     */
+    public void removeCurrentWorkPackage() {
+        setCurrentWorkPackage(null);
+    }
+    
+    /**
+     * Verifies if work package is the one currently selected.
+     * Used in UI to support conditional rendering.
+     * @param wp - the work package to verify.
+     * @return boolean, true if the wp is current, false if not.
+     */
+    public boolean isCurrent(WorkPackage wp) {
+        if (currentWorkPackage == null || wp == null) {
+            return false;
+        }
+        return currentWorkPackage.getWorkPackageId()
+        		.equals(wp.getWorkPackageId());
+    }
+    
+    /**
+     * Checks if there is a work package currently selected.
+     * @return boolean, true if there is a currently selected one.
+     */
+    public boolean hasCurrent() {
+        return currentWorkPackage != null;
+    }
+
+    /**
+     * Returns a css class if the param work package is the current wp.
+     * Used in the work package list tables to highlight parent wp.
+     * @param wp - the workpackage to verify
+     * @return string that represents css class "parent-row"
+     */
+    public String getParentRowClass(WorkPackage wp) {
+        if (currentWorkPackage == null) {
+            return "";
+        }
+        if (this.isCurrent(wp)) {
+            return "parent-row";
+        }
+        return "";
+    }
+
+    /**
+     * Checks UI state condition and returns boolean.
+     * Used to check whether or not to render the back button in wplist.
+     * @return boolean, true if condition checks out.
+     */
+    public boolean showWPBackButton() {
+        return currentWorkPackage != null && currentWorkPackage
+        		.getParentWorkPackageId() != null;
     }
 
     /**
@@ -695,11 +819,38 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             Map<String, FilterMeta> map1) {
         List<WorkPackage> workPackages = workPackageEntityManager.
                 getWorkPackagesInProject(
-                        projectData.getCurrentProject().getProjectId(), first
-                        , pageSize
+                        projectData.getCurrentProject().getProjectId(), first,
+                         pageSize
                 );
         setRowCount(workPackageEntityManager.countWorkPackagesInProject());
-        return workPackages;
+
+        System.out.println("Project ID: " + projectData.getCurrentProject().
+            getProjectId());
+        String currentProjectId = projectData.getCurrentProject().
+        		getProjectId();
+        
+        //modified by bsin to return only the current workpackage's children
+        if (currentWorkPackage == null) {
+            List<WorkPackage> filteredWorkPackages = workPackages.stream().
+                filter(wp -> wp.getParentWorkPackageId() == null).
+                collect(Collectors.toList());
+
+            return filteredWorkPackages;
+        } else {
+            List<WorkPackage> filteredWorkPackages = workPackages.stream().
+                filter(wp -> wp.getParentWorkPackageId() != null 
+                && (wp.getParentWorkPackageId().equals(currentWorkPackage.
+                		getWorkPackageId()))).
+                        collect(Collectors.toList());
+
+            filteredWorkPackages.add(currentWorkPackage);
+            filteredWorkPackages.
+                sort(Comparator.comparing(WorkPackage::getWorkPackageId));
+
+            return filteredWorkPackages;
+        }
+
+        // return workPackages;
     }
 
     /**
@@ -783,12 +934,115 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param workPackage is the item to be changed
      */
     public void toggleWorkPackageStatus(WorkPackage workPackage) {
+    	WorkPackageStatus status = null;
         if (workPackage.getWpStatus() == WorkPackageStatus.OPEN) {
-            workPackage.setWpStatus(WorkPackageStatus.CLOSED);
+            status = WorkPackageStatus.CLOSED;
         } else {
-            workPackage.setWpStatus(WorkPackageStatus.OPEN);
+            status = WorkPackageStatus.OPEN;
         }
-        workPackageEntityManager.merge(workPackage);
+        this.setChildrenWorkPackageStatus(workPackage, status);       
+    }
+    
+    /**
+     * Sets the status of a work package and all its decendents recursively.
+     * @param workPackage - the wp to set status.
+     * @param status - enum either open or closed.
+     */
+    public void setChildrenWorkPackageStatus(WorkPackage workPackage, 
+    		WorkPackageStatus status) {
 
+        //set status
+    	workPackage.setWpStatus(status);
+        workPackageEntityManager.merge(workPackage);
+    	//get children
+        List<WorkPackage> level = workPackageEntityManager.
+        		getAllWorkPackagesByParentId(
+        		workPackage.getWorkPackageId());
+        if (!level.isEmpty()) {
+            for (WorkPackage child : level) {
+            	child.setWpStatus(status);
+                workPackageEntityManager.merge(child);
+                setChildrenWorkPackageStatus(child, status);
+            }
+        }
+    }
+
+    /**
+     * Gets the dollar value of the work package's budget.
+     * @param wp - the workpackage to get the budget from,
+     * @return string of the dollar value of the budget.
+     */
+    public String getBudgetValue(WorkPackage wp) {
+        return labourGradeRatesData.getDollarAmountString(wp.getBudget());  
+    }
+
+    /**
+     * Gets the dollar value of the work package's init estimate.
+     * @param wp - the workpackage to the get the est. from.
+     * @return string of the dollar value of the estimate.
+     */
+    public String getInitEstimateValue(WorkPackage wp) {
+        if (wp.getInitialEstimate() == null) {
+            return "No Initial Estimate";
+        }
+        return labourGradeRatesData.
+        		getDollarAmountString(wp.getInitialEstimate());  
+    }
+
+    /**
+     * Gets the dollar value of the work package's init estimate.
+     * @param wp - the workpackage to the get the est. from.
+     * @return string of the dollar value of the estimate.
+     */
+    public String getActualEffortValue(WorkPackage wp) {
+        PersonDay pd = calculateExpense(wp, LocalDate.now());
+        return labourGradeRatesData.
+        		getDollarAmountString(pd);  
+    }
+
+    /**
+     * Gets the total allocated budget for a work package.
+     * @param wp - the workpackage to get the budget from.
+     * @return string of the dollar value of the budget.
+     */
+    public String getAllocatedBudgetValue(WorkPackage wp) {
+
+        //get children
+        List<WorkPackage> children = workPackageEntityManager.
+        		getAllWorkPackagesByParentId(
+        		wp.getWorkPackageId());
+        BigDecimal allocatedBudget = new BigDecimal("0.00");
+        //recursively get children's budget
+        for (WorkPackage child : children) {
+            BigDecimal childBudget = getChildrenAllocatedBudget(child);
+            allocatedBudget = allocatedBudget.add(childBudget);
+        }
+        return "$" + allocatedBudget.toString();
+    }
+
+    /**
+     * Recursive method to get the allocated budget of a work package.
+     * Traverses all the decendents of the work package to get the total.
+     * @param wp - the workpackage to the get the allocated budget from.
+     * @return BigDecimal representing the dollar value.
+     */
+    public BigDecimal getChildrenAllocatedBudget(WorkPackage wp) {
+
+        //get children
+        List<WorkPackage> children = workPackageEntityManager.
+        		getAllWorkPackagesByParentId(
+        		wp.getWorkPackageId());
+
+        if (children.isEmpty()) {
+            return labourGradeRatesData.getDollarAmount(wp.getBudget());
+        }
+        BigDecimal allocatedBudget = new BigDecimal("0.00");
+        for (WorkPackage child : children) {
+            allocatedBudget = allocatedBudget.
+            		add(getChildrenAllocatedBudget(child));
+        }
+
+        return allocatedBudget.max(labourGradeRatesData.
+        		getDollarAmount(wp.getBudget()));
     }
 }

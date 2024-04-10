@@ -22,6 +22,7 @@
                         <f:facet name="title">
                             <div class="flex w-4rem p-0 pr-2 align-items-center justify-content-center w-2rem">
                                 <h:commandLink
+                                        styleClass="cursor-pointer"
                                         action="#{NavigationBar.timesheetAction()}">
                                     <i class="pi pi-file nav-icon"/>
                                 </h:commandLink>
@@ -31,16 +32,22 @@
                     <p:tab title="#{msgs.lists}"
                            rendered="#{NavigationBar.listVisible}">
                         <f:facet name="title">
-                            <div class="flex h-2rem p-0 align-items-center border-0">
+                            <div class="flex h-2rem p-0 align-items-center border-0 cursor-pointer">
                                 <i class="pi pi-list my-0 mx-auto"
                                    style="font-size: 1.5rem"/>
+                                <h:panelGroup rendered="#{TimesheetApprovalData.checkIfHasTimesheetsToApprove()}">
+                                    <div class="flex h-2rem p-0 align-items-start border-0">
+                                        <i class="pi pi-exclamation-circle my-0 mx-auto"
+                                           style="font-size: 15px; color: orange;font-weight: bolder"/>
+                                    </div>
+                                </h:panelGroup>
                             </div>
                         </f:facet>
                         <!-- Expanded menu title and close button -->
                         <div class="flex flex-row justify-content-between align-items-center">
                             <h:outputText value="#{msgs.lists}"/>
                             <p:button icon="pi pi-times" styleClass="ui-button-flat rounded-button"
-                                        rendered="#{NavigationBar.isEmployeeListVisible()}" />
+                                        rendered="#{NavigationBar.isListVisible()}" />
                         </div>
                         <!-- Expanded menu items -->
                         <div class="ui-menu mt-5 max-w-full p-0 border-noround border-0 bg-primary-reverse">
@@ -58,19 +65,26 @@
                                                    styleClass="ui-menuitem-link"/>
                                 </li>
                                 <li class="ui-menuitem ui-widget ui-corner-all ">
-                                    <h:commandLink
-                                            value="#{msgs.approveTimesheets}"
-                                            rendered="#{NavigationBar.isApproveTimesheetListVisible()}"
-                                            action="#{NavigationBar.approveTimesheetListAction()}"
-                                            styleClass="ui-menuitem-link"/>
+                                    <h:panelGroup rendered="#{NavigationBar.isApproveTimesheetListVisible()}">
+                                        <div style="display: flex; flex-direction: row">
+                                            <h:commandLink
+                                                    value="#{msgs.approveTimesheets}"
+                                                    action="#{NavigationBar.approveTimesheetListAction()}"
+                                                    styleClass="ui-menuitem-link"/>
+                                            <h:panelGroup rendered="#{TimesheetApprovalData.checkIfHasTimesheetsToApprove()}">
+                                                <i class="pi pi-exclamation-circle my-0 mx-auto"
+                                                   style="font-size: 10px; color: orange;font-weight: bolder; padding-top: 5px; padding-right: 6px;"/>
+                                            </h:panelGroup>
+                                        </div>
+                                    </h:panelGroup>
                                 </li>
                             </ul>
                         </div>
                     </p:tab>
                     <p:tab title="#{msgs.reports}" titleStyleClass=""
                            rendered="#{NavigationBar.isReportVisible()}">
-                        <f:facet name="title" styleClass="">
-                            <div class="flex h-2rem p-0 align-items-center border-0">
+                        <f:facet name="title" styleClass="cursor-pointer">
+                            <div class="flex h-2rem p-0 align-items-center border-0 cursor-pointer">
                                 <i class="pi pi-chart-line my-0 mx-auto"
                                    style="font-size: 1.5rem;"/>
                             </div>
@@ -110,19 +124,16 @@
                 </p:tabView>
             </h:form>
             <div class="bottomContainer flex-column w-4rem">
-                <div class="absolute bottom-0">
+                <div class="absolute bottom-0 pb-2">
                     <h:form>
-                        <h:commandLink
-                                action="#{NavigationBar.settingsAction()}"
-                                styleClass="block h-4rem w-4rem border-0 border-noround"
-                                style="text-align: center; line-height: 4rem;">
-                            <i class="pi pi-user w-4rem h-4rem"
+                        <h:commandLink action="#{NavigationBar.settingsAction()}"
+                                       styleClass="block h-4rem w-4rem border-0 border-noround no-underline flex align-items-center justify-content-center" >
+                            <i class="pi pi-user"
                                style="font-size: 1.5rem;"/>
                         </h:commandLink>
                         <h:commandLink action="#{Login.logout()}"
-                                       styleClass="h-4rem w-4rem border-0 border-noround"
-                                       style="text-align: center; line-height: 4rem;">
-                            <i class="pi pi-power-off w-4rem h-4rem"
+                                       styleClass="block h-4rem w-4rem border-0 border-noround no-underline flex align-items-center justify-content-center" >
+                            <i class="pi pi-power-off"
                                style="font-size: 1.5rem;"/>
                         </h:commandLink>
                     </h:form>

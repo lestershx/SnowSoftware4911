@@ -11,28 +11,31 @@
   <ui:composition>
     <!--login form-->
     <p:card class="w-30rem">
+      <h:graphicImage name="images/Logo.png" alt="Logo" id="logo"/>
       <h:form id="loginForm" class="w-full p-5">
         <h1 class="heading-form">#{msgs.login.toUpperCase()}</h1>
         <!--username input field-->
-        <div class="field w-full p-2">
+        <div class="field w-full">
             <span class="ui-float-label">
               <p:inputText id="usernameLoginInputField" class="w-full h-3rem" value="#{Login.username}"
                            required="true" requiredMessage="#{msgs.fieldRequired}"/>
               <p:outputLabel for="@previous" value="#{msgs.username}"/>
             </span>
-            <h:message for="usernameLoginInputField" styleClass="message"/>
+            <p:message for="usernameLoginInputField" styleClass="message"/>
         </div>
         <!--password input field-->
-        <div class="field w-full p-2">
+        <div class="field w-full">
             <span class="ui-float-label">
               <p:password id="passwordLoginInputField" class="h-3rem"
                           value="#{Login.password}" required="true" toggleMask="true"
                           redisplay="true" requiredMessage="#{msgs.fieldRequired}"/>
               <p:outputLabel for="@previous" value="#{msgs.password}"/>
             </span>
-            <h:message for="passwordLoginInputField" styleClass="message"/>
+            <p:message for="passwordLoginInputField" styleClass="message"/>
         </div>
-        <p:message for="loginForm"/>
+        <div class="errorMessage">
+            <p:message for="loginForm"/>
+        </div>
         <!--login button-->
         <div class="flex justify-content-end">
           <p:commandButton class="ui-button primary-color" value="#{msgs.login}" action="#{Login.login()}" ajax="false"/>

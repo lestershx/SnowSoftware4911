@@ -28,28 +28,27 @@
                         <p:breadCrumb>
                             <!-- need to decide where home will take the user-->
                             <p:menuitem value=""/>
-                            <p:menuitem value="#{msgs.projects}" url="/4911snowsoftware/projectList.xhtml"/>
+                            <p:menuitem value="#{msgs.projects}" url="/projectList.xhtml"/>
                             <p:menuitem value="#{ProjectData.currentProject.projectId}"/>
+                            <p:menuitem value="#{WorkPackageData.currentWorkPackage.workPackageId}"/>
                         </p:breadCrumb>
                         <div class="flex flex-row w-full justify-content-between">
-                            <h1>#{ProjectData.currentProject.projectName}</h1>
+                            <h1>#{ProjectData.currentProject.projectId} - #{ProjectData.currentProject.projectName}</h1>
                             <div class="flex align-items-center">
                             <!-- add action to button-->
                             <p:commandButton value="#{msgs.addNewWP}"
                                              icon="pi pi-plus-circle"
                                              styleClass="white-icon"
                                              onclick="PF('createWorkPackageForm').show();"
-                                             action="#{workPackageForm.loadCreateData()}"
                                              update=":createWorkPackageForm:workPackageContent"/>
                             </div>
                         </div>
+                        <h:commandButton value="Back to #{WorkPackageData.currentWorkPackage.getParentWorkPackageId()}"
+                                         action="#{WorkPackageData.onParentSelect()}"
+                                         styleClass="ui-button-link wp-back-button"
+                                         rendered="#{WorkPackageData.showWPBackButton()}"/>
                     </h:form>
                 </div>
-                <!--Assign Employees to WP Modal Dialog-->
-                <p:dialog header="#{msgs.assignEmployees} #{WorkPackageData.currentWorkPackage.workPackageId}"
-                          id="assignEmployeesWPDialog" widgetVar="assignEmployeesWPDialog" modal="true">
-                    <ui:include src="/component/form/workPackage/assignEmployeeToWP.xhtml"/>
-                </p:dialog>
                 <h:panelGroup id="projectListContent">
                     <ui:include src="/component/dataTable/workPackageList.xhtml"/>
                 </h:panelGroup>
@@ -59,7 +58,9 @@
             <p:dialog widgetVar="createWorkPackageForm"
                       header="#{msgs.newWorkPackage}"
                       modal="true" minHeight="100"
-                      width="800">
+                      width="880">
+            <p:ajax event="open" 
+                    listener="#{WorkPackageData.newWorkPackageData.initForm()}"  />
               <ui:include
                   src="/component/form/createWorkPackageForm.xhtml">
                 <ui:param name="dialogName"
@@ -67,6 +68,22 @@
               </ui:include>
             </p:dialog>
           </h:form>
+            <!-- Edit Work Package Dialog -->
+            <h:form id="editWorkPackageForm">
+                <p:dialog widgetVar="editWorkPackageForm" header="#{msgs.editWorkPackage}"
+                    modal="true" minHeight="100" width="880" form="workPackageFormEdit">
+                    <p:ajax event="open" listener="#{workPackageFormEdit.initForm()}"/>
+                    <ui:include src="/component/form/editWorkPackageForm.xhtml">
+                        <ui:param name="dialogNameEdit" value="editWorkPackageForm" />
+                    </ui:include>
+                </p:dialog>
+            </h:form>
+            <!--Assign Employees to WP Modal Dialog-->
+            <p:dialog header="#{msgs.assignEmployees} #{WorkPackageData.currentWorkPackage.workPackageId}"
+                id="assignEmployeesWPDialog" widgetVar="assignEmployeesWPDialog" modal="true">
+                <ui:include src="/component/form/workPackage/assignEmployeeToWP.xhtml" />
+            </p:dialog>
+
         </ui:define>
         <ui:define name="footer">
             <ui:include src="/component/footer/footer.xhtml"/>

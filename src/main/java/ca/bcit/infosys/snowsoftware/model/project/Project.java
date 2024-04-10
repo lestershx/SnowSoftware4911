@@ -113,6 +113,13 @@ public class Project {
     public Project() {
     }
 
+    public Project(String projectId, String projectName, ProjectStatus projectStatus, String createdBy) {
+        this.projectId = projectId;
+        this.projectName = projectName;
+        this.projectStatus = projectStatus;
+        this.createdBy = createdBy;
+    }
+
     /**
      * Getter for the project id.
      * @return projectId
