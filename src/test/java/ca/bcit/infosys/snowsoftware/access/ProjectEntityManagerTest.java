@@ -234,7 +234,7 @@ public class ProjectEntityManagerTest {
 
     // this is returning all projects in the list instead of filtered ones
     @Test
-    void testGetAllProjectsByStatus() {
+    void testGetProjectsByStatusAssigned() {
         Employee employee = new Employee();
         employee.setEmployeeId(1);
         employee.setFirstName("Betty");
