@@ -59,6 +59,8 @@ public class BudgetData implements Serializable {
      */
     private BigDecimal totalCosts;
 
+
+
     /**
      * The BudgetTable constructor initializes the budget table data.
      */

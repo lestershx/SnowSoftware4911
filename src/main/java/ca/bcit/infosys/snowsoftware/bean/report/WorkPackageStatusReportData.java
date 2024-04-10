@@ -2,18 +2,18 @@ package ca.bcit.infosys.snowsoftware.bean.report;
 
 
 import ca.bcit.infosys.snowsoftware.access.WorkPackageStatusReportEntityManager;
+import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
+import ca.bcit.infosys.snowsoftware.bean.project.BudgetData;
 import ca.bcit.infosys.snowsoftware.bean.project.ProjectData;
 import ca.bcit.infosys.snowsoftware.bean.project.WorkPackageData;
 import ca.bcit.infosys.snowsoftware.bean.project.LabourGradeRatesData;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.report.WorkPackageStatusReport;
-import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
-import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -21,7 +21,9 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 
 
@@ -65,6 +67,11 @@ public class WorkPackageStatusReportData implements Serializable {
 
     @Inject
     private TimesheetRowEntityManager timesheetRowEntityManager;
+    @Inject
+    private PersonDayEntityManager personDayEntityManager;
+
+    @Inject
+    private BudgetData budgetData;
 
     private WorkPackageStatusReport workPackageStatusReport;
 
@@ -109,6 +116,8 @@ public class WorkPackageStatusReportData implements Serializable {
     private WorkPackageStatusReport currentReport;
     private WorkPackageStatusReport newReport;
 
+    private boolean showSuccessMessage;
+
 
     public WorkPackageStatusReportData() {
 
@@ -125,15 +134,18 @@ public class WorkPackageStatusReportData implements Serializable {
         wpIdOptions = new ArrayList<>();
         reportDateList = new ArrayList<>();
 
-        currentDate = DEFAULT_DATE;
+        currentDate = LocalDate.now();
         startDate = DEFAULT_DATE;
         selectedDate = DEFAULT_DATE.toString();
+        selectedPid = "";
         selectedWpid = "";
         workPackageDesc = "";
         workAccomplished = "";
         workPlanned = "";
         currentProblems = "";
         anticipatedProblems = "";
+        showSuccessMessage = false;
+        existingReport = false;
     }
 
     /**
@@ -165,6 +177,9 @@ public class WorkPackageStatusReportData implements Serializable {
 
         //bsin retrieve the previous estimate and actual effort
         this.getPrevEstimateAndActualEffort();
+        //load the estimated budget table
+        WorkPackage wp = workPackageEntityManager.find(selectedWpid);
+//        budgetData.load(personDayEntityManager.find(wp.));
 
     }
 
@@ -191,6 +206,8 @@ public class WorkPackageStatusReportData implements Serializable {
 
             workPackageStatusReportEntityManager.persist(newReport);
         }
+        showSuccessMessage = true;
+        init();
     }
 
     private String findWpDesc() {
@@ -278,20 +295,36 @@ public class WorkPackageStatusReportData implements Serializable {
         }
 
         //get timesheet rows associated with the selected wp to retrieve the timesheetId
-        TimesheetRow[] timesheetRows = timesheetRowEntityManager.findByWorkPackageId(selectedWpid);
-        List<Integer> timesheetIdList = new ArrayList<>();
+//        TimesheetRow[] timesheetRows = timesheetRowEntityManager.findByWorkPackageId(selectedWpid);
+//        List<Integer> timesheetIdList = new ArrayList<>();
         List<LocalDate> temp = new ArrayList<>();
 
-        for (TimesheetRow tsr : timesheetRows) {
-            int tsid = tsr.getTimesheetId();
-            timesheetIdList.add(tsid);
+        //dates are the week starting from the created date till the week of the current date
+        WorkPackage wp = workPackageEntityManager.find(selectedWpid);
+        LocalDate createdDate = wp.getCreatedDate();
+        LocalDate createdFri = createdDate.with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+        LocalDate currentFri = currentDate.with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
+        LocalDate tempFri = createdFri;
+
+        temp.add(createdDate);
+        while (!tempFri.isEqual(currentFri)) {
+            tempFri = tempFri.plusWeeks(ONE_WEEK);
+            temp.add(tempFri);
         }
-        //get timesheet associated with the timesheet row to get the endDate
-        for (Integer tsid : timesheetIdList) {
-            Timesheet ts = timesheetEntityManager.getTimesheetById(tsid);
-            //add that endDate into the list
-            temp.add(ts.getEndDate());
-        }
+        temp.add(currentFri);
+
+
+
+//        for (TimesheetRow tsr : timesheetRows) {
+//            int tsid = tsr.getTimesheetId();
+//            timesheetIdList.add(tsid);
+//        }
+//        //get timesheet associated with the timesheet row to get the endDate
+//        for (Integer tsid : timesheetIdList) {
+//            Timesheet ts = timesheetEntityManager.getTimesheetById(tsid);
+//            //add that endDate into the list
+//            temp.add(ts.getEndDate());
+//        }
         //converting localdate to string (display purpose)
         List<String> strTemp = new ArrayList<>();
         for (LocalDate date: temp) {
@@ -470,6 +503,22 @@ public class WorkPackageStatusReportData implements Serializable {
 
     public void setResponsibleEngineerId(int responsibleEngineerId) {
         this.responsibleEngineerId = responsibleEngineerId;
+    }
+
+    public boolean isShowSuccessMessage() {
+        return showSuccessMessage;
+    }
+
+    public void setShowSuccessMessage(boolean showSuccessMessage) {
+        this.showSuccessMessage = showSuccessMessage;
+    }
+
+    public BudgetData getBudgetData() {
+        return budgetData;
+    }
+
+    public void setBudgetData(BudgetData budgetData) {
+        this.budgetData = budgetData;
     }
 
 }
