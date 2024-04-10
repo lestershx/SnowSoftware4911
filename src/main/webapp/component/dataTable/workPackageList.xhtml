@@ -16,28 +16,38 @@
                 lazy="false">
                 <!-- WP ID -->
                 <p:column headerText="#{msgs.wpID}"
-                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
-                    <h:outputText value="#{wp.workPackageId}" rendered="#{WorkPackageData.isCurrent(wp)}" />
-                    <h:commandLink value="#{wp.workPackageId}" action="#{WorkPackageData.onWPSelect(wp)}"
+                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="50">
+                    <h:outputText value="#{wp.getShortId()}" rendered="#{WorkPackageData.isCurrent(wp)}" />
+                    <h:commandLink value="#{wp.getShortId()}" action="#{WorkPackageData.onWPSelect(wp)}"
                         rendered="#{not WorkPackageData.isCurrent(wp)}" />
                 </p:column>
                 <p:column headerText="Budget $"
                 styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
-                <h:outputText
-                  value="#{WorkPackageData.getBudgetValue(wp)}"/>
+
+                <h:panelGroup style=" display: flex; flex-direction: column; width: 100%;">
+                    <h:outputText value="#{WorkPackageData.getBudgetValue(wp)}"/>
+                    <h:outputText rendered="#{WorkPackageData.isCurrent(wp)}"
+                                  style="color: rgb(18, 40, 81);"
+                                  value="Allocated: #{WorkPackageData.getAllocatedBudgetValue(wp)}"/>
+                </h:panelGroup>
                 </p:column>
                 <p:column headerText="Init. Estimate $"
                 styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
                 <h:outputText
                     value="#{WorkPackageData.getInitEstimateValue(wp)}"/>
                 </p:column>
+                <p:column headerText="Actual Effort $"
+                styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
+                <h:outputText
+                    value="#{WorkPackageData.getActualEffortValue(wp)}"/>
+                </p:column>
                 <!-- Engineer -->
                 <p:column headerText="#{msgs.engineer}"
-                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
+                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
                     <h:outputText value="#{WorkPackageData.getWorkPackageResponsibleEngineer(wp.workPackageId)}" />
                 </p:column>
                 <p:column headerText="#{msgs.status}"
-                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="100">
+                    styleClass="column-bordered #{WorkPackageData.getParentRowClass(wp)}" width="60">
                     <h:outputText value="#{wp.wpStatus}" />
                 </p:column>
                 <!-- Add Employees To Work Package -->

@@ -15,6 +15,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -986,5 +987,62 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         }
         return labourGradeRatesData.
         		getDollarAmountString(wp.getInitialEstimate());  
+    }
+
+    /**
+     * Gets the dollar value of the work package's init estimate.
+     * @param wp - the workpackage to the get the est. from.
+     * @return string of the dollar value of the estimate.
+     */
+    public String getActualEffortValue(WorkPackage wp) {
+        PersonDay pd = calculateExpense(wp, LocalDate.now());
+        return labourGradeRatesData.
+        		getDollarAmountString(pd);  
+    }
+
+    /**
+     * Gets the total allocated budget for a work package.
+     * @param wp - the workpackage to get the budget from.
+     * @return string of the dollar value of the budget.
+     */
+    public String getAllocatedBudgetValue(WorkPackage wp) {
+
+        //get children
+        List<WorkPackage> children = workPackageEntityManager.
+        		getAllWorkPackagesByParentId(
+        		wp.getWorkPackageId());
+        BigDecimal allocatedBudget = new BigDecimal("0.00");
+        //recursively get children's budget
+        for (WorkPackage child : children) {
+            BigDecimal childBudget = getChildrenAllocatedBudget(child);
+            allocatedBudget = allocatedBudget.add(childBudget);
+        }
+        return "$" + allocatedBudget.toString();
+    }
+
+    /**
+     * Recursive method to get the allocated budget of a work package.
+     * Traverses all the decendents of the work package to get the total.
+     * @param wp - the workpackage to the get the allocated budget from.
+     * @return BigDecimal representing the dollar value.
+     */
+    public BigDecimal getChildrenAllocatedBudget(WorkPackage wp) {
+
+        //get children
+        List<WorkPackage> children = workPackageEntityManager.
+        		getAllWorkPackagesByParentId(
+        		wp.getWorkPackageId());
+
+        if (children.isEmpty()) {
+            return labourGradeRatesData.getDollarAmount(wp.getBudget());
+        }
+        BigDecimal allocatedBudget = new BigDecimal("0.00");
+        for (WorkPackage child : children) {
+            allocatedBudget = allocatedBudget.
+            		add(getChildrenAllocatedBudget(child));
+        }
+
+        return allocatedBudget.max(labourGradeRatesData.
+        		getDollarAmount(wp.getBudget()));
     }
 }
