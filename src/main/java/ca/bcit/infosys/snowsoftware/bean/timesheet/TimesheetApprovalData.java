@@ -234,10 +234,14 @@ public class TimesheetApprovalData implements Serializable {
 
     /**
      * Checks to see if there are timesheets to approve.
+     * Not applicable for HR employee.
      *
      * @return boolean if there are timesheets to approve
      */
     public boolean checkIfHasTimesheetsToApprove() {
+        if (employeeData.getCurrentEmployee().isHumanResource()) {
+            return false;
+        }
         return !getTimesheetsToApprove().isEmpty();
     }
 

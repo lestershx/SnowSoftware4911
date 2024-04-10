@@ -156,12 +156,10 @@ public class EmployeeAssignmentData implements Serializable {
      */
     public void assignEmployeesWP() {
         workPackageData.resetAssignedEmployees();
+        String wpId = workPackageData.getCurrentWorkPackage().getWorkPackageId();
         List<Employee> employeesToAdd = wpEmployees.getTarget();
         for (Employee e : employeesToAdd) {
-            workPackageData.assignEmployee(
-                workPackageData.getCurrentWorkPackage().
-                        getParentWorkPackageId(),
-                e.getEmployeeId());
+            workPackageData.assignEmployee(wpId, e.getEmployeeId());
         }
     }
 }

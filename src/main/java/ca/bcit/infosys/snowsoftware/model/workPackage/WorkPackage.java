@@ -100,13 +100,13 @@ public class WorkPackage implements Serializable {
     @Enumerated(EnumType.STRING)
     private WorkPackageStatus wpStatus;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinTable(name = "WorkPackageBudget",
             joinColumns = @JoinColumn(name = "workPackageId"),
             inverseJoinColumns = @JoinColumn(name = "personDayId"))
     private PersonDay budget;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     @JoinTable(
             name = "WorkPackageInitialEstimate",
             joinColumns = @JoinColumn(name = "workPackageId"),
@@ -339,6 +339,15 @@ public class WorkPackage implements Serializable {
      */
     public void setWpStatus(WorkPackageStatus wpStatus) {
         this.wpStatus = wpStatus;
+    }
+    
+    /**
+     * Returns the ID with only the portion after the ".".
+     * @return shortId - the portion of the wpId without the projectId.
+     */
+    public String getShortId() {
+        int dotIndex = workPackageId.indexOf('.');
+        return workPackageId.substring(dotIndex + 1);
     }
     
 
