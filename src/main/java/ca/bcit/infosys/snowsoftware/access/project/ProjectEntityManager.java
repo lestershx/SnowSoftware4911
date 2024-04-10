@@ -131,22 +131,19 @@ public class ProjectEntityManager implements Serializable {
      */
     public List<Project> getAllProjectsByStatus(String status) {
         String queryProject = "SELECT p FROM Project p "
-                + "WHERE p.projectId != :excludedId";
-        String queryStatus = "";
+            + "WHERE p.projectId != :excludedId ";
+        String queryStatus;
         if (!status.equals("ALL")) {
-            queryStatus = " AND p.projectStatus = :projectStatus";
+            queryStatus = "AND p.projectStatus = :projectStatus";
+            TypedQuery<Project> query = entityManager.createQuery(
+                queryProject + queryStatus, Project.class);
+            query.setParameter("excludedId", "010");
+            return getProjectsByStatus(status, query);
+        } else {
+            return entityManager.createQuery(queryProject, Project.class).
+                setParameter("excludedId", "010").
+                getResultList();
         }
-        TypedQuery<Project> query = entityManager.createQuery(
-            queryProject + queryStatus, Project.class);
-        if (!status.equals("ALL")) {
-            query.setParameter("projectStatus", status);
-        }
-        // Exclude project "010" explicitly
-        List<Project> resultList = query.
-                setParameter("excludedId", "010").getResultList();
-        // Remove project "010" from the resultList if it's present
-        resultList.removeIf(project -> "010".equals(project.getProjectId()));
-        return resultList;
     }
 
 

@@ -3,12 +3,17 @@ package ca.bcit.infosys.snowsoftware.bean.project;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
+import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
+import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
@@ -19,6 +24,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ResourceBundle;
 
 /**
  * The WorkPackageForm class represents the form data for the work package.
@@ -87,6 +93,14 @@ public class NewWorkPackageData implements Serializable {
     private PersonDayEntityManager personDayEntityManager;
 
     /**
+     * The TimesheetRowEntityManager class is responsible for managing
+     * TimesheetRow entities. It provides methods to perform operations on
+     * timesheeetRows, such as adding, editing, and deleting timesheetRows.
+     */
+    @Inject
+    private TimesheetRowEntityManager timesheetRowEntityManager;
+
+    /**
      * The EmployeeData class that stores Employee related information.
      * Used to get current Employee to set created by and modified by.
      */
@@ -129,7 +143,6 @@ public class NewWorkPackageData implements Serializable {
      * The engineers variable represents a list of engineers.
      */
     private List<Employee> engineers;
-
 
     /**
      * The selectedEngineerId variable represents the responsible engineer.
@@ -339,7 +352,7 @@ public class NewWorkPackageData implements Serializable {
         // if successful show the Assign Employees dialog
         workPackageData.showAssignEmployeesWPDialog(currentWorkPackage);
         // close the current dialog
-        PrimeFaces.current().executeScript("PF('newWorkPackageDialog').hide()"
+        PrimeFaces.current().executeScript("PF('createWorkPackageForm').hide()"
                 + ";");
         PrimeFaces.current().ajax().update("PF('workPackageList')");
         return "";

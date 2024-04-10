@@ -379,6 +379,15 @@ public class NewEmployeeData implements Serializable {
                     message);
             }
         }
+        
+        int supervisorId = employeeData.
+            extractIdFromDropDownString(searchSupervisorText);
+        if (supervisorId == -1) {
+            Message.getMessage("addEmployeeForm:supervisorTextSearchDropDown",
+                "messages", "supervisorNotExist", null);
+            context.validationFailed();
+            return "failure";
+        }
 
         if (employeeData.checkEmployeeIDUnique(employeeID)) {
             Employee employee = new Employee();
@@ -393,9 +402,6 @@ public class NewEmployeeData implements Serializable {
             employee.setIsArchived(false);
 
             employeeEntityManager.persist(employee);
-
-            int supervisorId = employeeData.
-                extractIdFromDropDownString(searchSupervisorText);
 
             employeeEntityManager.
                 assignSupervisor(supervisorId, employee.getEmployeeId());

@@ -1,5 +1,6 @@
 package ca.bcit.infosys.snowsoftware.bean.employee;
 
+import ca.bcit.infosys.snowsoftware.util.Message;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
@@ -385,6 +386,17 @@ public class EmployeeData implements Serializable {
             return "failure";
         }
 
+        String passwordInDb = employeeEntityManager.find(
+            employeeToEdit.getEmployeeId()).getPassword();
+
+        //if passwordInDb != password in input field
+        // the password was changed so need to hash
+        if (!Objects.equals(passwordInDb, employeeToEdit.getPassword())) {
+            String unhashed = employeeToEdit.getPassword();
+            String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
+            employeeToEdit.setPassword(hashed);
+        }
+
         employeeToEdit.setHumanResource(Objects.
                 equals(employeeToEditSelectedRole, "HUMAN_RESOURCES"));
         employeeToEdit.setSystemAdmin(Objects.
@@ -633,19 +645,22 @@ public class EmployeeData implements Serializable {
      * @return the extracted employee id
      */
     public int extractIdFromDropDownString(String input) {
-        Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
+        if (input != null) {
+            Pattern pattern = Pattern.compile("(\\d+)\\s+-\\s+\\w+\\s+\\w+");
 
-        Matcher matcher = pattern.matcher(input);
+            Matcher matcher = pattern.matcher(input);
 
-        if (matcher.find()) {
-            String idString = matcher.group(1);
-            return Integer.parseInt(idString);
+            if (matcher.find()) {
+                String idString = matcher.group(1);
+                return Integer.parseInt(idString);
+            } else {
+                return -1;
+            }
         } else {
-            throw new IllegalArgumentException(
-                    "ID not found in the input string."
-            );
+            return -1;
         }
     }
+
 
     /**
      * Gets a list of supervisors for the Supervisor search bar.
@@ -690,22 +705,20 @@ public class EmployeeData implements Serializable {
      *
      * @return path to page we want to navigate too
      */
-    public String changeEmployeeSupervisor() {
-
-        if (employeeToEdit.getSupervisor() != null) {
-            employeeEntityManager.unassignSupervisor(
-                    employeeToEdit.getEmployeeId());
-        }
-
+    public void changeEmployeeSupervisor() {
+        // Assign supervisor
         int supervisorId = extractIdFromDropDownString(searchSupervisorText);
-        employeeEntityManager.assignSupervisor(
-                supervisorId, employeeToEdit.getEmployeeId());
-
-        searchSupervisorText = "";
-        refreshList();
-
-        return "employeeList.xhtml";
+        if (supervisorId != -1) {
+            employeeEntityManager.assignSupervisor(supervisorId, employeeToEdit.getEmployeeId());
+            searchSupervisorText = "";
+            refreshList();
+        } else {
+            Message.getMessage("changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog",
+                "messages", "supervisorSelectError", null);
+            PrimeFaces.current().executeScript("PF('changeEmployeeSupervisorDialog').show();");
+        }
     }
+
 
     /**
      * Adds error message to context if username already exists.

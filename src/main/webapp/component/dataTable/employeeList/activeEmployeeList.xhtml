@@ -11,7 +11,6 @@
 </h:head>
 <h:body>
   <ui:composition>
-    <h:form id="employeeListHRSAForm">
       <p:growl id="employeeListHRSAForm-msgs" showDetail="true"/>
 
       <p:dataTable id="empListHRSAtable"
@@ -74,11 +73,11 @@
 
         <!-- Re-assign employee supervisor -->
         <p:column exportable="false" width="65">
-          <p:commandButton icon="pi pi-user-plus" update="changeEmployeeSupervisor"
+          <p:commandButton icon="pi pi-user-plus" update="changeEmployeeSupervisorForm"
                            oncomplete="PF('changeEmployeeSupervisorDialog').show()"
                            styleClass="ui-button-link bold-icon" process="@this">
             <f:setPropertyActionListener value="#{employee}" target="#{EmployeeData.employeeToEdit}"/>
-            <p:resetInput target="changeEmployeeSupervisor"/>
+            <p:resetInput target="changeEmployeeSupervisorForm"/>
           </p:commandButton>
         </p:column>
 
@@ -102,7 +101,6 @@
         </p:column>
 
       </p:dataTable>
-    </h:form>
   </ui:composition>
 </h:body>
 </html>
