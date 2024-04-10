@@ -271,5 +271,36 @@ public class ProjectEntityManagerTest {
         assertTrue(resultProjects.containsAll(expectedProjects));
     }
 
+    @Test
+    public void testGetAllProjectsByStatus_AllStatusExclude010() {
+        TypedQuery<Project> query = mock(TypedQuery.class);
+        List<Project> expectedProjects = new ArrayList<>();
+        when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(query);
+        when(query.setParameter(anyString(), any())).thenReturn(query);
+        when(query.getResultList()).thenReturn(expectedProjects);
 
+        List<Project> actualProjects = projectEntityManager.getAllProjectsByStatus("ALL");
+
+        verify(entityManager).createQuery(anyString(), eq(Project.class));
+        verify(query).setParameter(eq("excludedId"), eq("010"));
+        verify(query).getResultList();
+        assertEquals(expectedProjects, actualProjects);
+    }
+
+    @Test
+    public void testGetAllProjectsByStatus_SpecificStatus() {
+        TypedQuery<Project> query = mock(TypedQuery.class);
+        List<Project> expectedProjects = new ArrayList<>();
+        when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(query);
+        when(query.setParameter(anyString(), any())).thenReturn(query);
+        when(query.getResultList()).thenReturn(expectedProjects);
+
+        List<Project> actualProjects = projectEntityManager.getAllProjectsByStatus("OPEN");
+
+        verify(entityManager).createQuery(anyString(), eq(Project.class));
+        verify(query).setParameter(eq("excludedId"), eq("010"));
+        verify(query).setParameter(eq("projectStatus"), eq(Project.ProjectStatus.OPEN));
+        verify(query).getResultList();
+        assertEquals(expectedProjects, actualProjects);
+    }
 }
