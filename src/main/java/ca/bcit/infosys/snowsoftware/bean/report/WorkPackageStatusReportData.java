@@ -6,7 +6,8 @@ import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.bean.project.BudgetData;
-import ca.bcit.infosys.snowsoftware.bean.project.ProjectData;
+import ca.bcit.infosys.snowsoftware.bean.project.WorkPackageData;
+import ca.bcit.infosys.snowsoftware.bean.project.LabourGradeRatesData;
 import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.report.WorkPackageStatusReport;
@@ -48,6 +49,8 @@ public class WorkPackageStatusReportData implements Serializable {
      */
     final int ONE_WEEK = 1;
 
+    final int TWO_WEEKS = 2;
+
     /**
      * Default date for default view.
      */
@@ -72,9 +75,12 @@ public class WorkPackageStatusReportData implements Serializable {
     @Inject
     private EmployeeData employeeData;
 
-    /**
-     * The PersonDayEntityManager to access person day table.
-     */
+    @Inject
+    private WorkPackageData workPackageData;
+
+    @Inject
+    private LabourGradeRatesData labourGradeRatesData;
+
     @Inject
     private PersonDayEntityManager personDayEntityManager;
 
@@ -93,6 +99,10 @@ public class WorkPackageStatusReportData implements Serializable {
      * The current responsible engineerId
      */
     private int responsibleEngineerId;
+
+    private PersonDay prevEstimate;
+
+    private PersonDay actualEffort;
 
     /**
      * Keeps track of the projects and the associated work package
@@ -262,6 +272,8 @@ public class WorkPackageStatusReportData implements Serializable {
         this.startDate = LocalDate.parse(selectedDate).minusWeeks(ONE_WEEK);
         this.workPackageDesc = findWpDesc();
 
+        //bsin retrieve the previous estimate and actual effort
+        this.getPrevEstimateAndActualEffort();
         //load the estimated budget table
         WorkPackage wp = workPackageEntityManager.find(selectedWpid);
         List<PersonDay> estimates = wp.getEstimates();
@@ -440,6 +452,66 @@ public class WorkPackageStatusReportData implements Serializable {
         }
         this.reportDateList = strTemp;
 
+    }
+
+    public void getPrevEstimateAndActualEffort() {
+        WorkPackage wp = workPackageEntityManager.find(this.selectedWpid);
+        List<PersonDay> estimateList = wp.getEstimates();
+        if (estimateList.isEmpty()) {
+            return;
+        } else {
+            LocalDate prevStartDate = LocalDate.parse(selectedDate).minusWeeks(TWO_WEEKS);
+            LocalDate prevEndDate = LocalDate.parse(selectedDate).minusWeeks(ONE_WEEK);
+            //find the estimate that has a createdDate made in the previous week
+            for(PersonDay estimate : estimateList) {
+                if (estimate.getCreatedDate().isBefore(prevEndDate) && estimate.getCreatedDate().isAfter(prevStartDate)) {
+                    this.prevEstimate = estimate;
+                }
+            }
+
+            this.actualEffort = workPackageData.calculateExpense(wp);
+        }
+    }
+
+    public String displayPrevEstimatePD() {
+        if (prevEstimate == null) {
+            return "No previous estimate";
+        }
+        return "" + getTotalPD(prevEstimate);
+    }
+
+    public String displayPrevEstimateDL() {
+        if (prevEstimate == null) {
+            return "";
+        }
+        return labourGradeRatesData.getDollarAmountString(prevEstimate);
+    }
+
+    public String displayActualEffortPD() {
+        if (actualEffort == null) {
+            return "0";
+        }
+        return "" + getTotalPD(actualEffort);
+    }
+
+    public String displayActualEffortDL() {
+        if (actualEffort == null) {
+            return "0";
+        }
+        return labourGradeRatesData.getDollarAmountString(actualEffort);
+    }
+
+    public float getTotalPD(PersonDay pd) {
+        float total = 0;
+        total += pd.getJSPersonDays();
+        total += pd.getDSPersonDays();
+        total += pd.getP6PersonDays();
+        total += pd.getP5PersonDays();
+        total += pd.getP4PersonDays();
+        total += pd.getP3PersonDays();
+        total += pd.getP2PersonDays();
+        total += pd.getP1PersonDays();
+        return total;
     }
 
 
