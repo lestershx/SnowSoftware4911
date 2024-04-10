@@ -12,6 +12,9 @@ import jakarta.inject.Named;
 import java.io.Serial;
 import java.io.Serializable;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 /**
  * Handles the navigation process.
  *
@@ -21,6 +24,11 @@ import java.io.Serializable;
 @Named("NavigationBar")
 @SessionScoped
 public class NavigationData implements Serializable {
+    /**
+     * Logger for debugging jpa.
+     */
+    protected static final Logger LOGGER = LogManager.getLogger();
+
     /**
      * Represents the outcome for the login page.
      */
@@ -182,32 +190,36 @@ public class NavigationData implements Serializable {
     }
 
     /**
-     * Redirects to the login page if the user is not logged in.
+     * Redirects to the login page if the user is not logged in and
+     * checks the user's role and denies access to specific pages.
      */
     public void loginCheck() {
         FacesContext context = FacesContext.getCurrentInstance();
-        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
-                .getNavigationHandler();
-        if (employeeData.getCurrentEmployee() == null | !login.loginCheck().equals(LOGIN_OUTCOME)) {
+        ConfigurableNavigationHandler handler =
+            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+        if (employeeData == null | !login.loginCheck().equals(LOGIN_OUTCOME)) {
             handler.performNavigation(LOGIN_OUTCOME);
+        } else {
+            // Deny access to specific pages based on role
+            humanResourceAccess();
+            projectManagerAccess();
+            timesheetApproverAccess();
+            responsibleEngineerAccess();
         }
-        // Deny access to specific pages based on role
-        humanResourceAccess();
-        projectManagerAccess();
-        timesheetApproverAccess();
-        responsibleEngineerAccess();
     }
 
     /**
      * Redirect to access denied page if the user is not human resource
-     * or system admin.
+     * or system admin and tries to access HR only pages.
+     * 
+     * In this case, the HR-only pages are the employee list page.
      */
     private void humanResourceAccess() {
         // Deny access to HR only pages
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
-        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
-                .getNavigationHandler();
+        ConfigurableNavigationHandler handler = 
+            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
         if (currentPage.contains(EMPLOYEE_OUTCOME) &&
                 (!employeeData.getCurrentEmployee().isHumanResource()
                         && !employeeData.getCurrentEmployee().isSystemAdmin())) {
@@ -217,53 +229,60 @@ public class NavigationData implements Serializable {
 
     /**
      * Redirect to access denied page if the user is not a project manager,
-     * supervisor, timesheet approver, responsible engineer, or system admin.
+     * supervisor, timesheet approver, responsible engineer, or system admin
+     * and tries to access PM only pages.
+     * 
+     * In this case, the PM-only pages are the weekly and monthly report pages.
      */
     private void projectManagerAccess() {
         // Deny access to PM only pages
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
-        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
-                .getNavigationHandler();
-        if (!employeeData.getCurrentEmployee().isSystemAdmin()
-                && !employeeData.isCurrentEmployeeProjectManager()
-                && currentPage.contains(MONTHLY_REPORT_OUTCOME) 
-                || currentPage.contains(WEEKLY_REPORT_OUTCOME)) {
+        ConfigurableNavigationHandler handler = 
+            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+        if ((currentPage.contains(MONTHLY_REPORT_OUTCOME) 
+                || currentPage.contains(WEEKLY_REPORT_OUTCOME))
+                && !employeeData.getCurrentEmployee().isSystemAdmin()
+                && !employeeData.isCurrentEmployeeProjectManager()) {
             handler.performNavigation(accessDeniedAction());
         }
     }
 
     /**
      * Redirect to access denied page if the user is not a timesheet approver,
-     * supervisor, or system admin.
+     * supervisor, or system admin and tries to access TA only pages.
+     * 
+     * In this case, the TA-only pages are the timesheet approval page.
      */
     private void timesheetApproverAccess() {
         // Deny access to TA only pages
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
-        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
-                .getNavigationHandler();
-        if (!employeeData.isCurrentEmployeeSupervisor()
+        ConfigurableNavigationHandler handler = 
+            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+        if (currentPage.contains(APPROVE_TIMESHEET_OUTCOME)
+                && !employeeData.isCurrentEmployeeSupervisor()
                 && !employeeData.isCurrentEmployeeTimesheetApprover()
-                && !employeeData.getCurrentEmployee().isSystemAdmin()
-                && currentPage.contains(APPROVE_TIMESHEET_OUTCOME)) {
+                && !employeeData.getCurrentEmployee().isSystemAdmin()) {
             handler.performNavigation(accessDeniedAction());
         }
     }
 
     /**
      * Redirect to access denied page if the user is not a responsible engineer,
-     * or system admin.
+     * or system admin and tries to access RE only pages.
+     * 
+     * In this case, the RE-only pages are the WP Status Reports page.
      */
     private void responsibleEngineerAccess() {
         // Deny access to RE only pages
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
-        ConfigurableNavigationHandler handler = (ConfigurableNavigationHandler) context.getApplication()
-                .getNavigationHandler();
-        if (!employeeData.isCurrentEmployeeResponsibleEngineer()
-                && !employeeData.getCurrentEmployee().isSystemAdmin()
-                && currentPage.contains(STATUS_REPORT_OUTCOME)) {
+        ConfigurableNavigationHandler handler = 
+            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+        if (currentPage.contains(STATUS_REPORT_OUTCOME) 
+                && !employeeData.isCurrentEmployeeResponsibleEngineer()
+                && !employeeData.getCurrentEmployee().isSystemAdmin()) {
             handler.performNavigation(accessDeniedAction());
         }
     }
@@ -277,6 +296,7 @@ public class NavigationData implements Serializable {
         this.isMonthlyReportVisible = true;
         this.isListVisible = true;
         this.isProjectListVisible = true;
+        LOGGER.info("PM view toggled");
     }
 
     /**
@@ -291,6 +311,7 @@ public class NavigationData implements Serializable {
         this.isWeeklyReportVisible = true;
         this.isMonthlyReportVisible = true;
         this.isStatusReportVisible = true;
+        LOGGER.info("Admin view toggled");
     }
 
     /**
@@ -299,6 +320,7 @@ public class NavigationData implements Serializable {
     private void toggleHumanResourceView() {
         this.isListVisible = true;
         this.isEmployeeListVisible = true;
+        LOGGER.info("HR view toggled");
     }
 
     /**
@@ -309,6 +331,7 @@ public class NavigationData implements Serializable {
         this.isStatusReportVisible = true;
         this.isListVisible = true;
         this.isProjectListVisible = true;
+        LOGGER.info("RE view toggled");
     }
 
     /**
@@ -318,6 +341,7 @@ public class NavigationData implements Serializable {
         this.isListVisible = true;
         this.isApproveTimesheetListVisible = true;
         this.isProjectListVisible = true;
+        LOGGER.info("TA view toggled");
     }
 
     /**
@@ -398,7 +422,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String timesheetAction() {
-        return TIMESHEET_OUTCOME;
+        return TIMESHEET_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -407,7 +431,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String employeeListAction() {
-        return EMPLOYEE_OUTCOME;
+        return EMPLOYEE_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -416,7 +440,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String projectListAction() {
-        return PROJECT_OUTCOME;
+        return PROJECT_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -425,7 +449,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String approveTimesheetListAction() {
-        return APPROVE_TIMESHEET_OUTCOME;
+        return APPROVE_TIMESHEET_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -434,7 +458,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String weeklyReportAction() {
-        return WEEKLY_REPORT_OUTCOME;
+        return WEEKLY_REPORT_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -443,7 +467,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String monthlyReportAction() {
-        return MONTHLY_REPORT_OUTCOME;
+        return MONTHLY_REPORT_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -452,7 +476,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String statusReportAction() {
-        return STATUS_REPORT_OUTCOME;
+        return STATUS_REPORT_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -461,7 +485,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String settingsAction() {
-        return SETTINGS_OUTCOME;
+        return SETTINGS_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -470,7 +494,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String errorAction() {
-        return ERROR_OUTCOME;
+        return ERROR_OUTCOME + "?faces-redirect=true";
     }
 
     /**
@@ -479,7 +503,7 @@ public class NavigationData implements Serializable {
      * @return String outcome
      */
     public String accessDeniedAction() {
-        return ACCESS_DENIED_OUTCOME;
+        return ACCESS_DENIED_OUTCOME + "?faces-redirect=true";
     }
 
 }
