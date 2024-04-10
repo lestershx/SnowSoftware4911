@@ -3,12 +3,14 @@ package ca.bcit.infosys.snowsoftware.access;
 import ca.bcit.infosys.snowsoftware.access.employee.EmployeeEntityManager;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -127,25 +129,26 @@ public class EmployeeEntityManagerTest {
     }
 
     /**
-     *
+     * Tests method retrieving all Employees.
      */
     @Test
     void testGetAllEmployees() {
-        // persist the first employee
-        employeeEntityManager.persist(employee);
-        verify(entityManager).persist(employee);
-        when(entityManager.find(Employee.class, EMPLOYEE_ID)).thenReturn(employee);
-
-        // persist the second employee
         Employee employee2 = new Employee();
         employee2.setEmployeeId(100);
-        employeeEntityManager.persist(employee2);
-        verify(entityManager).persist(employee2);
-        when(entityManager.find(Employee.class, 100)).thenReturn(employee2);
-
         List<Employee> expected = List.of(employee, employee2);
+
+        TypedQuery<Employee> query = mock(TypedQuery.class);
+
+        when(entityManager.createQuery(anyString(), eq(Employee.class))).thenReturn(query);
+        when(query.getResultList()).thenReturn(expected);
+
+        expected.forEach(employeeEntityManager::persist);
         List<Employee> result = employeeEntityManager.getAllEmployees();
+
+        verify(entityManager).createQuery("SELECT e from Employee e", Employee.class);
+
+        verify(query).getResultList();
+
         assertEquals(expected, result);
     }
-
 }
