@@ -37,6 +37,16 @@ public class NewWorkPackageData implements Serializable {
      */
     @Serial
     private static final long serialVersionUID = 1L;
+    
+    /**
+     * Represents the nubmer 10.
+     */
+    private static final int TEN = 10;
+    
+    /**
+     * Represents the nubmer 100.
+     */
+    private static final int HUNDRED = 100;
 
     /**
      * The budgetTable variable represents a budget table.
@@ -122,13 +132,14 @@ public class NewWorkPackageData implements Serializable {
 
 
     /**
-     * The selectedEngineerId variable represents the responsible engineer
+     * The selectedEngineerId variable represents the responsible engineer.
      */
     private int selectedEngineerId;
 
+    /**
+     * The parent work package.
+     */
     private WorkPackage parentWP;
-
-    private String parentWPId;
 
 
     /**
@@ -153,14 +164,13 @@ public class NewWorkPackageData implements Serializable {
         budgetData.init();
         this.parentWP = null;
     }
-
-
-
+    
+    /**
+     * Initializes the new work package form on open.
+     */
     public void initForm() {
         WorkPackage wp = workPackageData.getCurrentWorkPackage();
-        // System.out.println("initForm parentWOId: " + this.parentWP.getWorkPackageId());
-        // clear();
-        if(wp == null) {
+        if (wp == null) {
             this.parentWorkPackageId = null;
             this.projectId = projectData.getCurrentProject().getProjectId();
             this.parentWP = null;
@@ -177,30 +187,36 @@ public class NewWorkPackageData implements Serializable {
         }
         this.budgetData.init();
     }
-
+    
+    /**
+     * Constructs the new workpackage id based on existing work packages.
+     * @return string - the new work package id.
+     */
     public String buildId() {
         String parentId;
         if (this.parentWP == null) {
-            List<WorkPackage> wpList = workPackageEntityManager.getAllWorkPackagesWithNullParent(this.projectId);
+            List<WorkPackage> wpList = workPackageEntityManager.
+                getAllWorkPackagesWithNullParent(this.projectId);
             int count = wpList.size() + 1;
             System.out.println("BuildId wp list count: " + count);
-            if(count < 10) {
+            if (count < TEN) {
                 return this.projectId + ".0" + count;
-            } else if(count < 100) {
+            } else if (count < HUNDRED) {
                 return this.projectId + "." + count;
             }
         } else {
             parentId = parentWP.getWorkPackageId();
-            List<WorkPackage> wpList = workPackageEntityManager.getAllWorkPackagesByParentId(parentId);
+            List<WorkPackage> wpList = workPackageEntityManager.
+                getAllWorkPackagesByParentId(parentId);
             int count = wpList.size() + 1;
             System.out.println("BuildId wp list count parent exists: " + count);
-            if(count < 10) {
+            if (count < TEN) {
                 return parentWP.getWorkPackageId() + "0" + count;
-            } else if(count < 100) {
+            } else if (count < HUNDRED) {
                 return parentWP.getWorkPackageId() + count;
             }
         }
-        return "invalid";
+        return "Error: Work packages cannot exceed 99 children.";
     }
 
     /**
@@ -615,14 +631,6 @@ public class NewWorkPackageData implements Serializable {
      */
     public void setSelectedEngineerId(int selectedEngineerId) {
         this.selectedEngineerId = selectedEngineerId;
-    }
-
-    public String getParentWPId() {
-        return parentWPId;
-    }
-
-    public void setParentWPId(String parentWPId) {
-        this.parentWPId = parentWPId;
     }
 
     @Override

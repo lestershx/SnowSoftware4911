@@ -315,16 +315,31 @@ public class WorkPackageEntityManager implements Serializable {
                         + "AND wpe.associatedType = 'ASSIGNED'").
                 setParameter("wpid", wpid).executeUpdate();
     }
-
+    
+    /**
+     * Returns all workpackages that have a specified parentId.
+     * @param parentId - the ID of the parent work package.
+     * @return list of workpackages with the specified parentId.
+     */
     public List<WorkPackage> getAllWorkPackagesByParentId(String parentId) {
         return entityManager.createQuery(
-                "SELECT w FROM WorkPackage w WHERE w.parentWorkPackageId = :parentId",
-                WorkPackage.class).setParameter("parentId", parentId).getResultList();
+                "SELECT w FROM WorkPackage w WHERE w.parentWorkPackageId " 
+                + "= :parentId",
+                WorkPackage.class).setParameter("parentId", parentId).
+                getResultList();
     }
-
-    public List<WorkPackage> getAllWorkPackagesWithNullParent(String projectId) {
+    
+    /**
+     * Returns all workpackages in a project with no parent workpackages.
+     * In other words, it returns the top-level workpackages for that project.
+     * @param pid - the project id
+     * @return list of workpackages in project that are top-level.
+     */
+    public List<WorkPackage> getAllWorkPackagesWithNullParent(String pid) {
         return entityManager.createQuery(
-                "SELECT w FROM WorkPackage w WHERE w.parentWorkPackageId IS NULL AND w.projectId = :projectId",
-                WorkPackage.class).setParameter("projectId", projectId).getResultList();
+                "SELECT w FROM WorkPackage w WHERE w.parentWorkPackageId" 
+                + " IS NULL AND w.projectId = :projectId",
+                WorkPackage.class).setParameter("projectId", pid).
+                getResultList();
     }
 }

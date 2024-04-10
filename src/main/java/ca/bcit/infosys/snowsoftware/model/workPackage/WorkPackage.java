@@ -341,6 +341,15 @@ public class WorkPackage implements Serializable {
         this.wpStatus = wpStatus;
     }
     
+    /**
+     * Returns the ID with only the portion after the ".".
+     * @return shortId - the portion of the wpId without the projectId.
+     */
+    public String getShortId() {
+        int dotIndex = workPackageId.indexOf('.');
+        return workPackageId.substring(dotIndex + 1);
+    }
+    
 
     /**
      * Returns the work package info as a string.
