@@ -25,7 +25,6 @@
                        value="#{TimesheetData.currentTimesheet.overtime}">
             <f:validateDoubleRange minimum="0" maximum="128.0"/>
             <f:ajax event="change"
-                    listener="#{Bean.handleOvertimeChange}"
                     execute="@this"
                     render="@this"/>
           </p:inputText>
@@ -50,7 +49,8 @@
           <p:password id="passphrase"
                       value="#{TimesheetData.passphrase}">
           </p:password>
-          <p:commandButton value="#{msgs.submitTimesheet}"
+          <p:commandButton value="#{TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)
+          ? msgs.submitTimesheet : msgs.approveTimesheetHeader}"
                            update="timesheetForm"
                            form="timesheetForm"
                            action="#{TimesheetData.submitTimesheetForApproval

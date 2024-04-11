@@ -322,12 +322,12 @@ public class TimesheetData implements Serializable {
      */
     public String viewTimesheet(Timesheet timesheet) {
         currentTimesheet = timesheet;
+        editTimesheet(timesheet);
         if (timesheet.getEmployeeId() != employeeData.
             getCurrentEmployee().getEmployeeId()) {
             setTimesheetOwner(false);
         } else {
             setTimesheetOwner(true);
-            editTimesheet(timesheet);
         }
         return "timesheet?faces-redirect=true";
     }
@@ -863,5 +863,20 @@ public class TimesheetData implements Serializable {
      */
     public Employee getTimesheetOwner(Timesheet ts) {
         return employeeEntityManager.find(ts.getEmployeeId());
+    }
+
+    /**
+     * Checks if the current employee is the owner of the timesheet.
+     *
+     * @param ts the current timesheet
+     * @return renders the timesheet approval button text depending on the
+     *         current employee
+     */
+    public boolean checkTimesheetOwner(Timesheet ts) {
+        if (employeeData.getCurrentEmployee().getEmployeeId() == getTimesheetOwner(ts).getEmployeeId()) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
