@@ -173,15 +173,33 @@
           value="#{msgs.submitReport}"
           action="#{WorkPackageStatusReportData.submit}"
           update="statusReportForm budgetData statusReportMenuForm"
+          rendered="#{WorkPackageStatusReportData.currentWeek}"
+          oncomplete="PF('reportSubmitSuccessDialog').show();"
         />
-      </h:form>
-      <h:form id="reportSubmitSuccess">
-
-      </h:form>
-<!--      <div id="reportSubmitSuccess" style="display: #{WorkPackageStatusReportData.showSuccessMessage ? 'block' : 'none'}">-->
-<!--        <h:outputText value="#{msgs.successReportSubmission}"/>-->
-<!--      </div>-->
-
+        <p:commandButton
+            disabled="true"
+            styleClass="mb-4"
+            value="#{msgs.noSubmit}"
+            rendered="#{not WorkPackageStatusReportData.currentWeek}"
+        />
+        <p:dialog
+                header="#{msgs.success}"
+                widgetVar="reportSubmitSuccessDialog"
+                modal="true">
+            <p:ajax
+                    event="close"
+                    oncomplete="PF('reportSubmitSuccessDialog').hide();"/>
+            <div class="text-center">
+                <p>#{msgs.successReportSubmission}</p>
+                <p:commandButton
+                        value="#{msgs.ok}"
+                        type="button"
+                        styleClass="ui-button-secondary"
+                        icon="pi pi-check"
+                        onclick="PF('reportSubmitSuccessDialog').hide();"/>
+            </div>
+        </p:dialog>
+    </h:form>
     </ui:composition>
   </h:body>
 </html>
