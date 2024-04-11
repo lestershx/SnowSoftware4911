@@ -24,6 +24,7 @@ import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
 import java.security.PrivateKey;
+import java.sql.Time;
 import java.time.LocalDate;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
@@ -191,6 +192,19 @@ public class TimesheetData implements Serializable {
     @PostConstruct
     public void init() {
         checkForDeniedTimesheets();
+    }
+
+    /**
+     * Renders passphrase.
+     *
+     * @return renders passphrase UI if timesheet status is not approved
+     */
+    public boolean checkApproval() {
+        if (currentTimesheet.getApprovalStatus().equals(Timesheet.ApprovalStatus.APPROVED)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**

@@ -5,65 +5,66 @@
       xmlns:p="http://primefaces.org/ui"
       xmlns:ui="jakarta.faces.facelets">
 <h:head>
-    <title>IGNORED</title>
-    <h:outputStylesheet library="css" name="styles.css"/>
-    <h:outputStylesheet library="css" name="navigationBar.css"/>
+  <title>IGNORED</title>
+  <h:outputStylesheet library="css" name="styles.css"/>
+  <h:outputStylesheet library="css" name="navigationBar.css"/>
 </h:head>
 <h:body>
 
-    <ui:composition>
-        <p:growl id="growl" showDetail="true" keepAlive="7000"
-                 severity="error, fatal"/>
-        <!-- Overtime, flex, passphrase, and Approval Status -->
-        <div class="timesheet-footer-container pt-4">
-            <!-- Overtime Hours -->
-            <div>
-                <h:outputLabel for="overtimeHours"
-                               value="#{msgs.overtime}#{msgs.semicolon}"/>
-                <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
-                    <p:inputText id="overtimeHours"
-                                 value="#{TimesheetData.currentTimesheet.overtime}">
-                        <f:validateDoubleRange minimum="0" maximum="128.0"/>
-                        <f:ajax event="change"
-                                listener="#{Bean.handleOvertimeChange}"
-                                execute="@this"
-                                render="@this"/>
-                    </p:inputText>
-                </h:panelGroup>
-                <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
-                    <h:outputText
-                            value="#{TimesheetData.currentTimesheet.overtime}"/>
-                </h:panelGroup>
-            </div>
-            <!-- Enter Passphrase to Sign -->
-            <div>
-                <h:outputLabel for="passphrase"
-                               value="#{msgs.enterPassphrase}"/>
-                <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
-                    <p:password id="passphrase"
-                                value="#{TimesheetData.passphrase}">
-                    </p:password>
-                    <p:commandButton value="#{msgs.submitTimesheet}"
-                                     update="timesheetForm"
-                                     form="timesheetForm"
-                                     action="#{TimesheetData.submitTimesheetForApproval
+  <ui:composition>
+    <p:growl id="growl" showDetail="true" keepAlive="7000"
+             severity="error, fatal"/>
+    <!-- Overtime, flex, passphrase, and Approval Status -->
+    <div class="timesheet-footer-container pt-4">
+      <!-- Overtime Hours -->
+      <div>
+        <h:outputLabel for="overtimeHours"
+                       value="#{msgs.overtime}#{msgs.semicolon}"/>
+        <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
+          <p:inputText id="overtimeHours"
+                       value="#{TimesheetData.currentTimesheet.overtime}">
+            <f:validateDoubleRange minimum="0" maximum="128.0"/>
+            <f:ajax event="change"
+                    listener="#{Bean.handleOvertimeChange}"
+                    execute="@this"
+                    render="@this"/>
+          </p:inputText>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
+          <h:outputText
+              value="#{TimesheetData.currentTimesheet.overtime}"/>
+        </h:panelGroup>
+      </div>
+      <!-- Enter Passphrase to Sign Label -->
+      <h:outputLabel for="passphrase"
+                     value="#{msgs.enterPassphrase}" rendered="#{not TimesheetData.checkApproval()}"/>
+      <!-- Flextime Hours -->
+      <div>
+        <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
+        <h:outputText
+            value="#{TimesheetData.currentTimesheet.flextime}"/>
+      </div>
+      <!-- Enter Passphrase to Sign -->
+      <div>
+        <h:panelGroup rendered="#{not TimesheetData.isEditMode() and not TimesheetData.checkApproval()}">
+          <p:password id="passphrase"
+                      value="#{TimesheetData.passphrase}">
+          </p:password>
+          <p:commandButton value="#{msgs.submitTimesheet}"
+                           update="timesheetForm"
+                           form="timesheetForm"
+                           action="#{TimesheetData.submitTimesheetForApproval
                            (TimesheetData.currentTimesheet)}"
-                                     ajax="false"/>
-                </h:panelGroup>
-            </div>
-            <!-- Flextime Hours -->
-            <div>
-                <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
-                <h:outputText
-                        value="#{TimesheetData.currentTimesheet.flextime}"/>
-            </div>
-            <!-- Approval Status -->
-            <div>
-                <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
-                <h:outputText
-                        value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
-            </div>
-        </div>
-    </ui:composition>
+                           ajax="false"/>
+        </h:panelGroup>
+      </div>
+      <!-- Approval Status -->
+      <div>
+        <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
+        <h:outputText
+            value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
+      </div>
+    </div>
+  </ui:composition>
 </h:body>
 </html>
