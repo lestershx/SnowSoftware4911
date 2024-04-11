@@ -162,7 +162,12 @@ public class NavigationData implements Serializable {
         this.isWeeklyReportVisible = false;
         this.isMonthlyReportVisible = false;
         this.isStatusReportVisible = false;
+    }
 
+    /**
+     * Updates the nav menu links based on the current user's role.
+     */
+    private void toggleMenuLinks() {
         if (employeeData.getCurrentEmployee() != null) {
             if (employeeData.getCurrentEmployee().isSystemAdmin()) {
                 toggleAdminView();
@@ -200,6 +205,7 @@ public class NavigationData implements Serializable {
         if (employeeData == null | !login.loginCheck().equals(LOGIN_OUTCOME)) {
             handler.performNavigation(LOGIN_OUTCOME);
         } else {
+            toggleMenuLinks();
             // Deny access to specific pages based on role
             humanResourceAccess();
             projectManagerAccess();
