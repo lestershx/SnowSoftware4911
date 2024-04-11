@@ -749,6 +749,7 @@ public class EmployeeData implements Serializable {
                     message);
 
             context.validationFailed();
+            return;
         }
 
         // Check if the username exists in the database
