@@ -344,7 +344,21 @@ VALUES
     (5, 5, '2024-02-01', NULL, '2024-02-09', 'TENTATIVE', 0, 0, 0, 1),
     (6, 1, '2024-02-08', NULL, '2024-02-16', 'TENTATIVE', 0, 0, 0, 1),
     (7, 1, '2024-02-22', NULL, '2024-03-01', 'DENIED', 0, 0, 0, 1),
-    (8, 1, '2024-03-01', NULL, '2024-03-08', 'TENTATIVE', 0, 0, 0, 1);
+
+    (8, 2, '2024-03-01', NULL, '2024-03-15', 'TENTATIVE', 0, 0, 0, 1),
+    (9, 2, '2024-03-01', NULL, '2024-03-22', 'TENTATIVE', 0, 0, 0, 1),
+    (10, 2, '2024-03-01', NULL, '2024-03-29', 'TENTATIVE', 0, 0, 0, 1),
+    (11, 2, '2024-03-01', NULL, '2024-04-05', 'TENTATIVE', 0, 0, 0, 1),
+
+    (12, 3, '2024-03-01', NULL, '2024-03-15', 'TENTATIVE', 0, 0, 0, 1),
+    (13, 3, '2024-03-01', NULL, '2024-03-22', 'TENTATIVE', 0, 0, 0, 1),
+    (14, 3, '2024-03-01', NULL, '2024-03-29', 'TENTATIVE', 0, 0, 0, 1),
+    (15, 3, '2024-03-01', NULL, '2024-04-05', 'TENTATIVE', 0, 0, 0, 1),
+
+    (16, 4, '2024-03-01', NULL, '2024-03-15', 'TENTATIVE', 0, 0, 0, 1),
+    (17, 4, '2024-03-01', NULL, '2024-03-22', 'TENTATIVE', 0, 0, 0, 1),
+    (18, 4, '2024-03-01', NULL, '2024-03-29', 'TENTATIVE', 0, 0, 0, 1),
+    (19, 4, '2024-03-01', NULL, '2024-04-05', 'TENTATIVE', 0, 0, 0, 1);
 
 
 -- Populating TimesheetRow data
@@ -359,15 +373,39 @@ VALUES
     (2, '140', '140.01', 0, 0, 0, 8, 8, 0, 0, 'Regular working hours'),
     (2, '192', '192.02', 0, 0, 0, 0, 4, 4, 0, 'Regular working hours'),
 
+    (8, '111', '111.0201', 0, 3, 0, 0, 4, 4, 0, 'Regular working hours'),
+    (9, '111', '111.0201', 0, 0, 2, 0, 2, 4, 0, 'Regular working hours'),
+    (10, '111', '111.0201', 0, 4, 0, 0, 6, 4, 0, 'Regular working hours'),
+    (11, '111', '111.0201', 5, 0, 2, 0, 2, 2, 0, 'Regular working hours'),
+
     -- Timesheet for employee 3
     (3, '322', '322.01', 8, 8, 8, 8, 8, 0, 0, 'Regular working hours'),
-    (3, '378', '378.01', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours');
+    (3, '378', '378.01', 8, 8, 8, 8, 0, 0, 0, 'Regular working hours'),
+
+    (12, '111', '111.0202', 0, 1, 0, 0, 1, 1, 0, 'Regular working hours'),
+    (12, '111', '111.0201', 0, 7, 8, 8, 8, 8, 0, 'Regular working hours'),
+    (13, '111', '111.0202', 0, 0, 2, 0, 2, 2, 0, 'Regular working hours'),
+    (13, '111', '111.0201', 0, 0, 8, 0, 8, 8, 0, 'Regular working hours'),
+    (14, '111', '111.0202', 0, 4, 0, 0, 3, 4, 0, 'Regular working hours'),
+    (14, '111', '111.0201', 0, 8, 8, 8, 8, 8, 0, 'Regular working hours'),
+    (15, '111', '111.0202', 2, 0, 8, 0, 2, 2, 0, 'Regular working hours'),
+    (15, '111', '111.0201', 2, 8, 8, 8, 8, 8, 0, 'Regular working hours'),
+
+        -- Timesheet for employee 4
+    (16, '111', '111.0201', 8, 8, 8, 8, 8, 8, 0, 'Regular working hours'),
+    (16, '111', '111.0202', 3, 1, 0, 2, 2, 7, 0, 'Regular working hours'),
+    (17, '111', '111.0201', 0, 6, 8, 5, 8, 8, 0, 'Regular working hours'),
+    (17, '111', '111.03', 0, 3, 2, 5, 6, 2, 0, 'Regular working hours'),
+    (18, '111', '111.0201', 0, 8, 8, 5, 3, 8, 0, 'Regular working hours'),
+    (18, '111', '111.03', 1, 1, 1, 1, 3, 1, 0, 'Regular working hours'),
+    (19, '111', '111.0201', 2, 8, 8, 5, 8, 8, 0, 'Regular working hours'),
+    (19, '111', '111.023', 1, 1, 1, 1, 2, 1, 0, 'Regular working hours');
 
 -- Populating Project data
 INSERT INTO Project (projectId, createdDate, modifiedDate, createdBy, modifiedBy,
                      projectName, projectDescription, projectStatus, budget)
 VALUES
-    ('111', '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 'ProjectA1', 'This is database requirement', 'OPEN', 1000000),
+    ('111', '2021-01-01', '2021-01-01', 'Betty Nguyen', 'Betty Nguyen', 'UWU Tech', 'uwufufu mvp', 'OPEN', 1000000),
     ('112', '2021-01-01', '2021-01-01', 'Jake Walker', 'Jake Walker', 'ProjectB', 'React requirement', 'OPEN', 200000000),
     ('140', '2021-01-01', '2021-01-01', 'Zackery Aneurin', 'Zackery Aneurin', 'ProjectC', 'JSF requirement', 'CLOSED', 3000000),
     ('322', '2021-01-01', '2021-01-01', 'Richie Houston', 'Richie Houston', 'ProjectD', 'JSF requirement', 'CLOSED', 300000000),
@@ -480,13 +518,26 @@ VALUES
     (45, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (46, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
     (47, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100),
-    (48, '2021-01-01', '2021-01-01', 'SA SA', 'SA SA', 100, 100, 100, 100, 100, 100, 100, 100);
+    (48, '2024-03-01', '2024-03-01', 'Jake Walker', 'Jake Walker', 0, 0, 0, 0, 0, 0, 50, 0),
+    (49, '2024-03-06', '2024-03-06', 'Jake Walker', 'Jake Walker', 0, 0, 0, 0, 0, 0, 40, 0),
+    (50, '2024-03-13', '2024-03-13', 'Jake Walker', 'Jake Walker', 0, 0, 0, 0, 0, 0, 30, 0),
+    (51, '2024-03-20', '2024-03-20', 'Jake Walker', 'Jake Walker', 0, 0, 0, 0, 0, 0, 20, 0),
+    (52, '2024-03-27', '2024-03-27', 'Jake Walker', 'Jake Walker', 0, 0, 0, 0, 0, 0, 15, 0),
+    (53, '2024-03-01', '2024-03-01', 'Betty Nguyen', 'Betty Nguyen', 0, 0, 0, 0, 0, 0, 55, 0),
+    (54, '2024-03-01', '2024-03-01', 'Betty Nguyen', 'Betty Nguyen', 0, 0, 0, 0, 0, 0, 40, 0),
+    (55, '2024-04-04', '2024-04-04', 'Jake Walker', 'Jake Walker', 0, 0, 0, 0, 0, 0, 5, 0),
+    (56, '2024-03-01', '2024-03-01', 'Betty Nguyen', 'Betty Nguyen', 0, 0, 0, 5, 0, 0, 10, 0),
+    (57, '2024-03-01', '2024-03-01', 'Betty Nguyen', 'Betty Nguyen', 0, 0, 0, 5, 0, 0, 10, 0);
 
 -- Populating WorkPackage data
 INSERT INTO WorkPackage (workPackageId, workPackageDescription, createdDate, modifiedDate, createdBy, modifiedBy,
                          projectId, parentWorkPackageId, wpStatus)
 VALUES
-    ('111.01', 'Description of work pacakge 111.01', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, '111', NULL, 'OPEN'),
+    ('111.01', 'Requirements capture', '2024-03-01', '2021-01-01', 'Betty Nguyen', NULL, '111', NULL, 'OPEN'),
+    ('111.02', 'Design and ideation', '2024-03-01', '2021-01-01', 'Betty Nguyen', NULL, '111', NULL, 'OPEN'),
+    ('111.0201', 'Wireframing', '2024-03-01', '2021-01-01', 'Betty Nguyen', NULL, '111', '111.02', 'OPEN'),
+    ('111.0202', 'User surveys and testing', '2024-03-02', '2021-01-01', 'Betty Nguyen', NULL, '111', '111.02', 'OPEN'),
+    ('111.03', 'User surveys and testing', '2021-01-01', '2021-01-01', 'Betty Nguyen', NULL, '111', NULL, 'OPEN'),
     ('112.01', 'Description of work pacakge 112.01', '2021-01-01', '2021-01-01', NULL, NULL, '112', NULL, 'OPEN'),
     ('140.01', 'Description of work pacakge C1', '2021-01-01', '2021-01-01', NULL, NULL, '140', NULL, 'OPEN'),
     ('322.01', 'Description of work pacakge D1', '2021-01-01', '2021-01-01', NULL, NULL, '322', NULL, 'OPEN'),
@@ -547,7 +598,12 @@ VALUES
     ('267.01', 37),
     ('189.01', 38),
     ('550.01', 39),
-    ('550.0101', 46);
+    ('550.0101', 46),
+    ('111.0201', 49),
+    ('111.0201', 51),
+    ('111.0201', 52),
+    ('111.0201', 55);
+
 
 -- Populating WorkPackageBudget data
 INSERT INTO WorkPackageBudget (workPackageId, personDayId)
@@ -567,7 +623,11 @@ VALUES
     ('267.01', 40),
     ('189.01', 41),
     ('550.01', 42),
-    ('550.0101', 47);
+    ('111.0201', 53),
+    ('111.0202', 54),
+    ('550.0101', 47),
+    ('111.03', 56),
+    ('111.02', 57);
 
 
 -- Populating WorkPackageInitialEstimate data
@@ -588,4 +648,4 @@ VALUES
     ('267.01', 43),
     ('189.01', 44),
     ('550.01', 45),
-    ('550.0101', 48);
+    ('111.0201', 48);
