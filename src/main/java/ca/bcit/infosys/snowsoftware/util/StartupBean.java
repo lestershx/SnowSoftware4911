@@ -10,12 +10,20 @@ import org.mindrot.jbcrypt.BCrypt;
 
 import java.util.List;
 
-
+/**
+ * Used to hash passwords on initial deployment of the application.
+ *
+ * @author Brandon Chan
+ * @version 1.0
+ */
 @Singleton
 @Startup
 public class StartupBean {
 
-    private boolean initialized = false;
+    /**
+     * Whether the application has been initialized.
+     */
+    private boolean initialized;
 
     /**
      * The employeeEntityManager variable is an instance of the
@@ -25,18 +33,21 @@ public class StartupBean {
     @Inject
     private EmployeeEntityManager employeeEntityManager;
 
-//    @PostConstruct
-//    public void hashSeedUsersPasswords() {
-//        if (!initialized) {
-//            List<Employee> employees = employeeEntityManager.getAllEmployees();
-//
-//            for(Employee emp : employees) {
-//                String unhashed = emp.getPassword();
-//                String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
-//                emp.setPassword(hashed);
-//                employeeEntityManager.merge(emp);
-//                initialized = true;
-//            }
-//        }
-//    }
+    /**
+     * Hashes passwords of Employees.
+     */
+    @PostConstruct
+    public void hashSeedUsersPasswords() {
+        if (!initialized) {
+            List<Employee> employees = employeeEntityManager.getAllEmployees();
+
+            for (Employee emp : employees) {
+                String unhashed = emp.getPassword();
+                String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
+                emp.setPassword(hashed);
+                employeeEntityManager.merge(emp);
+                initialized = true;
+            }
+        }
+    }
 }

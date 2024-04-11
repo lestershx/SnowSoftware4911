@@ -36,7 +36,8 @@
       </div>
       <!-- Enter Passphrase to Sign Label -->
       <h:outputLabel for="passphrase"
-                     value="#{msgs.enterPassphrase}" rendered="#{not TimesheetData.checkApproval()}"/>
+                     value="#{msgs.enterPassphrase}" rendered="#{not TimesheetData.checkApproval()
+                      and TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}"/>
       <!-- Flextime Hours -->
       <div>
         <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
@@ -45,7 +46,8 @@
       </div>
       <!-- Enter Passphrase to Sign -->
       <div>
-        <h:panelGroup rendered="#{not TimesheetData.isEditMode() and not TimesheetData.checkApproval()}">
+        <h:panelGroup rendered="#{not TimesheetData.isEditMode() and not TimesheetData.checkApproval()
+        and TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}">
           <p:password id="passphrase"
                       value="#{TimesheetData.passphrase}">
           </p:password>
