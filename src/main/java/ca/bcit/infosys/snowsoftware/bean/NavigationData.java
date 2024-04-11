@@ -154,9 +154,9 @@ public class NavigationData implements Serializable {
      */
     @PostConstruct
     public void init() {
-        this.isListVisible = false;
+        this.isListVisible = true;
         this.isEmployeeListVisible = false;
-        this.isProjectListVisible = false;
+        this.isProjectListVisible = true;
         this.isApproveTimesheetListVisible = false;
         this.isReportVisible = false;
         this.isWeeklyReportVisible = false;
@@ -168,6 +168,8 @@ public class NavigationData implements Serializable {
      * Updates the nav menu links based on the current user's role.
      */
     private void toggleMenuLinks() {
+        isListVisible = true;
+        isProjectListVisible = true;
         if (employeeData.getCurrentEmployee() != null) {
             if (employeeData.getCurrentEmployee().isSystemAdmin()) {
                 toggleAdminView();
