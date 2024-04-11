@@ -13,7 +13,7 @@
         <p:panelGrid columns="2" id="editWorkPackageContent">
             <h:panelGroup>
                 <!-- Work Package ID -->
-                <div class="flex justify-content-between align-items-center">
+                <div class="flex justify-content-between align-items-center my-2">
                     <p:outputLabel for="workPackageId"
                                    value="#{msgs.workPackageID}"
                     />
@@ -23,7 +23,7 @@
                     />
                 </div>
                 <!-- Work Package Name -->
-                <div class="flex justify-content-between align-items-center">
+                <div class="flex justify-content-between align-items-center my-2">
                     <p:outputLabel for="projectId"
                                    value="#{msgs.projectID}"/>
                     <p:inputText id="projectId"
@@ -31,7 +31,7 @@
                                  readonly="true"/>
                 </div>
                 <!-- Project Name -->
-                <div class="flex justify-content-between align-items-center">
+                <div class="flex justify-content-between align-items-center my-2">
                     <p:outputLabel for="projectName"
                                    value="#{msgs.wpProjectName}"/>
                     <p:inputText id="projectName"
@@ -39,7 +39,7 @@
                                  readonly="true"/>
                 </div>
                 <!-- Parent Work Package Name -->
-                <div class="flex justify-content-between align-items-center">
+                <div class="flex justify-content-between align-items-center my-2">
                     <p:outputLabel for="parentWorkPackageId"
                                    value="#{msgs.parentWPID}"/>
                     <p:inputText id="parentWorkPackageId"
@@ -47,13 +47,11 @@
                                  readonly="true"/>
                 </div>
                 <!-- Responsible Engineer Select -->
-                <div class="flex justify-content-between align-items-center">
+                <div class="flex justify-content-between align-items-center my-2">
                     <p:outputLabel for="engineerSelect"
                                    value="#{msgs.engineer}"/>
                     <p:selectOneMenu id="engineerSelect"
                                      value="#{workPackageFormEdit.selectedEngineerId}">
-                        <f:selectItem itemLabel=""
-                                      itemValue=""/>
                         <f:selectItems
                                 value="#{workPackageFormEdit.engineers}"
                                 var="engineer"
