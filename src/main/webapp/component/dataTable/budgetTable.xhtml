@@ -10,7 +10,7 @@
 <h:body>
     <ui:composition>
         <h:outputText value="#{msgs.estimatedBudget}"/>
-        <p:dataTable id="budgetData" var="row" value="#{budgetData.rows}"
+        <p:dataTable id="budgetData" class="my-2" var="row" value="#{budgetData.rows}"
                      rows="10" editable="true">
             <!-- Column: LabourGrade -->
             <p:column headerText="#{msgs.labourGrade}">

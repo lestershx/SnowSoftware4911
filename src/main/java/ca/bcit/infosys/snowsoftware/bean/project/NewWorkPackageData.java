@@ -170,7 +170,7 @@ public class NewWorkPackageData implements Serializable {
     public void clear() {
         this.projectId = "";
         this.projectName = "";
-        this.selectedEngineerId = 0;
+        this.selectedEngineerId = -1;
         this.selectedEngineer = "";
         this.workPackageId = "";
         this.parentWorkPackageId = "";
@@ -189,14 +189,14 @@ public class NewWorkPackageData implements Serializable {
             this.parentWP = null;
             this.workPackageId = buildId();
             this.projectName = projectData.getCurrentProject().getProjectName();
-            this.selectedEngineerId = engineers.get(0).getEmployeeId();
+            this.selectedEngineerId = -1;
         } else {
             this.parentWP = wp;
             this.workPackageId = buildId();
             this.projectId = wp.getProjectId();
             this.parentWorkPackageId = wp.getWorkPackageId();
             this.projectName = projectData.getCurrentProject().getProjectName();
-            this.selectedEngineerId = engineers.get(0).getEmployeeId();
+            this.selectedEngineerId = -1;
         }
         this.budgetData.init();
     }
