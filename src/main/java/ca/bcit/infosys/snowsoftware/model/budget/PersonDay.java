@@ -379,6 +379,20 @@ public class PersonDay implements Serializable {
         this.dsPersonDays = dsPD;
     }
 
+    /**
+     * Set all PersonDay property to the input's value.
+     * @param pd input person day
+     */
+    public void setAll(PersonDay pd) {
+        this.setDSPersonDays(pd.getDSPersonDays());
+        this.setJSPersonDays(pd.getJSPersonDays());
+        this.setP3PersonDays(pd.getP3PersonDays());
+        this.setP2PersonDays(pd.getP2PersonDays());
+        this.setP4PersonDays(pd.getP4PersonDays());
+        this.setP6PersonDays(pd.getP6PersonDays());
+        this.setP5PersonDays(pd.getP5PersonDays());
+    }
+
     @Override
     public String toString() {
         return "PersonDay{"

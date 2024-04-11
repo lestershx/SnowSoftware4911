@@ -43,12 +43,12 @@ public class NewWorkPackageData implements Serializable {
      */
     @Serial
     private static final long serialVersionUID = 1L;
-    
+
     /**
      * Represents the nubmer 10.
      */
     private static final int TEN = 10;
-    
+
     /**
      * Represents the nubmer 100.
      */
@@ -177,7 +177,7 @@ public class NewWorkPackageData implements Serializable {
         budgetData.init();
         this.parentWP = null;
     }
-    
+
     /**
      * Initializes the new work package form on open.
      */
@@ -200,7 +200,7 @@ public class NewWorkPackageData implements Serializable {
         }
         this.budgetData.init();
     }
-    
+
     /**
      * Constructs the new workpackage id based on existing work packages.
      * @return string - the new work package id.

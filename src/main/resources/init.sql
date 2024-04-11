@@ -148,7 +148,7 @@ CREATE TABLE PersonDay
 DROP TABLE IF EXISTS WorkPackageEstimate;
 CREATE TABLE WorkPackageEstimate
 (
-    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    workPackageId VARCHAR(30) NOT NULL,
     personDayId INT NOT NULL,
     PRIMARY KEY(workPackageId)
 );
@@ -191,9 +191,9 @@ CREATE TABLE WorkPackageInitialEstimate
 DROP TABLE IF EXISTS WorkPackageEstimate;
 CREATE TABLE WorkPackageEstimate
 (
-    workPackageId VARCHAR(30) NOT NULL UNIQUE,
+    workPackageId VARCHAR(30) NOT NULL,
     personDayId INT NOT NULL,
-    PRIMARY KEY(workPackageId)
+    PRIMARY KEY(workPackageId, personDayId)
 );
 
 -- CREATE TABLE PUBLIC_KEY_INFO --
@@ -209,6 +209,22 @@ CREATE TABLE PublicKeyInfo
             REFERENCES Employee(employeeId)
             ON DELETE CASCADE
             ON UPDATE CASCADE
+);
+
+-- CREATE TABLE WORK_PACKAGE_STATUS_REPORT
+DROP TABLE IF EXISTS WorkPackageStatusReport;
+CREATE TABLE WorkPackageStatusReport
+(
+    workPackageStatusReportId INT NOT NULL UNIQUE AUTO_INCREMENT,
+    workPackageId VARCHAR(30) NOT NULL,
+    reportStartDate DATE,
+    reportEndDate DATE,
+    responsibleEngineerId VARCHAR(70),
+    workAccomplishedDescription VARCHAR(300),
+    workPlannedDescription VARCHAR(300),
+    currentProblemDescription VARCHAR(300),
+    futureProblemDescription VARCHAR(300),
+    PRIMARY KEY (workPackageStatusReportId)
 );
 
 -- Adding foreign keys
@@ -267,6 +283,9 @@ ALTER TABLE WorkPackageBudget
     ADD CONSTRAINT fk_WorkPackageBudget_WorkPackage
         FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
+ALTER TABLE WorkPackageStatusReport
+    ADD CONSTRAINT fk_WorkPackageStatusReport_WorkPackage
+        FOREIGN KEY (workPackageId) REFERENCES WorkPackage(workPackageId) ON UPDATE CASCADE;
 
 -- Populating labourGradeRate data
 INSERT INTO LabourGradeRate (labourGradeId, labourGrade, rate)
