@@ -11,36 +11,39 @@
             <p:panelGrid columns="2" id="workPackageContent">
                 <h:panelGroup>
                     <!-- Work Package ID -->
-                    <div class="flex justify-content-between align-items-center">
+                    <div class="flex justify-content-between align-items-center my-2">
                         <p:outputLabel for="workPackageId" value="#{msgs.workPackageID}" />
                         <p:inputText id="workPackageId" value="#{workPackageForm.workPackageId}" readonly="true" />
                     </div>
                     <!-- Work Package Name -->
-                    <div class="flex justify-content-between align-items-center">
+                    <div class="flex justify-content-between align-items-center my-2">
                         <p:outputLabel for="projectId" value="#{msgs.projectID}" />
                         <p:inputText id="projectId" value="#{workPackageForm.projectId}" readonly="true" />
                     </div>
                     <!-- Project Name -->
-                    <div class="flex justify-content-between align-items-center">
+                    <div class="flex justify-content-between align-items-center my-2">
                         <p:outputLabel for="projectName" value="#{msgs.wpProjectName}" />
                         <p:inputText id="projectName" value="#{workPackageForm.projectName}" readonly="true" />
                     </div>
                     <!-- Parent Work Package Name -->
-                    <div class="flex justify-content-between align-items-center">
+                    <div class="flex justify-content-between align-items-center my-2">
                         <p:outputLabel for="parentWorkPackageId" value="#{msgs.parentWPID}" />
                         <p:inputText id="parentWorkPackageId" value="#{workPackageForm.parentWorkPackageId}"
                             readonly="true" />
                     </div>
                     <!-- Responsible Engineer Select -->
-                    <div class="flex justify-content-between align-items-center">
+                    <div class="flex justify-content-between align-items-center my-2">
                         <p:outputLabel for="engineerSelect" value="#{msgs.engineer}" />
-                        <p:selectOneMenu id="engineerSelect" value="#{workPackageForm.selectedEngineerId}">
+                        <p:selectOneMenu id="engineerSelect" value="#{workPackageForm.selectedEngineerId}" 
+                                         required="true" requiredMessage="#{msgs.noResponsibleEngineer}">
+                            <p:ajax event="change" update="@this engineerSelectMessage" />
                             <f:selectItem itemLabel="" itemValue="" />
                             <f:selectItems value="#{workPackageForm.engineers}" var="engineer"
                                 itemValue="#{engineer.employeeId}"
                                 itemLabel="#{engineer.employeeId} #{engineer.firstName} #{engineer.lastName}" />
                         </p:selectOneMenu>
                     </div>
+                    <p:message id="engineerSelectMessage" for="engineerSelect" styleClass="error-message"/>
                 </h:panelGroup>
                 <h:panelGroup>
                     <!-- BudgetTable -->
@@ -63,7 +66,7 @@
                                 rendered="#{empty workPackageForm.workPackageId}" />
                             <!-- Save button -->
                             <!-- Create button -->
-                            <p:commandButton value="#{msgs.save}" update="@form" action="#{workPackageForm.saveAction()}"
+                            <p:commandButton value="#{msgs.save}" update="@form:engineerSelect @form:engineerSelectMessage" action="#{workPackageForm.saveAction()}"
                                 rendered="#{not empty workPackageForm.workPackageId}" />
                             <span style="margin-right: 5px;" />
                             <!-- Cancel button -->

@@ -140,7 +140,7 @@ public class EditWorkPackageData implements Serializable {
      */
     public void clear() {
         projectId = "";
-        selectedEngineerId = 0;
+        selectedEngineerId = -1;
         selectedEngineer = "";
         workPackageId = "";
         parentWorkPackageId = "";
