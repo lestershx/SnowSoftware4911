@@ -81,7 +81,7 @@
           </p:column>
           <!-- Reject Timesheet-->
           <p:column width="20">
-            <p:commandButton styleClass="white-icon"
+            <p:commandButton styleClass="white-icon secondary-button"
                              value="#{msgs.denyTimesheetHeader}" icon="pi pi-times bold-icon"
                              process="@this" oncomplete="PF('rejectTimesheetDialog').show()">
               <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
