@@ -303,7 +303,7 @@ INSERT INTO Employee (employeeId, firstName, lastName, username, password, labou
                       flexDays, vacationDays, isHumanResource, isSystemAdmin, isArchived,
                       supervisorId, encryptedPrivateKey, salt)
 VALUES
-    (1, 'Betty', 'Nguyen', 'uwu', 'password', 7, 1.5, 2.3, false, false, false,
+    (1, 'Betty', 'Nguyen', 'supervisor', 'password', 7, 1.5, 2.3, false, false, false,
      NULL, NULL, NULL),
     (2, 'Jake', 'Walker', 'jake', 'password', 1, 3.0, 11.0, false, false, false,
      NULL, NULL, NULL),
@@ -316,7 +316,7 @@ VALUES
     (9, 'SA', 'SA', 'SA', 'password', 1, 5.3, 11.1, false, true, false, NULL, NULL, NULL),
     (10, 'HR', 'HR', 'HR', 'test', 1, 5.3, 11.1, true, false, false, NULL, NULL, NULL),
     (11, 'HR2', 'HR2', 'HR2', 'password', 1, 3.3, 4.4, true, false, false, NULL, NULL, NULL),
-    (12, 'archiveTest', 'archiveTest', 'archiveTest', 'password', 1, 3.3, 4.4, false, false, true, NULL, NULL, NULL);
+    (12, 'archiveTest', 'archived_employee', 'archiveTest', 'password', 1, 3.3, 4.4, false, false, true, NULL, NULL, NULL);
 
 -- Setting all employee's supervisor to be 'HR'
 UPDATE Employee
