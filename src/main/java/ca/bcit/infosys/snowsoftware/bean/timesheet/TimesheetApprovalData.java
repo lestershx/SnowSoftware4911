@@ -32,7 +32,8 @@ import java.util.Set;
  * The TimesheetApprovalData class handles data CRUD operations
  * and provides methods for approving Employees' timesheets.
  *
- * @author Betty Nguyen, Lester Shun, Izabelle Datayan
+ * @author Betty Nguyen, Lester Shun, Stanley Chow, Izabelle Datayan,
+ *         Amedeo Romano
  * @version 1.0
  */
 @Named("TimesheetApprovalData")
@@ -448,19 +449,19 @@ public class TimesheetApprovalData implements Serializable {
      * timesheet approver(s).
      */
     public void assignTimesheetApprovers() {
-        for (Employee employee : employeeData.getCurrentEmployee().getSubordinates()){
-            System.out.println("subordinate: " + employee);
-        }
-
         resetAssignedEmployees(subordinate);
         List<Employee> employeesToAdd = timesheetApprovers.getTarget();
-        for (Employee employee : employeesToAdd){
-            System.out.println("employeesToAddList: " + employee);
+        List<Employee> employeesToRemove = timesheetApprovers.getSource();
+
+        for (Employee e : employeesToRemove) {
+            employeeEntityManager.unassignTimesheetApprover(e.getEmployeeId(), subordinate.getEmployeeId());
         }
+
         Set<Employee> newTimesheetApprovers = new HashSet<>();
 
         for (Employee e : employeesToAdd) {
             newTimesheetApprovers.add(e);
+            employeesSource.remove(e);
         }
 
         // convert the target list to a set and set timesheet approvers
@@ -471,6 +472,16 @@ public class TimesheetApprovalData implements Serializable {
             employeeData.assignTimesheetApprover(e, subordinate);
         }
 
+        // add removed timesheet approver back to source list
+        for (Employee e : employeesToRemove) {
+            if (!employeesSource.contains(e)) {
+                employeesSource.add(e);
+            }
+        }
+
+        employeesSource.add(subordinate);
+        employeesSource.remove(employeeData.getCurrentEmployee());
+
         setShowPicklist(false);
     }
 
@@ -480,12 +491,13 @@ public class TimesheetApprovalData implements Serializable {
      * Sets the picklist to be rendered.
      */
     public void renderPicklist() {
-        List<Employee> approversTarget = employeeEntityManager.
-            getApproversAssignedToEmployee(subordinate.getEmployeeId());
-        timesheetApprovers.setSource(employeeData.
-            filterUnassignedTimesheetApprovers(subordinate.getEmployeeId()));
-        timesheetApprovers.setTarget(approversTarget);
+        timesheetApprovers.setTarget(employeeEntityManager.
+            getApproversAssignedToEmployee(subordinate.getEmployeeId()));
+
+        if (employeesSource.contains(subordinate)) {
+            employeesSource.remove(subordinate);
+        }
+
         showPicklist = true;
-        employeesSource.remove(subordinate);
     }
 }

@@ -44,7 +44,8 @@
               <div class="flex flex-row-reverse custom-button">
                 <p:commandButton value="#{msgs.next}"
                                  action="#{TimesheetApprovalData.renderPicklist()}"
-                                 update="advancedDelegateTimesheetApproverDialog @form" ajax="true" process="@this"/>
+                                 update="advancedDelegateTimesheetApproverDialog delegateTimesheetApproverPicklist @form"
+                                 ajax="true" process="@this"/>
               </div>
             </p:dialog>
             <p:dialog header="#{msgs.EditTimesheetApprovers}" id="delegateTimesheetApproverPicklist"
