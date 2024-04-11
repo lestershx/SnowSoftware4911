@@ -281,6 +281,7 @@ public class TimesheetData implements Serializable {
     public String addTimesheet(Employee employee) {
         currentTimesheet = new Timesheet();
         currentTimesheet.setEmployee(employee);
+        currentTimesheet.setEmployeeId(employee.getEmployeeId());
 
         // persist to db
         timesheetEntityManager.persist(currentTimesheet);
