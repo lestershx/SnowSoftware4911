@@ -34,20 +34,29 @@
               value="#{TimesheetData.currentTimesheet.overtime}"/>
         </h:panelGroup>
       </div>
-      <!-- Enter Passphrase to Sign Label -->
-      <h:outputLabel for="passphrase"
-                     value="#{msgs.enterPassphrase}" rendered="#{not TimesheetData.checkApproval()
-                      and TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}"/>
+
+      <!-- Approval Status -->
+      <div>
+        <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
+        <h:outputText
+            value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
+      </div>
+
       <!-- Flextime Hours -->
       <div>
         <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
         <h:outputText
             value="#{TimesheetData.currentTimesheet.flextime}"/>
       </div>
-      <!-- Enter Passphrase to Sign -->
+
       <div>
         <h:panelGroup rendered="#{not TimesheetData.isEditMode() and not TimesheetData.checkApproval()
         and TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}">
+          <!-- Enter Passphrase to Sign Label -->
+          <h:outputLabel for="passphrase"
+                         value="#{msgs.enterPassphrase}" rendered="#{not TimesheetData.checkApproval()
+                      and TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}"/>
+          <br/>
           <p:password id="passphrase"
                       value="#{TimesheetData.passphrase}">
           </p:password>
@@ -59,12 +68,26 @@
                            (TimesheetData.currentTimesheet)}"
                            ajax="false"/>
         </h:panelGroup>
-      </div>
-      <!-- Approval Status -->
-      <div>
-        <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
-        <h:outputText
-            value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
+        <h:panelGroup rendered="#{not TimesheetData.checkApproval()
+        and not TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}">
+          <p:column width="20">
+            <p:commandButton
+                value="#{msgs.approveTimesheetHeader}"
+                styleClass="white-icon"
+                icon="pi pi-check bold-icon"
+                process="@this" oncomplete="PF('approveTimesheetDialog').show()">
+              <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
+            </p:commandButton>
+          </p:column>
+          <!-- Reject Timesheet-->
+          <p:column width="20">
+            <p:commandButton styleClass="white-icon"
+                             value="#{msgs.denyTimesheetHeader}" icon="pi pi-times bold-icon"
+                             process="@this" oncomplete="PF('rejectTimesheetDialog').show()">
+              <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
+            </p:commandButton>
+          </p:column>
+        </h:panelGroup>
       </div>
     </div>
   </ui:composition>
