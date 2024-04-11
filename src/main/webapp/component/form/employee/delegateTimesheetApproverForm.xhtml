@@ -22,8 +22,9 @@
                 icon="pi pi-user-edit"
                 styleClass="white-icon"
                 value="#{msgs.EditTimesheetApprovers}"
-                type="button"
-                onclick="PF('delegateTimesheetApproverDialog').show();"
+                action="#{TimesheetApprovalData.resetSubordinate()}"
+                ajax="true" process="@this"
+                update="advancedDelegateTimesheetApproverDialog delegateTimesheetApproverPicklist @form"
                 rendered="#{EmployeeData.isSupervisor()}"/>
             <p:dialog header="#{msgs.EditTimesheetApprovers}" id="delegateTimesheetApproverDialog"
                       widgetVar="delegateTimesheetApproverDialog" modal="true">

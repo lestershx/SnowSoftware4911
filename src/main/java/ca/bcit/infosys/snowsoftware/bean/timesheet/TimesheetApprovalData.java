@@ -17,6 +17,7 @@ import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
+import org.primefaces.PrimeFaces;
 import org.primefaces.model.DualListModel;
 
 import java.io.Serial;
@@ -151,6 +152,7 @@ public class TimesheetApprovalData implements Serializable {
     public void setShowPicklist(boolean showPicklist) {
         this.showPicklist = showPicklist;
     }
+
     /**
      * Gets the subordinate.
      *
@@ -454,7 +456,8 @@ public class TimesheetApprovalData implements Serializable {
         List<Employee> employeesToRemove = timesheetApprovers.getSource();
 
         for (Employee e : employeesToRemove) {
-            employeeEntityManager.unassignTimesheetApprover(e.getEmployeeId(), subordinate.getEmployeeId());
+            employeeEntityManager.unassignTimesheetApprover(
+                e.getEmployeeId(), subordinate.getEmployeeId());
         }
 
         Set<Employee> newTimesheetApprovers = new HashSet<>();
@@ -481,7 +484,6 @@ public class TimesheetApprovalData implements Serializable {
 
         employeesSource.add(subordinate);
         employeesSource.remove(employeeData.getCurrentEmployee());
-
         setShowPicklist(false);
     }
 
@@ -493,11 +495,38 @@ public class TimesheetApprovalData implements Serializable {
     public void renderPicklist() {
         timesheetApprovers.setTarget(employeeEntityManager.
             getApproversAssignedToEmployee(subordinate.getEmployeeId()));
-
+        timesheetApprovers.setSource(employeesSource);
         if (employeesSource.contains(subordinate)) {
             employeesSource.remove(subordinate);
         }
+        employeesSource.remove(employeeData.getCurrentEmployee());
 
         showPicklist = true;
+    }
+
+    /**
+     * Resets employee source and target list based on the
+     * selected subordinate.
+     */
+    public void resetSubordinate() {
+        employeesSource.clear();
+        employeesSource = employeeData.getAllActiveEmployees();
+
+        if (subordinate != null) {
+            for (Employee e : employeeEntityManager.
+                getApproversAssignedToEmployee(subordinate.getEmployeeId())) {
+                employeesSource.remove(e);
+            }
+        }
+
+        // update list of subordinates
+        subordinates.clear();
+        subordinates = employeeData.
+            getEmployeeActiveSubordinates(employeeData.
+                getCurrentEmployee());
+
+        PrimeFaces.current().executeScript(
+            "PF('delegateTimesheetApproverDialog').show(); "
+                + "PF('delegateTimesheetApproverPicklist').hide()");
     }
 }
