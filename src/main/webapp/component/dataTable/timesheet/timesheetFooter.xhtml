@@ -75,18 +75,46 @@
                 value="#{msgs.approveTimesheetHeader}"
                 styleClass="white-icon"
                 icon="pi pi-check bold-icon"
-                process="@this" oncomplete="PF('approveTimesheetDialog').show()">
-              <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
+                process="@this" oncomplete="PF('approveTimesheetDialogTimesheetView').show()">
+              <f:setPropertyActionListener value="#{TimesheetData.currentTimesheet.timesheetId}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
             </p:commandButton>
           </p:column>
           <!-- Reject Timesheet-->
           <p:column width="20">
             <p:commandButton styleClass="white-icon secondary-button"
                              value="#{msgs.denyTimesheetHeader}" icon="pi pi-times bold-icon"
-                             process="@this" oncomplete="PF('rejectTimesheetDialog').show()">
-              <f:setPropertyActionListener value="#{ts}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
+                             process="@this" oncomplete="PF('rejectTimesheetDialogTimesheetView').show()">
+              <f:setPropertyActionListener value="#{TimesheetData.currentTimesheet.timesheetId}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
             </p:commandButton>
           </p:column>
+
+
+          <h:form>
+            <p:confirmDialog widgetVar="approveTimesheetDialogTimesheetView" showEffect="fade" width="350"
+                             message="#{msgs.approveTimesheetQuestion}" header="#{msgs.approveTimesheetHeader}" severity="warn">
+              <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
+                               action="#{TimesheetApprovalData.approveTimesheet(TimesheetData.currentTimesheet)}"
+                               oncomplete="PF('approveTimesheetDialogTimesheetView').hide()"
+                               ajax="false"/>
+              <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
+                               icon="pi pi-times"
+                               onclick="PF('approveTimesheetDialogTimesheetView').hide()"/>
+            </p:confirmDialog>
+
+            <p:confirmDialog widgetVar="rejectTimesheetDialogTimesheetView" showEffect="fade" width="350"
+                             message="#{msgs.rejectTimesheetQuestion}"
+                             header="#{msgs.rejectTimesheetHeader}" severity="warn">
+              <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
+                               actionListener="#{TimesheetApprovalData.rejectTimesheet(TimesheetData.currentTimesheet)}"
+                               process="@form"
+                               oncomplete="PF('rejectTimesheetDialogTimesheetView').hide()"
+                               ajax="false"/>
+              <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
+                               icon="pi pi-times"
+                               onclick="PF('rejectTimesheetDialogTimesheetView').hide()"/>
+            </p:confirmDialog>
+          </h:form>
+
         </h:panelGroup>
       </div>
     </div>
