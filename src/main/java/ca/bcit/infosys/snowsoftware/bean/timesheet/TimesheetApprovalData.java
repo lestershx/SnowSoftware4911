@@ -364,7 +364,7 @@ public class TimesheetApprovalData implements Serializable {
             }
         }
 
-        return "approveTimesheetList.xhtml?faces-redirect=true";
+        return "/approveTimesheetList.xhtml?faces-redirect=true";
     }
 
     /**
@@ -434,10 +434,8 @@ public class TimesheetApprovalData implements Serializable {
             approveOrRejectTimesheet.
                 setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
             timesheetEntityManager.merge(approveOrRejectTimesheet);
-            return "approveTimesheetList.xhtml?faces-redirect=true";
-        } else {
-            return null;
         }
+        return "/approveTimesheetList.xhtml?faces-redirect=true";
     }
 
     /**

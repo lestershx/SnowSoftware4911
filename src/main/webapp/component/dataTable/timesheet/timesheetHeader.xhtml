@@ -8,31 +8,33 @@
 </h:head>
 <h:body>
   <ui:composition>
-    <h:panelGrid columns="6" class="w-8 pb-4">
-      <!-- Employee Name -->
-      <p:outputLabel value="#{msgs.empName}"/>
-      <h:outputText value="#{EmployeeData.currentEmployee.firstName}
+    <h:form>
+      <h:panelGrid columns="6" class="w-8 pb-4">
+        <!-- Employee Name -->
+        <p:outputLabel value="#{msgs.empName}"/>
+        <h:outputText value="#{EmployeeData.currentEmployee.firstName}
       #{EmployeeData.currentEmployee.lastName}"/>
-      <!-- Employee Number -->
-      <p:outputLabel value="#{msgs.empNum}"/>
-      <h:outputText value="#{EmployeeData.currentEmployee.employeeId}"/>
-      <!-- Version Number -->
-      <p:outputLabel value="#{msgs.version}"/>
-      <h:outputText value="#{TimesheetData.currentTimesheet.versionId}"/>
-      <!-- Week Number -->
-      <p:outputLabel value="#{msgs.weekNum}"/>
-      <h:outputText value="#{TimesheetData.currentTimesheet.getWeekNumber()}"/>
-      <!-- Week Ending -->
-      <p:outputLabel value="#{msgs.weekEnd}"/>
-      <h:outputText rendered="#{not TimesheetData.editMode}" disabled="#{TimesheetData.editMode}"
-                    value="#{TimesheetData.currentTimesheet.endDate}"/>
-      <p:calendar value="#{TimesheetData.currentTimesheet.endDate}" rendered="#{TimesheetData.editMode}"
-                  showOn="button" pattern="yyyy-MM-dd" disabled="#{not TimesheetData.editMode}"/>
-      <p:commandButton value="#{msgs.newRow}"
+        <!-- Employee Number -->
+        <p:outputLabel value="#{msgs.empNum}"/>
+        <h:outputText value="#{EmployeeData.currentEmployee.employeeId}"/>
+        <!-- Version Number -->
+        <p:outputLabel value="#{msgs.version}"/>
+        <h:outputText value="#{TimesheetData.currentTimesheet.versionId}"/>
+        <!-- Week Number -->
+        <p:outputLabel value="#{msgs.weekNum}"/>
+        <h:outputText value="#{TimesheetData.currentTimesheet.getWeekNumber()}"/>
+        <!-- Week Ending -->
+        <p:outputLabel value="#{msgs.weekEnd}"/>
+        <h:outputText rendered="#{not TimesheetData.editMode}" disabled="#{TimesheetData.editMode}"
+                      value="#{TimesheetData.currentTimesheet.endDate}"/>
+        <p:calendar value="#{TimesheetData.currentTimesheet.endDate}" rendered="#{TimesheetData.editMode}"
+                    showOn="button" pattern="yyyy-MM-dd" disabled="#{not TimesheetData.editMode}"/>
+        <p:commandButton value="#{msgs.newRow}"
                          update="timesheetForm"
                          action="#{TimesheetData.addNewRow()}"
                          rendered="#{TimesheetData.editMode}"/>
-    </h:panelGrid>
+      </h:panelGrid>
+    </h:form>
   </ui:composition>
 </h:body>
 </html>

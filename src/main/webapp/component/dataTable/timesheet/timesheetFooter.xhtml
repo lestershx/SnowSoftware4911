@@ -10,114 +10,116 @@
   <h:outputStylesheet library="css" name="navigationBar.css"/>
 </h:head>
 <h:body>
-
   <ui:composition>
-    <p:growl id="growl" showDetail="true" keepAlive="7000"
-             severity="error, fatal"/>
-    <!-- Overtime, flex, passphrase, and Approval Status -->
-    <div class="timesheet-footer-container pt-4">
-      <!-- Overtime Hours -->
-      <div>
-        <h:outputLabel for="overtimeHours"
-                       value="#{msgs.overtime}#{msgs.semicolon}"/>
-        <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
-          <p:inputText id="overtimeHours"
-                       value="#{TimesheetData.currentTimesheet.overtime}">
-            <f:validateDoubleRange minimum="0" maximum="128.0"/>
-            <f:ajax event="change"
-                    execute="@this"
-                    render="@this"/>
-          </p:inputText>
-        </h:panelGroup>
-        <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
+    <h:form>
+      <p:growl id="growl" showDetail="true" keepAlive="7000"
+               severity="error, fatal"/>
+      <!-- Overtime, flex, passphrase, and Approval Status -->
+      <div class="timesheet-footer-container pt-4">
+        <!-- Overtime Hours -->
+        <div>
+          <h:outputLabel for="overtimeHours"
+                         value="#{msgs.overtime}#{msgs.semicolon}"/>
+          <h:panelGroup rendered="#{TimesheetData.isEditMode()}">
+            <p:inputText id="overtimeHours"
+                         value="#{TimesheetData.currentTimesheet.overtime}">
+              <f:validateDoubleRange minimum="0" maximum="128.0"/>
+              <f:ajax event="change"
+                      execute="@this"
+                      render="@this"/>
+            </p:inputText>
+          </h:panelGroup>
+          <h:panelGroup rendered="#{not TimesheetData.isEditMode()}">
+            <h:outputText
+                value="#{TimesheetData.currentTimesheet.overtime}"/>
+          </h:panelGroup>
+        </div>
+
+        <!-- Approval Status -->
+        <div>
+          <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
           <h:outputText
-              value="#{TimesheetData.currentTimesheet.overtime}"/>
-        </h:panelGroup>
-      </div>
+              value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
+        </div>
 
-      <!-- Approval Status -->
-      <div>
-        <h:outputLabel value="#{msgs.approvalStatus}#{msgs.semicolon}"/>
-        <h:outputText
-            value="#{TimesheetData.currentTimesheet.approvalStatus}"/>
-      </div>
+        <!-- Flextime Hours -->
+        <div>
+          <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
+          <h:outputText
+              value="#{TimesheetData.currentTimesheet.flextime}"/>
+        </div>
 
-      <!-- Flextime Hours -->
-      <div>
-        <h:outputLabel value="#{msgs.flex}#{msgs.semicolon}"/>
-        <h:outputText
-            value="#{TimesheetData.currentTimesheet.flextime}"/>
-      </div>
-
-      <div>
-        <h:panelGroup rendered="#{not TimesheetData.isEditMode() and not TimesheetData.checkApproval()
+        <div>
+          <h:panelGroup rendered="#{not TimesheetData.isEditMode() and not TimesheetData.checkApproval()
         and TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}">
-          <!-- Enter Passphrase to Sign Label -->
-          <h:outputLabel for="passphrase"
-                         value="#{msgs.enterPassphrase}" rendered="#{not TimesheetData.checkApproval()
+            <!-- Enter Passphrase to Sign Label -->
+            <h:outputLabel for="passphrase"
+                           value="#{msgs.enterPassphrase}" rendered="#{not TimesheetData.checkApproval()
                       and TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}"/>
-          <br/>
-          <p:password id="passphrase"
-                      value="#{TimesheetData.passphrase}">
-          </p:password>
-          <p:commandButton value="#{TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)
+            <br/>
+            <p:password id="passphrase"
+                        value="#{TimesheetData.passphrase}">
+            </p:password>
+            <p:commandButton value="#{TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)
           ? msgs.submitTimesheet : msgs.approveTimesheetHeader}"
-                           update="timesheetForm"
-                           form="timesheetForm"
-                           action="#{TimesheetData.submitTimesheetForApproval
+                             update="timesheetForm"
+                             form="timesheetForm"
+                             action="#{TimesheetData.submitTimesheetForApproval
                            (TimesheetData.currentTimesheet)}"
-                           ajax="false"/>
-        </h:panelGroup>
-        <h:panelGroup rendered="#{not TimesheetData.checkApproval()
+                             ajax="false"/>
+          </h:panelGroup>
+          <h:panelGroup rendered="#{not TimesheetData.checkApproval()
         and not TimesheetData.checkTimesheetOwner(TimesheetData.currentTimesheet)}">
-          <p:column width="20">
-            <p:commandButton
-                value="#{msgs.approveTimesheetHeader}"
-                styleClass="white-icon"
-                icon="pi pi-check bold-icon"
-                process="@this" oncomplete="PF('approveTimesheetDialogTimesheetView').show()">
-              <f:setPropertyActionListener value="#{TimesheetData.currentTimesheet.timesheetId}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
-            </p:commandButton>
-          </p:column>
-          <!-- Reject Timesheet-->
-          <p:column width="20">
-            <p:commandButton styleClass="white-icon secondary-button"
-                             value="#{msgs.denyTimesheetHeader}" icon="pi pi-times bold-icon"
-                             process="@this" oncomplete="PF('rejectTimesheetDialogTimesheetView').show()">
-              <f:setPropertyActionListener value="#{TimesheetData.currentTimesheet.timesheetId}" target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
-            </p:commandButton>
-          </p:column>
+            <p:column width="20">
+              <p:commandButton
+                  value="#{msgs.approveTimesheetHeader}"
+                  styleClass="white-icon"
+                  icon="pi pi-check bold-icon"
+                  process="@this" oncomplete="PF('approveTimesheetDialogTimesheetView').show()">
+                <f:setPropertyActionListener value="#{TimesheetData.currentTimesheet}"
+                                             target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
+              </p:commandButton>
+            </p:column>
+            <!-- Reject Timesheet-->
+            <p:column width="20">
+              <p:commandButton styleClass="white-icon secondary-button"
+                               value="#{msgs.denyTimesheetHeader}" icon="pi pi-times bold-icon"
+                               process="@this" oncomplete="PF('rejectTimesheetDialogTimesheetView').show()">
+                <f:setPropertyActionListener value="#{TimesheetData.currentTimesheet}"
+                                             target="#{TimesheetApprovalData.approveOrRejectTimesheet}"/>
+              </p:commandButton>
+            </p:column>
+          </h:panelGroup>
+        </div>
 
+        <div>
+          <p:confirmDialog widgetVar="approveTimesheetDialogTimesheetView" showEffect="fade" width="350"
+                           message="#{msgs.approveTimesheetQuestion}" header="#{msgs.approveTimesheetHeader}"
+                           severity="warn">
+            <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
+                             action="#{TimesheetApprovalData.approveTimesheet(TimesheetData.currentTimesheet)}"
+                             oncomplete="PF('approveTimesheetDialogTimesheetView').hide()"
+                             ajax="false"/>
+            <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
+                             icon="pi pi-times"
+                             onclick="PF('approveTimesheetDialogTimesheetView').hide()"/>
+          </p:confirmDialog>
 
-          <h:form>
-            <p:confirmDialog widgetVar="approveTimesheetDialogTimesheetView" showEffect="fade" width="350"
-                             message="#{msgs.approveTimesheetQuestion}" header="#{msgs.approveTimesheetHeader}" severity="warn">
-              <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
-                               action="#{TimesheetApprovalData.approveTimesheet(TimesheetData.currentTimesheet)}"
-                               oncomplete="PF('approveTimesheetDialogTimesheetView').hide()"
-                               ajax="false"/>
-              <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
-                               icon="pi pi-times"
-                               onclick="PF('approveTimesheetDialogTimesheetView').hide()"/>
-            </p:confirmDialog>
-
-            <p:confirmDialog widgetVar="rejectTimesheetDialogTimesheetView" showEffect="fade" width="350"
-                             message="#{msgs.rejectTimesheetQuestion}"
-                             header="#{msgs.rejectTimesheetHeader}" severity="warn">
-              <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
-                               actionListener="#{TimesheetApprovalData.rejectTimesheet(TimesheetData.currentTimesheet)}"
-                               process="@form"
-                               oncomplete="PF('rejectTimesheetDialogTimesheetView').hide()"
-                               ajax="false"/>
-              <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
-                               icon="pi pi-times"
-                               onclick="PF('rejectTimesheetDialogTimesheetView').hide()"/>
-            </p:confirmDialog>
-          </h:form>
-
-        </h:panelGroup>
+          <p:confirmDialog widgetVar="rejectTimesheetDialogTimesheetView" showEffect="fade" width="350"
+                           message="#{msgs.rejectTimesheetQuestion}"
+                           header="#{msgs.rejectTimesheetHeader}" severity="warn">
+            <p:commandButton value="#{msgs.yes}" icon="pi pi-check"
+                             action="#{TimesheetApprovalData.rejectTimesheet(TimesheetData.currentTimesheet)}"
+                             process="@form"
+                             oncomplete="PF('rejectTimesheetDialogTimesheetView').hide()"
+                             ajax="false"/>
+            <p:commandButton value="#{msgs.no}" type="button" styleClass="ui-button-secondary"
+                             icon="pi pi-times"
+                             onclick="PF('rejectTimesheetDialogTimesheetView').hide()"/>
+          </p:confirmDialog>
+        </div>
       </div>
-    </div>
+    </h:form>
   </ui:composition>
 </h:body>
 </html>
