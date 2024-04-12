@@ -281,9 +281,11 @@ public class TimesheetApprovalData implements Serializable {
     /**
      * Approves a Timesheet in the database.
      *
+     * @param currentTimesheet the current timesheet selected
      * @return a string for navigation
      */
-    public String approveTimesheet() throws Exception {
+    public String approveTimesheet(Timesheet currentTimesheet) throws Exception {
+        approveOrRejectTimesheet = currentTimesheet;
         FacesContext context = FacesContext.getCurrentInstance();
         Flash flash = context.getExternalContext().getFlash();
         flash.setKeepMessages(true);
@@ -423,9 +425,11 @@ public class TimesheetApprovalData implements Serializable {
     /**
      * Rejects a Timesheet in the database.
      *
+     * @param currentTimesheet the current selected timesheet
      * @return a string for navigation
      */
-    public String rejectTimesheet() {
+    public String rejectTimesheet(Timesheet currentTimesheet) {
+        approveOrRejectTimesheet = currentTimesheet;
         if (approveOrRejectTimesheet != null) {
             approveOrRejectTimesheet.
                 setApprovalStatus(Timesheet.ApprovalStatus.DENIED);
