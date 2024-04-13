@@ -34,12 +34,6 @@ public class LoginData implements Serializable {
     private EmployeeEntityManager employeeEntityManager;
 
     /**
-     * This class is responsible for managing cryptographic keys and related
-     * operations.
-     */
-    @Inject private KeyManagementSystem keyManagementSystem;
-
-    /**
      * Represents the username inputted in the login page from the frontend.
      */
     private String username;

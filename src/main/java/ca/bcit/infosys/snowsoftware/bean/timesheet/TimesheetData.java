@@ -70,11 +70,6 @@ public class TimesheetData implements Serializable {
     }
 
     /**
-     * Represents the number of hours in a day.
-     */
-    private static final float HOURS_IN_DAY = 24.00f;
-
-    /**
      * The timesheetEntityManager variable is an instance of the
      * TimesheetEntityManager class. It is used to manage timesheet data,
      * such as adding, editing, deleting, and saving Timesheets.
