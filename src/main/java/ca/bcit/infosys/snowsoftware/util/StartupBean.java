@@ -36,18 +36,18 @@ public class StartupBean {
     /**
      * Hashes passwords of Employees.
      */
-//    @PostConstruct
-//    public void hashSeedUsersPasswords() {
-//        if (!initialized) {
-//            List<Employee> employees = employeeEntityManager.getAllEmployees();
+   @PostConstruct
+   public void hashSeedUsersPasswords() {
+       if (!initialized) {
+           List<Employee> employees = employeeEntityManager.getAllEmployees();
 
-//            for (Employee emp : employees) {
-//                String unhashed = emp.getPassword();
-//                String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
-//                emp.setPassword(hashed);
-//                employeeEntityManager.merge(emp);
-//                initialized = true;
-//            }
-//        }
-//    }
+           for (Employee emp : employees) {
+               String unhashed = emp.getPassword();
+               String hashed = BCrypt.hashpw(unhashed, BCrypt.gensalt());
+               emp.setPassword(hashed);
+               employeeEntityManager.merge(emp);
+               initialized = true;
+           }
+       }
+   }
 }
