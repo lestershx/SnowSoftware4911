@@ -20,7 +20,7 @@ import java.io.Serializable;
  */
 @Named
 @RequestScoped
-public class EmployeeConverter implements Converter, Serializable {
+public class EmployeeConverter implements Converter<Object>, Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -29,6 +29,14 @@ public class EmployeeConverter implements Converter, Serializable {
     @Inject
     private EmployeeEntityManager employeeEntityManager;
 
+    /**
+     * Converts the String value with the employee ID to an Employee object.
+     *
+     * @param context the FacesContext
+     * @param component the UIComponent
+     * @param value the String value
+     * @return the Employee object
+     */
     @Override
     public Employee getAsObject(FacesContext context,
                                 UIComponent component, String value) {
@@ -44,6 +52,14 @@ public class EmployeeConverter implements Converter, Serializable {
         }
     }
 
+    /**
+     * Converts the Employee object to a String value with the employee ID.
+     *
+     * @param context the FacesContext
+     * @param component the UIComponent
+     * @param value the Employee object
+     * @return the String value
+     */
     @Override
     public String getAsString(FacesContext context,
                               UIComponent component, Object value) {

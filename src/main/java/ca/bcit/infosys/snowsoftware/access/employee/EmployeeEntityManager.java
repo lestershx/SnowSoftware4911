@@ -187,8 +187,6 @@ public class EmployeeEntityManager implements Serializable {
         }
     }
 
-    // getHREmployee()
-
     /**
      * Get all Employee records from the database who have created a project.
      *
@@ -266,9 +264,11 @@ public class EmployeeEntityManager implements Serializable {
         try {
             String queryString = "SELECT tse.approver "
                 + "FROM TimesheetApproverEmployee tse "
-                + "JOIN Employee e "
-                + "ON tse.compositeId.timesheetApproverEmployeeId = e.employeeId "
-                + "AND tse.compositeId.timesheetApproverEmployeeId = :employeeId";
+                + "JOIN Employee e ON"
+                + "tse.compositeId.timesheetApproverEmployeeId = e.employeeId "
+                + "AND tse.compositeId.timesheetApproverEmployeeId = "
+                + ":employeeId";            
+                
             TypedQuery<Employee> query = entityManager.createQuery(
                 queryString, Employee.class);
             query.setParameter("employeeId", employeeId);
@@ -482,7 +482,7 @@ public class EmployeeEntityManager implements Serializable {
             + "JOIN TimesheetApproverEmployee tae "
             + "ON e.employeeId = tae.compositeId.employeeId "
             + "WHERE tae.compositeId.timesheetApproverEmployeeId "
-            +" = :timesheetApproverId";
+            + " = :timesheetApproverId";
 
         TypedQuery<Employee> query = entityManager.
             createQuery(queryString, Employee.class);

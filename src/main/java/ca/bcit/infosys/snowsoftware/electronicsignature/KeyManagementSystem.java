@@ -1,7 +1,6 @@
 package ca.bcit.infosys.snowsoftware.electronicsignature;
 
 import ca.bcit.infosys.snowsoftware.access.publickey.PublicKeyInfoEntityManager;
-import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
 import ca.bcit.infosys.snowsoftware.model.publickey.PublicKeyInfo;
 import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
@@ -93,12 +92,6 @@ public class KeyManagementSystem {
      */
     @Inject
     private PublicKeyInfoEntityManager publicKeyInfoEntityManager;
-
-    /**
-     * The employeeData variable is an instance of the EmployeeData class.
-     */
-    @Inject
-    private EmployeeData employeeData;
 
     /**
      * Generates a random salt as a byte array using SecureRandom.
@@ -198,7 +191,8 @@ public class KeyManagementSystem {
 
         // Convert public key to a string (to store in the database)
         String publicKeyString =
-                Base64.getEncoder().encodeToString(keyPair.getPublic().getEncoded());
+                Base64.getEncoder().encodeToString(
+                        keyPair.getPublic().getEncoded());
 
         // Create a PublicKeyInfo object
         PublicKeyInfo publicKeyInfo = new PublicKeyInfo();
@@ -230,7 +224,8 @@ public class KeyManagementSystem {
      * @throws GeneralSecurityException if an error occurs during decryption.
      */
     public PrivateKey decryptPrivateKey(String encryptedPrivateKeyBase64,
-                                        String passphrase, String saltBase64) throws GeneralSecurityException {
+                                        String passphrase, String saltBase64) 
+                                        throws GeneralSecurityException {
         byte[] encryptedPrivateKeyBytes =
                 Base64.getDecoder().decode(encryptedPrivateKeyBase64);
         byte[] salt = Base64.getDecoder().decode(saltBase64);
@@ -272,7 +267,8 @@ public class KeyManagementSystem {
      * @return The Base64-encoded signature of the timesheet.
      * @throws Exception If an error occurs during the signing process.
      */
-    public String signTimesheet(Timesheet timesheet, PrivateKey privateKey) throws Exception {
+    public String signTimesheet(Timesheet timesheet, PrivateKey privateKey) 
+        throws Exception {
         // Convert timesheet data to a string representation
         String timesheetData = timesheet.toString();
 
@@ -302,7 +298,8 @@ public class KeyManagementSystem {
      */
     public boolean verifyTimesheetSignature(Timesheet timesheet,
                                             String signatureBase64,
-                                            PublicKey publicKey) throws Exception {
+                                            PublicKey publicKey) 
+                                            throws Exception {
         // Convert timesheet data to a string representation
         String timesheetData = timesheet.toString();
 

@@ -33,6 +33,11 @@ public class WorkPackageEntityManager implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
+     * Represents the case where multiple results are found.
+     */
+    private static final int MULTIPLE_RESULTS_FOUND = -2;
+
+    /**
      * Represents an instance of the EntityManager to use JPA methods.
      */
     @PersistenceContext(unitName = "snow-software-solutions")
@@ -96,9 +101,10 @@ public class WorkPackageEntityManager implements Serializable {
         return entityManager.createQuery(
                 "SELECT w FROM WorkPackage w WHERE w.projectId = :projectId",
                 WorkPackage.class).setParameter("projectId", pid).
-                // Set the first result index for pagination
+                        // Set the first result index for pagination
                         setFirstResult(first).
-                // Set the maximum number of results to retrieve for pagination
+                        // Set the maximum number of results 
+                        // to retrieve for pagination
                         setMaxResults(pageSize).getResultList();
     }
 
@@ -122,17 +128,17 @@ public class WorkPackageEntityManager implements Serializable {
             return entityManager.createQuery(
                             "SELECT wb.personDayId FROM WorkPackage w"
                                     + " INNER JOIN WorkPackageBudget wb ON"
-                                    + " w.workPackageId = wb.workPackageId " +
-                                    "WHERE"
+                                    + " w.workPackageId = wb.workPackageId " 
+                                    + "WHERE"
                                     + " w.workPackageId = :workPackageId",
                             Integer.class).
                     setParameter("workPackageId", wpid).getSingleResult();
         } catch (NoResultException e) {
-            //TODO: Handle case where no result is found
+            // Handle case where no result is found
             return -1;
         } catch (NonUniqueResultException e) {
-            //TODO: Handle case where multiple results are found
-            return -2;
+            // Handle case where multiple results are found
+            return MULTIPLE_RESULTS_FOUND;
         }
     }
 
@@ -153,11 +159,11 @@ public class WorkPackageEntityManager implements Serializable {
                     setParameter("workPackageId", wpid).
                     getSingleResult();
         } catch (NoResultException e) {
-            //TODO: Handle case where no result is found
+            // Handle case where no result is found
             return -1;
         } catch (NonUniqueResultException e) {
-            //TODO: Handle case where multiple results are found
-            return -2;
+            // Handle case where multiple results are found
+            return MULTIPLE_RESULTS_FOUND;
         }
     }
 
@@ -167,14 +173,14 @@ public class WorkPackageEntityManager implements Serializable {
      *
      * @param wpid the work package id.
      * @return the employee id of the Responsible Engineer
-     * who manages the specified work package
+     *      who manages the specified work package
      */
     public int getResponsibleEngineerId(String wpid) {
         TypedQuery<Integer> query = entityManager.createQuery(
                 "SELECT we.compositeId.employeeId "
                         + "FROM WorkPackageEmployee we "
-                        + "JOIN WorkPackage w ON we.compositeId.workPackageId" +
-                        " = "
+                        + "JOIN WorkPackage w ON we.compositeId.workPackageId"
+                        + " = "
                         + "w.workPackageId "
                         + "WHERE w.workPackageId = :workPackageId "
                         + "AND we.associatedType = 'MANAGED'", Integer.class);
@@ -268,9 +274,10 @@ public class WorkPackageEntityManager implements Serializable {
                 "SELECT w FROM WorkPackageEmployee w WHERE"
                         + " w.employee.employeeId = :employeeId",
                 WorkPackageEmployee.class).setParameter("employeeId", eid).
-                // Set the first result index for pagination
+                        // Set the first result index for pagination
                         setFirstResult(first).
-                // Set the maximum number of results to retrieve for pagination
+                        // Set the maximum number of results 
+                        // to retrieve for pagination
                         setMaxResults(pageSize).getResultList();
 
         List<WorkPackage> wps = new ArrayList<>();

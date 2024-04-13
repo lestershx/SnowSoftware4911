@@ -5,6 +5,14 @@ import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
 
+/**
+ * This class represents the composite key for the TimesheetApproverEmployee.
+ * The composite key is made up of the employeeId of the approver and the
+ * employeeId of the employee that needs approval.
+ * 
+ * @author Betty Nguyen
+ * @version 1.0
+ */
 @Embeddable
 public class TimesheetApproverEmployeeId implements Serializable {
     /**
@@ -33,7 +41,8 @@ public class TimesheetApproverEmployeeId implements Serializable {
      *
      * @param timesheetApproverEmployeeId as an int.
      */
-    public void setTimesheetApproverEmployeeId(int timesheetApproverEmployeeId) {
+    public void setTimesheetApproverEmployeeId(
+        int timesheetApproverEmployeeId) {
         this.timesheetApproverEmployeeId = timesheetApproverEmployeeId;
     }
 
@@ -73,7 +82,7 @@ public class TimesheetApproverEmployeeId implements Serializable {
         }
         TimesheetApproverEmployeeId that = (TimesheetApproverEmployeeId) o;
         return employeeId == that.employeeId
-                && timesheetApproverEmployeeId == that.timesheetApproverEmployeeId;
+            && timesheetApproverEmployeeId == that.timesheetApproverEmployeeId;
     }
 
     /**

@@ -5,6 +5,15 @@ import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
 
+/**
+ * This class represents the composite key for the ProjectEmployee class.
+ * The composite key is made up of the projectId and the employeeId.
+ * The ProjectEmployeeId class is used to link a Project and an Employee
+ * in the ProjectEmployee class.
+ * 
+ * @author Lester
+ * @version 1.0
+ */
 @Embeddable
 public class ProjectEmployeeId implements Serializable {
 

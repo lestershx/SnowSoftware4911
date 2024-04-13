@@ -96,7 +96,8 @@ public class TimesheetEntityManager implements Serializable {
      * @param id the employee id
      * @return an array of timesheets that are tentative
      */
-    public Timesheet[] filterTimesheetsByStatus(Timesheet.ApprovalStatus status, int id) {
+    public Timesheet[] filterTimesheetsByStatus(
+        Timesheet.ApprovalStatus status, int id) {
         TypedQuery<Timesheet> query =
             entityManager.createQuery("select t from Timesheet t WHERE"
                     + " t.employeeId = :eid AND t.approvalStatus = :status",
