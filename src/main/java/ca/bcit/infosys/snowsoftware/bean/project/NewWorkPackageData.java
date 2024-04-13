@@ -261,9 +261,6 @@ public class NewWorkPackageData implements Serializable {
         // sets the current work package to the new work package created
         try {
             workPackageEntityManager.merge(workPackage);
-            // currentWorkPackage =
-            //         workPackageEntityManager.find(workPackage
-            //                 .getWorkPackageId());
         } catch (PersistenceException e) {
             System.out.println("Error persisting workPackage: "
                  + e.getMessage());
