@@ -24,12 +24,8 @@ import org.apache.logging.log4j.Logger;
 @Named("NavigationBar")
 @SessionScoped
 public class NavigationData implements Serializable {
-    /**
-     * Logger for debugging jpa.
-     */
-    protected static final Logger LOGGER = LogManager.getLogger();
 
-    /**
+        /**
      * Represents the outcome for the login page.
      */
     public static final String LOGIN_OUTCOME = "login";
@@ -84,6 +80,12 @@ public class NavigationData implements Serializable {
      * Represents the outcome for the access denied page.
      */
     public static final String ACCESS_DENIED_OUTCOME = "accessDenied";
+
+    /**
+     * Logger for debugging jpa.
+     */
+    protected static final Logger LOGGER = LogManager.getLogger();
+
 
     /**
      * The serial version UID.
@@ -184,8 +186,8 @@ public class NavigationData implements Serializable {
                     toggleProjectManagerView();
                 }
                 // Check if supervisor or timesheet approver
-                if (employeeData.isCurrentEmployeeSupervisor()||
-                employeeData.isCurrentEmployeeTimesheetApprover()) {
+                if (employeeData.isCurrentEmployeeSupervisor() 
+                    || employeeData.isCurrentEmployeeTimesheetApprover()) {
                     toggleTimesheetApproverView();
                 }
                 // Check if responsible engineer
@@ -203,7 +205,8 @@ public class NavigationData implements Serializable {
     public void loginCheck() {
         FacesContext context = FacesContext.getCurrentInstance();
         ConfigurableNavigationHandler handler =
-            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+            (ConfigurableNavigationHandler) context.getApplication().
+            getNavigationHandler();
         if (employeeData == null | !login.loginCheck().equals(LOGIN_OUTCOME)) {
             handler.performNavigation(LOGIN_OUTCOME);
         } else {
@@ -227,10 +230,12 @@ public class NavigationData implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
         ConfigurableNavigationHandler handler = 
-            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
-        if (currentPage.contains(EMPLOYEE_OUTCOME) &&
-                (!employeeData.getCurrentEmployee().isHumanResource()
-                        && !employeeData.getCurrentEmployee().isSystemAdmin())) {
+            (ConfigurableNavigationHandler) context.getApplication().
+            getNavigationHandler();
+        if (currentPage.contains(EMPLOYEE_OUTCOME) 
+            && (!employeeData.getCurrentEmployee().isHumanResource()
+                        && !employeeData.getCurrentEmployee().
+                        isSystemAdmin())) {
             handler.performNavigation(accessDeniedAction());
         }
     }
@@ -247,7 +252,8 @@ public class NavigationData implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
         ConfigurableNavigationHandler handler = 
-            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+            (ConfigurableNavigationHandler) context.getApplication().
+            getNavigationHandler();
         if ((currentPage.contains(MONTHLY_REPORT_OUTCOME) 
                 || currentPage.contains(WEEKLY_REPORT_OUTCOME))
                 && !employeeData.getCurrentEmployee().isSystemAdmin()
@@ -267,7 +273,8 @@ public class NavigationData implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
         ConfigurableNavigationHandler handler = 
-            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+            (ConfigurableNavigationHandler) context.getApplication().
+            getNavigationHandler();
         if (currentPage.contains(APPROVE_TIMESHEET_OUTCOME)
                 && !employeeData.isCurrentEmployeeSupervisor()
                 && !employeeData.isCurrentEmployeeTimesheetApprover()
@@ -287,7 +294,8 @@ public class NavigationData implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
         String currentPage = context.getViewRoot().getViewId();
         ConfigurableNavigationHandler handler = 
-            (ConfigurableNavigationHandler) context.getApplication().getNavigationHandler();
+            (ConfigurableNavigationHandler) context.getApplication().
+            getNavigationHandler();
         if (currentPage.contains(STATUS_REPORT_OUTCOME) 
                 && !employeeData.isCurrentEmployeeResponsibleEngineer()
                 && !employeeData.getCurrentEmployee().isSystemAdmin()) {

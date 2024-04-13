@@ -13,11 +13,10 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 /**
- * Stores the labour grade rates for all grades.
- * 
- * @author: Buck Sin
- * @version: 1.0
- **/
+  * Stores the labour grade rates for all grades.
+  * @author Buck Sin
+  * @version 1.0   
+  */
 @ApplicationScoped
 public class LabourGradeRatesData implements Serializable {
     
@@ -80,10 +79,10 @@ public class LabourGradeRatesData implements Serializable {
     
     /**
      * Setter for the rate for the DS grade.
-     * @param dS the rate value to be set.
+     * @param newDS the rate value to be set.
      */
-    public void setDS(BigDecimal dS) {
-        this.dS = dS;
+    public void setDS(BigDecimal newDS) {
+        this.dS = newDS;
     }
     
     /**
@@ -96,10 +95,10 @@ public class LabourGradeRatesData implements Serializable {
 
     /**
      * Setter for the rate for the JS grade.
-     * @param jS the rate value to be set.
+     * @param newJS the rate value to be set.
      */
-    public void setJS(BigDecimal jS) {
-        this.jS = jS;
+    public void setJS(BigDecimal newJS) {
+        this.jS = newJS;
     }
 
     /**
@@ -208,22 +207,23 @@ public class LabourGradeRatesData implements Serializable {
         
         for (Object[] row : rates) {
             switch (row[0].toString()) {
-                case "DS": this.dS = new BigDecimal((int)row[1]);
+                case "DS": this.dS = new BigDecimal((int) row[1]);
                 break;
-                case "JS": this.jS = new BigDecimal((int)row[1]);
+                case "JS": this.jS = new BigDecimal((int) row[1]);
                 break;
-                case "P1": this.p1 = new BigDecimal((int)row[1]);
+                case "P1": this.p1 = new BigDecimal((int) row[1]);
                 break;
-                case "P2": this.p2 = new BigDecimal((int)row[1]);
+                case "P2": this.p2 = new BigDecimal((int) row[1]);
                 break;
-                case "P3": this.p3 = new BigDecimal((int)row[1]);
+                case "P3": this.p3 = new BigDecimal((int) row[1]);
                 break;
-                case "P4": this.p4 = new BigDecimal((int)row[1]);
+                case "P4": this.p4 = new BigDecimal((int) row[1]);
                 break;
-                case "P5": this.p5 = new BigDecimal((int)row[1]);
+                case "P5": this.p5 = new BigDecimal((int) row[1]);
                 break;
-                case "P6": this.p6 = new BigDecimal((int)row[1]);
+                case "P6": this.p6 = new BigDecimal((int) row[1]);
                 break;
+                default: break;
             }
         }
         
@@ -249,42 +249,42 @@ public class LabourGradeRatesData implements Serializable {
         
         BigDecimal total = new BigDecimal(0.0);
         
-        if (!((Float)pdObj.getDSPersonDays() == null)) {
+        if (!((Float) pdObj.getDSPersonDays() == null)) {
             BigDecimal pdDS = new BigDecimal(pdObj.getDSPersonDays());
             total = total.add(pdDS.multiply(this.dS));
         }
 
-        if (!((Float)pdObj.getJSPersonDays() == null)) {
+        if (!((Float) pdObj.getJSPersonDays() == null)) {
             BigDecimal pdJS = new BigDecimal(pdObj.getDSPersonDays());
             total = total.add(pdJS.multiply(this.jS));
         }
         
-        if (!((Float)pdObj.getP1PersonDays() == null)) {
+        if (!((Float) pdObj.getP1PersonDays() == null)) {
             BigDecimal pdP1 = new BigDecimal(pdObj.getP1PersonDays());
             total = total.add(pdP1.multiply(this.p1));
         }
         
-        if (!((Float)pdObj.getP2PersonDays() == null)) {
+        if (!((Float) pdObj.getP2PersonDays() == null)) {
             BigDecimal pdP2 = new BigDecimal(pdObj.getP2PersonDays());
             total = total.add(pdP2.multiply(this.p2));
         }
 
-        if (!((Float)pdObj.getP3PersonDays() == null)) {
+        if (!((Float) pdObj.getP3PersonDays() == null)) {
             BigDecimal pdP3 = new BigDecimal(pdObj.getP3PersonDays());
             total = total.add(pdP3.multiply(this.p3));
         }
         
-        if (!((Float)pdObj.getP4PersonDays() == null)) {
+        if (!((Float) pdObj.getP4PersonDays() == null)) {
             BigDecimal pdP4 = new BigDecimal(pdObj.getP4PersonDays());
             total = total.add(pdP4.multiply(this.p4));
         }
         
-        if (!((Float)pdObj.getP5PersonDays() == null)) {
+        if (!((Float) pdObj.getP5PersonDays() == null)) {
             BigDecimal pdP5 = new BigDecimal(pdObj.getP5PersonDays());
             total = total.add(pdP5.multiply(this.p5));
         }
         
-        if (!((Float)pdObj.getP6PersonDays() == null)) {
+        if (!((Float) pdObj.getP6PersonDays() == null)) {
             BigDecimal pdP6 = new BigDecimal(pdObj.getP6PersonDays());
             total = total.add(pdP6.multiply(this.p6));
         };

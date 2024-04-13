@@ -24,7 +24,6 @@ import jakarta.transaction.Transactional;
 import java.io.Serial;
 import java.io.Serializable;
 import java.security.PrivateKey;
-import java.sql.Time;
 import java.time.LocalDate;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
@@ -69,11 +68,6 @@ public class TimesheetData implements Serializable {
         statusItems.put("Approved", Timesheet.ApprovalStatus.APPROVED);
         statusItems.put("Denied", DENIED);
     }
-
-    /**
-     * Represents the number of hours in a day.
-     */
-    private static final float HOURS_IN_DAY = 24.00f;
 
     /**
      * The timesheetEntityManager variable is an instance of the
@@ -200,11 +194,8 @@ public class TimesheetData implements Serializable {
      * @return renders passphrase UI if timesheet status is not approved
      */
     public boolean checkApproval() {
-        if (currentTimesheet.getApprovalStatus().equals(Timesheet.ApprovalStatus.APPROVED)) {
-            return true;
-        } else {
-            return false;
-        }
+        return currentTimesheet.getApprovalStatus().
+        equals(Timesheet.ApprovalStatus.APPROVED);
     }
 
     /**
@@ -400,7 +391,8 @@ public class TimesheetData implements Serializable {
 
         try {
             PrivateKey privateKey =
-                keyManagementSystem.decryptPrivateKey(encryptedPrivateKeyBase64, enteredPassphrase, saltBase64);
+                keyManagementSystem.decryptPrivateKey(
+                    encryptedPrivateKeyBase64, enteredPassphrase, saltBase64);
 
             String signature = keyManagementSystem.signTimesheet(timesheet,
                 privateKey);
@@ -602,13 +594,6 @@ public class TimesheetData implements Serializable {
             );
             return false;
         }
-
-        // WIP, subtracting hours should be executed on approval, not submit
-//        Employee e = employeeEntityManager.find(currentTimesheet.
-//            getEmployeeId());
-//        e.setFlexDays(e.getFlexDays() - totalFlex / DAYS_TO_HOURS);
-//        e.setVacationDays(e.getVacationDays() - totalVacn / DAYS_TO_HOURS);
-//        employeeEntityManager.merge(e);
 
         return true;
     }
@@ -874,10 +859,7 @@ public class TimesheetData implements Serializable {
      *         current employee
      */
     public boolean checkTimesheetOwner(Timesheet ts) {
-        if (employeeData.getCurrentEmployee().getEmployeeId() == getTimesheetOwner(ts).getEmployeeId()) {
-            return true;
-        } else {
-            return false;
-        }
+        return employeeData.getCurrentEmployee().
+        getEmployeeId() == getTimesheetOwner(ts).getEmployeeId();
     }
 }

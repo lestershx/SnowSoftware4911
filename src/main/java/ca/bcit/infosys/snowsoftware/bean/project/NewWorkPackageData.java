@@ -5,15 +5,10 @@ import ca.bcit.infosys.snowsoftware.access.project.PersonDayEntityManager;
 import ca.bcit.infosys.snowsoftware.access.project.WorkPackageEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
 import ca.bcit.infosys.snowsoftware.bean.employee.EmployeeData;
-import ca.bcit.infosys.snowsoftware.model.budget.PersonDay;
 import ca.bcit.infosys.snowsoftware.model.employee.Employee;
-import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import ca.bcit.infosys.snowsoftware.model.workPackage.WorkPackage;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.application.FacesMessage;
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.context.Flash;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.PersistenceException;
@@ -24,7 +19,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.ResourceBundle;
 
 /**
  * The WorkPackageForm class represents the form data for the work package.
@@ -233,53 +227,6 @@ public class NewWorkPackageData implements Serializable {
     }
 
     /**
-     * Loads the data required to create a new work package.
-     */
-    // public void loadCreateData() {
-    //     clear();
-    //     loadCurrentProjectData();
-    // }
-
-    /**
-     * Loads the data required to edit a work package.
-     */
-    // public void loadCurrentProjectData() {
-    //     if (projectData.getCurrentProject() != null) {
-    //         projectId = projectData.getCurrentProject().getProjectId();
-    //         projectName = projectData.getCurrentProject().getProjectName();
-    //     }
-    // }
-
-    /**
-     * Loads the current data from ProjectData and WorkPackageData.
-     *
-     * @param workPackage     the work package to load
-     *                        (null if creating a new work package)
-     * @param workPackagePath the work package path from parent to child
-     */
-    // public void loadCurrentData(WorkPackage workPackage,
-    //                             List<String> workPackagePath) {
-    //     clear();
-    //     loadCurrentProjectData();
-    //     // loads selected work package data
-    //     if (workPackage != null) {
-    //         workPackageData.setCurrentWorkPackage(workPackage);
-    //     }
-    //     // loads the current work package data
-    //     if (workPackageData.getCurrentWorkPackage() != null) {
-    //         currentWorkPackage = workPackageData.getCurrentWorkPackage();
-    //         workPackageId = getWorkPackageIdFromPath(workPackagePath);
-    //         parentWorkPackageId = formatParentWPFromPath(workPackagePath);
-    //         selectedEngineerId =
-    //                 workPackageEntityManager.getResponsibleEngineerId(workPackageId);
-    //     }
-    //     // loads the current budget data
-    //     if (workPackageData.getCurrentWorkPackage().getBudget() != null) {
-    //         budgetData.load(workPackageData.getCurrentWorkPackage().getBudget());
-    //     }
-    // }
-
-    /**
      * Creates a new work package from the form data and persists it.
      *
      * @return the new work package if successful, otherwise null
@@ -301,7 +248,7 @@ public class NewWorkPackageData implements Serializable {
 
         workPackage.setWorkPackageId(workPackageId);
         workPackage.setProjectId(projectId);
-        if(parentWP != null) {
+        if (parentWP != null) {
             workPackage.setParentWorkPackageId(parentWP.getWorkPackageId());
         }
         workPackage.setCreatedDate(LocalDate.now());
@@ -314,32 +261,29 @@ public class NewWorkPackageData implements Serializable {
         // sets the current work package to the new work package created
         try {
             workPackageEntityManager.merge(workPackage);
-            // currentWorkPackage =
-            //         workPackageEntityManager.find(workPackage
-            //                 .getWorkPackageId());
         } catch (PersistenceException e) {
-            System.out.println("Error persisting workPackage: " + e.getMessage());
+            System.out.println("Error persisting workPackage: "
+                 + e.getMessage());
             return null;
         }
         // Assigns the responsible engineer to the work package
         try {
-            workPackageEntityManager.assignResponsibleEngineer(workPackage
-                    .getWorkPackageId(), selectedEngineerId);
+            workPackageEntityManager.assignResponsibleEngineer(workPackage.
+                    getWorkPackageId(), selectedEngineerId);
         } catch (PersistenceException e) {
-            System.out.println("Error assigning responsible engineer: " + e
-                    .getMessage());
+            System.out.println("Error assigning responsible engineer: " + 
+                e.getMessage());
             return null;
         }
 
         return currentWorkPackage;
     }
 
-
     /**
      * Navigates to the next modal. Used if the form is a New Work Package
      * form. If form data is valid will set the newWorkPackage in
      * WorkPackageData and add the work package to the list of work packages.
-     *
+     * @param newWorkPackage new work package
      * @return empty string, opens the Assign Employees dialog
      */
     public String nextAction(WorkPackage newWorkPackage) {
@@ -359,79 +303,6 @@ public class NewWorkPackageData implements Serializable {
     }
 
     /**
-     * Gets the child work package ID from the work package path.
-     *
-     * @param workPackagePath the work package path from parent to child.
-     * @return the work package ID
-     */
-    // private String getWorkPackageIdFromPath(List<String> workPackagePath) {
-    //     if (workPackagePath.isEmpty()) {
-    //         return "";
-    //     }
-    //     return workPackagePath.get(workPackagePath.size() - 1);
-    // }
-
-    /**
-     * Formats the parent work package ID from the work package path.
-     *
-     * @param workPackagePath the work package path from parent to child.
-     * @return the formatted parent work package ID
-     */
-    // private String formatParentWPFromPath(List<String> workPackagePath) {
-    //     if (workPackagePath.isEmpty()) {
-    //         return "";
-    //     }
-    //     StringBuilder sb = new StringBuilder();
-    //     sb.append(workPackagePath.get(0));
-    //     for (int i = 1; i < workPackagePath.size() - 1; i++) {
-    //         sb.append(".").append(workPackagePath.get(i));
-    //     }
-    //     return sb.toString();
-    // }
-
-    /**
-     * Unformats the parent work package ID.
-     *
-     * @param formattedParentWPId the formatted parent work package ID
-     * @return the unformatted parent work package ID
-     */
-    // private String unformatParentWP(String formattedParentWPId) {
-    //     if (formattedParentWPId == null || formattedParentWPId.isEmpty()) {
-    //         return null;
-    //     }
-    //     return formattedParentWPId.replace(".", "");
-    // }
-
-    /**
-     * Checks if the work package is valid. If not valid, show an error message.
-     * TODO: implement error message
-     */
-    // public boolean validateWorkPackage() {
-    //     // validate workPackageId
-    //     if (workPackageId == null || workPackageId.isEmpty()) {
-    //         // error message
-    //         System.out.println("workPackageId is empty");
-    //     }
-    //     // validate packedWorkPackageId if it exists in database
-    //     if (workPackageEntityManager.find(packWorkPackageId()) != null) {
-    //         // error message
-    //         System.out.println("workPackageId already exists");
-    //     }
-    //     return true;
-    // }
-
-    /**
-     * Packs the work package ID if there is a parent work package ID by
-     * appending parentWorkPackageId to workPackageId.
-     */
-    // public String packWorkPackageId() {
-    //     if (parentWorkPackageId != null) {
-    //         return unformatParentWP(parentWorkPackageId) + workPackageId;
-    //     }
-    //     return workPackageId;
-    // }
-
-    /**
      * Saves the form data and returns the next page. Used if the form is an
      * Edit Work Package form.
      *
@@ -442,23 +313,6 @@ public class NewWorkPackageData implements Serializable {
         this.nextAction(newWP);
         return "";
     }
-
-    /**
-     * Deletes the work package and returns the current page.
-     *
-     * @return the current page
-     */
-    // public String deleteAction() {
-    //     try {
-    //         workPackageEntityManager.remove(currentWorkPackage.getWorkPackageId());
-    //     } catch (PersistenceException e) {
-    //         System.out.println("Error: " + e.getMessage());
-    //         return "";
-    //     }
-    //     workPackageData.deleteWorkPackage(currentWorkPackage.getWorkPackageId());
-    //     workPackageData.createWorkPackageNodes();
-    //     return "";
-    // }
 
     /**
      * Cancels the form data.
@@ -590,14 +444,15 @@ public class NewWorkPackageData implements Serializable {
     /**
      * Sets the budget table.
      *
-     * @param budgetData the budget table
+     * @param newBudgetData the budget table
      */
-    public void setBudgetTable(BudgetData budgetData) {
-        this.budgetData = budgetData;
+    public void setBudgetTable(BudgetData newBudgetData) {
+        this.budgetData = newBudgetData;
     }
 
     /**
      * Gets the current work package, used for editing.
+     * @return the current work package
      */
     public WorkPackage getCurrentWorkPackage() {
         return currentWorkPackage;
@@ -612,18 +467,18 @@ public class NewWorkPackageData implements Serializable {
         this.currentWorkPackage = currentWorkPackage;
     }
 
-        /**
+    /**
      * Gets the current work package, used for editing.
+     * @return the current work package
      */
     public WorkPackage getParentWP() {
         return parentWP;
     }
 
     /**
-     * Sets the current work package, used for editing.
-     *
-     * @param currentWorkPackage the current work package
-     */
+      * Sets the parent work package, used for editing.
+      * @param wp the parent work package
+      */
     public void setParentWP(WorkPackage wp) {
         this.parentWP = wp;
     }

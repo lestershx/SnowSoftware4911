@@ -403,8 +403,6 @@ public class EmployeeData implements Serializable {
                 equals(employeeToEditSelectedRole, "SYSTEM_ADMIN"));
 
         employeeToEdit.setIsArchived(false);
-
-        // TODO: need to fix message for no labour grade selected
         switch (employeeToEditLabourGrade) {
             case JS -> employeeToEdit.setLabourGradeId(JS);
             case DS -> employeeToEdit.setLabourGradeId(DS);
@@ -702,20 +700,22 @@ public class EmployeeData implements Serializable {
 
     /**
      * Changes an employee's supervisor.
-     *
-     * @return path to page we want to navigate too
+     * It will return the path to page we want to navigate too
      */
     public void changeEmployeeSupervisor() {
         // Assign supervisor
         int supervisorId = extractIdFromDropDownString(searchSupervisorText);
         if (supervisorId != -1) {
-            employeeEntityManager.assignSupervisor(supervisorId, employeeToEdit.getEmployeeId());
+            employeeEntityManager.assignSupervisor(
+                supervisorId, employeeToEdit.getEmployeeId());
             searchSupervisorText = "";
             refreshList();
         } else {
-            Message.getMessage("changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog",
+            Message.getMessage(
+                "changeEmployeeSupervisorForm:changeEmployeeSupervisorDialog",
                 "messages", "supervisorSelectError", null);
-            PrimeFaces.current().executeScript("PF('changeEmployeeSupervisorDialog').show();");
+            PrimeFaces.current().executeScript(
+                "PF('changeEmployeeSupervisorDialog').show();");
         }
     }
 

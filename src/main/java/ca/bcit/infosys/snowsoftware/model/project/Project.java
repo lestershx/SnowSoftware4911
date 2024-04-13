@@ -113,7 +113,16 @@ public class Project {
     public Project() {
     }
 
-    public Project(String projectId, String projectName, ProjectStatus projectStatus, String createdBy) {
+    /**
+     * Constructor for the Project class.
+     * 
+     * @param projectId the id of the project
+     * @param projectName the name of the project
+     * @param projectStatus the status of the project
+     * @param createdBy the name of the person who created the project
+     */
+    public Project(String projectId, String projectName, 
+        ProjectStatus projectStatus, String createdBy) {
         this.projectId = projectId;
         this.projectName = projectName;
         this.projectStatus = projectStatus;

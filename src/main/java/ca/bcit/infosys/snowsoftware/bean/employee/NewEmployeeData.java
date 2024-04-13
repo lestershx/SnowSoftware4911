@@ -325,12 +325,11 @@ public class NewEmployeeData implements Serializable {
      * Adds a new employee to the system.
      *
      * @return A string indicating the outcome of the add operation. Possible
-     * values are "success" if the employee was added
-     * successfully, and "failure" if the employee's username already
-     * exists in the database.
+     *      values are "success" if the employee was added
+     *      successfully, and "failure" if the employee's username already
+     *      exists in the database.
      */
     public String addEmployee() {
-
         FacesContext context = FacesContext.getCurrentInstance();
         ResourceBundle bundle = ResourceBundle.getBundle("messages",
             context.getViewRoot().getLocale());
@@ -395,7 +394,7 @@ public class NewEmployeeData implements Serializable {
             employee.setFirstName(firstName);
             employee.setLastName(lastName);
             employee.setUsername(username);
-            employee.setPassword(BCrypt.hashpw(password,BCrypt.gensalt()));
+            employee.setPassword(BCrypt.hashpw(password, BCrypt.gensalt()));
             employee.setLabourGradeId(labourGradeId);
             employee.setHumanResource(isHumanResource);
             employee.setSystemAdmin(isSystemAdmin);
@@ -435,7 +434,14 @@ public class NewEmployeeData implements Serializable {
         isSystemAdmin = false;
     }
 
-    public void validateEmployeeId(FacesContext context, UIComponent component, Object value) {
+    /**
+     * Validates the employee ID.
+     * @param context the FacesContext instance for the current request
+     * @param component the UIComponent being validated
+     * @param value the value of the component being validated
+     */
+    public void validateEmployeeId(
+        FacesContext context, UIComponent component, Object value) {
         try {
             if (value instanceof Integer) {
                 Integer id = (Integer) value;

@@ -119,7 +119,8 @@ public class EncryptionPassphraseSetup {
         }
 
         // Proceed with passphrase confirmation and key generation
-        keyManagementSystem.createUserCryptoMaterials(employeeData.getCurrentEmployee(), passphrase);
+        keyManagementSystem.createUserCryptoMaterials(
+            employeeData.getCurrentEmployee(), passphrase);
 
         return "timesheetList?faces-redirect=true";
     }

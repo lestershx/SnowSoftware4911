@@ -84,7 +84,6 @@ public class Message {
                 try {
                     resource = bundle.getString(resourceId);
                 } catch (MissingResourceException ex) {
-                    // do nothing
                 }
             }
         }

@@ -1,7 +1,16 @@
 package ca.bcit.infosys.snowsoftware.model.employee;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -533,11 +542,10 @@ public class Employee implements Serializable {
      */
     @Override
     public String toString() {
-        return "Employee{" +
-                "employeeId=" + employeeId +
-                ", firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
-                ", username='" + username + '\'' +
-                '}';
+        return "Employee{" + "employeeId=" + employeeId 
+            + ", firstName='" + firstName + '\''
+            + ", lastName='" + lastName + '\''
+            + ", username='" + username + '\''
+            + '}';
     }
 }

@@ -29,7 +29,8 @@ public class PublicKeyUtils {
      * @return the PublicKey object.
      * @throws Exception if an error occurs during the conversion.
      */
-    public static PublicKey convertStringToPublicKey(String publicKeyStr) throws Exception {
+    public static PublicKey convertStringToPublicKey(String publicKeyStr) 
+        throws Exception {
         byte[] publicBytes = Base64.getDecoder().decode(publicKeyStr);
         X509EncodedKeySpec keySpec = new X509EncodedKeySpec(publicBytes);
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");

@@ -21,10 +21,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import org.primefaces.PrimeFaces;
-import org.primefaces.context.PrimeRequestContext;
-import org.primefaces.event.NodeExpandEvent;
-import org.primefaces.event.NodeSelectEvent;
-import org.primefaces.event.RowEditEvent;
+
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
@@ -240,44 +237,18 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * Setter for editWorkPackageData.
      * @param editWorkPackageData is the editWorkPackageData object to set.
      */
-    public void setEditWorkPackageData(EditWorkPackageData editWorkPackageData) {
+    public void setEditWorkPackageData(EditWorkPackageData 
+        editWorkPackageData) {
         this.editWorkPackageData = editWorkPackageData;
     }
-
-    /**
-     * Used to handle NodeSelectEvent in the TreeTable in the WorkPackageList
-     * view.
-     *
-     * @param event the NodeSelectEvent
-     */
-    // public void onNodeSelect(NodeSelectEvent event) {
-    //     System.out.println("NodeSelectEvent: " + event.getTreeNode().getData());
-    //     if (event.getTreeNode().getData() != null) {
-    //         WorkPackage wp = (WorkPackage) event.getTreeNode().getData();
-    //         setCurrentWorkPackage(wp);
-    //         // creates list to hold wpids from root to selected node
-    //         List<String> path = new ArrayList<>();
-    //         TreeNode<WorkPackage> node = event.getTreeNode();
-    //         while (node != null) {
-    //             WorkPackage curr = node.getData();
-    //             if (curr != null) {
-    //                 path.add(unpackWorkPackageId(curr));
-    //             }
-    //             node = node.getParent();
-    //         }
-    //         Collections.reverse(path);
-    //         // load the current data for the selected work package
-    //         newWorkPackageData.loadCurrentData(currentWorkPackage, path);
-    //     }
-    // }
 
     /**
      * Takes a WorkPackage and unpacks the work package ID if there is a
      * parent work package ID.
      *
      * @param workPackage the work package of the workPackageId to unpack
-     * @return the unpacked work package ID, or the work package ID if there
-     * is no parent work package ID.
+     * @return the unpacked work package ID, or the work package ID if
+     *       there is no parent work package ID.
      */
     public String unpackWorkPackageId(WorkPackage workPackage) {
         String wpid = workPackage.getWorkPackageId();
@@ -322,8 +293,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public String editWorkPackage(WorkPackage workPackage) {
         refreshList(projectData.getCurrentProject().getProjectId());
-       PrimeFaces.current().ajax().update("workPackageTable" +
-               ":workPackageList");
+        PrimeFaces.current().ajax().update("workPackageTable" 
+                + ":workPackageList");
         return null;
     }
 
@@ -388,6 +359,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
     /**
      * Returns the selected node in the tree.
+     * @return the selected node in the tree
      */
     public TreeNode<WorkPackage> getSelectedNode() {
         return selectedNode;
@@ -488,8 +460,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      *
      * @param wpid the work package id
      * @return the name of the Responsible Engineer managing the
-     * work package, otherwise returns a message stating
-     * no assigned Responsible Engineer for work package
+     *      work package, otherwise returns a message stating
+     *      no assigned Responsible Engineer for work package
      */
     public String getWorkPackageResponsibleEngineer(String wpid) {
         int responsibleEngineerId = workPackageEntityManager.
@@ -627,8 +599,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * when user wants to go up the hierarchy.
      */
     public void onParentSelect() {
-        WorkPackage wp = workPackageEntityManager
-        		.find(currentWorkPackage.getParentWorkPackageId());
+        WorkPackage wp = workPackageEntityManager.
+            find(currentWorkPackage.getParentWorkPackageId());
         setCurrentWorkPackage(wp);
     }
     
@@ -649,8 +621,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         if (currentWorkPackage == null || wp == null) {
             return false;
         }
-        return currentWorkPackage.getWorkPackageId()
-        		.equals(wp.getWorkPackageId());
+        return currentWorkPackage.getWorkPackageId().
+            equals(wp.getWorkPackageId());
     }
     
     /**
@@ -683,8 +655,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @return boolean, true if condition checks out.
      */
     public boolean showWPBackButton() {
-        return currentWorkPackage != null && currentWorkPackage
-        		.getParentWorkPackageId() != null;
+        return currentWorkPackage != null && currentWorkPackage.
+            getParentWorkPackageId() != null;
     }
 
     /**
@@ -714,10 +686,10 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      */
     public void getEmployeeWorkPackages(int employeeId) {
         employeeWorkPackageList = workPackageEntityManager.
-                getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE)
-                .stream()
-                .filter(wp -> wp.getWpStatus().equals(WorkPackageStatus.OPEN))
-                .collect(Collectors.toList());
+                getWorkPackagesByEmployeeId(employeeId, FIRST_INDEX, PAGE_SIZE).
+                stream().
+                filter(wp -> wp.getWpStatus().equals(WorkPackageStatus.OPEN)).
+                collect(Collectors.toList());
         /*
         Manually add the Time-off special wps that are not associated with
         any employee (common to all employees)
@@ -811,7 +783,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param map1     A map containing filter metadata
      *                 (not used in this method).
      * @return A list of work packages loaded according to the
-     * specified pagination settings.
+     *     specified pagination settings.
      */
     @Override
     public List<WorkPackage> load(
@@ -826,8 +798,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
         System.out.println("Project ID: " + projectData.getCurrentProject().
             getProjectId());
-        String currentProjectId = projectData.getCurrentProject().
-        		getProjectId();
         
         //modified by bsin to return only the current workpackage's children
         if (currentWorkPackage == null) {
@@ -840,8 +810,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             List<WorkPackage> filteredWorkPackages = workPackages.stream().
                 filter(wp -> wp.getParentWorkPackageId() != null 
                 && (wp.getParentWorkPackageId().equals(currentWorkPackage.
-                		getWorkPackageId()))).
-                        collect(Collectors.toList());
+                getWorkPackageId()))).
+                collect(Collectors.toList());
 
             filteredWorkPackages.add(currentWorkPackage);
             filteredWorkPackages.
@@ -849,8 +819,6 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
             return filteredWorkPackages;
         }
-
-        // return workPackages;
     }
 
     /**
@@ -870,12 +838,10 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         */
         float[] hoursPerLGrade = new float[NUM_LABOUR_GRADES];
         for (TimesheetRow tsRow : associatedTSRows) {
-        	
-        	//if tsRow was authored before the input date, then ignore this row
-        	if(tsRow.getTimesheet().getCreatedDate().isAfter(d)) {
-        		continue;
-        	}
-        	
+            //if tsRow was authored before the input date, then ignore this row
+            if (tsRow.getTimesheet().getCreatedDate().isAfter(d)) {
+                continue;
+            }
             // grade is based on the IDs of the LabourGradeRate table.
             int grade = tsRow.getTimesheet().getEmployee().getLabourGradeId();
             switch (grade) {
@@ -934,7 +900,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param workPackage is the item to be changed
      */
     public void toggleWorkPackageStatus(WorkPackage workPackage) {
-    	WorkPackageStatus status = null;
+        WorkPackageStatus status = null;
         if (workPackage.getWpStatus() == WorkPackageStatus.OPEN) {
             status = WorkPackageStatus.CLOSED;
         } else {
@@ -949,18 +915,17 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
      * @param status - enum either open or closed.
      */
     public void setChildrenWorkPackageStatus(WorkPackage workPackage, 
-    		WorkPackageStatus status) {
-
+        WorkPackageStatus status) {
         //set status
-    	workPackage.setWpStatus(status);
+        workPackage.setWpStatus(status);
         workPackageEntityManager.merge(workPackage);
-    	//get children
+        //get children
         List<WorkPackage> level = workPackageEntityManager.
-        		getAllWorkPackagesByParentId(
-        		workPackage.getWorkPackageId());
+            getAllWorkPackagesByParentId(
+                workPackage.getWorkPackageId());
         if (!level.isEmpty()) {
             for (WorkPackage child : level) {
-            	child.setWpStatus(status);
+                child.setWpStatus(status);
                 workPackageEntityManager.merge(child);
                 setChildrenWorkPackageStatus(child, status);
             }
@@ -986,7 +951,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
             return "No Initial Estimate";
         }
         return labourGradeRatesData.
-        		getDollarAmountString(wp.getInitialEstimate());  
+        getDollarAmountString(wp.getInitialEstimate());  
     }
 
     /**
@@ -997,7 +962,7 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
     public String getActualEffortValue(WorkPackage wp) {
         PersonDay pd = calculateExpense(wp, LocalDate.now());
         return labourGradeRatesData.
-        		getDollarAmountString(pd);  
+        getDollarAmountString(pd);  
     }
 
     /**
@@ -1009,8 +974,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
         //get children
         List<WorkPackage> children = workPackageEntityManager.
-        		getAllWorkPackagesByParentId(
-        		wp.getWorkPackageId());
+            getAllWorkPackagesByParentId(
+                wp.getWorkPackageId());
         BigDecimal allocatedBudget = new BigDecimal("0.00");
         //recursively get children's budget
         for (WorkPackage child : children) {
@@ -1030,8 +995,8 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
 
         //get children
         List<WorkPackage> children = workPackageEntityManager.
-        		getAllWorkPackagesByParentId(
-        		wp.getWorkPackageId());
+            getAllWorkPackagesByParentId(
+                wp.getWorkPackageId());
 
         if (children.isEmpty()) {
             return labourGradeRatesData.getDollarAmount(wp.getBudget());
@@ -1039,10 +1004,10 @@ public class WorkPackageData extends LazyDataModel<WorkPackage>
         BigDecimal allocatedBudget = new BigDecimal("0.00");
         for (WorkPackage child : children) {
             allocatedBudget = allocatedBudget.
-            		add(getChildrenAllocatedBudget(child));
+            add(getChildrenAllocatedBudget(child));
         }
 
         return allocatedBudget.max(labourGradeRatesData.
-        		getDollarAmount(wp.getBudget()));
+        getDollarAmount(wp.getBudget()));
     }
 }
