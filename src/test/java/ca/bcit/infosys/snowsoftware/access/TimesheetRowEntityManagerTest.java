@@ -1,6 +1,5 @@
 package ca.bcit.infosys.snowsoftware.access;
 
-import static net.bytebuddy.matcher.ElementMatchers.any;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -8,18 +7,12 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import ca.bcit.infosys.snowsoftware.access.project.ProjectEntityManager;
-import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetEntityManager;
 import ca.bcit.infosys.snowsoftware.access.timesheet.TimesheetRowEntityManager;
-import ca.bcit.infosys.snowsoftware.model.project.Project;
-import ca.bcit.infosys.snowsoftware.model.timesheet.Timesheet;
 import ca.bcit.infosys.snowsoftware.model.timesheet.TimesheetRow;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -161,6 +154,7 @@ public class TimesheetRowEntityManagerTest {
 
 
         // Initialize the query mock
+        @SuppressWarnings("unchecked")
         TypedQuery<TimesheetRow> query = mock(TypedQuery.class);
 
         // Stub the behavior of entityManager.createQuery()

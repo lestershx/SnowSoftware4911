@@ -59,6 +59,11 @@ public class NewPasswordData implements Serializable {
     private String confirmPassword;
 
     /**
+     * Confirm that password changed successful.
+     */
+    private boolean passwordChangedSuccessfully;
+
+    /**
      * Retrieves the current password for the employee.
      *
      * @return The current password.
@@ -190,7 +195,8 @@ public class NewPasswordData implements Serializable {
             FacesMessage message = new FacesMessage(bundle.getString(
                     "passwordMismatch"));
             message.setSeverity(FacesMessage.SEVERITY_ERROR);
-            context.addMessage("changePasswordForm:confirmNewPasswordInputField",
+            context.addMessage(
+                "changePasswordForm:confirmNewPasswordInputField",
                     message);
 
             return;
@@ -223,15 +229,14 @@ public class NewPasswordData implements Serializable {
         boolean success = employeeData.changePassword(newPassword);
         if (success) {
             passwordChangedSuccessfully = true;
-            PrimeFaces.current().executeScript("PF('changePasswordDialog').hide()");
-            PrimeFaces.current().executeScript("PF('successDialog').show()");
+            PrimeFaces.current().executeScript(
+                "PF('changePasswordDialog').hide()");
+            PrimeFaces.current().executeScript(
+                "PF('successDialog').show()");
         }
     }
 
-    /**
-     * Confirm that password changed successful
-     */
-    private boolean passwordChangedSuccessfully;
+
 
     /**
      * Hides the success dialog when the user clicks on the "OK" button.
@@ -245,7 +250,8 @@ public class NewPasswordData implements Serializable {
      *
      * @param passwordChangedSuccessfully The status of password change success.
      */
-    public void setPasswordChangedSuccessfully(boolean passwordChangedSuccessfully) {
+    public void setPasswordChangedSuccessfully(
+        boolean passwordChangedSuccessfully) {
         this.passwordChangedSuccessfully = passwordChangedSuccessfully;
     }
 

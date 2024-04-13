@@ -57,9 +57,6 @@ public class NewProjectData implements Serializable {
     /** The project's budget as a BigDecimal. */
     private BigDecimal projectBudget;
 
-    /** The project's status as an ProjectStatus enumerated type. */
-    private Project.ProjectStatus projectStatus;
-
     /** The project manager of the current project as an Employee.*/
     private Employee projectManager;
 

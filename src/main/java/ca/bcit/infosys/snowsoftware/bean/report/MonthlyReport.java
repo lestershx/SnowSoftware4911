@@ -56,13 +56,11 @@ public class MonthlyReport implements Serializable {
     /** Constant for the number 10.    */
     private static final int TEN = 10;
     
-    /** Constant for the number 14.    */
+    /** Constant for the number 3.    */
     private static final int THREE = 3;
 
-    /**
-     * The amount of monthly periods the report will generate as an int.
-     */
-    private final int periodCount = 15;
+    /** Constant for the number 14.    */
+    private static final int ONEHUNDRED = 100;
 
     /**
      * ArrayList of LocalDates representing the periods for the report.
@@ -195,11 +193,11 @@ public class MonthlyReport implements Serializable {
      * Sets the data to be displayed in the report table.
      */
     public void setTableData() {
-        
         this.tableData = new ArrayList<Map<String, String>>();
         
-        List<WorkPackage> workPackages = workPackageEntityManager
-                .getWorkPackagesInProject(selectedProjectId, 0, Integer.MAX_VALUE);
+        List<WorkPackage> workPackages = workPackageEntityManager.
+                getWorkPackagesInProject(
+                    selectedProjectId, 0, Integer.MAX_VALUE);
         
         int year = Integer.
                 parseInt(selectedEndDate.substring(0, FOUR), TEN);
@@ -239,7 +237,8 @@ public class MonthlyReport implements Serializable {
             if (wp.getInitialEstimate() != null) {
                 float initEstimatePD = 
                         this.calculateTotalPD(wp.getInitialEstimate());
-                row.put("initEstimatePD", String.format("%.2f", initEstimatePD));
+                row.put("initEstimatePD", String.format(
+                    "%.2f", initEstimatePD));
                 String initEstimateDL = lgrData.
                         getDollarAmountString(wp.getInitialEstimate());
                 row.put("initEstimateDL", initEstimateDL);
@@ -298,7 +297,8 @@ public class MonthlyReport implements Serializable {
                     if (wp.getBudget() != null) {
                         float budgetDL = lgrData.getDollarAmount(wp.
                                 getBudget()).floatValue();
-                        float variance = 100 * (estimateToCompDL - budgetDL) 
+                        float variance = ONEHUNDRED * (
+                            estimateToCompDL - budgetDL) 
                                 / budgetDL;
                         row.put("variance", String.format("%.1f", variance));
                     } else {
@@ -306,7 +306,7 @@ public class MonthlyReport implements Serializable {
                     }
                     float actualDL = lgrData.getDollarAmount(actualEffort).
                             floatValue();
-                    float completion = 100 * actualDL / estimateToCompDL;
+                    float completion = ONEHUNDRED * actualDL / estimateToCompDL;
                     row.put("completion", String.format("%.1f", completion));
                 }
             }

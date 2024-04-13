@@ -11,7 +11,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -112,6 +111,7 @@ public class ProjectEntityManagerTest {
      */
     @Test
     void testGetEmployeesByProject() {
+        @SuppressWarnings("unchecked")
         TypedQuery<Employee> typedQuery = mock(TypedQuery.class);
         when(entityManager.createQuery(anyString(), eq(Employee.class))).
                 thenReturn(typedQuery);
@@ -193,6 +193,7 @@ public class ProjectEntityManagerTest {
         int employeeId = 1;
         List<ProjectEmployee> projectEmployees = getProjectEmployees(employeeId);
 
+        @SuppressWarnings("unchecked")
         TypedQuery<ProjectEmployee> query = mock(TypedQuery.class);
         when(query.setParameter("employeeId", employeeId)).thenReturn(query);
         when(query.getResultList()).thenReturn(projectEmployees);
@@ -248,6 +249,7 @@ public class ProjectEntityManagerTest {
         List<Project> allProjects = List.of(p1, p2, p3);
         List<Project> expectedProjects = List.of(p1);
 
+        @SuppressWarnings("unchecked")
         TypedQuery<Project> typedQuery = mock(TypedQuery.class);
         when(typedQuery.getResultList()).thenReturn(allProjects);
 
@@ -273,6 +275,7 @@ public class ProjectEntityManagerTest {
 
     @Test
     public void testGetAllProjectsByStatus_AllStatusExclude010() {
+        @SuppressWarnings("unchecked")
         TypedQuery<Project> query = mock(TypedQuery.class);
         List<Project> expectedProjects = new ArrayList<>();
         when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(query);
@@ -289,6 +292,7 @@ public class ProjectEntityManagerTest {
 
     @Test
     public void testGetAllProjectsByStatus_SpecificStatus() {
+        @SuppressWarnings("unchecked")
         TypedQuery<Project> query = mock(TypedQuery.class);
         List<Project> expectedProjects = new ArrayList<>();
         when(entityManager.createQuery(anyString(), eq(Project.class))).thenReturn(query);

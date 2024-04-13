@@ -25,12 +25,37 @@ import java.util.List;
 @Named("budgetData")
 @SessionScoped
 public class BudgetData implements Serializable {
-
     /**
      * The serial version UID.
      */
     @Serial
     private static final long serialVersionUID = 1L;
+
+    
+    /**
+     * The index of the P3 labour grade in the rows list.
+     */
+    final int p3Index = 3;
+
+    /**
+     * The index of the P4 labour grade in the rows list.
+     */
+    final int p4Index = 4;
+
+    /**
+     * The index of the P5 labour grade in the rows list.
+     */
+    final int p5Index = 5;
+
+    /**
+     * The index of the P6 labour grade in the rows list.
+     */
+    final int p6Index = 6;
+
+    /**
+     * The index of the P7 labour grade in the rows list.
+     */
+    final int p7Index = 7;
 
     /**
      * The budget entity manager to access the budget records.
@@ -59,8 +84,6 @@ public class BudgetData implements Serializable {
      */
     private BigDecimal totalCosts;
 
-
-
     /**
      * The BudgetTable constructor initializes the budget table data.
      */
@@ -74,8 +97,8 @@ public class BudgetData implements Serializable {
     @PostConstruct
     public void init() {
         initPersonDay();
-        List<Object[]> labourGradeRates =
-                personDayEntityManager.getLabourGradeRates();
+        List<Object[]> labourGradeRates = personDayEntityManager.
+            getLabourGradeRates();
 
         rows = new ArrayList<>();
         for (var labourGradeRate : labourGradeRates) {
@@ -110,13 +133,12 @@ public class BudgetData implements Serializable {
         currentPersonDay.setJSPersonDays(rows.get(0).getPersonDays());
         currentPersonDay.setDSPersonDays(rows.get(1).getPersonDays());
         currentPersonDay.setP1PersonDays(rows.get(2).getPersonDays());
-        currentPersonDay.setP2PersonDays(rows.get(3).getPersonDays());
-        currentPersonDay.setP3PersonDays(rows.get(4).getPersonDays());
-        currentPersonDay.setP4PersonDays(rows.get(5).getPersonDays());
-        currentPersonDay.setP5PersonDays(rows.get(6).getPersonDays());
-        currentPersonDay.setP6PersonDays(rows.get(7).getPersonDays());
+        currentPersonDay.setP2PersonDays(rows.get(p3Index).getPersonDays());
+        currentPersonDay.setP3PersonDays(rows.get(p4Index).getPersonDays());
+        currentPersonDay.setP4PersonDays(rows.get(p5Index).getPersonDays());
+        currentPersonDay.setP5PersonDays(rows.get(p6Index).getPersonDays());
+        currentPersonDay.setP6PersonDays(rows.get(p7Index).getPersonDays());
     }
-
 
     /**
      * Loads the PersonDay object into the currentPersonDay object and
@@ -129,11 +151,11 @@ public class BudgetData implements Serializable {
         rows.get(0).setPersonDays(personDay.getJSPersonDays());
         rows.get(1).setPersonDays(personDay.getDSPersonDays());
         rows.get(2).setPersonDays(personDay.getP1PersonDays());
-        rows.get(3).setPersonDays(personDay.getP2PersonDays());
-        rows.get(4).setPersonDays(personDay.getP3PersonDays());
-        rows.get(5).setPersonDays(personDay.getP4PersonDays());
-        rows.get(6).setPersonDays(personDay.getP5PersonDays());
-        rows.get(7).setPersonDays(personDay.getP6PersonDays());
+        rows.get(p3Index).setPersonDays(personDay.getP2PersonDays());
+        rows.get(p4Index).setPersonDays(personDay.getP3PersonDays());
+        rows.get(p5Index).setPersonDays(personDay.getP4PersonDays());
+        rows.get(p6Index).setPersonDays(personDay.getP5PersonDays());
+        rows.get(p7Index).setPersonDays(personDay.getP6PersonDays());
         calculateTotals();
     }
 
@@ -224,4 +246,3 @@ public class BudgetData implements Serializable {
         }
     }
 }
-

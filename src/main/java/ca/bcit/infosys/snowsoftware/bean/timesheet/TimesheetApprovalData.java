@@ -284,7 +284,8 @@ public class TimesheetApprovalData implements Serializable {
      * @param currentTimesheet the current timesheet selected
      * @return a string for navigation
      */
-    public String approveTimesheet(Timesheet currentTimesheet) throws Exception {
+    public String approveTimesheet(Timesheet currentTimesheet) 
+        throws Exception {
         approveOrRejectTimesheet = currentTimesheet;
         FacesContext context = FacesContext.getCurrentInstance();
         Flash flash = context.getExternalContext().getFlash();

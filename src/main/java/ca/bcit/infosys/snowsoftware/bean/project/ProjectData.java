@@ -90,6 +90,9 @@ public class ProjectData implements Serializable {
      */
     private List<Project> employeeProjects;
 
+    /**
+     * The List of Employees assigned to the current project.
+     */
     private List<Employee> employeesAssignedToProject;
 
     /**
@@ -106,6 +109,11 @@ public class ProjectData implements Serializable {
      * The default project status for a new project.
      */
     private Project.ProjectStatus status = Project.ProjectStatus.OPEN;
+
+    /**
+     * The current date used for report generation.
+     */
+    private Date currentDate;
 
     /**
      * Constructor: initializes the project list and sets active
@@ -205,10 +213,7 @@ public class ProjectData implements Serializable {
 
     /**
      * Edits a project in the system.
-     *
      * @param project the updated project
-     * @return A string indicating the success or
-     *      failure of the operation.
      */
     @Transactional
     public void editProject(Project project) {
@@ -478,7 +483,8 @@ public class ProjectData implements Serializable {
      *         the specified Project Manager
      */
     public List<Project> getProjectListManagedByCurrentUser() {
-        selectedTabOutcome = "ALL"; // Default to ALL projects
+        // Default to ALL projects
+        selectedTabOutcome = "ALL"; 
         projectList.clear();
         projectList = projectEntityManager.
             getProjectsByStatusAssigned(selectedTabOutcome,
@@ -486,10 +492,7 @@ public class ProjectData implements Serializable {
         return projectList;
     }
 
-    /**
-     * The current date used for report generation.
-     */
-    private Date currentDate;
+
 
     /**
      * Method to handle the action of the command button.
@@ -508,11 +511,10 @@ public class ProjectData implements Serializable {
         SimpleDateFormat formatter = new SimpleDateFormat("MMM dd yyyy");
         return formatter.format(currentDate);
     }
-
+    
     /**
-     * Setter for current date.
-     *
-     * @param currentDate
+     * Getter for current date.
+     * @param currentDate the current date
      */
     public void setCurrentDate(Date currentDate) {
         this.currentDate = currentDate;

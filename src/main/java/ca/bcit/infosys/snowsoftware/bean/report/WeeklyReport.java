@@ -57,9 +57,6 @@ public class WeeklyReport implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    /** The amount of weekly periods the report will generate as an int.*/
-    private final int periodCount = 15;
-
     /** ArrayList of LocalDates representing the periods for the report.*/
     private List<LocalDate> reportPeriods = new ArrayList<LocalDate>();
     
@@ -180,7 +177,7 @@ public class WeeklyReport implements Serializable {
 
             tableRow.put("workPackageId", rows[i].getWorkPackageId());
             tableRow.put("currentWeekCharges", 
-            		String.format("%.2f", this.getTotalDays(rows[i])));
+                String.format("%.2f", this.getTotalDays(rows[i])));
             tableRow.put("employeeId", "" + tsEmployee.getEmployeeId());
             tableRow.put("employeeName", tsEmployee.getFirstName() + " " 
                 + tsEmployee.getLastName());
@@ -236,7 +233,7 @@ public class WeeklyReport implements Serializable {
             
             if (prev2WeekTSR != null) {
                 tableRow.put("prev2WeekCharges", String.
-                		format("%.2f", this.getTotalDays(prev2WeekTSR)));
+                    format("%.2f", this.getTotalDays(prev2WeekTSR)));
             } else {
                 tableRow.put("prev2WeekCharges", "None");
             }
@@ -270,9 +267,9 @@ public class WeeklyReport implements Serializable {
      */
     public void refreshPage() throws IOException {
         ExternalContext externalContext = FacesContext.getCurrentInstance().
-        		getExternalContext();
+            getExternalContext();
         externalContext.redirect(externalContext.getRequestContextPath() 
-        		+ externalContext.getRequestServletPath());
+            + externalContext.getRequestServletPath());
     }
     
     /**

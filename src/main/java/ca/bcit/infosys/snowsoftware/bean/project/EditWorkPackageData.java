@@ -122,7 +122,7 @@ public class EditWorkPackageData implements Serializable {
 
 
     /**
-     * The selectedEngineerId variable represents the responsible engineer
+     * The selectedEngineerId variable represents the responsible engineer.
      */
     private int selectedEngineerId;
 
@@ -396,15 +396,16 @@ public class EditWorkPackageData implements Serializable {
     /**
      * Sets the budget table.
      *
-     * @param budgetData the budget table
+     * @param newBudgetData the budget table
      */
-    public void setBudgetTable(BudgetData budgetData) {
-        this.budgetData = budgetData;
+    public void setBudgetTable(BudgetData newBudgetData) {
+        this.budgetData = newBudgetData;
     }
 
     /**
-     * Gets the current work package, used for editing.
-     */
+      * Gets the current work package, used for editing.
+      * @return the current work package
+      */
     public WorkPackage getCurrentWorkPackage() {
         return currentWorkPackage;
     }

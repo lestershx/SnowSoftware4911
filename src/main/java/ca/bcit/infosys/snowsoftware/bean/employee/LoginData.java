@@ -137,20 +137,9 @@ public class LoginData implements Serializable {
             loggedIn = true;
             employeeData.setCurrentEmployee(employee);
 
-            // Key pair generation
-            // If the encrypted private key is null, it has never been
-            // generated before
+            // Key pair generation. If the encrypted private key is null, 
+            // it has never been generated before
             if (loggedIn && employee.getEncryptedPrivateKey() == null) {
-                // TODO:
-                // Prompt user to enter a passphrase to generate a key pair
-                // Do not let the user access the system until they have done so
-
-                // HARDCODED PASSPHRASE FOR TESTING PURPOSES
-//                keyManagementSystem.createUserCryptoMaterials(employee,
-//                        "password");
-
-                System.out.println("Passphrase not yet set... redirecting to passphrase setup page.");
-
                 return "confirmPassphrase?faces-redirect=true";
             }
 
