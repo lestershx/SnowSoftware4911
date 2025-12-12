@@ -1,29 +1,4 @@
-# Project Name
-
-Brief description of your project.
-
-## Table of Contents
-
-- [Project Name](#project-name)
-    - [Table of Contents](#table-of-contents)
-    - [Introduction](#introduction)
-    - [Features](#features)
-    - [Installation](#installation)
-    - [Usage](#usage)
-    - [Contributing](#contributing)
-    - [License](#license)
-
-## Introduction
-
-Explain what your project does and why it is useful.
-
-## Features
-
-List the key features of your project.
-
-- Feature 1
-- Feature 2
-- ...
+# SnowSoftware Timesheet Manager
 
 ## Installation
 
